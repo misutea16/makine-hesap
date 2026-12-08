@@ -144,6 +144,11 @@ main{padding:clamp(18px,3vw,36px) max(4vw,16px) 0;max-width:1240px;margin:0 auto
 .exfig{margin:10px 0 6px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px}
 .exfig svg{display:block;width:100%;height:auto}
 .exfig text{font:14px Inter,sans-serif;fill:var(--ink)}
+.dtabs{display:flex;gap:4px;margin-bottom:-10px}
+.dt{min-height:40px;padding:0 16px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:var(--zone);color:var(--mut);font-weight:600;cursor:pointer;font-family:"Space Grotesk",Inter,sans-serif}
+.dt[aria-selected=true]{background:var(--bg);color:var(--co);border-color:var(--line)}
+.dt:focus-visible{outline:2px solid var(--co);outline-offset:-2px}
+.dtabs+.fig{border-top-left-radius:0}
 </style>
 </head>
 <body>
@@ -377,9 +382,9 @@ let wt,qin,steps=[],ex;
 steps.push(`1: ${fmt(v.Pl,1)} kPa’da doymuş sıvı → h₁ = hf = ${fmt(s1x.h,2)} kJ/kg, v₁ = ${sig(s1x.v,4)} m³/kg, s₁ = ${fmt(s1x.s,4)} kJ/kgK`);
 steps.push(`Pompa: w_p = v₁(P₂ − P₁)${v.etp<1?'/η_p':''} = ${sig(s1x.v,4)}·(${fmt(v.Ph,0)} − ${fmt(v.Pl,1)})${v.etp<1?'/'+sig(v.etp):''} = ${fmt(wp,2)} kJ/kg → h₂ = ${fmt(h2,2)} kJ/kg`);
 steps.push(`3: ${fmt(v.Ph,0)} kPa, ${fmt(v.T3,1)} °C kızgın buhar → h₃ = ${fmt(s3.h,2)} kJ/kg, s₃ = ${fmt(s3.s,4)} kJ/kgK`);
-const e4=exp({h:s3.h,s:s3.s},rh?Prh:Pl);if(e4.err)return {err:e4.err};st.push({n:4,P:rh?Prh:Pl,T:e4.T,h:e4.h,s:e4.s,x:e4.x,ph:e4.ph});
+const e4=exp({h:s3.h,s:s3.s},rh?Prh:Pl);if(e4.err)return {err:e4.err};st.push({n:4,P:rh?Prh:Pl,T:e4.T,h:e4.h,s:e4.s,x:e4.x,ph:e4.ph,hs:e4.hs});
 steps.push(`Türbin${rh?' (yüksek basınç)':''}: s₄s = s₃ → h₄s = ${fmt(e4.hs,2)} kJ/kg${e4.xs!=null?` (x₄s = ${fmt(e4.xs,4)})`:''}${v.ett<1?` ; h₄ = h₃ − η_t(h₃ − h₄s) = ${fmt(e4.h,2)} kJ/kg`:''}`);
-if(rh){const s5=reg2(Trh,Prh);st.push({n:5,P:Prh,T:Trh,h:s5.h,s:s5.s,x:null,ph:'Kızgın buhar'});const e6=exp({h:s5.h,s:s5.s},Pl);if(e6.err)return {err:e6.err};st.push({n:6,P:Pl,T:e6.T,h:e6.h,s:e6.s,x:e6.x,ph:e6.ph});
+if(rh){const s5=reg2(Trh,Prh);st.push({n:5,P:Prh,T:Trh,h:s5.h,s:s5.s,x:null,ph:'Kızgın buhar'});const e6=exp({h:s5.h,s:s5.s},Pl);if(e6.err)return {err:e6.err};st.push({n:6,P:Pl,T:e6.T,h:e6.h,s:e6.s,x:e6.x,ph:e6.ph,hs:e6.hs});
 steps.push(`5: ara ısıtma → ${fmt(v.Prh,0)} kPa, ${fmt(v.Trh,1)} °C: h₅ = ${fmt(s5.h,2)} kJ/kg, s₅ = ${fmt(s5.s,4)} kJ/kgK`);
 steps.push(`Türbin (alçak basınç): s₆s = s₅ → h₆s = ${fmt(e6.hs,2)} kJ/kg${v.ett<1?` ; h₆ = ${fmt(e6.h,2)} kJ/kg`:''}`);
 wt=(s3.h-e4.h)+(s5.h-e6.h);qin=(s3.h-h2)+(s5.h-e4.h);ex=e6;steps.push(`q_giren = (h₃ − h₂) + (h₅ − h₄) = ${fmt(qin,2)} kJ/kg ; w_t = (h₃ − h₄) + (h₅ − h₆) = ${fmt(wt,2)} kJ/kg`)}
@@ -391,14 +396,15 @@ const warn=ex.x!=null&&ex.x<.88?`Türbin çıkışında kuruluk ${fmt(ex.x,3)}: 
 const S=st;
 return {main:['Isıl verim, η',eta*100,'%',2],kpis:[['Net iş, w_net',wnet,'kJ/kg',2],['Verilen ısı, q_giren',qin,'kJ/kg',2],['Atılan ısı, q_çıkan',qout,'kJ/kg',2],['Türbin işi',wt,'kJ/kg',2],['Pompa işi',wp,'kJ/kg',2],['Türbin çıkış kuruluğu',ex.x==null?'kızgın':ex.x,'',4],['Buhar debisi',md,'kg/s',2,`${sig(v.Wt)} MW için`],['Geri iş oranı',wp/wt,'',4]],warn,steps,
 table:{head:['Durum','P [kPa]','T [°C]','h [kJ/kg]','s [kJ/kgK]','x'],rows:S.map(q=>[q.n,fmt(q.P*1000,1),fmt(q.T-273.15,2),fmt(q.h,2),fmt(q.s,4),q.x==null?'—':fmt(q.x,4)])},
-cap:'T–s diyagramı: doyma kubbesi ve çevrim. Eğik çizgiler türbin genleşmesi, eğriler sabit basınçta ısı alış verişi.',
-draw(W,H){const m={l:46,r:16,t:30,b:38},x0=m.l,x1=W-m.r,y0=H-m.b,y1=m.t,Tmax=Math.max(...S.map(q=>q.T-273.15))+40,X=s=>ax(s,0,9.5,x0,x1),Y=t=>ax(t,0,Math.max(400,Tmax),y0,y1);let o='';
+cap:'T–s diyagramı',modes:['T–s','h–s'],caps:{'T–s':'T–s diyagramı: doyma kubbesi ve çevrim. Eğriler sabit basınçta ısı alışverişi'+(v.ett<1?'; kesikli çizgi ideal (izentropik) genleşme.':'.'),'h–s':'h–s (Mollier) diyagramı: dikey mesafeler doğrudan iş ve ısıdır. Türbin genleşmesi burada en net görünür'+(v.ett<1?'; kesikli çizgi ideal genleşme (4s).':'.')},
+draw(W,H,md){if(md==='h–s')return rankHs(W,H,S,Ph,Pl,Prh,rh);const m={l:46,r:16,t:30,b:38},x0=m.l,x1=W-m.r,y0=H-m.b,y1=m.t,Tmax=Math.max(...S.map(q=>q.T-273.15))+40,X=s=>ax(s,0,9.5,x0,x1),Y=t=>ax(t,0,Math.max(400,Tmax),y0,y1);let o='';
 for(const t of nice(0,9.5,6))o+=`<line x1="${X(t)}" x2="${X(t)}" y1="${y1}" y2="${y0}" stroke="var(--line)"/>`+lbl(X(t),y0+18,String(t),'middle');
 for(const t of nice(0,Math.max(400,Tmax),6))o+=`<line x1="${x0}" x2="${x1}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/>`+lbl(x0-6,Y(t)+4,String(t),'end');
 const D=STEAM.T;o+=`<path d="${pathOf(D.map(r=>[X(r[9]),Y(r[0])]))}L${X(4.407)},${Y(373.95)}L${pathOf(D.slice().reverse().map(r=>[X(r[10]),Y(r[0])])).slice(1)}" fill="var(--zone)" stroke="var(--mut)" stroke-width="1.5"/>`;
 const iso=(P,sa,sb)=>{const p=[];for(let i=0;i<=40;i++){const sv=sa+(sb-sa)*i/40,q=stPS(P,'s',sv);if(!q.err)p.push([X(sv),Y(q.T-273.15)])}return p};
 const pt=q=>[X(q.s),Y(q.T-273.15)];let path=[pt(S[0]),pt(S[1]),...iso(Ph,S[1].s,S[2].s),pt(S[2]),pt(S[3])];
 if(rh)path=path.concat(iso(Prh,S[3].s,S[4].s),[pt(S[4]),pt(S[5])]);path=path.concat(iso(Pl,S[S.length-1].s,S[0].s));
+if(v.ett<1){const ex=[[S[2],S[3]]];if(rh)ex.push([S[4],S[5]]);for(const [a,b] of ex){const is=stPS(b.P,'s',a.s);if(!is.err)o+=`<line x1="${X(a.s)}" y1="${Y(a.T-273.15)}" x2="${X(a.s)}" y2="${Y(is.T-273.15)}" stroke="var(--co)" stroke-dasharray="5 4" stroke-width="2"/>`}}
 o+=`<path d="${pathOf(path)}" fill="none" stroke="var(--co)" stroke-width="3" stroke-linejoin="round"/>`;
 S.forEach((q,i)=>{const [px,py]=pt(q);o+=i===2?dot(px,py):`<circle cx="${px}" cy="${py}" r="5" fill="var(--co)" stroke="var(--bg)" stroke-width="2"/>`;const left=i<2;o+=lbl(px+(left?-10:10),py+(i===0?16:i===1?-8:-10),String(q.n),left?'end':'start','var(--ink)')});
 return o+lbl((x0+x1)/2,H-4,'entropi s [kJ/kg·K]','middle')+lbl(x0-6,y1-14,'°C','end')}};},
@@ -426,8 +432,8 @@ steps=[`1→2 sıkıştırma: T₂s = T₁·r_p^((k−1)/k) = ${fmt(T2s,1)} K${v
 const eta=1-qout/qin;
 return {main:['Isıl verim, η',eta*100,'%',2],kpis:[['Net iş, w_net',qin-qout,'kJ/kg',1],['Verilen ısı',qin,'kJ/kg',1],['Atılan ısı',qout,'kJ/kg',1],...extra],warn:'',steps,
 table:{head:['Durum','T [K]','P [kPa]','v [m³/kg]'],rows:S.map((s,i)=>[i+1,fmt(s.T,1),fmt(s.P,1),sig(s.v,4)])},
-cap:'P–v diyagramı. Eğriler izentropik süreçler; turuncu nokta en yüksek basınç durumu.',
-draw(W,H){const m={l:58,r:18,t:30,b:38},x0=m.l,x1=W-m.r,y0=H-m.b,y1=m.t,vs=S.map(s=>s.v),ps=S.map(s=>s.P),vl=Math.min(...vs)*.8,vh=Math.max(...vs)*1.15,pl=0,phh=Math.max(...ps)*1.1,X=x=>ax(x,vl,vh,x0,x1),Y=p=>ax(p,pl,phh,y0,y1);let s='';
+cap:'P–v diyagramı. Eğriler izentropik süreçler; turuncu nokta en yüksek basınç durumu.',modes:['P–v','T–s'],caps:{'P–v':'P–v diyagramı: eğrinin çevrelediği alan net iştir. Turuncu nokta en yüksek basınç.','T–s':'T–s diyagramı (s, durum 1’e göre): eğrinin çevrelediği alan net ısıdır. Dikey çizgiler izentropik süreçler'+(c==='Brayton'&&(v.etc<1||v.ett<1)?', kesikli çizgiler ideal (izentropik) sıkıştırma ve genleşme.':'.')},
+draw(W,H,md){if(md==='T–s')return cycTs(W,H,S,c,k,cp,R,v);const m={l:58,r:18,t:30,b:38},x0=m.l,x1=W-m.r,y0=H-m.b,y1=m.t,vs=S.map(s=>s.v),ps=S.map(s=>s.P),vl=Math.min(...vs)*.8,vh=Math.max(...vs)*1.15,pl=0,phh=Math.max(...ps)*1.1,X=x=>ax(x,vl,vh,x0,x1),Y=p=>ax(p,pl,phh,y0,y1);let s='';
 for(const t of nice(vl,vh,5))if(t>=vl)s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${y1}" y2="${y0}" stroke="var(--line)"/>`+lbl(X(t),y0+18,sig(t,2),'middle');
 for(const t of nice(0,phh,5))s+=`<line x1="${x0}" x2="${x1}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/>`+lbl(x0-6,Y(t)+4,fmt(t,0),'end');
 const seg=(a,b)=>{if(Math.abs(a.v-b.v)<1e-9*a.v||Math.abs(a.P-b.P)<1e-9*a.P)return [[X(a.v),Y(a.P)],[X(b.v),Y(b.P)]];const n=Math.log(b.P/a.P)/Math.log(a.v/b.v),o=[];for(let i=0;i<=40;i++){const vv=a.v+(b.v-a.v)*i/40;o.push([X(vv),Y(a.P*(a.v/vv)**n)])}return o};
@@ -537,6 +543,28 @@ theory:`<h2>Mühendislikte sık kullanılan dönüşümler</h2><table><tr><th>B�
 function colebrook(Re,eD){let f=.25/Math.log10(eD/3.7+5.74/Re**.9)**2;for(let i=0;i<60;i++){const g=1/(-2*Math.log10(eD/3.7+2.51/(Re*Math.sqrt(f))))**2;if(Math.abs(g-f)<1e-14){f=g;break}f=g}return f}
 function fric(Re,eD){return Re<2300?64/Re:colebrook(Re,eD)}
 function lmtd(a,b){return Math.abs(a-b)<1e-9*Math.max(1,a)?a:(a-b)/Math.log(a/b)}
+
+function cycTs(W,H,S,c,k,cp,R,v){const cv=cp/k,m={l:58,r:18,t:30,b:38},x0=m.l,x1=W-m.r,y0=H-m.b,y1=m.t;const sOf=q=>cp*Math.log(q.T/S[0].T)-R*Math.log(q.P/S[0].P);const ss=S.map(sOf),Ts=S.map(q=>q.T);
+let ideal=[];if(c==='Brayton'&&(v.etc<1||v.ett<1)){const e=(k-1)/k,T2s=v.T1*v.rp**e,T4s=v.T3/v.rp**e;ideal=[[0,T2s,1],[ss[2],T4s,3]]}
+const sl=Math.min(...ss)-.05,sh=Math.max(...ss)+.08,tl=0,th=Math.max(...Ts)*1.08,X=z=>ax(z,sl,sh,x0,x1),Y=t=>ax(t,tl,th,y0,y1);let o='';
+for(const t of nice(sl,sh,5))o+=`<line x1="${X(t)}" x2="${X(t)}" y1="${y1}" y2="${y0}" stroke="var(--line)"/>`+lbl(X(t),y0+18,String(t).replace('.',','),'middle');
+for(const t of nice(0,th,5))o+=`<line x1="${x0}" x2="${x1}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/>`+lbl(x0-6,Y(t)+4,fmt(t,0),'end');
+const kind=i=>{if(i===0||i===2)return (c==='Brayton'&&((i===0&&v.etc<1)||(i===2&&v.ett<1)))?'line':'s';if(i===1)return c==='Otto'?'v':'P';return c==='Brayton'?'P':'v'};
+const pts=[];for(let i=0;i<4;i++){const a=i,b=(i+1)%4,kd=kind(i);if(kd==='s'||kd==='line'){pts.push([X(ss[a]),Y(Ts[a])],[X(ss[b]),Y(Ts[b])])}else{const cc=kd==='v'?cv:cp;for(let j=0;j<=30;j++){const T=Ts[a]+(Ts[b]-Ts[a])*j/30;pts.push([X(ss[a]+cc*Math.log(T/Ts[a])),Y(T)])}}}
+o+=`<path d="${pathOf(pts)}Z" fill="var(--zone)" stroke="var(--co)" stroke-width="3" stroke-linejoin="round"/>`;
+for(const [sx,T,from] of ideal){o+=`<line x1="${X(ss[from===1?0:2])}" y1="${Y(Ts[from===1?0:2])}" x2="${X(sx)}" y2="${Y(T)}" stroke="var(--co)" stroke-dasharray="5 4" stroke-width="2"/><circle cx="${X(sx)}" cy="${Y(T)}" r="4" fill="var(--bg)" stroke="var(--co)" stroke-width="2"/>`+lbl(X(sx)-8,Y(T)+4,(from===1?'2':'4')+'s','end')}
+const it=Ts.indexOf(Math.max(...Ts)),cx=ss.reduce((a,b)=>a+b,0)/4;S.forEach((q,i)=>{const px=X(ss[i]),py=Y(Ts[i]);o+=i===it?dot(px,py):`<circle cx="${px}" cy="${py}" r="5" fill="var(--co)" stroke="var(--bg)" stroke-width="2"/>`;const rt=ss[i]>=cx;o+=lbl(px+(rt?10:-10),py+(i===2?-8:i===0?16:4),String(i+1),rt?'start':'end','var(--ink)')});
+return o+lbl((x0+x1)/2,H-4,'s − s₁ [kJ/kg·K]','middle')+lbl(x0-6,y1-14,'K','end')}
+function rankHs(W,H,S,Ph,Pl,Prh,rh){const m={l:58,r:16,t:30,b:38},x0=m.l,x1=W-m.r,y0=H-m.b,y1=m.t,hmax=Math.max(...S.map(q=>q.h))+250,X=s=>ax(s,0,9.5,x0,x1),Y=h=>ax(h,0,Math.max(3000,hmax),y0,y1);let o='';
+for(const t of nice(0,9.5,6))o+=`<line x1="${X(t)}" x2="${X(t)}" y1="${y1}" y2="${y0}" stroke="var(--line)"/>`+lbl(X(t),y0+18,String(t),'middle');
+for(const t of nice(0,Math.max(3000,hmax),6))o+=`<line x1="${x0}" x2="${x1}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/>`+lbl(x0-6,Y(t)+4,fmt(t,0),'end');
+const D=STEAM.T;o+=`<path d="${pathOf(D.map(r=>[X(r[9]),Y(r[6])]))}L${X(4.407)},${Y(2087.5)}L${pathOf(D.slice().reverse().map(r=>[X(r[10]),Y(r[8])])).slice(1)}" fill="none" stroke="var(--mut)" stroke-width="2"/>`+lbl(X(4.407),Y(2087.5)-10,"kritik nokta","middle");
+const iso=(P,sa,sb)=>{const p=[];for(let i=0;i<=40;i++){const sv=sa+(sb-sa)*i/40,q=stPS(P,'s',sv);if(!q.err)p.push([X(sv),Y(q.h)])}return p};const pt=q=>[X(q.s),Y(q.h)];
+let path=[pt(S[0]),pt(S[1]),...iso(Ph,S[1].s,S[2].s),pt(S[2]),pt(S[3])];if(rh)path=path.concat(iso(Prh,S[3].s,S[4].s),[pt(S[4]),pt(S[5])]);path=path.concat(iso(Pl,S[S.length-1].s,S[0].s));
+o+=`<path d="${pathOf(path)}" fill="none" stroke="var(--co)" stroke-width="3" stroke-linejoin="round"/>`;
+for(const [a,b,nm] of rh?[[2,3,'4s'],[4,5,'6s']]:[[2,3,'4s']]){const A=S[a],B=S[b];if(B.hs!=null&&Math.abs(B.hs-B.h)>.5){o+=`<line x1="${X(A.s)}" y1="${Y(A.h)}" x2="${X(A.s)}" y2="${Y(B.hs)}" stroke="var(--co)" stroke-dasharray="5 4" stroke-width="2"/><circle cx="${X(A.s)}" cy="${Y(B.hs)}" r="4" fill="var(--bg)" stroke="var(--co)" stroke-width="2"/>`+lbl(X(A.s)-8,Y(B.hs)+4,nm,'end')}}
+S.forEach((q,i)=>{const [px,py]=pt(q);o+=i===2?dot(px,py):`<circle cx="${px}" cy="${py}" r="5" fill="var(--co)" stroke="var(--bg)" stroke-width="2"/>`;const left=i<2;o+=lbl(px+(left?-10:10),py+(i===0?14:i===1?-8:-10),String(q.n),left?'end':'start','var(--ink)')});
+return o+lbl((x0+x1)/2,H-4,'entropi s [kJ/kg·K]','middle')+lbl(x0-6,y1-14,'kJ/kg','end')}
 
 /* ---------- çözümlü örnek sorular (cevaplar hesap motorundan üretilir) ---------- */
 const EX={
@@ -751,13 +779,14 @@ for(const [,fs] of t.groups)for(const f of fs){if(!vis(f.k)||f.o)continue;const 
 document.querySelectorAll('#frm .box').forEach(b=>b.classList.remove('bad'));bad.forEach(k=>{const el=document.getElementById(`${t.id}-${k}`);if(el)el.parentNode.classList.add('bad')});
 if(bad.length)r={err:'İşaretli alanlara geçerli (pozitif) bir sayı girin.'};else{try{r=t.calc(toSI(t,v))}catch(e){r={err:'Hesaplanamadı. Girdileri kontrol edin.'}}}
 if(r.err){$('#res').innerHTML=`<div class="hero"><div class="lab">Sonuç</div><div class="num">—</div></div><div class="warn">${esc(r.err)}</div>`;$('#mini').classList.add('off');if(ro){ro.disconnect();ro=null}return}
-const [ml,mv,mu,md]=r.main,big=md<0?sig(mv,6):fmt(mv,md);
+const [ml,mv,mu,dd]=r.main,big=dd<0?sig(mv,6):fmt(mv,dd);const md=r.modes?(r.modes.includes(v._dg)?v._dg:r.modes[0]):null,cap=r.caps&&md?r.caps[md]:r.cap;
 const tbl=r.table?`<div class="scroll"><table class="dtab"><thead><tr>${r.table.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${r.table.rows.map(row=>`<tr>${row.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
-$('#res').innerHTML=`<div class="hero" id="hero"><div class="lab">${esc(ml)}</div><div class="num">${big}${mu?`<small>${esc(mu)}</small>`:''}</div>${r.tag?`<div class="tag">${esc(r.tag)}</div>`:''}</div>${r.warn?`<div class="warn">${esc(r.warn)}</div>`:''}${r.kpis.length?`<div class="kpis">${r.kpis.map(kpi).join('')}</div>`:''}${r.extraBtn?`<div><button class="btn pri" id="xbtn" type="button">${esc(r.extraBtn[0])}</button></div>`:''}${tbl}${r.draw?`<div class="fig${r.tall?' tall':''}" id="fig"><svg id="svg" role="img" aria-label="${esc(r.cap)}"></svg></div><p class="figcap">${esc(r.cap)}</p>`:r.html?`<div>${r.html()}</div><p class="figcap">${esc(r.cap)}</p>`:''}${r.steps.length?`<div class="steps"><header><h2>Adım adım çözüm</h2><button class="btn" id="copy" type="button">Kopyala</button></header><ol>${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`:''}${ADSLOT}`;
+$('#res').innerHTML=`<div class="hero" id="hero"><div class="lab">${esc(ml)}</div><div class="num">${big}${mu?`<small>${esc(mu)}</small>`:''}</div>${r.tag?`<div class="tag">${esc(r.tag)}</div>`:''}</div>${r.warn?`<div class="warn">${esc(r.warn)}</div>`:''}${r.kpis.length?`<div class="kpis">${r.kpis.map(kpi).join('')}</div>`:''}${r.extraBtn?`<div><button class="btn pri" id="xbtn" type="button">${esc(r.extraBtn[0])}</button></div>`:''}${tbl}${r.draw?`${r.modes?`<div class="dtabs" role="tablist" aria-label="Diyagram">${r.modes.map(m=>`<button type="button" role="tab" class="dt" aria-selected="${m===md}" data-dg="${esc(m)}">${esc(m)}</button>`).join('')}</div>`:''}<div class="fig${r.tall?' tall':''}" id="fig"><svg id="svg" role="img" aria-label="${esc(cap)}"></svg></div><p class="figcap">${esc(cap)}</p>`:r.html?`<div>${r.html()}</div><p class="figcap">${esc(r.cap)}</p>`:''}${r.steps.length?`<div class="steps"><header><h2>Adım adım çözüm</h2><button class="btn" id="copy" type="button">Kopyala</button></header><ol>${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`:''}${ADSLOT}`;
 $('#minil').textContent=ml;$('#miniv').textContent=big+(mu?' '+mu:'');
 if(io)io.disconnect();io=new IntersectionObserver(es=>{const mm=$('#mini');if(mm)for(const e of es)mm.classList.toggle('off',e.isIntersecting||e.boundingClientRect.top>0)});io.observe($('#hero'));
 if(ro){ro.disconnect();ro=null}
-if(r.draw){const svg=$('#svg'),fig=$('#fig');const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);try{svg.innerHTML=r.draw(W,H)}catch(e){svg.innerHTML=''}};ro=new ResizeObserver(draw);ro.observe(fig)}
+if(r.draw){const svg=$('#svg'),fig=$('#fig');const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);try{svg.innerHTML=r.draw(W,H,md)}catch(e){svg.innerHTML=''}};ro=new ResizeObserver(draw);ro.observe(fig)}
+document.querySelectorAll('.dt').forEach(b=>b.addEventListener('click',()=>{state[t.id]._dg=b.dataset.dg;store[t.id]=state[t.id];save();render();const nb=document.querySelector(`.dt[data-dg="${b.dataset.dg}"]`);if(nb)nb.focus()}));
 const x=$('#xbtn');if(x)x.addEventListener('click',r.extraBtn[1]);
 const cp=$('#copy');if(cp)cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(t.title+'\n'+r.steps.map((s,i)=>`${i+1}) ${s}`).join('\n'));cp.textContent='Kopyalandı'}catch(e){cp.textContent='Kopyalanamadı'}setTimeout(()=>cp.textContent='Kopyala',1600)})}
 

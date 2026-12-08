@@ -144,6 +144,11 @@ main{padding:clamp(18px,3vw,36px) max(4vw,16px) 0;max-width:1240px;margin:0 auto
 .exfig{margin:10px 0 6px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px}
 .exfig svg{display:block;width:100%;height:auto}
 .exfig text{font:14px Inter,sans-serif;fill:var(--ink)}
+.dtabs{display:flex;gap:4px;margin-bottom:-10px}
+.dt{min-height:40px;padding:0 16px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:var(--zone);color:var(--mut);font-weight:600;cursor:pointer;font-family:"Space Grotesk",Inter,sans-serif}
+.dt[aria-selected=true]{background:var(--bg);color:var(--co);border-color:var(--line)}
+.dt:focus-visible{outline:2px solid var(--co);outline-offset:-2px}
+.dtabs+.fig{border-top-left-radius:0}
 </style>
 </head>
 <body>
