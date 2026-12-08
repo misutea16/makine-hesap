@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yüksek rakımda nemli hava (Çözümlü Örnek) | Makine Hesap</title><meta name="description" content="Atmosfer basıncının 85 kPa olduğu yüksek bir şehirde hava 32 °C ve %40 bağıl nemdedir. a) Buhar kısmi basıncını ve özgül nemi, b) çiy noktasını, c) havanın en"><link rel="canonical" href="https://misutea16.github.io/makine-hesap/ornekler/yuksek-rakimda-nemli-hava-psiko/"><meta property="og:title" content="Yüksek rakımda nemli hava (Çözümlü Örnek) | Makine Hesap"><meta property="og:description" content="Atmosfer basıncının 85 kPa olduğu yüksek bir şehirde hava 32 °C ve %40 bağıl nemdedir. a) Buhar kısmi basıncını ve özgül nemi, b) çiy noktasını, c) havanın en"><meta property="og:type" content="website"><meta property="og:url" content="https://misutea16.github.io/makine-hesap/ornekler/yuksek-rakimda-nemli-hava-psiko/"><meta property="og:locale" content="tr_TR"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><style>/* VOICE everyday study tool, exact and calm
+   IDEA an engineering datasheet: cobalt title strip, ruled panels, one result printed large
+   PICTURE per tool a real engineering chart: Moody curve, temperature profile, beam diagrams, section drawing, P-v cycle, T-v dome
+   COLOUR white, ink #0b1020, cobalt #1240e0 strip and marks, pale #eef2ff zones, signal orange #ff6b1a for the operating point
+   TYPE Space Grotesk for titles and figures + Inter for text
+   LAYOUT laptop: inputs left 370px, result+chart right; phone: inputs first with a sticky result bar, then chart and steps */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b1020,#e8ebf5);--mut:light-dark(#555c73,#9aa1b8);--line:light-dark(#d5dbea,#252b40);--zone:light-dark(#eef2ff,#121831);--co:light-dark(#1240e0,#7b97ff);--strip:#1240e0;--hot:light-dark(#d63d12,#ff7a4d);--acc:#ff6b1a;--l1:light-dark(#dfe6ff,#1b2547);--l2:light-dark(#ffe3d6,#3a2016);--l3:light-dark(#e2f3e8,#14301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif}
+a{color:var(--co)}
+button,input,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:var(--strip);color:#fff;padding:12px max(4vw,16px) 0}
+.brandrow{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand{color:#fff;text-decoration:none;font:700 clamp(22px,3vw,30px)/1.1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+.brandrow span{color:#d6defc;font-size:14px}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-top:8px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;color:#d6defc;text-decoration:none;padding:10px 13px;border-radius:8px 8px 0 0;font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center}
+.tabs a:hover{color:#fff;background:#ffffff1a}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.tabs a:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+main{padding:clamp(18px,3vw,36px) max(4vw,16px) 0;max-width:1240px;margin:0 auto}
+.ttl{margin:0 0 18px}
+.ttl h1{font-size:clamp(28px,3.4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.ttl p{margin:6px 0 0;color:var(--mut);max-width:70ch}
+.tool{display:grid;grid-template-columns:390px minmax(0,1fr);gap:28px;align-items:start}
+.inp{background:var(--zone);border:1px solid var(--line);border-radius:12px;padding:16px}
+.inp h2{font-size:15px;margin:0 0 8px;font-weight:600}
+.grp+.grp{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 186px;gap:8px;align-items:center;margin:6px 0}
+.f label{font-size:14px;line-height:1.3}
+.box{display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;height:44px;padding:0 8px}
+.box:focus-within{border-color:var(--co);box-shadow:0 0 0 3px color-mix(in srgb,var(--co) 25%,transparent)}
+.box.bad{border-color:var(--hot)}
+.box input,.box select{border:0;background:transparent;width:100%;font-size:16px;outline:0;padding:0;height:42px}
+.box select{cursor:pointer}
+.box input{text-align:right;font-variant-numeric:tabular-nums;flex:1 1 0;width:0}
+.box span{flex:none}
+.box span{color:var(--mut);font-size:13px;padding-left:6px;white-space:nowrap}
+.acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--co);color:var(--co)}
+.btn.pri{background:var(--co);border-color:var(--co);color:#fff}
+.btn:focus-visible{outline:2px solid var(--co);outline-offset:2px}
+.res{display:grid;gap:18px}
+.hero{border-bottom:2px solid var(--ink);padding-bottom:12px}
+.hero .num{font-size:clamp(40px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.02em;color:var(--co);white-space:nowrap}
+.hero .num small{font-size:.38em;color:var(--mut);margin-left:6px;font-weight:500}
+.lab{font-size:14px;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.kpi{padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+.kpi .num{font-size:22px;font-weight:600;white-space:nowrap}
+.kpi .num small{font-size:13px;color:var(--mut);margin-left:3px;font-weight:500}
+.kpi .lab{font-size:13px}
+.warn{background:color-mix(in srgb,var(--acc) 14%,var(--bg));border-left:4px solid var(--acc);padding:10px 14px;border-radius:6px;font-size:14px}
+.fig{position:relative;min-height:330px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.fig.tall{min-height:460px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.figcap{font-size:14px;color:var(--mut);margin:-8px 0 0}
+.steps{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.steps header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 8px 8px 16px;background:var(--zone)}
+.steps h2{font-size:16px;margin:0;font-weight:600}
+.steps ol{margin:0;padding:12px 16px 14px 40px;font-variant-numeric:tabular-nums}
+.steps li{padding:4px 0;overflow-wrap:anywhere}
+.bars{display:grid;gap:4px}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 6.5em;gap:8px;align-items:center;font-size:14px}
+.bar i{display:block;height:18px;border-radius:3px;background:color-mix(in srgb,var(--co) 30%,transparent)}
+.bar.ok i{background:var(--co)}.bar.pick{font-weight:600}.bar.pick i{background:var(--acc)}
+.bar b{font-weight:500;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mini{display:none}
+.theory{max-width:78ch;margin:44px 0 0;padding-top:20px;border-top:2px solid var(--ink)}
+.theory h2{font-size:24px;line-height:1.15;margin:0 0 8px}
+.theory h3{font-size:18px;margin:22px 0 6px}
+.theory .eq{font-family:"Space Grotesk",Inter,sans-serif;background:var(--zone);border-radius:8px;padding:10px 14px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.theory table{border-collapse:collapse;font-size:14px;margin:8px 0}
+.theory td,.theory th{border-bottom:1px solid var(--line);padding:6px 12px 6px 0;text-align:left}
+.home h1{font-size:clamp(32px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;max-width:20ch}
+.home .lead{color:var(--mut);max-width:62ch;margin:10px 0 18px;font-size:17px}
+.search{max-width:420px;margin-bottom:26px}
+.cgrp h2{font-size:15px;color:var(--mut);font-weight:600;margin:22px 0 8px;font-family:Inter,sans-serif}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.card:hover{border-color:var(--co);background:var(--zone)}
+.card:focus-visible{outline:2px solid var(--co);outline-offset:2px}
+.card svg{width:52px;height:52px}
+.card em{display:block;font-style:normal;font-size:12px;color:var(--co);font-weight:600;margin-bottom:2px}
+.card b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:17px}
+.card span{font-size:14px;color:var(--mut);line-height:1.35;display:block}
+.empty{color:var(--mut)}
+.foot{padding:28px max(4vw,16px);margin-top:56px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.foot div{max-width:1240px;margin:0 auto;display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:space-between}
+.foot a{color:var(--mut)}
+.ad{border:1px dashed var(--line);border-radius:10px;min-height:100px;display:grid;place-items:center;color:var(--mut);font-size:13px}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}.f{grid-template-columns:minmax(0,1fr) 186px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mini{display:flex;position:sticky;top:0;z-index:5;justify-content:space-between;align-items:baseline;gap:10px;background:var(--co);color:#fff;padding:8px 14px;margin:0 calc(-1*max(4vw,16px)) 12px;font-size:14px}
+.mini b{font:600 20px "Space Grotesk",Inter,sans-serif;white-space:nowrap}
+.mini.off{visibility:hidden;height:0;padding:0;margin-bottom:0}}
+@media(max-width:420px){.f{grid-template-columns:minmax(0,1fr) 168px}}
+.scroll{overflow-x:auto}
+.dtab{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+.dtab th{text-align:right;font-weight:600;color:var(--mut);font-size:13px;border-bottom:2px solid var(--ink);padding:6px 10px}
+.dtab td{text-align:right;border-bottom:1px solid var(--line);padding:6px 10px;white-space:nowrap}
+.dtab th:first-child,.dtab td:first-child{text-align:left}
+.page{max-width:78ch}.page h1{font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin:0 0 12px}.page h2{font-size:20px;margin:24px 0 6px}
+.tag{display:inline-block;margin-top:8px;background:var(--zone);color:var(--co);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600}
+.cards{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.box select.us{width:auto;flex:none;font-size:13px;color:var(--mut);height:30px;padding:0 2px;margin-left:4px;border-left:1px solid var(--line);border-radius:0;max-width:84px}
+.box select.us:focus-visible{outline:2px solid var(--co)}
+.ex{border:1px solid var(--line);border-radius:12px;padding:4px 18px 16px;margin:14px 0}
+.ex h3{margin-top:14px}
+.ex details{margin:8px 0}.ex summary{cursor:pointer;color:var(--co);font-weight:600;min-height:32px}
+.ex ol{padding-left:22px;font-variant-numeric:tabular-nums}.ex li{overflow-wrap:anywhere;padding:2px 0}
+.ans{background:var(--zone);border-radius:8px;padding:8px 12px;font-size:15px}
+.crumb{font-size:14px;color:var(--mut);margin:0 0 6px}.crumb a{color:var(--mut)}
+.exwrap{max-width:860px}
+.exq{background:var(--zone);border:1px solid var(--line);border-radius:12px;padding:6px 22px 14px}
+.exq h2,.sol h2{font-size:18px;margin:14px 0 6px}
+.exq p{font-size:17px;line-height:1.6;margin:6px 0}
+.tip{color:var(--mut);font-size:14px!important}
+.sol{margin-top:18px;border:1px solid var(--line);border-radius:12px}
+.sol>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:center;min-height:52px;font-weight:600;color:#fff;background:var(--co);border-radius:11px;font-size:16px}
+.sol>summary::-webkit-details-marker{display:none}
+.sol[open]>summary{border-radius:11px 11px 0 0;background:var(--zone);color:var(--co)}
+.sol .o{display:none}.sol[open] .o{display:inline}.sol[open] .c{display:none}
+.sol .figcap{margin-top:6px}
+.sol section{padding:4px 22px 18px}
+.sol ol{padding-left:22px;font-variant-numeric:tabular-nums}.sol li{padding:3px 0;overflow-wrap:anywhere}
+.sol h3{font-size:16px;margin:16px 0 4px}
+.anslist{list-style:none;padding:10px 14px;margin:0;background:var(--zone);border-radius:8px}.anslist li{padding:3px 0}
+.mut{color:var(--mut)}
+.exnote{border-left:4px solid var(--acc);padding:6px 12px;margin:14px 0;background:color-mix(in srgb,var(--acc) 8%,var(--bg))}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}.pn a{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+.exlinks{columns:2;column-gap:28px}.exlinks li{padding:3px 0;break-inside:avoid}
+.excard{grid-template-columns:minmax(0,1fr)}
+@media(max-width:600px){.exlinks{columns:1}}
+.exfig{margin:10px 0 6px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px}
+.exfig svg{display:block;width:100%;height:auto}
+.exfig text{font:14px Inter,sans-serif;fill:var(--ink)}
+.dtabs{display:flex;gap:4px;margin-bottom:-10px}
+.dt{min-height:40px;padding:0 16px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:var(--zone);color:var(--mut);font-weight:600;cursor:pointer;font-family:"Space Grotesk",Inter,sans-serif}
+.dt[aria-selected=true]{background:var(--bg);color:var(--co);border-color:var(--line)}
+.dt:focus-visible{outline:2px solid var(--co);outline-offset:-2px}
+.dtabs+.fig{border-top-left-radius:0}
+/* adım adım çözüm */
+ol.stp{list-style:none;counter-reset:st;margin:0;padding:14px 16px 16px}
+.sol ol.stp{padding:4px 0 0}
+ol.stp>li{counter-increment:st;position:relative;padding:12px 0 12px 42px;border-top:1px solid var(--line)}
+ol.stp>li:first-child{border-top:0}
+ol.stp>li::before{content:counter(st);position:absolute;left:0;top:12px;width:28px;height:28px;border-radius:50%;background:var(--zone);color:var(--co);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.stt{font-weight:600;margin:3px 0 6px}
+.eqs{font-variant-numeric:tabular-nums;line-height:1.55}
+.eqg{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:6px;margin:2px 0 6px}
+.eqg .l{text-align:right;white-space:nowrap}
+.eqg .r{overflow-wrap:anywhere}
+.eqg b{color:var(--co)}
+.eqn{margin:2px 0 6px;overflow-wrap:anywhere}
+.ar{color:var(--co);font-weight:700}
+@media(max-width:520px){.eqg .l{white-space:normal;max-width:9em}}
+.cmp{margin:18px 0}.cmp h3{font-size:16px;margin:0 0 8px}.cmp tbody th{text-align:left;font-weight:600}
+@media(max-width:520px){.eqg{display:block}.eqg .l{display:block;text-align:left;white-space:normal;max-width:none}.eqg .l:empty{display:none}.eqg .r{display:block;padding-left:14px;overflow-wrap:break-word}ol.stp>li{padding-left:36px}}
+@media(max-width:520px){.eqg .l:not(:empty){display:inline;margin-right:4px}.eqg .l:not(:empty)+.r{display:inline;padding-left:0}.eqg .l:not(:empty)+.r+.l{display:block}}
+/* soru düzeni */
+.exq .qtext{font-size:17px;line-height:1.65;margin:4px 0 8px}
+.qsub{margin:0 0 12px;padding-left:26px;font-size:17px;line-height:1.6}.qsub li{padding:2px 0}.qsub li::marker{font-weight:700;color:var(--co)}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.qbox{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.qbox h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--co);margin:2px 0 6px}
+.qbox ul{list-style:none;margin:0;padding:0}
+.qbox li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px dashed var(--line);font-size:15px}
+.qbox li:first-child{border-top:0}
+.qbox li span{color:var(--mut)}.qbox li b{font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.want li b{color:var(--hot)}
+@media(max-width:620px){.qgrid{grid-template-columns:1fr}.qbox li{font-size:14px}}
+/* tablolar */
+.trefs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 16px 0;font-size:14px}.sol .trefs{padding:4px 0 6px}
+.trefs>span{color:var(--mut);margin-right:2px}
+.tchip{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--co);border-radius:999px;padding:5px 11px;cursor:pointer;min-height:32px}
+.tchip:hover{background:var(--zone);border-color:var(--co)}
+.tdlg{width:min(980px,96vw);max-height:90vh;border:0;border-radius:14px;padding:0;box-shadow:0 20px 60px rgba(0,0,0,.25);background:var(--bg);color:var(--ink)}
+.tdlg::backdrop{background:rgba(10,20,50,.45)}
+.tdlg header{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px 10px 18px;background:var(--zone);border-bottom:1px solid var(--line)}
+.tdlg h2{font-size:17px;margin:0}.tdlg .tbody{padding:4px 18px 16px}
+.tno{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;color:#fff;background:var(--co);border-radius:6px;padding:2px 8px;margin-right:8px;vertical-align:2px}
+.tdesc{color:var(--mut);font-size:15px;line-height:1.55}.tnote{color:var(--mut);font-size:13.5px;line-height:1.5;margin:8px 0}
+table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt td{white-space:nowrap;text-align:right;padding:5px 9px}table.rt thead th{position:sticky;top:0;background:var(--zone);line-height:1.25;vertical-align:bottom}table.rt tbody th{text-align:left;font-weight:600}table.rt tbody tr:nth-child(even){background:color-mix(in srgb,var(--zone) 45%,transparent)}
+.tdlg .scroll{max-height:62vh;overflow:auto}
+.tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
+.tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
+table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
+table.rt.narrow{width:auto;min-width:300px}
+.tsub{font-size:15px;margin:14px 0 4px;color:var(--co)}
+table.rt td.tx{text-align:left;white-space:normal;min-width:110px}
+.theory table{display:block;max-width:100%;overflow-x:auto}.theory sub,.theory sup{line-height:0}
+.theory .eq{overflow-x:auto;max-width:100%}
+.hbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.fchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 4px}
+.fc{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+.fc[aria-pressed="true"]{background:var(--co);color:#fff;border-color:var(--co)}
+.fsin{display:inline-flex;gap:6px;align-items:center;font-size:14px;margin-left:6px;color:var(--mut)}
+@media print{.tool{display:block!important}.top,.foot,.tabs,#frm,.hbtns,.btn,.mini,.ad,.trefs,.sol>summary,.dtabs,.tip,.pn,.exlinks,.fchips{display:none!important}body{background:#fff}.layout,.grid{display:block!important}.fig{min-height:300px;break-inside:avoid}ol.stp>li{break-inside:avoid}.theory{display:none}a{color:inherit;text-decoration:none}}
+.ponly{display:none}@media print{.ponly{display:block;font-size:13px;border:1px solid #ccc;border-radius:8px;padding:6px 12px;margin-bottom:12px}.ponly h3{margin:2px 0;font-size:14px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="brandrow"><a class="brand" href="../../">Makine Hesap</a><span>Makine mühendisliği hesapları, adım adım çözümle</span></div><nav class="tabs" id="tabs" aria-label="Araçlar"><a href="../../">Tüm araçlar</a><a href="../../ornekler/">Örnek sorular</a><a href="../../tablolar/">Tablolar</a><a href="../../boru-akisi-basinc-kaybi/">Boru akışı</a><a href="../../isi-degistirici-ntu-lmtd/">Isı değiştirici</a><a href="../../isil-direnc-yalitim-hesabi/">Isıl direnç</a><a href="../../buhar-tablosu-hesaplama/">Buhar tablosu</a><a href="../../rankine-cevrimi-hesabi/">Rankine çevrimi</a><a href="../../otto-diesel-brayton-cevrimi/">Gaz çevrimleri</a><a href="../../kesit-atalet-momenti-hesabi/">Kesit özellikleri</a><a href="../../kiris-moment-sehim-hesabi/">Kiriş analizi</a><a href="../../mil-capi-civata-secimi/">Mil ve cıvata</a><a href="../../yorulma-guvenlik-katsayisi-hesabi/">Yorulma</a><a href="../../mil-yorulma-capi-hesabi/">Mil (yorulma)</a><a href="../../kama-hesabi-ezilme-kontrolu/">Kama</a><a href="../../civata-on-gerilme-sikma-momenti/">Cıvata ön gerilme</a><a href="../../rulman-omru-l10-hesabi/">Rulman ömrü</a><a href="../../duz-disli-kuvvet-hesabi/">Düz dişli</a><a href="../../helisel-yay-hesabi/">Helisel yay</a><a href="../../kaynak-baglantisi-hesabi/">Kaynak</a><a href="../../burkulma-hesabi-euler-johnson/">Burkulma</a><a href="../../mohr-cemberi-asal-gerilmeler/">Mohr çemberi</a><a href="../../basincli-kap-cidar-gerilmesi/">Basınçlı kap</a><a href="../../kanatcik-fin-verimi-hesabi/">Kanatçık</a><a href="../../rejeneratif-rankine-cevrimi/">Rejeneratif Rankine</a><a href="../../psikrometri-nemli-hava-hesabi/">Psikrometri</a><a href="../../muhendislik-birim-donusturucu/">Birim dönüştürücü</a></nav></header>
+<main id="app"><div class="ttl"><p class="crumb"><a href="../../ornekler/">Örnek sorular</a> › Termodinamik › <a href="../../psikrometri-nemli-hava-hesabi/">Psikrometri</a></p><h1>Yüksek rakımda nemli hava</h1><span class="tag">Sınav sorusu</span></div>
+<div class="exwrap"><section class="exq"><h2>Soru</h2><p class="qtext">Atmosfer basıncının 85 kPa olduğu yüksek bir şehirde hava 32 °C ve %40 bağıl nemdedir.</p><ol class="qsub" type="a"><li>Buhar kısmi basıncını ve özgül nemi</li><li>çiy noktasını</li><li>havanın entalpisini ve özgül hacmini bulun</li><li>aynı hava deniz seviyesinde (101,325 kPa) olsaydı özgül nemin nasıl değişeceğini yorumlayın.</li></ol><div class="qgrid"><div class="qbox"><h3>Verilenler</h3><ul><li><span>Kuru termometre sıcaklığı</span><b>T = 32 °C</b></li><li><span>Bağıl nem</span><b>φ = 40 %</b></li><li><span>Toplam basınç</span><b>P = 85 kPa</b></li></ul></div><div class="qbox"><h3>İstenenler</h3><ul class="want"><li><span>Özgül nem</span><b>ω = ?</b></li><li><span>Buhar kısmi basıncı</span><b>P_v = ?</b></li><li><span>Çiy noktası sıcaklığı</span><b>T_çn = ?</b></li><li><span>Entalpi</span><b>h = ?</b></li><li><span>Özgül hacim</span><b>v = ?</b></li></ul></div></div><figure class="exfig"><svg viewBox="0 0 640 250" role="img" aria-label="Soru şeması"><rect x="160" y="40" width="160" height="170" rx="10" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><rect x="225" y="70" width="8" height="110" rx="4" fill="var(--bg)" stroke="var(--ink)"/><circle cx="229" cy="186" r="10" fill="var(--hot)"/><rect x="227" y="116" width="4" height="64" fill="var(--hot)"/><text x="360" y="90" text-anchor="start" font-weight="600">T = 32 °C</text><text x="360" y="118" text-anchor="start" font-weight="600">φ = %40</text><text x="360" y="146" text-anchor="start">P = 85 kPa</text></svg></figure><p class="tip">Önce kendin çözmeyi dene. Takılırsan aşağıdan çözüme bak.</p></section>
+<details class="sol"><summary><span class="c">Çözümü göster</span><span class="o">Çözümü gizle</span></summary><section><h2>Çözüm</h2><div class="trefs"><span>Kullanılan tablolar:</span><button type="button" class="tchip" data-tbl="doymus-T">▦ Doymuş su: sıcaklık tablosu</button></div><ol class="stp"><li><div class="eqs"><div class="eqg"><span class="l">Doyma basıncı (T = 32,00 °C): P_d</span><span class="r">= <b>4,7592 kPa</b></span></div></div></li><li><div class="stt">Buhar kısmi basıncı</div><div class="eqs"><div class="eqg"><span class="l">P_v</span><span class="r">= φ·P_d</span><span class="l"></span><span class="r">= 0,400·4,7592</span><span class="l"></span><span class="r">= <b>1,9037 kPa</b></span></div></div></li><li><div class="stt">Özgül nem</div><div class="eqs"><div class="eqg"><span class="l">ω</span><span class="r">= 0,622·P_v/(P − P_v)</span><span class="l"></span><span class="r">= 0,622·1,9037/(85,00 − 1,9037)</span><span class="l"></span><span class="r">= <b>0,01425 kg/kg</b></span></div></div></li><li><div class="stt">Entalpi</div><div class="eqs"><div class="eqg"><span class="l">h</span><span class="r">= 1,005·T + ω·(2501 + 1,82·T)</span><span class="l"></span><span class="r">= <b>68,63 kJ/kg kuru hava</b></span></div></div></li><li><div class="stt">Özgül hacim</div><div class="eqs"><div class="eqg"><span class="l">v</span><span class="r">= R_a·T/(P − P_v)</span><span class="l"></span><span class="r">= 0,287·305,15/(85,00 − 1,9037)</span><span class="l"></span><span class="r">= <b>1,0539 m³/kg</b></span></div></div></li><li><div class="stt">Çiy noktası</div><div class="eqs"><div class="eqn">P_v basıncındaki doyma sıcaklığı</div><div class="eqg"><span class="l"><span class="ar">⇒</span> T_çn</span><span class="r">= <b>16,72 °C</b></span></div></div></li><li><div class="stt">Yaş termometre</div><div class="eqs"><div class="eqg"><span class="l">ω</span><span class="r">= [(2501 − 2,326T_yt)·ω_d,yt − 1,006(T − T_yt)]/(2501 + 1,86T − 4,186T_yt) denklemi iterasyonla</span></div><div class="eqg"><span class="l"><span class="ar">⇒</span> T_yt</span><span class="r">= <b>21,08 °C</b></span></div></div></li></ol><h3>Cevap</h3><ul class="anslist"><li>Faz: <b>Çiy noktası 16,7 °C · yaş termometre 21,1 °C</b></li><li>Özgül nem, ω: <b>14,25 g/kg kuru hava</b></li><li>Buhar kısmi basıncı, P_v: <b>1,9037 kPa</b></li><li>Çiy noktası sıcaklığı, T_çn: <b>16,72 °C</b></li><li>Entalpi, h: <b>68,63 kJ/kg kuru hava</b></li><li>Özgül hacim, v: <b>1,0539 m³/kg kuru hava</b></li></ul><p class="exnote">d şıkkı: aynı sıcaklık ve bağıl nemde P_v değişmez, ama toplam basınç büyüdüğü için ω = 0,622·P_v/(P − P_v) küçülür. Araçta P’yi 101,325 kPa yaparak karşılaştırabilirsiniz.</p><div class="fig" id="exfig"><svg id="exsvg" role="img" aria-label="Psikrometrik diyagram: yatay eksen kuru termometre sıcaklığı, düşey eksen özgül nem; eğriler sabit bağıl nem (en üstteki doyma eğrisi φ = %100). Turuncu nokta hava durumu, kesikli çizgi çiy noktasına soğutma."></svg></div><p class="figcap" id="excap">Psikrometrik diyagram: yatay eksen kuru termometre sıcaklığı, düşey eksen özgül nem; eğriler sabit bağıl nem (en üstteki doyma eğrisi φ = %100). Turuncu nokta hava durumu, kesikli çizgi çiy noktasına soğutma.</p><p><button class="btn pri" type="button" data-ex="psiko:1">Bu değerlerle araçta aç</button></p></section></details>
+<nav class="pn"><a class="btn" href="../../ornekler/siniftaki-havanin-ozellikleri-psiko/">← Sınıftaki havanın özellikleri</a><a class="btn" href="../../ornekler/pompa-gucu-birim/">Pompa gücü →</a></nav></div></main>
+
+<footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrulayın. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a></span></div></footer>
+<script>const SITE=true,BASE="../../",START="ornek-psiko-2",ADSLOT='';</script><script src="../../app.js?v=6eded5181f"></script>
+</body>
+</html>
