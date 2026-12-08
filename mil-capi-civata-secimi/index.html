@@ -119,12 +119,34 @@ main{padding:clamp(18px,3vw,36px) max(4vw,16px) 0;max-width:1240px;margin:0 auto
 .ex details{margin:8px 0}.ex summary{cursor:pointer;color:var(--co);font-weight:600;min-height:32px}
 .ex ol{padding-left:22px;font-variant-numeric:tabular-nums}.ex li{overflow-wrap:anywhere;padding:2px 0}
 .ans{background:var(--zone);border-radius:8px;padding:8px 12px;font-size:15px}
+.crumb{font-size:14px;color:var(--mut);margin:0 0 6px}.crumb a{color:var(--mut)}
+.exwrap{max-width:860px}
+.exq{background:var(--zone);border:1px solid var(--line);border-radius:12px;padding:6px 22px 14px}
+.exq h2,.sol h2{font-size:18px;margin:14px 0 6px}
+.exq p{font-size:17px;line-height:1.6;margin:6px 0}
+.tip{color:var(--mut);font-size:14px!important}
+.sol{margin-top:18px;border:1px solid var(--line);border-radius:12px}
+.sol>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:center;min-height:52px;font-weight:600;color:#fff;background:var(--co);border-radius:11px;font-size:16px}
+.sol>summary::-webkit-details-marker{display:none}
+.sol[open]>summary{border-radius:11px 11px 0 0;background:var(--zone);color:var(--co)}
+.sol .o{display:none}.sol[open] .o{display:inline}.sol[open] .c{display:none}
+.sol .figcap{margin-top:6px}
+.sol section{padding:4px 22px 18px}
+.sol ol{padding-left:22px;font-variant-numeric:tabular-nums}.sol li{padding:3px 0;overflow-wrap:anywhere}
+.sol h3{font-size:16px;margin:16px 0 4px}
+.anslist{list-style:none;padding:10px 14px;margin:0;background:var(--zone);border-radius:8px}.anslist li{padding:3px 0}
+.mut{color:var(--mut)}
+.exnote{border-left:4px solid var(--acc);padding:6px 12px;margin:14px 0;background:color-mix(in srgb,var(--acc) 8%,var(--bg))}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}.pn a{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+.exlinks{columns:2;column-gap:28px}.exlinks li{padding:3px 0;break-inside:avoid}
+.excard{grid-template-columns:minmax(0,1fr)}
+@media(max-width:600px){.exlinks{columns:1}}
 </style>
 </head>
 <body>
-<header class="top"><div class="brandrow"><a class="brand" href="../">Makine Hesap</a><span>Makine mühendisliği hesapları, adım adım çözümle</span></div><nav class="tabs" id="tabs" aria-label="Araçlar"><a href="../">Tüm araçlar</a><a href="../boru-akisi-basinc-kaybi/">Boru akışı</a><a href="../isi-degistirici-ntu-lmtd/">Isı değiştirici</a><a href="../isil-direnc-yalitim-hesabi/">Isıl direnç</a><a href="../buhar-tablosu-hesaplama/">Buhar tablosu</a><a href="../otto-diesel-brayton-cevrimi/">Gaz çevrimleri</a><a href="../kesit-atalet-momenti-hesabi/">Kesit özellikleri</a><a href="../kiris-moment-sehim-hesabi/">Kiriş analizi</a><a href="../mil-capi-civata-secimi/">Mil ve cıvata</a><a href="../muhendislik-birim-donusturucu/">Birim dönüştürücü</a></nav></header>
+<header class="top"><div class="brandrow"><a class="brand" href="../">Makine Hesap</a><span>Makine mühendisliği hesapları, adım adım çözümle</span></div><nav class="tabs" id="tabs" aria-label="Araçlar"><a href="../">Tüm araçlar</a><a href="../ornekler/">Örnek sorular</a><a href="../boru-akisi-basinc-kaybi/">Boru akışı</a><a href="../isi-degistirici-ntu-lmtd/">Isı değiştirici</a><a href="../isil-direnc-yalitim-hesabi/">Isıl direnç</a><a href="../buhar-tablosu-hesaplama/">Buhar tablosu</a><a href="../otto-diesel-brayton-cevrimi/">Gaz çevrimleri</a><a href="../kesit-atalet-momenti-hesabi/">Kesit özellikleri</a><a href="../kiris-moment-sehim-hesabi/">Kiriş analizi</a><a href="../mil-capi-civata-secimi/">Mil ve cıvata</a><a href="../muhendislik-birim-donusturucu/">Birim dönüştürücü</a></nav></header>
 <main id="app"></main>
-<main><article class="theory" id="theory"><h2>Statik yükte mil çapı</h2><p>Eğilme ve burulmanın birlikte etkidiği dolu milde en büyük gerilmeler dış yüzeydedir: σ = 32M/(πd³), τ = 16T/(πd³). Bu gerilmeler bir akma kriteriyle birleştirilir.</p><div class="eq">von Mises: d = [ 16n/(πS<sub>y</sub>) · √(4M² + 3T²) ]<sup>1/3</sup> &nbsp;&nbsp; Tresca: d = [ 32n/(πS<sub>y</sub>) · √(M² + T²) ]<sup>1/3</sup></div><p>Tresca daha temkinli (daha büyük çap) sonuç verir. Bulunan çap bir üst standart çapa yuvarlanır ve gerçek emniyet katsayısı yeniden hesaplanır.</p><h3>Cıvata seçimi</h3><p>Eksenel çekmede cıvatanın taşıyabileceği yük, diş dibindeki gerilme alanı A<sub>s</sub> ile garanti gerilmesi S<sub>p</sub>'nin çarpımıdır. Örneğin 8.8 sınıfında ilk rakam çekme dayanımının yüzde birini (800 MPa), ikinci rakam akma/çekme oranını (0,8) gösterir.</p><table><tr><th>Sınıf</th><th>S<sub>p</sub> [MPa]</th></tr><tr><td>4.6</td><td>225</td></tr><tr><td>4.8</td><td>310</td></tr><tr><td>5.6</td><td>280</td></tr><tr><td>5.8</td><td>380</td></tr><tr><td>8.8</td><td>580 (≤M16) / 600</td></tr><tr><td>10.9</td><td>830</td></tr><tr><td>12.9</td><td>970</td></tr></table><h3>Uyarı</h3><ul><li>Dönen millerde eğilme gerilmesi tam değişkendir; yorulma (Goodman, Soderberg) ve çentik etkisi kontrol edilmelidir.</li><li>Cıvatalarda ön yükleme, kesme ve yorulma bu hesaba dahil değildir.</li></ul><h2 id="ornekler">Çözümlü örnekler</h2><div class="ex"><h3>Örnek 1: Dişli mili</h3><p>Bir dişli milinin kritik kesitinde 180 N·m eğilme momenti ve 320 N·m tork vardır. Malzeme S355 (Sy = 355 MPa) ve emniyet katsayısı 2,5 alınacaktır. Statik dayanıma göre mil çapını belirleyin.</p><details><summary>Çözümü göster</summary><ol><li>von Mises: d = [16n/(πSy)·√(4M² + 3T²)]^(1/3) = [16·2,500/(π·355,0·10⁶)·√(4·180,0² + 3·320,0²)]^(1/3) = 28,73 mm</li><li>Tresca: d = [32n/(πSy)·√(M² + T²)]^(1/3) = 29,75 mm</li><li>Standart çap d = 30 mm → σ = 32M/(πd³) = 67,91 MPa, τ = 16T/(πd³) = 60,36 MPa</li><li>σ&#39; = √(σ² + 3τ²) = 124,67 MPa → n = Sy/σ&#39; = 2,85</li><li>Cıvata: taşıma = As·Sp/n ≥ F → M12: 84,3·580/2,000 = 24,45 kN ≥ 20,00 kN</li></ol></details><p class="ans">Önerilen mil çapı: <b>30 mm</b> · von Mises çapı: <b>28,73 mm</b> · Tresca çapı: <b>29,75 mm</b> · Mildeki gerçek emniyet: <b>2,85</b></p><button class="btn" type="button" data-ex="mil:0">Bu değerlerle araçta aç</button></div><div class="ex"><h3>Örnek 2: Kapak cıvataları</h3><p>Bir basınç kabının kapağı 6 cıvatayla bağlanmıştır ve kapağa toplam 90 kN eksenel kuvvet etkimektedir. 8.8 sınıfı cıvata ve emniyet katsayısı 2 ile hangi cıvata yeterlidir?</p><details><summary>Çözümü göster</summary><ol><li>von Mises: d = [16n/(πSy)·√(4M² + 3T²)]^(1/3) = [16·2,000/(π·355,0·10⁶)·√(4·250,0² + 3·400,0²)]^(1/3) = 29,05 mm</li><li>Tresca: d = [32n/(πSy)·√(M² + T²)]^(1/3) = 30,03 mm</li><li>Standart çap d = 30 mm → σ = 32M/(πd³) = 94,31 MPa, τ = 16T/(πd³) = 75,45 MPa</li><li>σ&#39; = √(σ² + 3τ²) = 161,16 MPa → n = Sy/σ&#39; = 2,20</li><li>Cıvata: taşıma = As·Sp/n ≥ F → M10: 58,0·580/2,000 = 16,82 kN ≥ 15,00 kN</li></ol></details><p class="ans">Önerilen cıvata: <b>M10</b> (As 58,0 mm²) · Cıvatadaki gerçek emniyet: <b>2,24</b></p><button class="btn" type="button" data-ex="mil:1">Bu değerlerle araçta aç</button></div></article></main>
+<main><article class="theory" id="theory"><h2>Statik yükte mil çapı</h2><p>Eğilme ve burulmanın birlikte etkidiği dolu milde en büyük gerilmeler dış yüzeydedir: σ = 32M/(πd³), τ = 16T/(πd³). Bu gerilmeler bir akma kriteriyle birleştirilir.</p><div class="eq">von Mises: d = [ 16n/(πS<sub>y</sub>) · √(4M² + 3T²) ]<sup>1/3</sup> &nbsp;&nbsp; Tresca: d = [ 32n/(πS<sub>y</sub>) · √(M² + T²) ]<sup>1/3</sup></div><p>Tresca daha temkinli (daha büyük çap) sonuç verir. Bulunan çap bir üst standart çapa yuvarlanır ve gerçek emniyet katsayısı yeniden hesaplanır.</p><h3>Cıvata seçimi</h3><p>Eksenel çekmede cıvatanın taşıyabileceği yük, diş dibindeki gerilme alanı A<sub>s</sub> ile garanti gerilmesi S<sub>p</sub>'nin çarpımıdır. Örneğin 8.8 sınıfında ilk rakam çekme dayanımının yüzde birini (800 MPa), ikinci rakam akma/çekme oranını (0,8) gösterir.</p><table><tr><th>Sınıf</th><th>S<sub>p</sub> [MPa]</th></tr><tr><td>4.6</td><td>225</td></tr><tr><td>4.8</td><td>310</td></tr><tr><td>5.6</td><td>280</td></tr><tr><td>5.8</td><td>380</td></tr><tr><td>8.8</td><td>580 (≤M16) / 600</td></tr><tr><td>10.9</td><td>830</td></tr><tr><td>12.9</td><td>970</td></tr></table><h3>Uyarı</h3><ul><li>Dönen millerde eğilme gerilmesi tam değişkendir; yorulma (Goodman, Soderberg) ve çentik etkisi kontrol edilmelidir.</li><li>Cıvatalarda ön yükleme, kesme ve yorulma bu hesaba dahil değildir.</li></ul><h2>Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/disli-mili-mil/">Dişli mili</a></li><li><a href="../ornekler/kapak-civatalari-mil/">Kapak cıvataları</a></li><li><a href="../ornekler/motor-mili-gucten-tork-mil/">Motor mili (güçten tork)</a></li><li><a href="../ornekler/yuksek-dayanimli-civata-mil/">Yüksek dayanımlı cıvata</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p></article></main>
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrulayın. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><a href="../hakkinda/">Hakkında</a> · <a href="../gizlilik/">Gizlilik politikası</a></span></div></footer>
 <script>{
 const SITE=true,BASE="../",START="mil",ADSLOT='';
@@ -464,55 +486,108 @@ boru:[
 {t:'Pompalı su hattı',q:'20 °C su, 15 m³/h debiyle iç çapı 40 mm, uzunluğu 120 m olan galvanizli çelik bir borudan akıyor. Hatta dirsek ve vanalardan gelen toplam yerel kayıp katsayısı ΣK = 6. Çıkış, girişten 8 m yüksekte. Pompa verimi %70 ise gereken mil gücü nedir?',
 v:{Q:15/3600,D:.04,L:120,mat:'Galvanizli demir',ek:'',rho:998.21,mu:.0010016,K:6,dz:8,eta:.7},a:['Reynolds sayısı','Sürtünme katsayısı, f','Pompa mil gücü']},
 {t:'Laminer yağ akışı',q:'Yoğunluğu 880 kg/m³ ve dinamik viskozitesi 0,2 Pa·s olan bir yağ, iç çapı 25 mm ve uzunluğu 15 m olan pürüzsüz bir plastik borudan 0,5 L/s debiyle akıyor. Yerel kayıplar ihmal edilirse basınç kaybı nedir?',
-v:{Q:5e-4,D:.025,L:15,mat:'PVC / plastik',ek:'',rho:880,mu:.2,K:0,dz:0,eta:.75},a:['Reynolds sayısı','Sürtünme katsayısı, f']}],
+v:{Q:5e-4,D:.025,L:15,mat:'PVC / plastik',ek:'',rho:880,mu:.2,K:0,dz:0,eta:.75},a:['Reynolds sayısı','Sürtünme katsayısı, f']},
+{t:'Bina içi bakır tesisat',q:'Bir binada iç çapı 25 mm, uzunluğu 30 m olan bakır bir boruda 20 °C su 0,6 L/s debiyle akıyor. Hattaki dirsek, vana ve armatürlerin toplam yerel kayıp katsayısı ΣK = 8. Toplam basınç kaybı ve akış hızı nedir?',
+v:{Q:6e-4,D:.025,L:30,mat:'Bakır / pirinç',ek:'',rho:998.21,mu:.0010016,K:8,dz:0,eta:.75},a:['Ortalama hız','Reynolds sayısı','Sürtünme katsayısı, f']},
+{t:'Havalandırma kanalı',q:'İç çapı 300 mm olan dairesel çelik bir havalandırma kanalında 20 °C hava (ρ = 1,204 kg/m³, μ = 1,825×10⁻⁵ Pa·s) 1,2 m³/s debiyle akıyor. Kanal 40 m uzunluğunda ve ΣK = 3. Basınç kaybını bulun.',
+v:{Q:1.2,D:.3,L:40,mat:'Ticari çelik',ek:'',rho:1.204,mu:1.825e-5,K:3,dz:0,eta:.75},a:['Ortalama hız','Reynolds sayısı','Sürtünme katsayısı, f']},
+{t:'Tarla sulama hattı',q:'Bir sulama sisteminde suyu 15 m yukarıdaki depoya basmak için 500 m uzunluğunda, iç çapı 100 mm PVC boru kullanılıyor. Debi 20 L/s, toplam yerel kayıp katsayısı ΣK = 10 ve pompa verimi %65. Pompanın basma yüksekliği ve mil gücü nedir?',
+v:{Q:.02,D:.1,L:500,mat:'PVC / plastik',ek:'',rho:998.21,mu:.0010016,K:10,dz:15,eta:.65},a:['Kayıp yüksekliği, hL','Pompa mil gücü','Reynolds sayısı']}],
 isi:[
 {t:'Yağ soğutucu',q:'Ters akışlı çift borulu bir ısı değiştiricide 1,2 kg/s debili yağ (cp = 2100 J/kg·K) 150 °C’den soğutuluyor. Soğutma suyu 0,8 kg/s debiyle 20 °C’de giriyor. U = 350 W/m²·K ve alan 15 m² ise iki akışkanın çıkış sıcaklıkları nedir? Yağı 60 °C’ye soğutmak için ne kadar alan gerekir?',
 v:{tip:'Ters akış',U:350,A:15,mh:1.2,cph:2100,Thi:150,mc:.8,cpc:4180,Tci:20,ThoT:60},a:['Sıcak çıkış','Soğuk çıkış','Etkinlik, ε','Hedef için gerekli alan']},
 {t:'Paralel akışta sınır',q:'Paralel akışlı bir değiştiricide 0,5 kg/s sıcak su 85 °C’de, 0,7 kg/s soğuk su 15 °C’de giriyor. U = 800 W/m²·K ve A = 4 m². Çıkış sıcaklıklarını bulun. Sıcak suyu 55 °C’ye kadar soğutmak mümkün müdür?',
-v:{tip:'Paralel akış',U:800,A:4,mh:.5,cph:4180,Thi:85,mc:.7,cpc:4180,Tci:15,ThoT:55},a:['Sıcak çıkış','Soğuk çıkış','Hedef için gerekli alan']}],
+v:{tip:'Paralel akış',U:800,A:4,mh:.5,cph:4180,Thi:85,mc:.7,cpc:4180,Tci:15,ThoT:55},a:['Sıcak çıkış','Soğuk çıkış','Hedef için gerekli alan'],n:'55 °C hedefi için gereken alan mevcut 4 m²’den küçük, yani mümkün. Paralel akışta sıcak çıkış hiçbir zaman soğuk çıkışın altına inemez; bu sınır ters akışta yoktur.'},
+{t:'Eşit kapasiteli akışlar',q:'Ters akışlı bir ısı değiştiricide iki su akışının debisi de 1 kg/s. Sıcak su 80 °C’de, soğuk su 20 °C’de giriyor. U = 1000 W/m²·K ve A = 5 m². Isı transferini ve çıkış sıcaklıklarını bulun. (Cr = 1 olduğuna dikkat edin.)',
+v:{tip:'Ters akış',U:1000,A:5,mh:1,cph:4180,Thi:80,mc:1,cpc:4180,Tci:20,ThoT:50},a:['Etkinlik, ε','Sıcak çıkış','Soğuk çıkış','NTU']},
+{t:'Sıcak sulu hava ısıtıcı',q:'Bir klima santralinde 1,2 kg/s hava (cp = 1007 J/kg·K) 15 °C’den, 0,3 kg/s sıcak su (90 °C) ile ters akışlı bir serpantinde ısıtılıyor. U = 60 W/m²·K ve A = 20 m². Havanın çıkış sıcaklığı nedir? Suyun 60 °C’de çıkması için alan ne olmalı?',
+v:{tip:'Ters akış',U:60,A:20,mh:.3,cph:4180,Thi:90,mc:1.2,cpc:1007,Tci:15,ThoT:60},a:['Soğuk çıkış','Sıcak çıkış','Etkinlik, ε','Hedef için gerekli alan']}],
 duvar:[
 {t:'Yalıtımlı ev duvarı',q:'Bir evin dış duvarı 20 cm tuğla (k = 0,72 W/m·K) ve dışında 5 cm EPS yalıtımdan (k = 0,035 W/m·K) oluşuyor. Duvar alanı 12 m². İç ortam 21 °C (hᵢ = 8 W/m²·K), dış ortam −3 °C (hₒ = 25 W/m²·K). Isı kaybı ve tuğla ile yalıtım arasındaki sıcaklık nedir?',
 v:{geo:'Düzlem duvar',Aw:12,nl:'2',t1:200,k1:.72,t2:50,k2:.035,Ti:21,hi:8,To:-3,ho:25},a:['Toplam ısıl direnç','U değeri (toplam)','1-2. katman ara yüzeyi']},
 {t:'Buhar borusu yalıtımı',q:'İç yarıçapı 25 mm, et kalınlığı 3 mm olan çelik bir boruda (k = 45 W/m·K) 150 °C buhar akıyor (hᵢ = 2000 W/m²·K). Boru 20 mm cam yünüyle (k = 0,04 W/m·K) yalıtılmış. Ortam 20 °C ve hₒ = 10 W/m²·K. 10 m boru için ısı kaybı ve yalıtımın dış yüzey sıcaklığı nedir?',
-v:{geo:'Silindir (boru)',r1:25,Lc:10,nl:'2',t1:3,k1:45,t2:20,k2:.04,Ti:150,hi:2000,To:20,ho:10},a:['Birim boydaki kayıp','Dış yüzey sıcaklığı','Kritik yalıtım yarıçapı']}],
+v:{geo:'Silindir (boru)',r1:25,Lc:10,nl:'2',t1:3,k1:45,t2:20,k2:.04,Ti:150,hi:2000,To:20,ho:10},a:['Birim boydaki kayıp','Dış yüzey sıcaklığı','Kritik yalıtım yarıçapı']},
+{t:'Tek camlı pencere',q:'1,5 m² alanında, 4 mm kalınlığında tek camlı bir pencere (k = 0,78 W/m·K) var. İç ortam 20 °C (hᵢ = 10 W/m²·K), dış ortam −5 °C (hₒ = 30 W/m²·K). Isı kaybını ve camın iç yüzey sıcaklığını bulun. Camın kendi direnci neden önemsizdir?',
+v:{geo:'Düzlem duvar',Aw:1.5,nl:'1',t1:4,k1:.78,t2:50,k2:.04,t3:20,k3:.17,Ti:20,hi:10,To:-5,ho:30},a:['Toplam ısıl direnç','İç yüzey sıcaklığı','U değeri (toplam)'],n:'Camın iletim direnci L/(kA) = 0,004/(0,78·1,5) ≈ 0,0034 K/W; toplam direncin yalnızca %4’ü. Kaybı iki yüzeydeki taşınım belirler, bu yüzden çift cam (aradaki hava boşluğu) çok daha etkilidir.'},
+{t:'Kablo yalıtımı ve kritik yarıçap',q:'Yarıçapı 1,5 mm olan bir elektrik iletkeni 1 mm kalınlığında plastik ile yalıtılmış (k = 0,15 W/m·K). İletken yüzeyi 60 °C’de tutuluyor (iç taşınım katsayısını çok büyük, 100000 W/m²·K alın), ortam 25 °C ve hₒ = 12 W/m²·K. 1 m kablo için ısı kaybı nedir? Yalıtım kalınlaştırılırsa ne olur?',
+v:{geo:'Silindir (boru)',r1:1.5,Lc:1,nl:'1',t1:1,k1:.15,t2:20,k2:.04,t3:20,k3:.17,Ti:60,hi:100000,To:25,ho:12},a:['Birim boydaki kayıp','Kritik yalıtım yarıçapı'],n:'Dış yarıçap 2,5 mm, kritik yarıçap ise 12,5 mm. Dış yarıçap kritik değerin altında olduğu için yalıtımı kalınlaştırmak ısı kaybını artırır; ince kabloların plastik kılıfı bu sayede soğumaya yardım eder.'}],
 buhar:[
 {t:'Türbin çıkışı (Rankine)',q:'Bir Rankine çevriminde buhar türbinden 10 kPa basınçta çıkıyor. Türbin izentropik çalıştığı için çıkış entropisi giriş entropisine eşit: s = 6,75 kJ/kg·K. Çıkıştaki kuruluk derecesi ve entalpi nedir?',
 v:{by:'Basınç + entropi',P:10,s:6.75},a:['Kuruluk derecesi, x','Sıcaklık']},
 {t:'Kızgın buhar',q:'Kazandan 4 MPa ve 400 °C’de çıkan buharın entalpisini, entropisini ve özgül hacmini bulun.',
 v:{by:'Basınç + sıcaklık',P:4000,T:400},a:['Entropi, s','Özgül hacim, v']},
 {t:'Kazanda faz kontrolü',q:'8 MPa basınçtaki suyun entalpisi 1200 kJ/kg ölçülmüştür. Su hangi fazdadır ve sıcaklığı kaçtır?',
-v:{by:'Basınç + entalpi',P:8000,h:1200},a:['Sıcaklık','Doyma sıcaklığı']}],
+v:{by:'Basınç + entalpi',P:8000,h:1200},a:['Sıcaklık','Doyma sıcaklığı']},
+{t:'Doymuş sıvının özellikleri',q:'120 °C’deki doymuş sıvı suyun basıncını, entalpisini ve özgül hacmini bulun.',
+v:{by:'Sıcaklık (doymuş)',T:120,x:0},a:['Basınç','Özgül hacim, v','Entropi, s']},
+{t:'Pompa çıkışı',q:'Bir besleme suyu pompası, suyu 5 MPa basınca çıkarıyor ve su 50 °C’de. Su hangi fazdadır? Entalpisini bulun ve aynı sıcaklıktaki doymuş sıvının entalpisiyle karşılaştırın.',
+v:{by:'Basınç + sıcaklık',P:5000,T:50},a:['Entropi, s','Özgül hacim, v','Doyma sıcaklığı'],n:'50 °C’deki doymuş sıvının entalpisi hf ≈ 209,3 kJ/kg. Fark yaklaşık %2; bu yüzden sıkıştırılmış sıvıda h ≈ hf(T) yaklaşımı çoğu problemde yeterlidir.'},
+{t:'Kısılma vanası sonrası',q:'1 MPa basınçta entalpisi 3000 kJ/kg olan buharın sıcaklığını ve fazını bulun.',
+v:{by:'Basınç + entalpi',P:1000,h:3000},a:['Sıcaklık','Entropi, s','Özgül hacim, v']}],
 cevrim:[
 {t:'Benzinli motor (Otto)',q:'Sıkıştırma oranı 9,5 olan ideal bir Otto çevriminde sıkıştırma başında hava 100 kPa ve 300 K’dedir. Çevrime 1500 kJ/kg ısı verilmektedir. Soğuk hava standardıyla ısıl verimi, en yüksek sıcaklığı ve ortalama efektif basıncı bulun.',
 v:{cyc:'Otto',T1:300,P1:100,r:9.5,qin:1500,k:1.4,cp:1.005},a:['Net iş, w_net','Maksimum sıcaklık, T₃','Ortalama efektif basınç']},
 {t:'Dizel motor',q:'Sıkıştırma oranı 18 ve kesme oranı 2 olan ideal bir Diesel çevriminde giriş koşulları 100 kPa ve 300 K’dir. Isıl verimi ve net işi bulun.',
 v:{cyc:'Diesel',T1:300,P1:100,r:18,rc:2,k:1.4,cp:1.005},a:['Net iş, w_net','Verilen ısı','Maksimum sıcaklık, T₃']},
 {t:'Gerçek gaz türbini',q:'Basınç oranı 12 olan bir gaz türbininde hava kompresöre 100 kPa ve 300 K’de girer, türbin giriş sıcaklığı 1300 K’dir. Kompresörün izentropik verimi %85, türbininki %88 ise ısıl verim ve geri iş oranı nedir?',
-v:{cyc:'Brayton',T1:300,P1:100,rp:12,T3:1300,etc:.85,ett:.88,k:1.4,cp:1.005},a:['Net iş, w_net','Geri iş oranı']}],
+v:{cyc:'Brayton',T1:300,P1:100,rp:12,T3:1300,etc:.85,ett:.88,k:1.4,cp:1.005},a:['Net iş, w_net','Geri iş oranı']},
+{t:'Yüksek sıkıştırma oranlı Otto',q:'Sıkıştırma oranı 11 olan ideal bir Otto çevriminde giriş koşulları 100 kPa ve 300 K, verilen ısı 1200 kJ/kg. Verimi r = 8 olan bir motorla karşılaştırın.',
+v:{cyc:'Otto',T1:300,P1:100,r:11,qin:1200,k:1.4,cp:1.005},a:['Net iş, w_net','Maksimum basınç, P₃','Ortalama efektif basınç'],n:'Karşılaştırma: r = 8 için η = 1 − 1/8^0,4 = %56,5. Sıkıştırma oranını 8’den 11’e çıkarmak verimi yaklaşık 5 puan artırır; pratikte bunu vuruntu (knock) sınırlar.'},
+{t:'İdeal Brayton çevrimi',q:'Basınç oranı 8 olan ideal bir Brayton çevriminde hava kompresöre 100 kPa ve 300 K’de giriyor, türbin giriş sıcaklığı 1100 K. Isıl verim, net iş ve geri iş oranını bulun.',
+v:{cyc:'Brayton',T1:300,P1:100,rp:8,T3:1100,etc:1,ett:1,k:1.4,cp:1.005},a:['Net iş, w_net','Kompresör işi','Türbin işi','Geri iş oranı']}],
 kesit:[
 {t:'T kesit',q:'Başlığı 150 × 12 mm, gövde kalınlığı 10 mm ve toplam yüksekliği 180 mm olan bir T kesitin ağırlık merkezini, Iₓ atalet momentini ve en küçük mukavemet momentini bulun.',
 v:{sh:'T profil',b:150,h:180,tf:12,tw:10},a:['Ağırlık merkezi, ȳ (alttan)','Mukavemet momenti, Wx','Alan, A']},
 {t:'Kutu profil',q:'Genişliği 60 mm, yüksekliği 100 mm ve et kalınlığı 4 mm olan dikdörtgen kutu profilin atalet ve mukavemet momentlerini bulun.',
-v:{sh:'Kutu profil',b:60,h:100,t:4},a:['Mukavemet momenti, Wx','Iy (zayıf eksen)','Birim ağırlık (çelik)']}],
+v:{sh:'Kutu profil',b:60,h:100,t:4},a:['Mukavemet momenti, Wx','Iy (zayıf eksen)','Birim ağırlık (çelik)']},
+{t:'IPE 300 benzeri I profil',q:'Başlık genişliği 150 mm, yüksekliği 300 mm, başlık kalınlığı 10,7 mm ve gövde kalınlığı 7,1 mm olan bir I profilin atalet ve mukavemet momentlerini köşe yarıçaplarını ihmal ederek bulun.',
+v:{sh:'I profil',b:150,h:300,tf:10.7,tw:7.1},a:['Mukavemet momenti, Wx','Iy (zayıf eksen)','Atalet yarıçapı, i_y']},
+{t:'Çelik boru kesiti',q:'Dış çapı 60,3 mm ve et kalınlığı 3,6 mm olan çelik bir borunun atalet momentini, mukavemet momentini ve polar atalet momentini bulun.',
+v:{sh:'Boru',d:60.3,t:3.6},a:['Alan, A','Mukavemet momenti, Wx','Polar atalet momenti, J']},
+{t:'U profil',q:'Yüksekliği 200 mm, başlık genişliği 75 mm, başlık kalınlığı 11,5 mm ve gövde kalınlığı 8,5 mm olan bir U profilin kesit özelliklerini bulun. Zayıf eksendeki ağırlık merkezinin neden ortada olmadığını açıklayın.',
+v:{sh:'U profil',b:75,h:200,tf:11.5,tw:8.5},a:['Alan, A','Mukavemet momenti, Wx','Iy (zayıf eksen)']}],
 kiris:[
 {t:'Tekil ve yayılı yük',q:'4 m açıklıklı basit mesnetli bir kirişe, sol mesnetten 1,5 m uzakta 20 kN tekil yük ve tüm boyunca 6 kN/m yayılı yük etkiyor. Kiriş IPE 200 (I = 1943 cm⁴, W = 194,3 cm³, E = 210 GPa). Mesnet tepkileri, en büyük moment, en büyük gerilme ve sehim nedir?',
 v:{sup:'Basit mesnetli',L:4,P:20,a:1.5,w:6,E:210,I:1943,W:194.3},a:['Mesnet tepkisi, R_A','Mesnet tepkisi, R_B','En büyük moment','En büyük sehim']},
 {t:'Konsol kiriş',q:'2 m uzunluğundaki bir konsol kirişin serbest ucuna 5 kN yük asılmıştır. Kesit 60 × 120 mm dolu çelik dikdörtgendir (I = 864 cm⁴, W = 144 cm³, E = 210 GPa). Ankastre momenti, en büyük gerilmeyi ve uçtaki sehimi bulun.',
-v:{sup:'Konsol (ankastre)',L:2,P:5,a:2,w:0,E:210,I:864,W:144},a:['Ankastre momenti, M_A','En büyük sehim']}],
+v:{sup:'Konsol (ankastre)',L:2,P:5,a:2,w:0,E:210,I:864,W:144},a:['Ankastre momenti, M_A','En büyük sehim']},
+{t:'Yayılı yüklü döşeme kirişi',q:'6 m açıklıklı, basit mesnetli bir döşeme kirişine 12 kN/m yayılı yük etkiyor. Kiriş IPE 300 (I = 8356 cm⁴, W = 557 cm³, E = 210 GPa). En büyük moment, gerilme ve sehim nedir? Sehim L/250 sınırını sağlıyor mu?',
+v:{sup:'Basit mesnetli',L:6,P:0,a:3,w:12,E:210,I:8356,W:557},a:['En büyük moment','En büyük sehim','Sehim oranı'],n:'L/250 = 6000/250 = 24 mm. Hesaplanan sehim bu sınırın altında olduğu için kiriş sehim kontrolünü sağlıyor.'},
+{t:'Balkon konsolu',q:'1,5 m uzunluğundaki konsol bir kiriş, kendi üzerinde 2 kN/m yayılı yük ve ucunda 3 kN tekil yük taşıyor. Kesit IPE 100 (I = 171 cm⁴, W = 34,2 cm³, E = 210 GPa). Ankastre momentini, gerilmeyi ve uç sehimini bulun.',
+v:{sup:'Konsol (ankastre)',L:1.5,P:3,a:1.5,w:2,E:210,I:171,W:34.2},a:['Ankastre momenti, M_A','Ankastre tepki kuvveti, R','En büyük sehim']},
+{t:'Merkez dışı tekil yük',q:'5 m açıklıklı basit mesnetli bir kirişe sol mesnetten 2 m uzakta 40 kN tekil yük etkiyor. Kiriş IPE 270 (I = 5790 cm⁴, W = 429 cm³, E = 210 GPa). Tepkileri, en büyük momenti ve en büyük sehimin yerini bulun.',
+v:{sup:'Basit mesnetli',L:5,P:40,a:2,w:0,E:210,I:5790,W:429},a:['Mesnet tepkisi, R_A','Mesnet tepkisi, R_B','En büyük moment','En büyük sehim']}],
 mil:[
 {t:'Dişli mili',q:'Bir dişli milinin kritik kesitinde 180 N·m eğilme momenti ve 320 N·m tork vardır. Malzeme S355 (Sy = 355 MPa) ve emniyet katsayısı 2,5 alınacaktır. Statik dayanıma göre mil çapını belirleyin.',
 v:{M:180,T:320,Sy:355,n:2.5,F:20,cls:'8.8',nb:2},a:['von Mises çapı','Tresca çapı','Mildeki gerçek emniyet']},
 {t:'Kapak cıvataları',q:'Bir basınç kabının kapağı 6 cıvatayla bağlanmıştır ve kapağa toplam 90 kN eksenel kuvvet etkimektedir. 8.8 sınıfı cıvata ve emniyet katsayısı 2 ile hangi cıvata yeterlidir?',
-v:{M:250,T:400,Sy:355,n:2,F:15,cls:'8.8',nb:2},a:['Önerilen cıvata','Cıvatadaki gerçek emniyet'],main:false}],
+v:{M:250,T:400,Sy:355,n:2,F:15,cls:'8.8',nb:2},a:['Önerilen cıvata','Cıvatadaki gerçek emniyet'],main:false},
+{t:'Motor mili (güçten tork)',q:'1450 d/dk’da 7,5 kW güç ileten bir motor milinde kayış kasnağından dolayı 150 N·m eğilme momenti oluşuyor. Tork T = P/ω = 7500/(2π·1450/60) ≈ 49,4 N·m’dir. Sy = 355 MPa ve n = 2 için mil çapını bulun.',
+v:{M:150,T:49.4,Sy:355,n:2,F:20,cls:'8.8',nb:2},a:['von Mises çapı','Tresca çapı','Mildeki gerçek emniyet']},
+{t:'Yüksek dayanımlı cıvata',q:'Bir makine ayağındaki her cıvataya 40 kN eksenel çekme kuvveti geliyor. 10.9 sınıfı cıvata ve emniyet katsayısı 2,5 için yeterli en küçük cıvatayı seçin.',
+v:{M:250,T:400,Sy:355,n:2,F:40,cls:'10.9',nb:2.5},a:['Önerilen cıvata','Cıvatadaki gerçek emniyet'],main:false}],
 birim:[
 {t:'Pompa gücü',q:'Bir pompanın etiketinde 7,5 hp yazıyor. Kaç kW’tır?',v:{cat:'Güç',val:7.5,fr:'hp (mekanik)',to:'kW'},a:[]},
-{t:'Lastik basıncı',q:'Araç lastiği için 32 psi öneriliyor. Bu kaç bar’dır?',v:{cat:'Basınç',val:32,fr:'psi',to:'bar'},a:[]}],
+{t:'Lastik basıncı',q:'Araç lastiği için 32 psi öneriliyor. Bu kaç bar’dır?',v:{cat:'Basınç',val:32,fr:'psi',to:'bar'},a:[]},
+{t:'Klima kapasitesi',q:'12000 Btu/h’lik bir klimanın soğutma kapasitesi kaç kW’tır?',v:{cat:'Güç',val:12000,fr:'Btu/h',to:'kW'},a:[]},
+{t:'Fırın sıcaklığı',q:'Bir tarifte fırın sıcaklığı 350 °F olarak verilmiş. Kaç °C’dir?',v:{cat:'Sıcaklık',val:350,fr:'°F',to:'°C'},a:[]},
+{t:'Kazan basıncı',q:'Bir buhar kazanının çalışma basıncı 10 bar. Bu kaç MPa ve kaç psi’dir?',v:{cat:'Basınç',val:10,fr:'bar',to:'MPa'},a:['psi']}],
 };
-function exHTML(t){const list=EX[t.id]||[];if(!list.length)return '';const d=Object.fromEntries(t.groups.flatMap(g=>g[1]).map(f=>[f.k,f.d]));
-return `<h2 id="ornekler">Çözümlü örnekler</h2>`+list.map((e,i)=>{const r=t.calc(Object.assign({},d,e.v));const kp=Object.fromEntries((r.kpis||[]).map(k=>[k[0],k]));
-const val=([lab,v,u,dd,sub])=>`${esc(lab)}: <b>${typeof v==='string'?esc(v):(dd<0?sig(v,5):fmt(v,dd))}${u?' '+esc(u):''}</b>${sub?` (${esc(sub)})`:''}`;
-const ans=[...(e.main===false?[]:[[r.main[0],r.main[1],r.main[2],r.main[3]]]),...e.a.map(k=>kp[k]).filter(Boolean)];
-return `<div class="ex"><h3>Örnek ${i+1}: ${esc(e.t)}</h3><p>${esc(e.q)}</p><details><summary>Çözümü göster</summary><ol>${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></details><p class="ans">${r.tag?`Faz: <b>${esc(r.tag)}</b> · `:''}${ans.map(val).join(' · ')}</p><button class="btn" type="button" data-ex="${t.id}:${i}">Bu değerlerle araçta aç</button></div>`}).join('')}
+const slugTR=x=>x.toLocaleLowerCase('tr').replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').replace(/â/g,'a').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+function exAll(){const o=[];for(const t of TOOLS)(EX[t.id]||[]).forEach((e,i)=>o.push({id:`${t.id}-${i+1}`,t,i,e,slug:`${slugTR(e.t)}-${t.id}`}));return o}
+const exHref=(x,site,base)=>site?`${base}ornekler/${x.slug}/`:`#ornek-${x.id}`;
+const exListHref=(site,base)=>site?`${base}ornekler/`:'#ornekler';
+const toolHref=(t,site,base)=>site?`${base}${t.slug}/`:`#${t.id}`;
+function exSolve(x){const d=Object.fromEntries(x.t.groups.flatMap(g=>g[1]).map(f=>[f.k,f.d]));return x.t.calc(Object.assign({},d,x.e.v))}
+function exAns(x,r){const kp=Object.fromEntries((r.kpis||[]).map(k=>[k[0],k]));const val=([lab,v,u,dd,sub])=>`<li>${esc(lab)}: <b>${typeof v==='string'?esc(v):(dd<0?sig(v,5):fmt(v,dd))}${u?' '+esc(u):''}</b>${sub?` <span class="mut">(${esc(sub)})</span>`:''}</li>`;
+const ans=[...(x.e.main===false?[]:[[r.main[0],r.main[1],r.main[2],r.main[3]]]),...x.e.a.map(k=>kp[k]).filter(Boolean)];return `<ul class="anslist">${r.tag?`<li>Faz: <b>${esc(r.tag)}</b></li>`:''}${ans.map(val).join('')}</ul>`}
+function exListHTML(site,base){const all=exAll();return `<section class="home"><h1>Çözümlü örnek sorular</h1><p class="lead">${all.length} soru, derslere göre gruplu. Önce soruyu kendin çözmeyi dene, sonra adım adım çözüme bak.</p><div class="box search"><input id="qx" type="search" placeholder="Soru ara: kiriş, türbin, pompa…" aria-label="Soru ara" style="text-align:left"></div><div id="exlist">${COURSES.map((c,ci)=>{const xs=all.filter(x=>x.t.course===ci);return xs.length?`<div class="cgrp" data-c="${ci}"><h2>${esc(c)}</h2><div class="cards">${xs.map(x=>`<a class="card excard" href="${exHref(x,site,base)}" data-s="${esc((x.e.t+' '+x.e.q+' '+x.t.name).toLocaleLowerCase('tr'))}"><div><em>${esc(x.t.name)}</em><b>${esc(x.e.t)}</b><span>${esc(x.e.q.length>130?x.e.q.slice(0,128).replace(/\s\S*$/,'')+'…':x.e.q)}</span></div></a>`).join('')}</div></div>`:''}).join('')}</div><p class="empty" id="exnone" hidden>Bu aramaya uyan soru yok.</p></section>`}
+function exDetailHTML(id,site,base){const all=exAll(),k=all.findIndex(x=>x.id===id);if(k<0)return '';const x=all[k],r=exSolve(x),pv=all[k-1],nx=all[k+1];
+return `<div class="ttl"><p class="crumb"><a href="${exListHref(site,base)}">Örnek sorular</a> › ${esc(COURSES[x.t.course])} › <a href="${toolHref(x.t,site,base)}">${esc(x.t.name)}</a></p><h1>${esc(x.e.t)}</h1></div>
+<div class="exwrap"><section class="exq"><h2>Soru</h2><p>${esc(x.e.q)}</p><p class="tip">Önce kendin çözmeyi dene. Takılırsan aşağıdan çözüme bak.</p></section>
+<details class="sol"><summary><span class="c">Çözümü göster</span><span class="o">Çözümü gizle</span></summary><section><h2>Çözüm</h2><ol>${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><h3>Cevap</h3>${exAns(x,r)}${x.e.n?`<p class="exnote">${esc(x.e.n)}</p>`:''}${r.draw?`<div class="fig${r.tall?' tall':''}" id="exfig"><svg id="exsvg" role="img" aria-label="${esc(r.cap||'')}"></svg></div><p class="figcap">${esc(r.cap||'')}</p>`:r.html?`<div>${r.html()}</div>`:''}<p><button class="btn pri" type="button" data-ex="${x.t.id}:${x.i}">Bu değerlerle araçta aç</button></p></section></details>
+<nav class="pn">${pv?`<a class="btn" href="${exHref(pv,site,base)}">← ${esc(pv.e.t)}</a>`:'<span></span>'}${nx?`<a class="btn" href="${exHref(nx,site,base)}">${esc(nx.e.t)} →</a>`:''}</nav></div>`}
+function toolExLinks(t,site,base){const xs=exAll().filter(x=>x.t===t);if(!xs.length)return '';return `<h2>Bu konuda çözümlü örnekler</h2><ul class="exlinks">${xs.map(x=>`<li><a href="${exHref(x,site,base)}">${esc(x.e.t)}</a></li>`).join('')}</ul><p><a href="${exListHref(site,base)}">Tüm örnek sorular →</a></p>`}
 
 /* ---------- durum ve yönlendirme ---------- */
 let store={};try{store=JSON.parse(localStorage.getItem('mh-v2')||'{}')}catch(e){}
@@ -527,7 +602,7 @@ const href=t=>SITE?`${BASE}${t.slug}/`:`#${t.id}`;
 function go(id){if(SITE)location.href=href(byId(id));else location.hash=id}
 let cur=null,ro=null,io=null;
 
-function nav(active){$('#tabs').innerHTML=`<a href="${SITE?BASE:'#'}"${active?'':' aria-current="page"'}>Tüm araçlar</a>`+TOOLS.map(t=>`<a href="${href(t)}"${t.id===active?' aria-current="page"':''}>${esc(t.name)}</a>`).join('');const a=$('#tabs [aria-current]');if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest',inline:'nearest'})}
+function nav(active){$('#tabs').innerHTML=`<a href="${SITE?BASE:'#'}"${active?'':' aria-current="page"'}>Tüm araçlar</a><a href="${exListHref(SITE,BASE)}"${active==='ex'?' aria-current="page"':''}>Örnek sorular</a>`+TOOLS.map(t=>`<a href="${href(t)}"${t.id===active?' aria-current="page"':''}>${esc(t.name)}</a>`).join('');const a=$('#tabs [aria-current]');if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest',inline:'nearest'})}
 
 function home(){cur=null;if(ro){ro.disconnect();ro=null}nav('');document.title='Makine Hesap: Makine Mühendisliği Hesap Araçları';
 $('#app').innerHTML=`<section class="home"><h1>Makine mühendisliği hesapları, adım adım</h1><p class="lead">Ders kitabındaki formüllerle çalışan, sonucu ve çözüm adımlarını Türkçe gösteren ücretsiz hesap araçları. Değerleri girin, sonuç anında güncellensin.</p><div class="box search"><input id="q" type="search" placeholder="Araç ara: moment, buhar, Reynolds…" aria-label="Araç ara" style="text-align:left"></div><div id="cards"></div></section>`;
@@ -548,7 +623,7 @@ if(t.id==='birim'&&k==='cat'){const ks=Object.keys(UNITS[el.value]);state.birim.
 store[t.id]=state[t.id];save();if(sel){show(t.id,k);return}render()});
 $('#frm').addEventListener('submit',e=>e.preventDefault());
 $('#reset').addEventListener('click',()=>{state[t.id]=defaults(t);delete store[t.id];save();show(t.id)});
-if(!SITE){const th=$('#theory');if(th)th.innerHTML=t.theory+exHTML(t)}
+if(!SITE){const th=$('#theory');if(th)th.innerHTML=t.theory+toolExLinks(t,SITE,BASE)}
 render();if(keepFocus){const el=document.querySelector(`[data-u="${keepFocus}"]`)&&document.activeElement===document.body?document.querySelector(`[data-u="${keepFocus}"]`):document.getElementById(`${t.id}-${keepFocus}`);if(el)el.focus()}else window.scrollTo(0,0)}
 
 function kpi([lab,val,unit,d,sub]){const txt=typeof val==='string'?esc(val):(d<0?sig(val,5):fmt(val,d));return `<div class="kpi"><div class="num">${txt}${unit?`<small>${esc(unit)}</small>`:''}</div><div class="lab">${esc(lab)}${sub?` · ${esc(sub)}`:''}</div></div>`}
@@ -569,7 +644,12 @@ const x=$('#xbtn');if(x)x.addEventListener('click',r.extraBtn[1]);
 const cp=$('#copy');if(cp)cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(t.title+'\n'+r.steps.map((s,i)=>`${i+1}) ${s}`).join('\n'));cp.textContent='Kopyalandı'}catch(e){cp.textContent='Kopyalanamadı'}setTimeout(()=>cp.textContent='Kopyala',1600)})}
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(!b)return;const [tid,i]=b.dataset.ex.split(':'),t=byId(tid),ex=EX[tid][+i];state[tid]=Object.assign(defaults(t),ex.v);store[tid]=state[tid];save();if(cur&&cur.id===tid){show(tid);window.scrollTo({top:0,behavior:'smooth'})}else go(tid)});
-if(SITE){START?show(START):home()}else{const route=()=>{const h=(location.hash||'').slice(1);h&&byId(h)?show(h):home()};window.addEventListener('hashchange',route);route()}
+function exList(){cur=null;if(ro){ro.disconnect();ro=null}nav('ex');document.title='Çözümlü Örnek Sorular | Makine Hesap';$('#app').innerHTML=exListHTML(SITE,BASE);const th=$('#theory');if(th&&!SITE)th.innerHTML='';
+$('#qx').addEventListener('input',e=>{const q=e.target.value.toLocaleLowerCase('tr').trim();let n=0;document.querySelectorAll('.excard').forEach(a=>{const ok=!q||a.dataset.s.includes(q);a.hidden=!ok;if(ok)n++});document.querySelectorAll('#exlist .cgrp').forEach(g=>g.hidden=![...g.querySelectorAll('.excard')].some(a=>!a.hidden));$('#exnone').hidden=n>0});window.scrollTo(0,0)}
+function exDetail(id){const x=exAll().find(z=>z.id===id);if(!x)return exList();cur=null;if(ro){ro.disconnect();ro=null}nav('ex');document.title=x.e.t+' (Çözümlü Örnek) | Makine Hesap';$('#app').innerHTML=exDetailHTML(id,SITE,BASE);const th=$('#theory');if(th&&!SITE)th.innerHTML='';
+const r=exSolve(x),fig=$('#exfig');if(r.draw&&fig){const svg=$('#exsvg'),draw=()=>{const W=fig.clientWidth,H=fig.clientHeight;if(!W)return;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);try{svg.innerHTML=r.draw(W,H)}catch(e){svg.innerHTML=''}};ro=new ResizeObserver(draw);ro.observe(fig)}window.scrollTo(0,0)}
+function routeTo(h){if(h==='ornekler')return exList();if(h.startsWith('ornek-'))return exDetail(h.slice(6));h&&byId(h)?show(h):home()}
+if(SITE){START?routeTo(START):home()}else{const route=()=>routeTo((location.hash||'').slice(1));window.addEventListener('hashchange',route);route()}
 
 }</script>
 </body>
