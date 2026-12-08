@@ -149,6 +149,24 @@ main{padding:clamp(18px,3vw,36px) max(4vw,16px) 0;max-width:1240px;margin:0 auto
 .dt[aria-selected=true]{background:var(--bg);color:var(--co);border-color:var(--line)}
 .dt:focus-visible{outline:2px solid var(--co);outline-offset:-2px}
 .dtabs+.fig{border-top-left-radius:0}
+/* adım adım çözüm */
+ol.stp{list-style:none;counter-reset:st;margin:0;padding:14px 16px 16px}
+.sol ol.stp{padding:4px 0 0}
+ol.stp>li{counter-increment:st;position:relative;padding:12px 0 12px 42px;border-top:1px solid var(--line)}
+ol.stp>li:first-child{border-top:0}
+ol.stp>li::before{content:counter(st);position:absolute;left:0;top:12px;width:28px;height:28px;border-radius:50%;background:var(--zone);color:var(--co);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.stt{font-weight:600;margin:3px 0 6px}
+.eqs{font-variant-numeric:tabular-nums;line-height:1.55}
+.eqg{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:6px;margin:2px 0 6px}
+.eqg .l{text-align:right;white-space:nowrap}
+.eqg .r{overflow-wrap:anywhere}
+.eqg b{color:var(--co)}
+.eqn{margin:2px 0 6px;overflow-wrap:anywhere}
+.ar{color:var(--co);font-weight:700}
+@media(max-width:520px){.eqg .l{white-space:normal;max-width:9em}}
+.cmp{margin:18px 0}.cmp h3{font-size:16px;margin:0 0 8px}.cmp tbody th{text-align:left;font-weight:600}
+@media(max-width:520px){.eqg{display:block}.eqg .l{display:block;text-align:left;white-space:normal;max-width:none}.eqg .l:empty{display:none}.eqg .r{display:block;padding-left:14px;overflow-wrap:break-word}ol.stp>li{padding-left:36px}}
+@media(max-width:520px){.eqg .l:not(:empty){display:inline;margin-right:4px}.eqg .l:not(:empty)+.r{display:inline;padding-left:0}.eqg .l:not(:empty)+.r+.l{display:block}}
 </style>
 </head>
 <body>
