@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gizlilik Politikası | Makine Hesap</title><meta name="description" content="Makine Hesap gizlilik politikası."><link rel="canonical" href="https://misutea16.github.io/makine-hesap/gizlilik/"><meta property="og:title" content="Gizlilik Politikası | Makine Hesap"><meta property="og:description" content="Makine Hesap gizlilik politikası."><meta property="og:type" content="website"><meta property="og:url" content="https://misutea16.github.io/makine-hesap/gizlilik/"><meta property="og:locale" content="tr_TR"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><style>/* VOICE everyday study tool, exact and calm
+   IDEA an engineering datasheet: cobalt title strip, ruled panels, one result printed large
+   PICTURE per tool a real engineering chart: Moody curve, temperature profile, beam diagrams, section drawing, P-v cycle, T-v dome
+   COLOUR white, ink #0b1020, cobalt #1240e0 strip and marks, pale #eef2ff zones, signal orange #ff6b1a for the operating point
+   TYPE Space Grotesk for titles and figures + Inter for text
+   LAYOUT laptop: inputs left 370px, result+chart right; phone: inputs first with a sticky result bar, then chart and steps */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b1020,#e8ebf5);--mut:light-dark(#555c73,#9aa1b8);--line:light-dark(#d5dbea,#252b40);--zone:light-dark(#eef2ff,#121831);--co:light-dark(#1240e0,#7b97ff);--strip:#1240e0;--hot:light-dark(#d63d12,#ff7a4d);--acc:#ff6b1a;--l1:light-dark(#dfe6ff,#1b2547);--l2:light-dark(#ffe3d6,#3a2016);--l3:light-dark(#e2f3e8,#14301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif}
+a{color:var(--co)}
+button,input,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:var(--strip);color:#fff;padding:12px max(4vw,16px) 0}
+.brandrow{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand{color:#fff;text-decoration:none;font:700 clamp(22px,3vw,30px)/1.1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+.brandrow span{color:#d6defc;font-size:14px}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin-top:8px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;color:#d6defc;text-decoration:none;padding:10px 13px;border-radius:8px 8px 0 0;font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center}
+.tabs a:hover{color:#fff;background:#ffffff1a}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.tabs a:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+main{padding:clamp(18px,3vw,36px) max(4vw,16px) 0;max-width:1240px;margin:0 auto}
+.ttl{margin:0 0 18px}
+.ttl h1{font-size:clamp(28px,3.4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.ttl p{margin:6px 0 0;color:var(--mut);max-width:70ch}
+.tool{display:grid;grid-template-columns:390px minmax(0,1fr);gap:28px;align-items:start}
+.inp{background:var(--zone);border:1px solid var(--line);border-radius:12px;padding:16px}
+.inp h2{font-size:15px;margin:0 0 8px;font-weight:600}
+.grp+.grp{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 186px;gap:8px;align-items:center;margin:6px 0}
+.f label{font-size:14px;line-height:1.3}
+.box{display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;height:44px;padding:0 8px}
+.box:focus-within{border-color:var(--co);box-shadow:0 0 0 3px color-mix(in srgb,var(--co) 25%,transparent)}
+.box.bad{border-color:var(--hot)}
+.box input,.box select{border:0;background:transparent;width:100%;font-size:16px;outline:0;padding:0;height:42px}
+.box select{cursor:pointer}
+.box input{text-align:right;font-variant-numeric:tabular-nums;flex:1 1 0;width:0}
+.box span{flex:none}
+.box span{color:var(--mut);font-size:13px;padding-left:6px;white-space:nowrap}
+.acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--co);color:var(--co)}
+.btn.pri{background:var(--co);border-color:var(--co);color:#fff}
+.btn:focus-visible{outline:2px solid var(--co);outline-offset:2px}
+.res{display:grid;gap:18px}
+.hero{border-bottom:2px solid var(--ink);padding-bottom:12px}
+.hero .num{font-size:clamp(40px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.02em;color:var(--co);white-space:nowrap}
+.hero .num small{font-size:.38em;color:var(--mut);margin-left:6px;font-weight:500}
+.lab{font-size:14px;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.kpi{padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+.kpi .num{font-size:22px;font-weight:600;white-space:nowrap}
+.kpi .num small{font-size:13px;color:var(--mut);margin-left:3px;font-weight:500}
+.kpi .lab{font-size:13px}
+.warn{background:color-mix(in srgb,var(--acc) 14%,var(--bg));border-left:4px solid var(--acc);padding:10px 14px;border-radius:6px;font-size:14px}
+.fig{position:relative;min-height:330px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.fig.tall{min-height:460px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.figcap{font-size:14px;color:var(--mut);margin:-8px 0 0}
+.steps{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.steps header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 8px 8px 16px;background:var(--zone)}
+.steps h2{font-size:16px;margin:0;font-weight:600}
+.steps ol{margin:0;padding:12px 16px 14px 40px;font-variant-numeric:tabular-nums}
+.steps li{padding:4px 0;overflow-wrap:anywhere}
+.bars{display:grid;gap:4px}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 6.5em;gap:8px;align-items:center;font-size:14px}
+.bar i{display:block;height:18px;border-radius:3px;background:color-mix(in srgb,var(--co) 30%,transparent)}
+.bar.ok i{background:var(--co)}.bar.pick{font-weight:600}.bar.pick i{background:var(--acc)}
+.bar b{font-weight:500;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mini{display:none}
+.theory{max-width:78ch;margin:44px 0 0;padding-top:20px;border-top:2px solid var(--ink)}
+.theory h2{font-size:24px;line-height:1.15;margin:0 0 8px}
+.theory h3{font-size:18px;margin:22px 0 6px}
+.theory .eq{font-family:"Space Grotesk",Inter,sans-serif;background:var(--zone);border-radius:8px;padding:10px 14px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.theory table{border-collapse:collapse;font-size:14px;margin:8px 0}
+.theory td,.theory th{border-bottom:1px solid var(--line);padding:6px 12px 6px 0;text-align:left}
+.home h1{font-size:clamp(32px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;max-width:20ch}
+.home .lead{color:var(--mut);max-width:62ch;margin:10px 0 18px;font-size:17px}
+.search{max-width:420px;margin-bottom:26px}
+.cgrp h2{font-size:15px;color:var(--mut);font-weight:600;margin:22px 0 8px;font-family:Inter,sans-serif}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.card:hover{border-color:var(--co);background:var(--zone)}
+.card:focus-visible{outline:2px solid var(--co);outline-offset:2px}
+.card svg{width:52px;height:52px}
+.card em{display:block;font-style:normal;font-size:12px;color:var(--co);font-weight:600;margin-bottom:2px}
+.card b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:17px}
+.card span{font-size:14px;color:var(--mut);line-height:1.35;display:block}
+.empty{color:var(--mut)}
+.foot{padding:28px max(4vw,16px);margin-top:56px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.foot div{max-width:1240px;margin:0 auto;display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:space-between}
+.foot a{color:var(--mut)}
+.ad{border:1px dashed var(--line);border-radius:10px;min-height:100px;display:grid;place-items:center;color:var(--mut);font-size:13px}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}.f{grid-template-columns:minmax(0,1fr) 186px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mini{display:flex;position:sticky;top:0;z-index:5;justify-content:space-between;align-items:baseline;gap:10px;background:var(--co);color:#fff;padding:8px 14px;margin:0 calc(-1*max(4vw,16px)) 12px;font-size:14px}
+.mini b{font:600 20px "Space Grotesk",Inter,sans-serif;white-space:nowrap}
+.mini.off{visibility:hidden;height:0;padding:0;margin-bottom:0}}
+@media(max-width:420px){.f{grid-template-columns:minmax(0,1fr) 168px}}
+.scroll{overflow-x:auto}
+.dtab{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+.dtab th{text-align:right;font-weight:600;color:var(--mut);font-size:13px;border-bottom:2px solid var(--ink);padding:6px 10px}
+.dtab td{text-align:right;border-bottom:1px solid var(--line);padding:6px 10px;white-space:nowrap}
+.dtab th:first-child,.dtab td:first-child{text-align:left}
+.page{max-width:78ch}.page h1{font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin:0 0 12px}.page h2{font-size:20px;margin:24px 0 6px}
+.tag{display:inline-block;margin-top:8px;background:var(--zone);color:var(--co);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600}
+.cards{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.box select.us{width:auto;flex:none;font-size:13px;color:var(--mut);height:30px;padding:0 2px;margin-left:4px;border-left:1px solid var(--line);border-radius:0;max-width:84px}
+.box select.us:focus-visible{outline:2px solid var(--co)}
+.ex{border:1px solid var(--line);border-radius:12px;padding:4px 18px 16px;margin:14px 0}
+.ex h3{margin-top:14px}
+.ex details{margin:8px 0}.ex summary{cursor:pointer;color:var(--co);font-weight:600;min-height:32px}
+.ex ol{padding-left:22px;font-variant-numeric:tabular-nums}.ex li{overflow-wrap:anywhere;padding:2px 0}
+.ans{background:var(--zone);border-radius:8px;padding:8px 12px;font-size:15px}
+</style>
+</head>
+<body>
+<header class="top"><div class="brandrow"><a class="brand" href="../">Makine Hesap</a><span>Makine mühendisliği hesapları, adım adım çözümle</span></div><nav class="tabs" id="tabs" aria-label="Araçlar"><a href="../">Tüm araçlar</a><a href="../boru-akisi-basinc-kaybi/">Boru akışı</a><a href="../isi-degistirici-ntu-lmtd/">Isı değiştirici</a><a href="../isil-direnc-yalitim-hesabi/">Isıl direnç</a><a href="../buhar-tablosu-hesaplama/">Buhar tablosu</a><a href="../otto-diesel-brayton-cevrimi/">Gaz çevrimleri</a><a href="../kesit-atalet-momenti-hesabi/">Kesit özellikleri</a><a href="../kiris-moment-sehim-hesabi/">Kiriş analizi</a><a href="../mil-capi-civata-secimi/">Mil ve cıvata</a><a href="../muhendislik-birim-donusturucu/">Birim dönüştürücü</a></nav></header>
+<main><article class="page"><h1>Gizlilik politikası</h1><p>Son güncelleme: 08.12.2026</p><h2>Girdiğiniz değerler</h2><p>Hesap araçlarına girdiğiniz değerler yalnızca kendi tarayıcınızda (localStorage) saklanır ve sunucumuza gönderilmez. Tarayıcı verilerinizi temizleyerek bunları silebilirsiniz.</p><h2>Çerezler ve reklamlar</h2><p>Bu site, Google AdSense dahil üçüncü taraf reklam hizmetleri kullanabilir. Google gibi üçüncü taraf sağlayıcılar, bu siteye ve diğer sitelere yaptığınız ziyaretlere dayalı reklam sunmak için çerez kullanabilir. Google'ın reklam çerezlerini kullanması, Google ve iş ortaklarının bu siteye ve/veya internetteki diğer sitelere yaptığınız ziyaretlere göre size reklam göstermesine olanak tanır.</p><p>Kişiselleştirilmiş reklamları <a href="https://www.google.com/settings/ads">Google Reklam Ayarları</a> sayfasından devre dışı bırakabilirsiniz. Üçüncü taraf sağlayıcıların kişiselleştirilmiş reklam çerezlerini <a href="https://www.aboutads.info/choices/">aboutads.info</a> adresinden de devre dışı bırakabilirsiniz.</p><h2>Ziyaret istatistikleri</h2><p>Siteyi geliştirmek için anonim ziyaret istatistikleri toplanabilir. Bu veriler sizi kişisel olarak tanımlamaz.</p><h2>KVKK</h2><p>6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamındaki haklarınız için bizimle iletişime geçebilirsiniz: iletisim@ornek.com</p></article></main>
+
+<footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrulayın. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><a href="../hakkinda/">Hakkında</a> · <a href="../gizlilik/">Gizlilik politikası</a></span></div></footer>
+
+</body>
+</html>
