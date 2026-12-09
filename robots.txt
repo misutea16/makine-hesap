@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://misutea16.github.io/makine-hesap/sitemap.xml
+Sitemap: https://makinehesap.com/sitemap.xml
