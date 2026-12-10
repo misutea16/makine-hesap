@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Numune muayenesinde kusurlu parça olasılığı (Çözümlü Örnek) | Makine Hesap</title><meta name="description" content="Bir üretim hattında parçaların %1’ü kusurludur. Kalite kontrolde rastgele 10 parçalık numune alınmaktadır; numunede 2’den fazla kusurlu çıkarsa parti reddedil"><link rel="canonical" href="https://makinehesap.com/ornekler/numune-muayenesinde-kusurlu-parca-olasiligi-binom/"><meta property="og:title" content="Numune muayenesinde kusurlu parça olasılığı (Çözümlü Örnek) | Makine Hesap"><meta property="og:description" content="Bir üretim hattında parçaların %1’ü kusurludur. Kalite kontrolde rastgele 10 parçalık numune alınmaktadır; numunede 2’den fazla kusurlu çıkarsa parti reddedil"><meta property="og:type" content="website"><meta property="og:url" content="https://makinehesap.com/ornekler/numune-muayenesinde-kusurlu-parca-olasiligi-binom/"><meta property="og:locale" content="tr_TR"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"><style>[hidden]{display:none!important}
+/* VOICE everyday study tool, exact and calm
+   IDEA an engineering datasheet: cobalt title strip, ruled panels, one result printed large
+   PICTURE per tool a real engineering chart: Moody curve, temperature profile, beam diagrams, section drawing, P-v cycle, T-v dome
+   COLOUR white, ink #0b1020, cobalt #1240e0 strip and marks, pale #eef2ff zones, signal orange #ff6b1a for the operating point
+   TYPE Space Grotesk for titles and figures + Inter for text
+   LAYOUT laptop: inputs left 370px, result+chart right; phone: inputs first with a sticky result bar, then chart and steps */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b1020,#e8ebf5);--mut:light-dark(#555c73,#9aa1b8);--line:light-dark(#d5dbea,#252b40);--zone:light-dark(#eef2ff,#121831);--co:light-dark(#1240e0,#7b97ff);--strip:#1240e0;--hot:light-dark(#d63d12,#ff7a4d);--acc:#ff6b1a;--l1:light-dark(#dfe6ff,#1b2547);--l2:light-dark(#ffe3d6,#3a2016);--l3:light-dark(#e2f3e8,#14301f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif}
+a{color:var(--co)}
+button,input,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:var(--strip);color:#fff;padding:12px max(4vw,16px) 0}
+.brandrow{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.brand{color:#fff;text-decoration:none;font:700 clamp(22px,3vw,30px)/1.1 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em}
+.brandrow span{color:#d6defc;font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:2px;margin-top:8px;position:relative}
+.tabs::-webkit-scrollbar{display:none}
+.tabs>a,.dd>summary{flex:none;cursor:pointer;list-style:none;user-select:none;color:#d6defc;text-decoration:none;padding:10px 13px;border-radius:8px 8px 0 0;font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center}
+.tabs>a:hover,.dd>summary:hover,.dd[open]>summary{color:#fff;background:#ffffff1a}
+.tabs>a[aria-current=page],.dd>summary[aria-current=page]{background:var(--bg);color:var(--ink)}
+.tabs a:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+main{padding:clamp(18px,3vw,36px) max(4vw,16px) 0;max-width:1240px;margin:0 auto}
+.ttl{margin:0 0 18px}
+.ttl h1{font-size:clamp(28px,3.4vw,40px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.ttl p{margin:6px 0 0;color:var(--mut);max-width:70ch}
+.tool{display:grid;grid-template-columns:390px minmax(0,1fr);gap:28px;align-items:start}
+.inp{background:var(--zone);border:1px solid var(--line);border-radius:12px;padding:16px}
+.inp h2{font-size:15px;margin:0 0 8px;font-weight:600}
+.grp+.grp{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 186px;gap:8px;align-items:center;margin:6px 0}
+.f label{font-size:14px;line-height:1.3}
+.box{display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;height:44px;padding:0 8px}
+.box:focus-within{border-color:var(--co);box-shadow:0 0 0 3px color-mix(in srgb,var(--co) 25%,transparent)}
+.box.bad{border-color:var(--hot)}
+.box input,.box select{border:0;background:transparent;width:100%;font-size:16px;outline:0;padding:0;height:42px}
+.box select{cursor:pointer}
+.box input{text-align:right;font-variant-numeric:tabular-nums;flex:1 1 0;width:0}
+.box span{flex:none}
+.box span{color:var(--mut);font-size:13px;padding-left:6px;white-space:nowrap}
+.acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--co);color:var(--co)}
+.btn.pri{background:var(--co);border-color:var(--co);color:#fff}
+.btn:focus-visible{outline:2px solid var(--co);outline-offset:2px}
+.res{display:grid;gap:18px}
+.hero{border-bottom:2px solid var(--ink);padding-bottom:12px}
+.hero .num{font-size:clamp(40px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.02em;color:var(--co);white-space:nowrap}
+.hero .num small{font-size:.38em;color:var(--mut);margin-left:6px;font-weight:500}
+.lab{font-size:14px;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.kpi{padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+.kpi .num{font-size:22px;font-weight:600;white-space:nowrap}
+.kpi .num small{font-size:13px;color:var(--mut);margin-left:3px;font-weight:500}
+.kpi .lab{font-size:13px}
+.warn{background:color-mix(in srgb,var(--acc) 14%,var(--bg));border-left:4px solid var(--acc);padding:10px 14px;border-radius:6px;font-size:14px}
+.fig{position:relative;min-height:330px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.fig.tall{min-height:460px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.figcap{font-size:14px;color:var(--mut);margin:-8px 0 0}
+.steps{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.steps header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 8px 8px 16px;background:var(--zone)}
+.steps h2{font-size:16px;margin:0;font-weight:600}
+.steps ol{margin:0;padding:12px 16px 14px 40px;font-variant-numeric:tabular-nums}
+.steps li{padding:4px 0;overflow-wrap:anywhere}
+.bars{display:grid;gap:4px}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 6.5em;gap:8px;align-items:center;font-size:14px}
+.bar i{display:block;height:18px;border-radius:3px;background:color-mix(in srgb,var(--co) 30%,transparent)}
+.bar.ok i{background:var(--co)}.bar.pick{font-weight:600}.bar.pick i{background:var(--acc)}
+.bar b{font-weight:500;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mini{display:none}
+.theory{max-width:78ch;margin:44px 0 0;padding-top:20px;border-top:2px solid var(--ink)}
+.theory h2{font-size:24px;line-height:1.15;margin:0 0 8px}
+.theory h3{font-size:18px;margin:22px 0 6px}
+.theory .eq{font-family:"Space Grotesk",Inter,sans-serif;background:var(--zone);border-radius:8px;padding:10px 14px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.theory table{border-collapse:collapse;font-size:14px;margin:8px 0}
+.theory td,.theory th{border-bottom:1px solid var(--line);padding:6px 12px 6px 0;text-align:left}
+.home h1{font-size:clamp(32px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;max-width:20ch}
+.home .lead{color:var(--mut);max-width:62ch;margin:10px 0 18px;font-size:17px}
+.search{max-width:420px;margin-bottom:26px}
+.cgrp h2{font-size:15px;color:var(--mut);font-weight:600;margin:22px 0 8px;font-family:Inter,sans-serif}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:start;padding:14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.card:hover{border-color:var(--co);background:var(--zone)}
+.card:focus-visible{outline:2px solid var(--co);outline-offset:2px}
+.card svg{width:52px;height:52px}
+.card em{display:block;font-style:normal;font-size:12px;color:var(--co);font-weight:600;margin-bottom:2px}
+.card b{display:block;font-family:"Space Grotesk",Inter,sans-serif;font-size:17px}
+.card span{font-size:14px;color:var(--mut);line-height:1.35;display:block}
+.empty{color:var(--mut)}
+.foot{padding:28px max(4vw,16px);margin-top:56px;border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
+.foot div{max-width:1240px;margin:0 auto;display:flex;gap:8px 20px;flex-wrap:wrap;justify-content:space-between}
+.foot a{color:var(--mut)}
+.ad{border:1px dashed var(--line);border-radius:10px;min-height:100px;display:grid;place-items:center;color:var(--mut);font-size:13px}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}.f{grid-template-columns:minmax(0,1fr) 186px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mini{display:flex;position:sticky;top:0;z-index:5;justify-content:space-between;align-items:baseline;gap:10px;background:var(--co);color:#fff;padding:8px 14px;margin:0 calc(-1*max(4vw,16px)) 12px;font-size:14px}
+.mini b{font:600 20px "Space Grotesk",Inter,sans-serif;white-space:nowrap}
+.mini.off{visibility:hidden;height:0;padding:0;margin-bottom:0}}
+@media(max-width:420px){.f{grid-template-columns:minmax(0,1fr) 168px}}
+.scroll{overflow-x:auto}
+.dtab{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums}
+.dtab th{text-align:right;font-weight:600;color:var(--mut);font-size:13px;border-bottom:2px solid var(--ink);padding:6px 10px}
+.dtab td{text-align:right;border-bottom:1px solid var(--line);padding:6px 10px;white-space:nowrap}
+.dtab th:first-child,.dtab td:first-child{text-align:left}
+.page{max-width:78ch}.page h1{font-size:clamp(28px,3.4vw,40px);line-height:1.1;margin:0 0 12px}.page h2{font-size:20px;margin:24px 0 6px}
+.tag{display:inline-block;margin-top:8px;background:var(--zone);color:var(--co);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:600}
+.cards{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.box select.us{width:auto;flex:none;font-size:13px;color:var(--mut);height:30px;padding:0 2px;margin-left:4px;border-left:1px solid var(--line);border-radius:0;max-width:84px}
+.box select.us:focus-visible{outline:2px solid var(--co)}
+.ex{border:1px solid var(--line);border-radius:12px;padding:4px 18px 16px;margin:14px 0}
+.ex h3{margin-top:14px}
+.ex details{margin:8px 0}.ex summary{cursor:pointer;color:var(--co);font-weight:600;min-height:32px}
+.ex ol{padding-left:22px;font-variant-numeric:tabular-nums}.ex li{overflow-wrap:anywhere;padding:2px 0}
+.ans{background:var(--zone);border-radius:8px;padding:8px 12px;font-size:15px}
+.crumb{font-size:14px;color:var(--mut);margin:0 0 6px}.crumb a{color:var(--mut)}
+.exwrap{max-width:860px}
+.exq{background:var(--zone);border:1px solid var(--line);border-radius:12px;padding:6px 22px 14px}
+.exq h2,.sol h2{font-size:18px;margin:14px 0 6px}
+.exq p{font-size:17px;line-height:1.6;margin:6px 0}
+.tip{color:var(--mut);font-size:14px!important}
+.sol{margin-top:18px;border:1px solid var(--line);border-radius:12px}
+.sol>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:center;min-height:52px;font-weight:600;color:#fff;background:var(--co);border-radius:11px;font-size:16px}
+.sol>summary::-webkit-details-marker{display:none}
+.sol[open]>summary{border-radius:11px 11px 0 0;background:var(--zone);color:var(--co)}
+.sol .o{display:none}.sol[open] .o{display:inline}.sol[open] .c{display:none}
+.sol .figcap{margin-top:6px}
+.sol section{padding:4px 22px 18px}
+.sol ol{padding-left:22px;font-variant-numeric:tabular-nums}.sol li{padding:3px 0;overflow-wrap:anywhere}
+.sol h3{font-size:16px;margin:16px 0 4px}
+.anslist{list-style:none;padding:10px 14px;margin:0;background:var(--zone);border-radius:8px}.anslist li{padding:3px 0}
+.mut{color:var(--mut)}
+.exnote{border-left:4px solid var(--acc);padding:6px 12px;margin:14px 0;background:color-mix(in srgb,var(--acc) 8%,var(--bg))}
+.pn{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}.pn a{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+.exlinks{columns:2;column-gap:28px}.exlinks li{padding:3px 0;break-inside:avoid}
+.excard{grid-template-columns:minmax(0,1fr)}
+@media(max-width:600px){.exlinks{columns:1}}
+.exfig{margin:10px 0 6px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:6px}
+.exfig svg{display:block;width:100%;height:auto}
+.exfig text{font:14px Inter,sans-serif;fill:var(--ink)}
+.dtabs{display:flex;gap:4px;margin-bottom:-10px}
+.dt{min-height:40px;padding:0 16px;border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;background:var(--zone);color:var(--mut);font-weight:600;cursor:pointer;font-family:"Space Grotesk",Inter,sans-serif}
+.dt[aria-selected=true]{background:var(--bg);color:var(--co);border-color:var(--line)}
+.dt:focus-visible{outline:2px solid var(--co);outline-offset:-2px}
+.dtabs+.fig{border-top-left-radius:0}
+/* adım adım çözüm */
+ol.stp{list-style:none;counter-reset:st;margin:0;padding:14px 16px 16px}
+.sol ol.stp{padding:4px 0 0}
+ol.stp>li{counter-increment:st;position:relative;padding:12px 0 12px 42px;border-top:1px solid var(--line)}
+ol.stp>li:first-child{border-top:0}
+ol.stp>li::before{content:counter(st);position:absolute;left:0;top:12px;width:28px;height:28px;border-radius:50%;background:var(--zone);color:var(--co);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+.stt{font-weight:600;margin:3px 0 6px}
+.eqs{font-variant-numeric:tabular-nums;line-height:1.55}
+.eqg{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:6px;margin:2px 0 6px}
+.eqg .l{text-align:right;white-space:nowrap}
+.eqg .r{overflow-wrap:anywhere}
+.eqg b{color:var(--co)}
+.eqn{margin:2px 0 6px;overflow-wrap:anywhere}
+.ar{color:var(--co);font-weight:700}
+@media(max-width:520px){.eqg .l{white-space:normal;max-width:9em}}
+.cmp{margin:18px 0}.cmp h3{font-size:16px;margin:0 0 8px}.cmp tbody th{text-align:left;font-weight:600}
+@media(max-width:520px){.eqg{display:block}.eqg .l{display:block;text-align:left;white-space:normal;max-width:none}.eqg .l:empty{display:none}.eqg .r{display:block;padding-left:14px;overflow-wrap:break-word}ol.stp>li{padding-left:36px}}
+@media(max-width:520px){.eqg .l:not(:empty){display:inline;margin-right:4px}.eqg .l:not(:empty)+.r{display:inline;padding-left:0}.eqg .l:not(:empty)+.r+.l{display:block}}
+/* soru düzeni */
+.exq .qtext{font-size:17px;line-height:1.65;margin:4px 0 8px}
+.qsub{margin:0 0 12px;padding-left:26px;font-size:17px;line-height:1.6}.qsub li{padding:2px 0}.qsub li::marker{font-weight:700;color:var(--co)}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.qbox{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.qbox h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--co);margin:2px 0 6px}
+.qbox ul{list-style:none;margin:0;padding:0}
+.qbox li{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px dashed var(--line);font-size:15px}
+.qbox li:first-child{border-top:0}
+.qbox li span{color:var(--mut)}.qbox li b{font-weight:600;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.want li b{color:var(--hot)}
+@media(max-width:620px){.qgrid{grid-template-columns:1fr}.qbox li{font-size:14px}}
+/* tablolar */
+.trefs{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 16px 0;font-size:14px}.sol .trefs{padding:4px 0 6px}
+.trefs>span{color:var(--mut);margin-right:2px}
+.tchip{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--bg);color:var(--co);border-radius:999px;padding:5px 11px;cursor:pointer;min-height:32px}
+.tchip:hover{background:var(--zone);border-color:var(--co)}
+.tdlg{width:min(980px,96vw);max-height:90vh;border:0;border-radius:14px;padding:0;box-shadow:0 20px 60px rgba(0,0,0,.25);background:var(--bg);color:var(--ink)}
+.tdlg::backdrop{background:rgba(10,20,50,.45)}
+.tdlg header{position:sticky;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px 10px 18px;background:var(--zone);border-bottom:1px solid var(--line)}
+.tdlg h2{font-size:17px;margin:0}.tdlg .tbody{padding:4px 18px 16px}
+.tno{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;color:#fff;background:var(--co);border-radius:6px;padding:2px 8px;margin-right:8px;vertical-align:2px}
+.tdesc{color:var(--mut);font-size:15px;line-height:1.55}.tnote{color:var(--mut);font-size:13.5px;line-height:1.5;margin:8px 0}
+table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt td{white-space:nowrap;text-align:right;padding:5px 9px}table.rt thead th{position:sticky;top:0;background:var(--zone);line-height:1.25;vertical-align:bottom}table.rt tbody th{text-align:left;font-weight:600}table.rt tbody tr:nth-child(even){background:color-mix(in srgb,var(--zone) 45%,transparent)}
+.tdlg .scroll{max-height:62vh;overflow:auto}
+.tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
+.tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
+table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
+table.rt.narrow{width:auto;min-width:300px}
+.tsub{font-size:15px;margin:14px 0 4px;color:var(--co)}
+table.rt td.tx{text-align:left;white-space:normal;min-width:110px}
+.theory table{display:block;max-width:100%;overflow-x:auto}.theory sub,.theory sup{line-height:0}
+.theory .eq{overflow-x:auto;max-width:100%}
+.hbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.fchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 4px}
+.fc{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer;min-height:36px}
+.fc[aria-pressed="true"]{background:var(--co);color:#fff;border-color:var(--co)}
+.fsin{font:inherit;font-size:14px;font-weight:600;border:1.5px solid #c9a227;background:light-dark(#fff8e1,#2e2508);color:light-dark(#6b5200,#f2d675);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:36px}.fsin[aria-pressed=true]{background:#c9a227;color:#fff}
+#excnt{margin:4px 0 0;font-size:13px}
+.svinfo{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:12px 0}.svinfo div{border:1px solid var(--line);border-left:4px solid var(--co);border-radius:8px;padding:10px 14px;background:var(--zone)}.svinfo b{display:block;margin-bottom:2px}.svinfo span{font-size:14px;color:var(--mut)}
+@media print{.tool{display:block!important}.top,.foot,.tabs,#frm,.hbtns,.btn,.mini,.ad,.trefs,.sol>summary,.dtabs,.tip,.pn,.exlinks,.fchips{display:none!important}body{background:#fff}.layout,.grid{display:block!important}.fig{min-height:300px;break-inside:avoid}ol.stp>li{break-inside:avoid}.theory{display:none}a{color:inherit;text-decoration:none}}
+.ponly{display:none}@media print{.ponly{display:block;font-size:13px;border:1px solid #ccc;border-radius:8px;padding:6px 12px;margin-bottom:12px}.ponly h3{margin:2px 0;font-size:14px}}
+/* YTÜ sınav tarzı */
+.ytuq{border:2px solid var(--ink);background:var(--bg)}
+.ytutop{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);padding:8px 0 4px;border-bottom:1px solid var(--line)}
+table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,table.ytuh td{border:1px solid var(--ink);padding:4px 12px;text-align:center}table.ytuh th{background:var(--zone)}
+.ytup li{padding:3px 0}.pt{color:var(--co);font-weight:700;white-space:nowrap}
+.ytudig{border:1px dashed var(--co);border-radius:10px;padding:10px 14px;margin:10px 0;background:var(--zone)}
+.ytudig label{font-weight:600}.ytudig select{font:inherit;margin-left:6px;padding:4px 8px;border-radius:8px;border:1px solid var(--line)}
+.ytudt tr.sel{background:color-mix(in srgb,var(--hot) 18%,transparent)!important;font-weight:700}
+.exfig figcaption{text-align:center;font-size:13px;color:var(--mut);margin-top:4px}
+.ytupart{border-top:2px solid var(--line);padding-top:10px;margin-top:14px}.ytupart h3{font-size:16px}.ytupart .pl{color:var(--co);font-weight:800}
+.qbox ol.ytup{padding-left:22px;margin:0}.qbox ol.ytup li{display:list-item;border-top:1px dashed var(--line);padding:5px 0;font-size:15px}.qbox ol.ytup li:first-child{border-top:0}.qbox ol.ytup li::marker{color:var(--co);font-weight:700}
+.box input.tx{text-align:left;font-family:ui-monospace,Menlo,monospace;font-size:15px}
+
+.dd{position:relative}.dd>summary::-webkit-details-marker{display:none}.dd>summary::after{content:"▾";font-size:11px;margin-left:5px;opacity:.8}
+.ddm{position:absolute;left:0;top:100%;z-index:50;min-width:230px;max-width:calc(100vw - 16px);background:light-dark(#fff,#151b33);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px light-dark(#0f1b4a33,#000a);padding:6px;display:grid;gap:1px}
+.ddm a{color:var(--ink);text-decoration:none;padding:9px 12px;border-radius:7px;font-size:15px;min-height:40px;display:flex;align-items:center}
+.ddm a:hover{background:light-dark(var(--zone),#222b52)}.ddm a[aria-current=page]{background:var(--co);color:#fff}
+@media (max-width:640px){.tabs>a,.dd>summary{padding:8px 10px;font-size:14px;min-height:40px;border-radius:8px}.tabs>a[aria-current=page],.dd>summary[aria-current=page]{border-radius:8px}.tabs{padding-bottom:8px}.brandrow span{display:none}}
+.why{margin:2px 0 6px;font-size:14px;line-height:1.45;color:var(--mut);max-width:62ch}
+.thfig{margin:14px 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:10px 10px 8px}
+.thfig svg{width:100%;height:auto;display:block;font-family:Inter,sans-serif;font-size:13px;fill:var(--ink)}
+.thfig svg text{fill:var(--ink)}
+.thfig figcaption{font-size:14px;color:var(--mut);line-height:1.45;margin-top:6px;padding:0 4px}
+
+.fbfab{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:6px;font:600 14px/1 Inter,sans-serif;color:#fff;background:var(--strip);border:0;border-radius:999px;padding:11px 16px;box-shadow:0 6px 20px light-dark(#0f1b4a40,#000a);cursor:pointer;min-height:44px}
+.fbfab:hover{filter:brightness(1.1)}.fbfab:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (max-width:640px){.fbfab .fbt{display:none}.fbfab{padding:11px 13px}}
+@media print{.fbfab{display:none}}
+.fbdlg{max-width:520px}.fbf{display:grid;gap:12px;padding:4px 2px}.fbf label{display:grid;gap:5px;font-weight:600;font-size:14px}
+.fbf select,.fbf textarea,.fbf input:not([name=_honey]){font:inherit;font-weight:400;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px;width:100%;box-sizing:border-box}
+.fbf textarea{resize:vertical;min-height:110px}.fbbtns{display:flex;justify-content:flex-end;gap:8px}.fbmsg{font-size:14px;margin:0}.fbok{font-size:17px;font-weight:600;margin:10px 0}.fbctx{font-size:13px}
+
+.mnu{display:none;margin-left:auto;align-self:center;background:#ffffff1f;color:#fff;border:1px solid #ffffff55;border-radius:8px;padding:8px 14px;font:inherit;font-weight:600;min-height:40px;cursor:pointer}
+@media (max-width:760px){.mnu{display:block}.brandrow span{display:none}.brandrow{align-items:center}.top{padding-bottom:10px}.top:not(.open) .tabs{display:none}.tabs>a,.dd>summary{border-radius:8px}.tabs{margin-top:10px}}
+
+.ddm.wide{display:block;columns:3 210px;column-gap:6px;width:min(920px,calc(100vw - 24px));max-height:78vh;overflow:auto}
+.ddg{break-inside:avoid;display:grid;gap:1px;margin-bottom:6px}
+.ddh{display:block;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--mut);padding:8px 12px 3px}
+.yh{margin:34px 0 4px;font-size:26px;border-bottom:2px solid var(--line);padding-bottom:6px}.ch{margin:20px 0 10px;font-size:18px}.ch span{font-weight:400;color:var(--mut);font-size:14px;margin-left:6px}
+@media (max-width:760px){.ddm.wide{columns:1;width:calc(100vw - 32px);max-height:65vh}}
+</style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<header class="top"><div class="brandrow"><a class="brand" href="../../">Makine Hesap</a><span>Makine mühendisliği hesapları, adım adım çözümle</span><button class="mnu" id="mnu" type="button" aria-expanded="false" aria-controls="tabs">☰ Menü</button></div><nav class="tabs" id="tabs" aria-label="Araçlar"><a href="../../">Ana sayfa</a><details class="dd"><summary>1. Sınıf</summary><div class="ddm wide"><div class="ddg"><b class="ddh">Matematik ve Lineer Cebir</b><a href="../../lineer-denklem-sistemi-determinant-ters-matris/">Lineer denklem sistemi</a><a href="../../ozdeger-ozvektor-hesaplama/">Özdeğer ve özvektör</a></div><div class="ddg"><b class="ddh">Fizik</b><a href="../../egik-atis-hesaplama/">Eğik atış</a><a href="../../carpisma-momentum-sekme-katsayisi/">Çarpışma (1B)</a><a href="../../rc-devresi-kondansator-sarj-desarj/">RC devresi</a></div><div class="ddg"><b class="ddh">Genel Kimya</b><a href="../../ideal-gaz-denklemi-hesaplama/">İdeal gaz denklemi</a><a href="../../yanma-stokiyometri-hava-yakit-orani/">Yanma ve hava-yakıt oranı</a></div><div class="ddg"><b class="ddh">Statik</b><a href="../../kafes-sistem-cubuk-kuvvetleri/">Kafes sistem çözümü</a><a href="../../kuvvet-bileskesi-moment-hesabi/">Kuvvet bileşkesi ve moment</a><a href="../../egik-duzlem-surtunme-hesabi/">Eğik düzlemde sürtünme</a></div><div class="ddg"><b class="ddh">Teknik Resim</b><a href="../../teknik-resim-olcek-kagit-boyutu/">Ölçek ve kâğıt boyutu</a><a href="../../yuzey-puruzlulugu-ra-n-sinifi/">Yüzey pürüzlülüğü</a></div><div class="ddg"><b class="ddh">İş Sağlığı ve Güvenliği</b><a href="../../fine-kinney-risk-degerlendirme/">Fine-Kinney risk analizi</a><a href="../../gurultu-maruziyeti-db-toplama/">Gürültü maruziyeti</a></div></div></details><details class="dd"><summary>2. Sınıf</summary><div class="ddm wide"><div class="ddg"><b class="ddh">Termodinamik</b><a href="../../buhar-tablosu-hesaplama/">Buhar tablosu</a><a href="../../rankine-cevrimi-hesabi/">Rankine çevrimi</a><a href="../../otto-diesel-brayton-cevrimi/">Gaz çevrimleri</a><a href="../../rejeneratif-rankine-cevrimi/">Rejeneratif Rankine</a><a href="../../psikrometri-nemli-hava-hesabi/">Psikrometri</a><a href="../../sogutma-cevrimi-r134a/">Soğutma çevrimi</a><a href="../../ideal-gaz-politropik-hal-degisimi-is-isi/">İdeal gaz hal değişimleri</a><a href="../../turbin-kompresor-lule-izentropik-verim/">Türbin, kompresör ve lüle</a></div><div class="ddg"><b class="ddh">Mukavemet</b><a href="../../kesit-atalet-momenti-hesabi/">Kesit özellikleri</a><a href="../../kiris-moment-sehim-hesabi/">Kiriş analizi</a><a href="../../burkulma-hesabi-euler-johnson/">Burkulma</a><a href="../../mohr-cemberi-asal-gerilmeler/">Mohr çemberi</a><a href="../../basincli-kap-cidar-gerilmesi/">Basınçlı kap</a><a href="../../bilesik-yukleme-mil-kesiti/">Birleşik yükleme</a><a href="../../burulma-mil-kayma-gerilmesi-burulma-acisi/">Burulma</a><a href="../../isil-gerilme-hesabi/">Isıl gerilme</a></div><div class="ddg"><b class="ddh">Diferansiyel Denklemler</b><a href="../../ikinci-mertebe-diferansiyel-denklem-cozumu/">2. mertebe sabit katsayılı DD</a><a href="../../birinci-mertebe-lineer-diferansiyel-denklem/">1. mertebe lineer DD</a></div><div class="ddg"><b class="ddh">Sayısal Yöntemler</b><a href="../../kok-bulma-newton-raphson-ikiye-bolme/">Kök bulma</a><a href="../../sayisal-integral-simpson-yamuk/">Sayısal integral</a><a href="../../egri-uydurma-en-kucuk-kareler-regresyon/">Eğri uydurma (regresyon)</a><a href="../../euler-runge-kutta-diferansiyel-denklem-sayisal/">Euler ve Runge-Kutta</a></div><div class="ddg"><b class="ddh">Dinamik</b><a href="../../egik-duzlemde-yuvarlanma-rijit-cisim/">Eğik düzlemde yuvarlanma</a><a href="../../egik-merkezi-darbe-carpisma/">Eğik merkezi darbe</a></div><div class="ddg"><b class="ddh">Malzeme Bilimi</b><a href="../../cekme-deneyi-akma-cekme-dayanimi-uzama/">Çekme deneyi değerlendirme</a><a href="../../demir-karbon-diyagrami-kaldirac-kurali/">Fe-C diyagramı ve kaldıraç kuralı</a></div><div class="ddg"><b class="ddh">Ölçme Tekniği</b><a href="../../olcum-serisi-ortalama-standart-sapma-belirsizlik/">Ölçüm serisi analizi</a><a href="../../belirsizlik-yayilimi-hata-hesabi/">Belirsizlik yayılımı</a><a href="../../wheatstone-koprusu-gerinim-olcer/">Gerinim ölçer köprüsü</a></div><div class="ddg"><b class="ddh">İstatistik</b><a href="../../normal-dagilim-olasilik-z-tablosu/">Normal dağılım</a><a href="../../binom-poisson-dagilimi-olasilik/">Binom ve Poisson dağılımı</a><a href="../../hipotez-testi-t-testi-guven-araligi/">Hipotez testi (t testi)</a></div><div class="ddg"><b class="ddh">Sonlu Elemanlar</b><a href="../../sonlu-elemanlar-1b-cubuk-rijitlik-matrisi/">1B çubuk elemanları</a><a href="../../sonlu-elemanlar-duzlem-kafes-yer-degistirme/">Düzlem kafes (SEY)</a></div><div class="ddg"><b class="ddh">Akışkanlar Mekaniği</b><a href="../../boru-akisi-basinc-kaybi/">Boru akışı</a><a href="../../hidrostatik-kapak-kuvveti/">Hidrostatik kapak</a><a href="../../dirsek-momentum-kuvveti/">Dirsek kuvveti</a><a href="../../akim-fonksiyonu-potansiyel-akis/">Akım fonksiyonu</a><a href="../../u-borulu-manometre-basinc-farki/">Manometre</a><a href="../../venturi-orifis-debi-olcumu/">Venturi ve orifis debimetre</a><a href="../../suruklenme-kuvveti-limit-hiz/">Sürüklenme kuvveti</a><a href="../../sikistirilabilir-akis-izentropik-normal-sok/">Sıkıştırılabilir akış</a></div><div class="ddg"><b class="ddh">İmalat Yöntemleri</b><a href="../../chvorinov-katilasma-suresi-besleyici/">Döküm katılaşma süresi</a><a href="../../talasli-imalat-devir-isleme-suresi/">Devir ve işleme süresi</a><a href="../../ark-kaynagi-akim-isi-girdisi/">Ark kaynağı akımı</a><a href="../../soguk-yigma-civi-basi-dovme-kuvveti/">Yığma (başlık) kuvveti</a></div></div></details><details class="dd"><summary>3. Sınıf</summary><div class="ddm wide"><div class="ddg"><b class="ddh">Akışkanlar Mekaniği</b><a href="../../boru-akisi-basinc-kaybi/">Boru akışı</a><a href="../../hidrostatik-kapak-kuvveti/">Hidrostatik kapak</a><a href="../../dirsek-momentum-kuvveti/">Dirsek kuvveti</a><a href="../../akim-fonksiyonu-potansiyel-akis/">Akım fonksiyonu</a><a href="../../u-borulu-manometre-basinc-farki/">Manometre</a><a href="../../venturi-orifis-debi-olcumu/">Venturi ve orifis debimetre</a><a href="../../suruklenme-kuvveti-limit-hiz/">Sürüklenme kuvveti</a><a href="../../sikistirilabilir-akis-izentropik-normal-sok/">Sıkıştırılabilir akış</a></div><div class="ddg"><b class="ddh">Isı Transferi</b><a href="../../isi-degistirici-ntu-lmtd/">Isı değiştirici</a><a href="../../isil-direnc-yalitim-hesabi/">Isıl direnç</a><a href="../../kanatcik-fin-verimi-hesabi/">Kanatçık</a><a href="../../isi-uretimli-iletim/">Isı üretimli iletim</a><a href="../../toplu-kapasite-yontemi-biot-sayisi/">Toplu kapasite (geçici iletim)</a><a href="../../iki-yuzey-arasi-isinim-radyasyon-kalkani/">Işınımla ısı transferi</a><a href="../../zorlanmis-tasinim-nusselt-korelasyonlari/">Zorlanmış taşınım</a></div><div class="ddg"><b class="ddh">Makine Elemanları</b><a href="../../mil-capi-civata-secimi/">Mil ve cıvata</a><a href="../../yorulma-guvenlik-katsayisi-hesabi/">Yorulma</a><a href="../../mil-yorulma-capi-hesabi/">Mil (yorulma)</a><a href="../../kama-hesabi-ezilme-kontrolu/">Kama</a><a href="../../civata-on-gerilme-sikma-momenti/">Cıvata ön gerilme</a><a href="../../rulman-omru-l10-hesabi/">Rulman ömrü</a><a href="../../duz-disli-kuvvet-hesabi/">Düz dişli</a><a href="../../helisel-yay-hesabi/">Helisel yay</a><a href="../../kaynak-baglantisi-hesabi/">Kaynak</a><a href="../../eksantrik-kaynak-baglantisi/">Eksantrik kaynak</a><a href="../../kayis-kasnak-hesabi-euler-eytelwein/">Kayış-kasnak</a></div><div class="ddg"><b class="ddh">Mühendislik Ekonomisi</b><a href="../../faiz-orani-donusumu-reel-faiz/">Faiz oranı dönüşümü</a><a href="../../zaman-faktorleri-bugunku-deger-hesabi/">Zaman faktörleri</a><a href="../../nakit-akisi-bugunku-deger-geri-odeme/">Nakit akışı analizi</a><a href="../../kredi-taksit-hesaplama-odeme-plani/">Kredi ve taksit</a></div><div class="ddg"><b class="ddh">İmalat Yöntemleri</b><a href="../../chvorinov-katilasma-suresi-besleyici/">Döküm katılaşma süresi</a><a href="../../talasli-imalat-devir-isleme-suresi/">Devir ve işleme süresi</a><a href="../../ark-kaynagi-akim-isi-girdisi/">Ark kaynağı akımı</a><a href="../../soguk-yigma-civi-basi-dovme-kuvveti/">Yığma (başlık) kuvveti</a></div><div class="ddg"><b class="ddh">Kütle Transferi</b><a href="../../fick-yasasi-surekli-kutle-yayinimi/">Sürekli kütle yayınımı</a><a href="../../zamana-bagli-kutle-yayinimi-sementasyon/">Zamana bağlı yayınım</a><a href="../../duvarda-su-buhari-gocu-yogusma/">Su buharı göçü</a><a href="../../buharlasma-kutle-tasinimi-chilton-colburn/">Buharlaşma (kütle taşınımı)</a></div><div class="ddg"><b class="ddh">Elektrik-Elektronik</b><a href="../../rlc-devresi-empedans-guc-faktoru/">AC RLC devresi</a><a href="../../uc-fazli-guc-kompanzasyon-kondansator/">Üç fazlı güç ve kompanzasyon</a><a href="../../asenkron-motor-kayma-tork-akim/">Asenkron motor</a></div><div class="ddg"><b class="ddh">İçten Yanmalı Motorlar</b><a href="../../motor-performansi-ortalama-efektif-basinc-ozgul-yakit/">Motor performans hesabı</a></div><div class="ddg"><b class="ddh">Turbo Makineler</b><a href="../../santrifuj-pompa-hiz-ucgeni-euler-denklemi/">Pompa hız üçgenleri</a><a href="../../pompa-ozgul-hiz-npsh-kavitasyon/">Özgül hız ve NPSH</a><a href="../../pompa-sistem-calisma-noktasi-seri-paralel/">Pompa-sistem çalışma noktası</a></div><div class="ddg"><b class="ddh">Makine Dinamiği</b><a href="../../krank-biyel-mekanizmasi-piston-hizi-ivmesi/">Krank-biyel mekanizması</a><a href="../../volan-boyutlandirma-duzgunsuzluk-derecesi/">Volan boyutlandırma</a><a href="../../donen-kutlelerin-balansi-iki-duzlem/">Dönen kütlelerin balansı</a></div></div></details><details class="dd"><summary>4. Sınıf ve Seçmeli</summary><div class="ddm"><div class="ddg"><b class="ddh">Mekanik Titreşimler</b><a href="../../sonumlu-serbest-titresim-tek-serbestlik/">Sönümlü serbest titreşim</a><a href="../../zorlanmis-titresim-buyutme-faktoru-iletkenlik/">Zorlanmış titreşim ve izolasyon</a><a href="../../iki-serbestlik-dereceli-sistem-dogal-frekanslar/">İki serbestlik dereceli sistem</a></div><div class="ddg"><b class="ddh">Otomatik Kontrol</b><a href="../../ikinci-derece-sistem-basamak-cevabi-asim-yerlesme/">2. derece sistem cevabı</a><a href="../../routh-hurwitz-kararlilik-kriteri/">Routh-Hurwitz kararlılık</a></div><div class="ddg"><b class="ddh">Soğutma Tekniği</b><a href="../../soguk-oda-sogutma-yuku-hesabi/">Soğuk oda yükü</a></div><div class="ddg"><b class="ddh">Yenilenebilir Enerji</b><a href="../../gunes-paneli-uretim-hesabi/">Güneş paneli (PV) üretimi</a><a href="../../ruzgar-turbini-guc-hesabi-betz/">Rüzgâr türbini gücü</a><a href="../../gunes-kolektoru-verim-hottel-whillier/">Güneş kolektörü verimi</a></div><div class="ddg"><b class="ddh">Taşıt Sistemleri</b><a href="../../tasit-cekis-direnci-motor-gucu/">Taşıt çekiş direnci ve güç</a><a href="../../fren-mesafesi-aks-yuk-transferi/">Fren mesafesi ve aks yükleri</a></div></div></details><details class="dd"><summary>Atölye</summary><div class="ddm"><div class="ddg"><b class="ddh">Atölye ve Pratik</b><a href="../../iso-286-gecme-tolerans-hesabi/">Geçme toleransı</a><a href="../../demir-celik-agirlik-hesaplama/">Malzeme ağırlığı</a><a href="../../celik-muadilleri-tablosu/">Çelik muadilleri</a><a href="../../boru-olculeri-dn-inch-schedule/">Boru ölçüleri</a><a href="../../pompa-fan-benzerlik-yasalari/">Pompa ve fan yasaları</a><a href="../../civata-sikma-torku-tablosu/">Cıvata sıkma torku</a></div><div class="ddg"><b class="ddh">Genel</b><a href="../../muhendislik-birim-donusturucu/">Birim dönüştürücü</a></div></div></details><a href="../../ornekler/">Örnek sorular</a><a href="../../sinavlar/">Sınavlar</a><a href="../../tablolar/">Tablolar</a></nav></header>
+<main id="app"><div class="ttl"><p class="crumb"><a href="../../ornekler/">Örnek sorular</a> › İstatistik</p><h1>Numune muayenesinde kusurlu parça olasılığı</h1><span class="tag">YTÜ sınav tarzı</span></div><div class="exwrap"><section class="exq ytuq"><div class="ytutop"><span>İstatistik</span><span>Süre: 15 dk</span></div><table class="ytuh"><tr><th>Şık</th><th>a</th><th>b</th><th>Toplam</th></tr><tr><th>Puan</th><td>50</td><td>50</td><td><b>100</b></td></tr></table><h2>Soru</h2><p class="qtext">Bir üretim hattında parçaların %1’ü kusurludur. Kalite kontrolde rastgele 10 parçalık numune alınmaktadır; numunede 2’den fazla kusurlu çıkarsa parti reddedilmektedir.</p><div class="ytudig"><label>Öğrenci numaranızın son hanesi: <select data-dig="binom-1"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></label><div class="scroll"><table class="dtab rt ytudt"><thead><tr><th>Son hane</th><th>Numune boyutu n</th><th>Kusurlu oranı p</th></tr></thead><tbody><tr class="sel"><th scope="row">0</th><td>10</td><td>0,01</td></tr><tr><th scope="row">1</th><td>15</td><td>0,02</td></tr><tr><th scope="row">2</th><td>20</td><td>0,03</td></tr><tr><th scope="row">3</th><td>25</td><td>0,04</td></tr><tr><th scope="row">4</th><td>30</td><td>0,05</td></tr><tr><th scope="row">5</th><td>40</td><td>0,06</td></tr><tr><th scope="row">6</th><td>50</td><td>0,08</td></tr><tr><th scope="row">7</th><td>60</td><td>0,1</td></tr><tr><th scope="row">8</th><td>80</td><td>0,015</td></tr><tr><th scope="row">9</th><td>100</td><td>0,025</td></tr></tbody></table></div><p class="tnote">Haneyi değiştirince soru ve çözüm yeni değerlerle yeniden hesaplanır.</p></div><figure class="exfig"><svg viewBox="0 0 640 120" role="img" aria-label="Şekil 1"><rect x="200" y="40" width="200" height="70" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><text x="300" y="80" text-anchor="middle">n parça</text></svg><figcaption>Şekil 1</figcaption></figure><div class="qgrid"><div class="qbox"><h3>Verilenler</h3><ul><li><span>Numune</span><b>n = 10</b></li><li><span>Kusurlu oranı</span><b>p = 0,01</b></li></ul></div><div class="qbox"><h3>İstenenler</h3><ol class="ytup" type="a"><li>Numunede tam 2 kusurlu bulunma olasılığını bulunuz. <b class="pt">(50P)</b></li><li>Partinin reddedilme olasılığını ve beklenen kusurlu sayısını bulunuz. <b class="pt">(50P)</b></li></ol></div></div><p class="tip">Önce kendin çözmeyi dene. Takılırsan aşağıdan çözüme bak.</p></section><details class="sol"><summary><span class="c">Çözümü göster</span><span class="o">Çözümü gizle</span></summary><section><h2>Çözüm</h2><div class="ytupart"><h3><span class="pl">a)</span> Numunede tam 2 kusurlu bulunma olasılığını bulunuz. <span class="pt">(50P)</span></h3><ol class="stp"><li><div class="stt">Binom</div><div class="eqs"><div class="eqg"><span class="l">P(X = k)</span><span class="r">= C(n, k)·pᵏ·(1 − p)ⁿ⁻ᵏ</span></div></div></li><li><div class="eqs"><div class="eqg"><span class="l">P(X = 2)</span><span class="r">= C(10, 2)·0,01^2·0,99^8</span><span class="l"></span><span class="r">= <b>0,004152</b></span></div></div></li></ol><ul class="anslist"><li>P(X = 2): <b>0,4152 %</b></li></ul></div><div class="ytupart"><h3><span class="pl">b)</span> Partinin reddedilme olasılığını ve beklenen kusurlu sayısını bulunuz. <span class="pt">(50P)</span></h3><ol class="stp"><li><div class="eqs"><div class="eqg"><span class="l">P(red)</span><span class="r">= P(X &gt; 2)</span><span class="l"></span><span class="r">= <b>1 − P(X ≤ 2)</b></span></div></div></li><li><div class="eqs"><div class="eqg"><span class="l">Ortalama n·p</span><span class="r">= <b>0,1</b></span></div><div class="eqg"><span class="l">varyans n·p·(1 − p)</span><span class="r">= <b>0,099</b></span></div></div></li></ol><ul class="anslist"><li>Reddedilme olasılığı: <b>0,0114 %</b></li><li>Beklenen kusurlu sayısı: <b>0,1000</b></li></ul></div></section></details><nav class="pn"><a class="btn" href="../../ornekler/seri-uretimde-tolerans-disi-parca-orani-normal/">← Seri üretimde tolerans dışı parça oranı</a><a class="btn" href="../../ornekler/yeni-kesici-takimin-omrunun-hipotez-testi-ttest/">Yeni kesici takımın ömrünün hipotez testi →</a></nav></div></main>
+
+<footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrulayın. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-fb="Öneri">Geri bildirim</a></span></div></footer>
+<script>const SITE=true,BASE="../../",START="ornek-binom-1",ADSLOT='';</script><script src="../../app.js?v=74283ce2b4"></script>
+</body>
+</html>
