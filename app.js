@@ -3567,7 +3567,7 @@ parts:(()=>{const S=V=>TC('integral',{fx:`${V.k}*x*exp(-x/2)+5`,a:0,b:V.b,n:V.n}
 ytu('linsis',{t:'Gauss yok etme yöntemiyle denklem sistemi',sure:25,figH:120,
 base:{a:4,b:-2,c:1,d:11},
 dig:{cols:[['a','a₁₁',[3,4,5,6,7,4,5,6,3,8]],['b','a₁₂',[-1,-2,-3,1,2,-1,-2,1,2,-3]],['d','b₁',[5,8,11,14,17,7,9,12,15,20]]]},
-qf:V=>`Aşağıdaki denklem sistemini kısmi pivotlamalı Gauss yok etme yöntemiyle çözünüz:\n${V.a}x₁ ${V.b<0?'−':'+'} ${Math.abs(V.b)}x₂ + x₃ = ${V.d}\n−3x₁ + 6x₂ − 2x₃ = 4\nx₁ + x₂ + 5x₃ = 12`,
+qf:V=>`Aşağıdaki denklem sistemini kısmi pivotlamalı Gauss yok etme yöntemiyle çözünüz: ${V.a}x₁ ${V.b<0?'−':'+'} ${Math.abs(V.b)}x₂ + x₃ = ${V.d} ; −3x₁ + 6x₂ − 2x₃ = 4 ; x₁ + x₂ + 5x₃ = 12`,
 fig:(V,T)=>T(300,60,`[ ${V.a} ${V.b} 1 | ${V.d} ; −3 6 −2 | 4 ; 1 1 5 | 12 ]`,'middle'),
 giv:V=>[['Katsayı matrisi','A',`[${V.a} ${V.b} 1; −3 6 −2; 1 1 5]`,''],['Sağ taraf','b',`[${V.d}; 4; 12]`,'']],
 parts:(()=>{const S=V=>TC('linsis',{A:`${V.a} ${V.b} 1; -3 6 -2; 1 1 5`,b:`${V.d}; 4; 12`});return [
@@ -4119,6 +4119,147 @@ parts:(()=>{const S=V=>TC('fren',{v:V.v,mu:V.mu,tr:V.tr,eg:0,m:1500,L:2.7,a1:1.1
 {p:60,q:'Toplam durma mesafesini ve süresini bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(0,3),kpis:[MP(r,'Durma mesafesi'),KP(r,'Durma süresi','Durma süresi')]}},a:['Durma mesafesi','Durma süresi']},
 {p:40,q:'Frenleme sırasında ön dingile aktarılan yükü ve ideal fren dağılımını bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(3),kpis:[KP(r,'İdeal','Ön fren payı')]}},a:['Ön fren payı']}]})()});
 
+/* YTÜ sınav tarzı sorular – 3. grup: Makine Elemanları, Isı, Termo, Mukavemet, Atölye araçları */
+const H1=r=>r.steps.slice(0,Math.ceil(r.steps.length/2)),H2=r=>r.steps.slice(Math.ceil(r.steps.length/2));
+
+ytu('isi',{t:'Ters akışlı ısı değiştiricide yağın soğutulması',sure:30,figH:150,base:{U:450,A:12,mh:1.8,Thi:110,mc:2.2,Tci:18},
+dig:{cols:[['A','Isı transfer alanı A [m²]',[6,8,10,12,14,16,18,20,25,30]],['mh','Yağ debisi [kg/s]',[1,1.2,1.5,1.8,2,2.2,2.5,3,3.5,4]],['Thi','Yağ giriş sıcaklığı [°C]',[80,85,90,95,100,105,110,115,120,130]]]},
+qf:V=>`Bir hidrolik sistemin yağı (c_p = 2100 J/kg·K) ters akışlı bir ısı değiştiricide su (c_p = 4180 J/kg·K) ile soğutulmaktadır. Yağ ${V.mh} kg/s debiyle ${V.Thi} °C’de, su ${V.mc} kg/s debiyle ${V.Tci} °C’de girmektedir. Toplam ısı transfer katsayısı ${V.U} W/m²·K, alan ${V.A} m²’dir.`,
+fig:(V,T)=>`<path d="M60 50H540M60 110H540" stroke="var(--hot)" stroke-width="3"/><path d="M540 80H60" stroke="var(--co)" stroke-width="3"/>`+yAr(480,50,540,50,'var(--hot)')+yAr(120,80,60,80,'var(--co)')+T(60,40,'yağ','start')+T(540,100,'su','end'),
+giv:V=>[['Yağ','ṁ_h; T_h,g',`${V.mh} kg/s; ${V.Thi} °C`,''],['Su','ṁ_c; T_c,g',`${V.mc} kg/s; ${V.Tci} °C`,''],['U; A','',`${V.U} W/m²K; ${V.A} m²`,'']],
+parts:(()=>{const S=V=>TC('isi',{tip:'Ters akış',U:V.U,A:V.A,mh:V.mh,cph:2100,Thi:V.Thi,mc:V.mc,cpc:4180,Tci:V.Tci,ThoT:50});return [
+{p:40,q:'Isıl kapasite oranını ve NTU’yu bulunuz; etkinlik-NTU yöntemiyle etkinliği hesaplayınız.',calc:V=>{const r=S(V);return {steps:H1(r),kpis:[KP(r,'NTU','NTU'),KP(r,'Cr','Kapasite oranı, Cr'),KP(r,'Etkinlik','Etkinlik, ε')]}},a:['NTU','Kapasite oranı, Cr','Etkinlik, ε']},
+{p:60,q:'Isı transfer hızını ve iki akışkanın çıkış sıcaklıklarını bulunuz.',calc:V=>{const r=S(V);return {steps:H2(r),kpis:[MP(r,'Isı transferi'),KP(r,'Sıcak çıkış','Yağ çıkış sıcaklığı'),KP(r,'Soğuk çıkış','Su çıkış sıcaklığı')]}},a:['Isı transferi','Yağ çıkış sıcaklığı','Su çıkış sıcaklığı']}]})()});
+
+ytu('rankine',{t:'Ara ısıtmalı Rankine çevrimi',sure:40,figH:160,base:{Ph:6000,T3:450,Pl:10,Prh:1000,Trh:450,Wt:80},
+dig:{cols:[['Ph','Kazan basıncı [kPa]',[3000,4000,5000,6000,7000,8000,9000,10000,12000,15000]],['T3','Türbin giriş sıcaklığı [°C]',[350,400,450,500,550,600,400,450,500,550]],['Prh','Ara ısıtma basıncı [kPa]',[500,600,800,1000,1200,1500,2000,700,900,1100]]]},
+qf:V=>`Ara ısıtmalı ideal bir Rankine çevriminde su buharı türbine ${V.Ph/1000} MPa ve ${V.T3} °C’de girmekte, ${V.Prh} kPa’ya genişledikten sonra ${V.T3} °C’ye yeniden ısıtılmakta ve kondenser basıncı olan ${V.Pl} kPa’ya genişlemektedir. Santralin net gücü ${V.Wt} MW’tır.`,
+fig:(V,T)=>ykB(T,60,50,90,60,'Kazan')+ykB(T,240,30,90,50,'YB T')+ykB(T,360,30,90,50,'AB T')+ykB(T,460,100,90,50,'Kond.')+ykB(T,240,110,70,40,'Pompa'),
+giv:V=>[['Kazan','P; T',`${V.Ph} kPa; ${V.T3} °C`,''],['Ara ısıtma','P; T',`${V.Prh} kPa; ${V.T3} °C`,''],['Kondenser','P',V.Pl,'kPa'],['Net güç','Ẇ',V.Wt,'MW']],
+parts:(()=>{const S=V=>TC('rankine',{Ph:V.Ph,T3:V.T3,Pl:V.Pl,rh:'Var',Prh:V.Prh,Trh:V.T3,ett:1,etp:1,Wt:V.Wt});return [
+{p:50,q:'Türbin ve pompa işlerini, net işi ve çevrimin ısıl verimini bulunuz.',calc:V=>{const r=S(V);return {steps:H1(r),kpis:[KP(r,'Türbin işi','Türbin işi'),KP(r,'Pompa işi','Pompa işi'),MP(r,'Isıl verim')]}},a:['Türbin işi','Pompa işi','Isıl verim']},
+{p:50,q:'Türbin çıkışındaki kuruluk derecesini ve gerekli buhar debisini bulunuz.',calc:V=>{const r=S(V);return {steps:H2(r),kpis:[KP(r,'Türbin çıkış kuruluğu','Çıkış kuruluğu'),KP(r,'Buhar debisi','Buhar debisi')]}},a:['Çıkış kuruluğu','Buhar debisi']}]})()});
+
+ytu('kama',{t:'Kayış kasnağı göbeğinde uygu kaması kontrolü',sure:25,figH:140,base:{T:300,d:45,L:63,pem:100,tem:60},
+dig:{cols:[['T','Moment T [N·m]',[100,150,200,250,300,350,400,500,600,700]],['d','Mil çapı d [mm]',[30,35,40,45,50,55,60,65,70,75]],['L','Kama boyu L [mm]',[36,40,45,50,56,63,70,80,90,100]]]},
+qf:V=>`${V.T} N·m moment ileten ${V.d} mm çaplı bir mile A tipi (yuvarlak uçlu) DIN 6885 uygu kaması ile kasnak bağlanmıştır. Kama boyu ${V.L} mm, göbek malzemesinin emniyet yüzey basıncı ${V.pem} MPa, kama malzemesinin emniyet kayma gerilmesi ${V.tem} MPa’dır.`,
+fig:(V,T)=>`<circle cx="300" cy="75" r="60" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><circle cx="300" cy="75" r="30" fill="var(--l2)" stroke="var(--ink)" stroke-width="2"/><rect x="292" y="36" width="16" height="14" fill="var(--hot)"/>`,
+giv:V=>[['Moment','T',V.T,'N·m'],['Mil çapı','d',V.d,'mm'],['Kama boyu','L',V.L,'mm'],['Emniyet değerleri','p_em; τ_em',`${V.pem}; ${V.tem}`,'MPa']],
+parts:(()=>{const S=V=>TC('kama',{T:V.T,d:V.d,tip:'A (yuvarlak uçlu)',L:V.L,pem:V.pem,tem:V.tem});return [
+{p:30,q:'Tablodan kama kesitini ve kanal derinliklerini seçiniz; taşıyan boyu bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(0,2),kpis:[KP(r,'Mil kanal','Mil kanal derinliği'),KP(r,'Taşıyan','Taşıyan boy')]}},a:['Mil kanal derinliği','Taşıyan boy']},
+{p:50,q:'Yüzey basıncını ve kesme gerilmesini kontrol ediniz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(2,5),kpis:[KP(r,'Çevresel','Çevresel kuvvet'),MP(r,'Yüzey basıncı'),KP(r,'Kesme','Kesme gerilmesi')]}},a:['Çevresel kuvvet','Yüzey basıncı','Kesme gerilmesi']},
+{p:20,q:'Yüzey basıncı bakımından gerekli kama boyunu bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(5),kpis:[KP(r,'Gereken kama','Gereken kama boyu')]}},a:['Gereken kama boyu']}]})()});
+
+ytu('civata',{t:'Basınçlı kap kapağı cıvatalarının ön gerilmesi',sure:30,figH:150,base:{P:10,C:0.25,K:0.2},
+dig:{cols:[['P','Cıvata başına dış yük P [kN]',[4,6,8,10,12,14,16,18,20,25]],['C','Bağlantı rijitlik oranı C',[0.15,0.18,0.2,0.22,0.25,0.28,0.3,0.32,0.35,0.4]],['K','Moment katsayısı K',[0.15,0.16,0.18,0.2,0.21,0.22,0.15,0.18,0.2,0.2]]]},
+qf:V=>`Bir basınçlı kabın kapağı M12, 8.8 sınıfı cıvatalarla bağlanmaktadır. İşletmede her cıvataya ${V.P} kN dış çekme yükü gelmektedir. Bağlantı rijitlik oranı C = ${num_(V.C)}, moment katsayısı K = ${num_(V.K)}’dir. Bağlantı sökülebilir tiptedir (F_i = 0,75·F_p).`,
+fig:(V,T)=>ykB(T,200,30,200,30,'kapak')+ykB(T,200,60,200,60,'flanş')+`<rect x="280" y="10" width="40" height="120" fill="none" stroke="var(--hot)" stroke-width="3"/>`,
+giv:V=>[['Cıvata','','M12, 8.8',''],['Dış yük','P',V.P,'kN'],['Rijitlik oranı','C',num_(V.C),''],['Moment katsayısı','K',num_(V.K),'']],
+parts:(()=>{const S=V=>TC('civata',{m:'M12',cls:'8.8',bt:'Sökülebilir (Fi = 0,75·Fp)',K:V.K,P:V.P,C:V.C});return [
+{p:40,q:'Ön gerilme kuvvetini ve gerekli sıkma momentini bulunuz.',calc:V=>{const r=S(V);return {steps:H1(r),kpis:[KP(r,'Ön gerilme','Ön gerilme kuvveti'),MP(r,'Sıkma momenti')]}},a:['Ön gerilme kuvveti','Sıkma momenti']},
+{p:60,q:'Cıvata kuvvetini, yük güvenliğini ve ayrılma güvenliğini bulunuz.',calc:V=>{const r=S(V);return {steps:H2(r),kpis:[KP(r,'Cıvata kuvveti','Cıvata kuvveti'),KP(r,'Yük güvenliği','Yük güvenliği'),KP(r,'Ayrılma güvenliği','Ayrılma güvenliği')]}},a:['Cıvata kuvveti','Yük güvenliği','Ayrılma güvenliği']}]})()});
+
+ytu('rulman',{t:'Redüktör milinde rulman ömrü',sure:25,figH:130,base:{C:52,Fr:5,Fa:1.5,n:960},
+dig:{cols:[['Fr','Radyal yük F_r [kN]',[2,3,4,5,6,7,8,9,10,12]],['Fa','Eksenel yük F_a [kN]',[0,0.5,1,1.5,2,2.5,3,1.2,0.8,1.8]],['n','Devir n [d/dk]',[500,720,960,1200,1450,1800,2000,2400,2900,3000]]]},
+qf:V=>`Bir redüktör milini taşıyan sabit bilyalı rulmanın dinamik yük sayısı C = ${V.C} kN’dur. Rulmana ${V.Fr} kN radyal ve ${V.Fa} kN eksenel yük gelmekte, mil ${V.n} d/dk’da dönmektedir. Eşdeğer yük için X = 0,56, Y = 1,5 (F_a/F_r > e iken; aksi halde X = 1, Y = 0), işletme faktörü 1,2 alınacaktır.`,
+fig:(V,T)=>`<circle cx="300" cy="70" r="55" fill="none" stroke="var(--co)" stroke-width="3"/><circle cx="300" cy="70" r="30" fill="none" stroke="var(--co)" stroke-width="3"/>`+[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${300+42*Math.cos(i*Math.PI/4)}" cy="${70+42*Math.sin(i*Math.PI/4)}" r="8" fill="var(--hot)"/>`).join(''),
+giv:V=>[['Dinamik yük sayısı','C',V.C,'kN'],['Yükler','F_r; F_a',`${V.Fr}; ${V.Fa}`,'kN'],['Devir','n',V.n,'d/dk']],
+parts:(()=>{const S=V=>{const big=V.Fa/V.Fr>0.27;return TC('rulman',{tip:'Bilyalı (p = 3)',C:V.C,Fr:V.Fr,Fa:V.Fa,X:big?0.56:1,Y:big?1.5:0,fd:1.2,n:V.n,gv:'%90',Lh:20000})};return [
+{p:40,q:'Eşdeğer dinamik yükü bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(0,2),kpis:[KP(r,'Eşdeğer','Eşdeğer dinamik yük')]}},a:['Eşdeğer dinamik yük']},
+{p:60,q:'Rulmanın %90 güvenilirlikle ömrünü milyon devir ve saat olarak bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(2),kpis:[KP(r,'Nominal ömür, L10h','Ömür (saat)'),KP(r,'Nominal ömür, L10','Ömür (milyon devir)')]}},a:['Ömür (saat)','Ömür (milyon devir)']}]})()});
+
+ytu('yay',{t:'Supap yayının boyutlandırma kontrolü',sure:25,figH:140,base:{dw:4,D:30,na:7,F:250},
+dig:{cols:[['dw','Tel çapı d [mm]',[2.5,3,3.5,4,4.5,5,5.5,6,3.2,3.8]],['D','Ortalama çap D [mm]',[18,20,22,25,28,30,32,35,24,26]],['F','Kuvvet F [N]',[100,150,200,250,300,350,400,450,180,220]]]},
+qf:V=>`Yay çeliği telinden (G = 79,3 GPa) yapılmış bir basma yayının tel çapı ${num_(V.dw)} mm, ortalama sarım çapı ${V.D} mm, aktif sarım sayısı ${V.na}’dir. Yaya ${V.F} N eksenel kuvvet uygulanmaktadır.`,
+fig:(V,T)=>`<path d="M260 20`+Array.from({length:8},(_,k)=>`L${k%2?340:260} ${20+k*15}`).join('')+`" fill="none" stroke="var(--co)" stroke-width="3"/>`+yAr(300,0,300,16,'var(--hot)'),
+giv:V=>[['Tel çapı','d',num_(V.dw),'mm'],['Ortalama çap','D',V.D,'mm'],['Aktif sarım','n_a',V.na,''],['Kuvvet','F',V.F,'N']],
+parts:(()=>{const S=V=>TC('yay',{dw:V.dw,D:V.D,na:V.na,mal:'Yay çeliği teli (piyano teli)',G:79.3,F:V.F});return [
+{p:40,q:'Yay katsayısını ve çökmeyi bulunuz.',calc:V=>{const r=S(V);return {steps:H1(r),kpis:[KP(r,'Yay katsayısı','Yay katsayısı'),KP(r,'Çökme','Çökme')]}},a:['Yay katsayısı','Çökme']},
+{p:60,q:'Wahl düzeltmesiyle kayma gerilmesini ve güvenlik katsayısını bulunuz.',calc:V=>{const r=S(V);return {steps:H2(r),kpis:[KP(r,'Wahl','Wahl faktörü'),MP(r,'Kayma gerilmesi'),KP(r,'Güvenlik','Güvenlik katsayısı')]}},a:['Wahl faktörü','Kayma gerilmesi','Güvenlik katsayısı']}]})()});
+
+ytu('kaynak',{t:'Köşe kaynaklı bağlantının dayanım kontrolü',sure:25,figH:140,base:{aa:5,L:250,F:150,Reb:235},
+dig:{cols:[['aa','Kaynak kalınlığı a [mm]',[3,4,4,5,5,6,6,7,8,4]],['L','Dikiş boyu L [mm]',[120,150,180,200,250,300,350,400,160,220]],['F','Kuvvet F [kN]',[50,60,80,100,120,150,180,200,90,110]]]},
+qf:V=>`İki S235 levha (Re = ${V.Reb} MPa), iki adet ${V.L} mm boyunda a = ${V.aa} mm kalınlığında köşe dikişiyle bağlanmış ve ${V.F} kN statik çekme kuvvetiyle yüklenmiştir. Dikiş kalitesi normal, emniyet katsayısı 1,5’tir.`,
+fig:(V,T)=>ykB(T,100,60,220,40,'')+ykB(T,300,40,220,40,'')+`<path d="M300 60l20 20M320 80l-20 0" stroke="var(--hot)" stroke-width="3"/>`+yAr(80,80,40,80,'var(--hot)')+yAr(520,60,560,60,'var(--hot)'),
+giv:V=>[['Dikiş','a; L; n',`${V.aa}; ${V.L} mm; 2`,''],['Kuvvet','F',V.F,'kN'],['Malzeme','Re',V.Reb,'MPa']],
+parts:(()=>{const S=V=>TC('kaynak',{yon:'Türk kaynakları (a, v₁·v₂·σ_em)',tur:'Köşe kaynağı (kesme)',h:8,aa:V.aa,L:V.L,nd:2,kal:'Normal (v₂ = 0,8)',F:V.F,Reb:V.Reb,S:1.5});return [
+{p:40,q:'Hesap dikiş boyunu ve kaynak kesit alanını bulunuz.',calc:V=>{const r=S(V);return {steps:H1(r),kpis:[KP(r,'Hesap dikiş','Hesap dikiş boyu'),KP(r,'Kaynak kesit','Kaynak kesit alanı')]}},a:['Hesap dikiş boyu','Kaynak kesit alanı']},
+{p:60,q:'Dikişteki gerilmeyi kaynak emniyet gerilmesiyle karşılaştırınız; bağlantının taşıyabileceği yükü bulunuz.',calc:V=>{const r=S(V);return {steps:H2(r),kpis:[MP(r,'Dikiş gerilmesi'),KP(r,'Kaynak emniyet','Kaynak emniyet gerilmesi'),KP(r,'Taşıyabileceği','Taşınabilir yük')]}},a:['Dikiş gerilmesi','Kaynak emniyet gerilmesi','Taşınabilir yük']}]})()});
+
+ytu('burkulma',{t:'Boru kesitli basma çubuğunun burkulma kontrolü',sure:30,figH:150,base:{L:2.5,dd:60,tt:4,F:60},
+dig:{cols:[['L','Çubuk boyu L [m]',[1,1.5,2,2.5,3,3.5,4,4.5,5,1.8]],['dd','Boru dış çapı [mm]',[40,48,50,60,70,76,80,89,100,114]],['F','Bası kuvveti F [kN]',[20,30,40,50,60,70,80,100,120,150]]]},
+qf:V=>`İki ucu mafsallı, ${V.L} m boyunda bir S235 çelik çubuk (E = 210 GPa) dış çapı ${V.dd} mm, et kalınlığı ${V.tt} mm olan borudan yapılmıştır. Çubuğa ${V.F} kN eksenel bası kuvveti etkimektedir.`,
+fig:(V,T)=>`<line x1="300" y1="20" x2="300" y2="140" stroke="var(--co)" stroke-width="8"/>`+yAr(300,0,300,18,'var(--hot)')+T(310,10,'F','start'),
+giv:V=>[['Boy','L',V.L,'m'],['Kesit','D × t',`${V.dd} × ${V.tt}`,'mm'],['Kuvvet','F',V.F,'kN'],['Mesnet','','iki ucu mafsallı','']],
+parts:(()=>{const S=V=>TC('burkulma',{yon:'Tetmajer (DIN, Türk kaynakları)',tm:'S235 (St 37)',mes:'İki ucu mafsallı (K = 1)',L:V.L,ks:'Boru',dd:V.dd,tt:V.tt,E:210,Re:235,F:V.F});return [
+{p:40,q:'Narinlik derecesini bulunuz; Euler mi Tetmajer bölgesinde mi olduğunu belirtiniz.',calc:V=>{const r=S(V);return {steps:H1(r),kpis:[KP(r,'Atalet yarıçapı','Atalet yarıçapı'),KP(r,'Narinlik','Narinlik derecesi')]}},a:['Atalet yarıçapı','Narinlik derecesi']},
+{p:60,q:'Kritik burkulma yükünü ve burkulma güvenliğini bulunuz.',calc:V=>{const r=S(V);return {steps:H2(r),kpis:[MP(r,'Kritik yük'),KP(r,'Burkulma güvenliği','Burkulma güvenliği')]}},a:['Kritik yük','Burkulma güvenliği']}]})()});
+
+ytu('kap',{t:'Silindirik hava tankının et kalınlığı kontrolü',sure:25,figH:130,base:{p:1.2,Di:600,t:6,Re:275},
+dig:{cols:[['p','İç basınç p [MPa]',[0.6,0.8,1,1.2,1.5,1.6,2,2.5,3,1]],['Di','İç çap D_i [mm]',[300,400,500,600,700,800,900,1000,1200,450]],['t','Et kalınlığı t [mm]',[4,5,6,7,8,10,12,5,6,8]]]},
+qf:V=>`Kapalı uçlu silindirik bir basınçlı hava tankının iç çapı ${V.Di} mm, et kalınlığı ${V.t} mm’dir. Tank ${num_(V.p)} MPa iç basınçla çalışmaktadır. Malzemenin akma dayanımı ${V.Re} MPa, kaynak verimi 1, istenen güvenlik katsayısı 2’dir.`,
+fig:(V,T)=>`<rect x="120" y="30" width="360" height="90" rx="45" fill="var(--l1)" stroke="var(--co)" stroke-width="3"/>`+T(300,80,'p','middle'),
+giv:V=>[['İç çap','D_i',V.Di,'mm'],['Et kalınlığı','t',V.t,'mm'],['Basınç','p',num_(V.p),'MPa'],['Akma dayanımı','Re',V.Re,'MPa']],
+parts:(()=>{const S=V=>TC('kap',{tip:'Silindir (kapalı uçlu)',p:V.p,Di:V.Di,t:V.t,Re:V.Re,ez:1,n:2});return [
+{p:50,q:'İnce cidar teorisiyle çevresel ve eksenel gerilmeleri bulunuz.',calc:V=>{const r=S(V);return {steps:H1(r),kpis:[MP(r,'Çevresel gerilme'),KP(r,'Eksenel','Eksenel gerilme')]}},a:['Çevresel gerilme','Eksenel gerilme']},
+{p:50,q:'von Mises ölçütüyle güvenliği kontrol ediniz; gerekli et kalınlığını bulunuz.',calc:V=>{const r=S(V);return {steps:H2(r),kpis:[KP(r,'von Mises gerilmesi','von Mises gerilmesi'),KP(r,'Güvenlik (ince','Güvenlik katsayısı'),KP(r,'Gereken et','Gereken et kalınlığı')]}},a:['von Mises gerilmesi','Güvenlik katsayısı','Gereken et kalınlığı']}]})()});
+
+ytu('tolerans',{t:'Kasnak göbeği ile mil arasındaki geçme',sure:20,figH:130,base:{D:40},
+dig:{cols:[['D','Anma çapı D [mm]',[12,18,25,30,35,40,50,60,80,100]]]},
+qf:V=>`Anma çapı ${V.D} mm olan bir kasnak göbeği ile mil arasında önce H7/g6, sonra H7/p6 geçmesi incelenecektir.`,
+fig:(V,T)=>`<rect x="200" y="30" width="200" height="90" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><rect x="260" y="50" width="80" height="50" fill="var(--l2)" stroke="var(--hot)" stroke-width="2"/>`,
+giv:V=>[['Anma çapı','D',V.D,'mm'],['Geçmeler','','H7/g6 ve H7/p6','']],
+parts:(()=>{const S=(V,s)=>TC('tolerans',{D:V.D,hc:'H7',sc:s});return [
+{p:50,q:'H7/g6 geçmesinde sınır ölçüleri, en büyük ve en küçük boşluğu bulunuz; geçme türünü belirtiniz.',calc:V=>{const r=S(V,'g6');return {steps:r.steps,kpis:[KP(r,'En büyük boşluk','En büyük boşluk (H7/g6)'),KP(r,'En küçük boşluk','En küçük boşluk (H7/g6)')]}},a:['En büyük boşluk (H7/g6)','En küçük boşluk (H7/g6)']},
+{p:50,q:'H7/p6 geçmesinde en büyük ve en küçük sıkılığı bulunuz.',calc:V=>{const r=S(V,'p6'),bx=KP(r,'En büyük boşluk')[1],bn=KP(r,'En küçük boşluk')[1];return {steps:r.steps.slice(-3).concat([`Sıkılık = −boşluk: S_min = ${nz(-bx)} µm, S_max = ${nz(-bn)} µm → sıkı geçme`]),kpis:[['En küçük sıkılık',-bx,'µm',0],['En büyük sıkılık',-bn,'µm',0]]}},a:['En küçük sıkılık','En büyük sıkılık']}]})()});
+
+ytu('pompayasa',{t:'Frekans konvertörüyle pompa devrinin düşürülmesi',sure:15,figH:120,base:{Q1:120,H1:35,P1:15,n1:2900},
+dig:{cols:[['Q1','Anma debisi [m³/h]',[40,60,80,100,120,150,180,200,250,300]],['n2','Yeni devir [d/dk]',[1800,2000,2200,2400,2500,2600,2700,1900,2100,2300]]]},
+qf:V=>`Bir pompa ${V.n1} d/dk’da ${V.Q1} m³/h debi, ${V.H1} m basma yüksekliği vermekte ve ${V.P1} kW mil gücü çekmektedir. Frekans konvertörüyle devir ${V.n2} d/dk’ya düşürülecektir (çark çapı değişmiyor).`,
+fig:boxFig('n₁ → n₂'),giv:V=>[['Anma noktası','Q; H; P',`${V.Q1} m³/h; ${V.H1} m; ${V.P1} kW`,''],['Devirler','n₁ → n₂',`${V.n1} → ${V.n2}`,'d/dk']],
+parts:(()=>{const S=V=>TC('pompayasa',{Q1:V.Q1,H1:V.H1,P1:V.P1,n1:V.n1,D1:200,n2:V.n2,D2:200});return [
+{p:60,q:'Benzerlik yasalarıyla yeni debiyi, basma yüksekliğini ve gücü bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps,kpis:[KP(r,'Yeni debi','Yeni debi'),KP(r,'Yeni basma','Yeni basma yüksekliği'),MP(r,'Yeni güç')]}},a:['Yeni debi','Yeni basma yüksekliği','Yeni güç']},
+{p:40,q:'Güçteki yüzde tasarrufu bulunuz.',calc:V=>{const r=S(V);return {steps:[`Tasarruf = (1 − P₂/P₁)·100 = %${fmt((1-r.main[1]/V.P1)*100,1)} (güç devrin küpüyle değişir)`],kpis:[['Güç tasarrufu',(1-r.main[1]/V.P1)*100,'%',1]]}},a:['Güç tasarrufu']}]})()});
+
+ytu('sikma',{t:'Montajda cıvata sıkma torkunun belirlenmesi',sure:15,figH:120,base:{},
+dig:{cols:[['d','Cıvata boyutu',['M8','M10','M12','M16','M20','M8','M10','M12','M16','M20']],['cl','Mukavemet sınıfı',['8.8','8.8','8.8','8.8','8.8','10.9','10.9','10.9','10.9','12.9']]]},
+qf:V=>`Bir makine gövdesi ${V.d}, ${V.cl} sınıfı galvanizsiz cıvatalarla bağlanacaktır. Dişler hafif yağlıdır (μ = 0,12) ve akma sınırının %90’ına kadar sıkılacaktır (VDI 2230).`,
+fig:boxFig('M_A'),giv:V=>[['Cıvata','',`${V.d}, ${V.cl}`,''],['Sürtünme','μ','0,12','']],
+parts:(()=>{const S=V=>TC('sikma',{d:V.d,cl:V.cl,mu:'0,12 (hafif yağlı, normal)',nu:0.9});return [
+{p:100,q:'Montaj ön gerilmesini ve tork anahtarı ayar değerini bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps,kpis:[KP(r,'Montaj','Montaj ön gerilmesi'),MP(r,'Sıkma torku')]}},a:['Montaj ön gerilmesi','Sıkma torku']}]})()});
+
+ytu('agirlik',{t:'Konstrüksiyon malzemesinin ağırlık hesabı',sure:10,figH:120,base:{d:60,L:6000,n:12},
+dig:{cols:[['d','Mil çapı [mm]',[20,25,30,40,50,60,70,80,90,100]],['n','Adet',[2,4,5,6,8,10,12,15,20,25]]]},
+qf:V=>`Bir projede ${V.n} adet, ${V.L/1000} m boyunda Ø${V.d} mm çelik (S235) dolu mil ve aynı sayıda ${V.L/1000} m boyunda 60×6 mm lama kullanılacaktır.`,
+fig:boxFig('kg'),giv:V=>[['Mil','Ø; L',`${V.d} mm; ${V.L/1000} m`,''],['Lama','a × t','60 × 6','mm'],['Adet','n',V.n,'']],
+parts:(()=>{const M=V=>TC('agirlik',{mat:'Çelik (S235, C45…)',sh:'Yuvarlak dolu mil',d:V.d,L:V.L,n:V.n}),La=V=>TC('agirlik',{mat:'Çelik (S235, C45…)',sh:'Lama / dikdörtgen',a:60,b:6,L:V.L,n:V.n});return [
+{p:50,q:'Millerin metre ağırlığını ve toplam ağırlığını bulunuz.',calc:V=>{const r=M(V);return {steps:r.steps,kpis:[KP(r,'Metre','Mil metre ağırlığı'),MP(r,'Millerin toplam ağırlığı')]}},a:['Mil metre ağırlığı','Millerin toplam ağırlığı']},
+{p:50,q:'Lamaların toplam ağırlığını bulunuz.',calc:V=>{const r=La(V);return {steps:r.steps,kpis:[MP(r,'Lamaların toplam ağırlığı')]}},a:['Lamaların toplam ağırlığı']}]})()});
+
+ytu('boruolcu',{t:'Tesisat borusunda akış hızı kontrolü',sure:10,figH:120,base:{},
+dig:{cols:[['dn','Anma çapı',['DN 25 (1")','DN 32 (1 1/4")','DN 40 (1 1/2")','DN 50 (2")','DN 65 (2 1/2")','DN 80 (3")','DN 100 (4")','DN 25 (1")','DN 40 (1 1/2")','DN 50 (2")']],['Q','Debi [m³/h]',[2,4,6,10,15,20,40,3,5,8]]]},
+qf:V=>`Bir ısıtma tesisatında ${V.dn} orta seri (TS EN 10255) çelik boru kullanılmaktadır. Borudan ${V.Q} m³/h su geçmektedir. Gürültü ve aşınmayı önlemek için hızın 0,5–1,5 m/s aralığında olması istenmektedir.`,
+fig:boxFig('DN'),giv:V=>[['Boru','',V.dn,''],['Debi','Q',V.Q,'m³/h']],
+parts:(()=>{const S=V=>TC('boruolcu',{std:'TS EN 10255 orta seri (siyah / galvaniz)',dn:V.dn,Q:V.Q});return [
+{p:100,q:'Borunun iç çapını, akış kesitini ve ortalama hızı bulunuz; hız uygun aralıkta mı?',calc:V=>{const r=S(V);return {steps:r.steps,kpis:[MP(r,'İç çap'),KP(r,'Akış kesiti','Akış kesiti'),KP(r,'Ortalama hız','Ortalama hız')]}},a:['İç çap','Akış kesiti','Ortalama hız']}]})()});
+
+ytu('olcek',{t:'Parçanın resim kâğıdına yerleştirilmesi',sure:10,figH:120,base:{B:140,Hh:110},
+dig:{cols:[['L','Parça uzunluğu [mm]',[120,180,250,320,380,450,600,800,1000,1500]]]},
+qf:V=>`Boyutları ${V.L} × ${V.B} × ${V.Hh} mm olan bir parçanın ön, üst ve yan görünüşleri çizilecektir. Uygun standart ölçek ve en küçük A serisi kâğıt seçilecektir.`,
+fig:boxFig('A?'),giv:V=>[['Parça','L × B × H',`${V.L} × ${V.B} × ${V.Hh}`,'mm'],['Görünüş','','3 görünüş','']],
+parts:(()=>{const S=V=>TC('olcek',{L:V.L,B:V.B,Hh:V.Hh,gv:'Ön + üst + yan (3 görünüş)',sc:'1:2',Lg:V.L});return [
+{p:60,q:'Görünüşlerin 1:1 yerleşim alanını ve önerilen ölçek ile kâğıdı belirleyiniz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(0,2),kpis:[['Yerleşim genişliği (1:1)',V.L+V.B+30,'mm',0]]}},a:['Yerleşim genişliği (1:1)']},
+{p:40,q:'1:2 ölçekte parçanın uzunluğu resimde kaç mm çizilir? Ölçü olarak ne yazılır?',calc:V=>({steps:[`Resimde çizilen boy = ${V.L}·1/2 = ${V.L/2} mm ; ölçü çizgisine gerçek değer ${V.L} yazılır`],kpis:[['Resimdeki çizim boyu',V.L/2,'mm',1]]}),a:['Resimdeki çizim boyu']}]})()});
+
+ytu('mil',{t:'Eğilme ve burulma etkisindeki milin çapı ve flanş cıvataları',sure:25,figH:130,base:{M:300,T:450,Sy:355,F:25},
+dig:{cols:[['M','Eğilme momenti M [N·m]',[100,150,200,250,300,350,400,500,600,800]],['T','Burulma momenti T [N·m]',[200,250,300,350,400,450,500,600,700,900]],['F','Cıvata kuvveti F [kN]',[10,15,20,25,30,35,40,50,12,18]]]},
+qf:V=>`S355 çelikten (Sy = ${V.Sy} MPa) bir mil kritik kesitte M = ${V.M} N·m eğilme ve T = ${V.T} N·m burulma momentine maruzdur (statik, n = 2). Mile bağlı flanşı iki adet 8.8 sınıfı cıvata taşımakta, cıvatalara toplam ${V.F} kN çekme kuvveti gelmektedir.`,
+fig:(V,T)=>`<rect x="100" y="55" width="400" height="40" rx="8" fill="none" stroke="var(--co)" stroke-width="3"/>`+yAr(300,20,300,52,'var(--hot)')+T(310,30,'M, T','start'),
+giv:V=>[['Momentler','M; T',`${V.M}; ${V.T}`,'N·m'],['Malzeme','Sy',V.Sy,'MPa'],['Cıvata kuvveti','F',V.F,'kN']],
+parts:(()=>{const S=V=>TC('mil',{M:V.M,T:V.T,Sy:V.Sy,n:2,F:V.F,cls:'8.8',nb:2});return [
+{p:60,q:'von Mises ve Tresca ölçütlerine göre gerekli mil çapını bulunuz; standart çap seçerek güvenliği kontrol ediniz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(0,4),kpis:[KP(r,'von Mises','von Mises çapı'),KP(r,'Tresca','Tresca çapı'),KP(r,'Mildeki','Mil güvenliği')]}},a:['von Mises çapı','Tresca çapı','Mil güvenliği']},
+{p:40,q:'Flanş cıvatalarının boyutunu seçiniz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(4),kpis:[KP(r,'Cıvatadaki','Cıvata güvenliği')]}},a:['Cıvata güvenliği']}]})()});
+
 /* Anlatım (teori) bölümleri için açıklayıcı şekiller */
 (function(){
 const hd=(x,y,a,c)=>{const h=8;return `<path d="M${x},${y}L${(x-h*Math.cos(a-.45)).toFixed(1)},${(y-h*Math.sin(a-.45)).toFixed(1)}L${(x-h*Math.cos(a+.45)).toFixed(1)},${(y-h*Math.sin(a+.45)).toFixed(1)}Z" fill="${c}"/>`};
@@ -4183,6 +4324,71 @@ birim:[`Birim dönüştürmede önce SI temel birime çevirmek hatayı azaltır:
 ,kgecici:['Yarı sonsuz ortamda derişim profili zamanla içeri ilerler',ax(70,200,480,170,'x','C')+P('M70 40 Q130 150 300 195','var(--co)')+P('M70 40 Q200 150 450 195','var(--hot)')+T(150,160,'t₁','start',1)+T(300,140,'t₂ > t₁','start',1)+T(80,36,'C_s','start',1)]
 ,kbuhar:['Buhar basıncı duvar boyunca düşer; doyma basıncının altına inmezse yoğuşma olmaz',R(220,30,80,180,'var(--l1)')+R(300,30,110,180,'var(--l2)')+P('M140 60 L300 110 L410 160 L500 175','var(--co)')+P('M140 40 L300 70 L410 150 L500 190','var(--hot)',2,'none','6 4')+T(130,56,'P_v','end',1)+T(510,200,'P_doyma','start')+T(110,230,'iç (sıcak)')+T(510,230,'dış (soğuk)')]
 ,kbuharlasma:['Islak yüzeyden buharlaşma: kütle ile birlikte gizli ısı da taşınır',R(80,150,460,60,'var(--l2)')+T(310,190,'su (T_s)','middle',1)+[150,250,350,450].map(x=>P(`M${x} 140 q-12 -20 0 -40 q12 -20 0 -40`,'var(--hot)',2)).join('')+A(60,40,560,40,'var(--co)')+T(560,30,'hava, T_∞, φ','end',1)+T(310,25,'ṁ = h_kütle·A·(ρ_v,s − ρ_v,∞)','middle')]
+,linsis:['Gauss yok etme: katsayı matrisi satır işlemleriyle üst üçgen biçime getirilir, sonra geriye doğru çözülür',[0,1,2].map(i=>[0,1,2].map(j=>T(90+j*60,70+i*45,j<i?'0':'a','middle',j>=i,16)).join('')).join('')+L(70,45,70,175,'var(--ink)',2)+L(230,45,230,175,'var(--ink)',2)+A(270,110,360,110,'var(--co)')+T(315,100,'geri yerine koyma')+T(480,70,'x₃ = …','middle',1)+T(480,115,'x₂ = …','middle',1)+T(480,160,'x₁ = …','middle',1)]
+,ozdeger:['Özvektör, matrisle çarpıldığında yönü değişmeyen, yalnızca λ kadar uzayan vektördür',ax(80,200,240,170,'x₁','x₂')+A(80,200,170,140,'var(--co)')+A(80,200,260,80,'var(--hot)')+T(175,150,'v','start',1)+T(265,80,'Av = λv','start',1)+A(380,200,440,110,'var(--co)')+A(380,200,540,170,'var(--mut)')+T(445,110,'u','start')+T(545,170,'Au (yön değişti)','start')]
+,egikatis:['Eğik atış: yatayda sabit hız, düşeyde sabit ivme; yörünge paraboldür',L(40,200,590,200,'var(--ink)',2)+P('M60 200Q300 -40 560 200','var(--co)',3,'none','6 4')+A(60,200,120,150)+T(125,150,'v₀','start',1)+T(80,190,'θ','start')+D(60,220,560,220)+T(310,238,'R')+D(310,200,310,80)+T(318,140,'H','start',1)]
+,carpisma:['Çarpışmada momentum korunur; sekme katsayısı enerji kaybını belirler',C(170,120,40,'var(--l1)')+C(380,120,34,'var(--l2)','var(--hot)')+A(80,70,150,70,'var(--co)')+A(460,70,400,70,'var(--hot)')+T(170,125,'m₁','middle',1)+T(380,125,'m₂','middle',1)+T(310,200,'m₁v₁ + m₂v₂ = m₁v₁′ + m₂v₂′','middle',1)]
+,rcdevre:['RC şarj eğrisi: t = τ anında son değerin %63,2’sine ulaşılır',ax(70,210,500,180,'t','V_C')+P('M70 210'+Array.from({length:40},(_,k)=>` L${70+k*12} ${210-160*(1-Math.exp(-k/8))}`).join(''),'var(--co)')+L(166,210,166,109,'var(--mut)',1,'4 3')+T(166,226,'τ')+T(160,104,'%63,2','end')+L(70,50,570,50,'var(--mut)',1,'4 3')+T(575,54,'V','start')]
+,idealgaz:['PV = nRT: sabit sıcaklıkta basınç ile hacim ters orantılıdır',ax(70,210,480,180,'V','P')+P('M100 40Q140 170 540 190','var(--co)')+P('M100 80Q170 180 540 200','var(--hot)')+T(520,175,'T₂ > T₁','end',1)]
+,yanma:['Yanma: yakıt + hava → CO₂ + H₂O + N₂ (+ fazla O₂)',R(60,80,120,60,'var(--l1)','var(--co)',8)+T(120,115,'CₓHᵧ','middle',1)+R(60,160,120,40,'var(--l2)','var(--co)',8)+T(120,185,'O₂ + 3,76N₂','middle')+A(190,140,280,140)+R(290,90,90,100,'var(--l2)','var(--hot)',10)+T(335,145,'yanma','middle',1)+A(390,140,460,140)+T(470,100,'CO₂','start',1)+T(470,130,'H₂O','start',1)+T(470,160,'N₂, O₂','start',1)]
+,kafes:['Kesim (Ritter) yöntemi: en fazla üç çubuk kesilir, moment denklemiyle tek bilinmeyen bulunur',P('M60 190L540 190M60 190L140 70L300 70L460 70L540 190M140 70L220 190L300 70L380 190L460 70','var(--co)',2.5)+L(300,40,300,220,'var(--hot)',2,'6 4')+T(310,40,'kesim','start',1)]
+,bileske:['Kuvvetler bir noktada bileşke kuvvet ve kuvvet çiftine indirgenir',C(110,170,5,'var(--ink)')+T(100,190,'O','end')+A(110,170,200,110,'var(--co)')+A(260,170,220,90,'var(--co)')+A(380,90,380,170,'var(--co)')+A(470,170,560,80,'var(--hot)',4)+T(565,80,'R','start',1)+T(470,200,'M_O = Σ(x·F_y − y·F_x)','middle')]
+,surtunme:['Eğik düzlemde ağırlık, normal kuvvet ve sürtünme',P('M60 200H540L60 60Z','var(--ink)',2)+R(220,95,70,40,'var(--l1)','var(--co)')+A(255,135,255,215,'var(--hot)')+T(262,215,'W','start',1)+A(255,115,290,160,'var(--co)')+T(295,165,'N','start')+A(220,120,170,100,'var(--acc)')+T(165,95,'F_s','end')]
+,olcek:['A serisi kâğıtlar: her boyut bir öncekinin yarısıdır',R(60,30,300,212,'var(--l1)','var(--co)')+L(210,30,210,242,'var(--co)',1.5)+L(60,136,210,136,'var(--co)',1.5)+T(285,140,'A1 → A2','middle',1)+T(135,90,'A3','middle',1)+T(135,190,'A3','middle',1)+T(480,120,'oran 1 : √2','middle',1)]
+,puruz:['Yüzey profili ve ortalama çizgiye göre Ra',L(40,130,580,130,'var(--mut)',1,'5 3')+P('M40 130'+Array.from({length:27},(_,k)=>` L${50+k*20} ${130+(k%2?1:-1)*(15+((k*37)%20))}`).join(''),'var(--co)')+T(560,120,'ortalama çizgi','end')+T(300,210,'Ra = (1/l)∫|z(x)|dx','middle',1)]
+,finekinney:['Risk = Olasılık × Frekans × Şiddet',[['O',60],['F',220],['Ş',380]].map(([t,x])=>R(x,90,110,60,'var(--l1)','var(--co)',10)+T(x+55,126,t,'middle',1,20)).join('')+T(195,126,'×','middle',1,20)+T(355,126,'×','middle',1,20)+T(540,126,'= R','middle',1,20)]
+,gurultu:['Desibeller enerji olarak toplanır: iki eşit kaynak +3 dB',T(150,110,'85 dB','middle',1,20)+T(260,110,'+','middle',1,20)+T(370,110,'85 dB','middle',1,20)+T(480,110,'= 88 dB','middle',1,20)+T(310,180,'L = 10·log(Σ10^(Lᵢ/10))','middle')]
+,ode2:['İkinci mertebe sistem: sönüm oranına göre cevap biçimleri',ax(60,200,520,170,'t','y')+P('M60 60'+Array.from({length:50},(_,k)=>` L${60+k*10} ${130-70*Math.exp(-k/12)*Math.cos(k/2.5)}`).join(''),'var(--co)')+P('M60 60Q150 125 560 130','var(--hot)')+T(500,90,'eksik sönümlü','end')+T(500,150,'aşırı sönümlü','end')]
+,ode1:['Birinci mertebe sistem: üstel yaklaşma',ax(70,210,500,180,'t','y')+P('M70 40'+Array.from({length:40},(_,k)=>` L${70+k*12} ${190-150*Math.exp(-k/8)}`).join(''),'var(--co)')+L(70,190,570,190,'var(--mut)',1,'4 3')+T(575,194,'y∞','start')]
+,kok:['Newton-Raphson: teğetin x eksenini kestiği nokta yeni tahmindir',ax(60,200,520,180,'x','f(x)')+P('M80 190Q300 170 560 30','var(--co)')+L(60,150,580,150,'var(--ink)',1)+L(470,70,350,150,'var(--hot)',2)+C(470,70,4,'var(--hot)','var(--hot)')+C(350,150,4,'var(--hot)','var(--hot)')+T(470,60,'xᵢ','middle')+T(350,170,'xᵢ₊₁','middle')]
+,integral:['Simpson kuralı: her iki aralık bir parabolle yaklaşıklanır',ax(60,210,520,180,'x','f(x)')+P('M80 150Q200 40 320 110T560 90','var(--co)')+[80,160,240,320,400,480,560].map(x=>L(x,210,x,100,'var(--mut)',1)).join('')]
+,regresyon:['En küçük kareler: artıkların kareleri toplamı en küçük yapılır',ax(60,210,520,180,'x','y')+L(80,190,560,50,'var(--co)',2.5)+[[120,160],[200,150],[280,110],[360,110],[440,70],[520,70]].map(([x,y])=>C(x,y,5,'var(--hot)','var(--hot)')+L(x,y,x,190-(x-80)*140/480,'var(--mut)',1)).join('')]
+,odesay:['Euler eğimle ilerler; RK4 dört eğimin ağırlıklı ortalamasını kullanır',ax(60,210,520,180,'x','y')+P('M60 190Q300 160 560 40','var(--co)')+P('M60 190L180 180L300 150L420 110L540 60','var(--hot)',2,'none','5 3')+T(540,60,'Euler','end')+T(470,40,'kesin','end')]
+,yuvarlanma:['Kaymadan yuvarlanma: v = ωr, temas noktasının hızı sıfır',P('M40 210H560L40 60Z','var(--ink)',2)+C(240,120,40,'none','var(--co)',3)+A(240,120,300,140,'var(--hot)')+T(305,142,'a','start',1)+P('M240 80a40 40 0 0 1 35 20','var(--acc)',2)+T(285,92,'α','start')]
+,darbe2d:['Eğik darbe: teğet hızlar korunur, normal yönde momentum ve sekme',C(230,120,45,'var(--l1)')+C(320,120,45,'var(--l2)','var(--hot)')+L(120,120,460,120,'var(--mut)',1.5,'6 4')+T(470,124,'n','start',1)+L(275,40,275,200,'var(--mut)',1.5,'6 4')+T(280,40,'t','start',1)+A(110,200,190,150,'var(--co)')]
+,cekme:['Mühendislik gerilme–şekil değişimi eğrisi',ax(70,210,500,180,'ε','σ')+P('M70 210L110 90Q160 85 200 80Q330 40 430 60L470 100','var(--co)')+T(110,82,'R_e','middle')+T(330,35,'R_m','middle')+T(470,115,'kopma','middle')]
+,fec:['Fe-Fe₃C diyagramı (ötektoid bölgesi)',ax(70,210,480,180,'%C','T')+P('M70 60L230 150L550 70','var(--co)')+L(70,150,550,150,'var(--hot)',2)+T(230,170,'0,76','middle',1)+T(560,154,'727 °C','start')+T(140,190,'α + Fe₃C','middle')+T(150,90,'γ','middle',1)]
+,olcumseri:['Ölçümlerin dağılımı: ortalama ± belirsizlik',ax(70,200,500,170,'değer','sayı')+[[120,30],[170,70],[220,120],[270,150],[320,120],[370,70],[420,30]].map(([x,h])=>R(x,200-h,40,h,'var(--l1)','var(--co)')).join('')+L(290,30,290,200,'var(--hot)',2)+T(290,24,'x̄','middle',1)]
+,belirsizlik:['Belirsizliğin yayılımı: katkılar karesel toplanır',R(60,80,120,50,'var(--l1)','var(--co)',8)+T(120,110,'u(x₁)','middle',1)+R(60,150,120,50,'var(--l1)','var(--co)',8)+T(120,180,'u(x₂)','middle',1)+A(190,105,300,135)+A(190,175,300,145)+R(310,110,140,60,'var(--l2)','var(--hot)',8)+T(380,145,'y = f(x₁,x₂)','middle',1)+T(380,210,'u_c = √Σ(∂f/∂xᵢ·uᵢ)²','middle')]
+,kopru:['Wheatstone köprüsü',P('M310 40L430 130L310 220L190 130Z','var(--co)',2.5)+T(240,80,'R₁','middle')+T(380,80,'R₂','middle')+T(380,190,'R₃','middle')+T(240,190,'R₄','middle')+L(190,130,430,130,'var(--hot)',2,'5 3')+T(310,124,'V_o','middle',1)]
+,normal:['Normal dağılım ve ±σ aralıkları',ax(60,210,520,180,'x','f(x)')+P('M60 205'+Array.from({length:50},(_,k)=>` L${60+k*10} ${205-170*Math.exp(-(((k-25)/8)**2)/2)}`).join(''),'var(--co)')+L(230,210,230,60,'var(--mut)',1,'4 3')+L(390,210,390,60,'var(--mut)',1,'4 3')+T(310,230,'μ ± σ: %68,3')]
+,binom:['Binom dağılımı: n denemede k başarı olasılığı',ax(70,210,500,180,'k','P')+[30,90,140,110,60,25,8].map((h,k)=>R(100+k*60,210-h,30,h,'var(--l1)','var(--co)')).join('')]
+,ttest:['t testi: kritik bölge ve p değeri',ax(60,210,520,180,'t','f(t)')+P('M60 205'+Array.from({length:50},(_,k)=>` L${60+k*10} ${205-160/(1+((k-25)/8)**2)**1.5}`).join(''),'var(--co)')+L(450,210,450,180,'var(--hot)',2)+T(450,225,'t_kritik','middle')+T(520,170,'α','middle',1)]
+,fem1d:['Çubuk elemanı: iki düğüm, iki serbestlik',R(120,100,360,40,'var(--l1)','var(--co)')+C(120,120,7,'var(--bg)','var(--ink)')+C(480,120,7,'var(--bg)','var(--ink)')+A(80,120,112,120)+A(490,120,560,120)+T(80,108,'f₁','middle')+T(560,108,'f₂','middle')+T(300,190,'k = (EA/L)·[1 −1; −1 1]','middle',1)]
+,fem2d:['Düzlem kafes elemanı yerel eksenden global eksene dönüştürülür',ax(80,210,440,180,'X','Y')+L(140,180,420,70,'var(--co)',4)+C(140,180,6,'var(--bg)','var(--ink)')+C(420,70,6,'var(--bg)','var(--ink)')+A(420,70,470,50,'var(--hot)')+T(475,50,'x (yerel)','start')+T(220,170,'θ','start',1)]
+,rlc:['Seri RLC: gerilim fazör diyagramı',ax(80,200,460,170,'Re','Im')+A(80,200,320,200,'var(--co)')+T(320,220,'V_R','middle')+A(320,200,320,70,'var(--hot)')+T(330,130,'V_L − V_C','start')+A(80,200,320,70,'var(--ink)',3)+T(190,120,'V','middle',1)+T(130,190,'φ','start')]
+,ucfaz:['Güç üçgeni ve kompanzasyon',P('M80 200H460V50Z','var(--co)',2.5)+L(80,200,460,150,'var(--hot)',2.5)+T(270,222,'P','middle',1)+T(470,120,'Q₁','start')+T(470,175,'Q₂','start')+T(250,110,'S₁','middle')+T(130,190,'φ','start')+A(500,50,500,150,'var(--acc)')+T(510,100,'Q_c','start',1)]
+,asenkron:['Asenkron motorun tork–devir eğrisi',ax(70,210,500,180,'n','T')+P('M70 140Q260 120 420 50Q470 80 520 210','var(--co)')+L(520,40,520,210,'var(--mut)',1,'4 3')+T(520,225,'n_s','middle')+T(470,70,'devrilme momenti','end')]
+,motorperf:['Dört zamanlı çevrim: emme, sıkıştırma, iş, egzoz',[['Emme',60],['Sıkıştırma',190],['İş',320],['Egzoz',450]].map(([t,x])=>R(x,70,110,110,'var(--l1)','var(--co)',6)+R(x+20,120,70,30,'var(--co)','var(--co)')+T(x+55,200,t,'middle',1)).join('')]
+,pompaeuler:['Santrifüj çark çıkışında hız üçgeni',A(150,190,450,190,'var(--ink)')+T(300,210,'u₂','middle',1)+A(150,190,380,80,'var(--co)')+T(250,120,'c₂','middle',1)+A(450,190,380,80,'var(--hot)')+T(430,120,'w₂','start',1)+L(380,80,380,190,'var(--mut)',1,'4 3')+T(386,140,'c_m2','start')]
+,ozgulhiz:['NPSH: emme tarafında kullanılabilir basınç yüksekliği',R(60,150,160,60,'var(--l1)','var(--co)')+T(140,185,'depo','middle')+P('M220 170H380','var(--co)',3)+C(410,120,30,'none','var(--co)',3)+D(450,170,450,120)+T(460,150,'z_s','start')+T(410,60,'NPSH_A ≥ NPSH_R','middle',1)]
+,calisma:['Pompa eğrisi ile sistem eğrisinin kesişimi çalışma noktasıdır',ax(70,210,500,180,'Q','H')+P('M70 50Q300 60 520 180','var(--co)')+P('M70 160Q300 140 520 50','var(--hot)')+C(330,104,6,'var(--ink)','var(--ink)')+T(520,170,'pompa','end')+T(520,60,'sistem','end')]
+,krankbiyel:['Krank-biyel mekanizması',C(200,170,50,'none','var(--mut)',1.5)+L(200,170,235,135,'var(--co)',4)+L(235,135,380,135,'var(--hot)',4)+R(380,115,70,40,'var(--l1)','var(--co)')+T(215,165,'r','start')+T(300,125,'l','middle')+T(470,140,'x','start',1)]
+,volan:['Volan çevrim boyunca enerji depolar ve geri verir',ax(60,200,520,170,'θ','T')+P('M60 120'+Array.from({length:50},(_,k)=>` L${60+k*10} ${120-50*Math.sin(k/4)}`).join(''),'var(--co)')+L(60,120,560,120,'var(--hot)',1.5,'5 3')+T(560,114,'T_ort','end',1)]
+,balans:['İki düzlem balansı: kuvvet ve moment dengesi',L(40,130,580,130,'var(--ink)',4)+[[90,'L'],[200,'m₁'],[320,'m₂'],[430,'m₃'],[530,'R']].map(([x,t])=>L(x,70,x,190,'var(--co)',2)+T(x,210,t,'middle',1)).join('')+C(200,90,8,'var(--hot)','var(--hot)')+C(320,170,8,'var(--hot)','var(--hot)')+C(430,95,8,'var(--hot)','var(--hot)')]
+,serbest:['Sönümlü serbest titreşim ve üstel zarf',ax(60,130,520,110,'t','x')+P('M60 30'+Array.from({length:50},(_,k)=>` L${60+k*10} ${130-100*Math.exp(-k/18)*Math.cos(k/2)}`).join(''),'var(--co)')+P('M60 30'+Array.from({length:50},(_,k)=>` L${60+k*10} ${130-100*Math.exp(-k/18)}`).join(''),'var(--mut)',1.2,'none','4 3')]
+,zorlanmis:['Büyütme faktörü ve izolasyon bölgesi (r > √2)',ax(70,210,500,180,'r','X/X_st')+P('M70 180Q250 175 270 60Q290 175 560 205','var(--co)')+L(330,30,330,210,'var(--hot)',1.5,'5 3')+T(335,40,'√2','start',1)+T(450,190,'izolasyon','middle')]
+,ikisd:['İki serbestlik dereceli sistem: iki doğal frekans, iki mod',L(40,60,40,180,'var(--ink)',4)+R(170,95,70,50,'var(--l1)','var(--co)')+R(370,95,70,50,'var(--l2)','var(--hot)')+P('M40 120h20l10-10 20 20 20-20 20 20 20-20 10 10h10M240 120h20l10-10 20 20 20-20 20 20 20-20 10 10h10','var(--ink)',1.5)+T(205,125,'m₁','middle',1)+T(405,125,'m₂','middle',1)]
+,ikinciderece:['Basamak cevabında aşım, tepe zamanı ve yerleşme süresi',ax(60,210,520,180,'t','y')+P('M60 210'+Array.from({length:50},(_,k)=>` L${60+k*10} ${210-130*(1-Math.exp(-k/9)*Math.cos(k/3.5))}`).join(''),'var(--co)')+L(60,80,580,80,'var(--mut)',1,'4 3')+T(170,32,'M_p','middle',1)]
+,routh:['Kararlılık: kutupların tamamı sol yarı düzlemde olmalıdır',L(310,20,310,230,'var(--ink)',1.5)+L(60,125,580,125,'var(--ink)',1.5)+R(60,20,250,210,'var(--l1)','none')+T(180,60,'kararlı','middle',1)+T(450,60,'kararsız','middle',1)+[[200,90],[200,160],[150,125]].map(([x,y])=>T(x,y+5,'×','middle',1,20)).join('')+T(420,130,'×','middle',1,20)]
+,sogukoda:['Soğuk oda yük bileşenleri',R(170,50,280,150,'var(--l1)','var(--co)',6)+T(310,130,'+2 °C','middle',1,18)+A(90,90,165,90)+T(85,94,'iletim','end')+A(90,170,165,170)+T(85,174,'hava','end')+A(540,90,455,90)+T(545,94,'ürün','start')+A(540,170,455,170)+T(545,174,'iç kazanç','start')]
+,pv:['Güneş paneli: ışınım ve hücre sıcaklığı gücü belirler',P('M100 200l70-110h300l-70 110z','var(--co)',2,'var(--l1)')+C(520,50,22,'var(--acc)','var(--acc)')+A(500,70,400,120,'var(--acc)')+T(300,225,'P = P_STC·(G/1000)·[1 + γ(T_c − 25)]','middle')]
+,ruzgar:['Rüzgâr gücü hızın küpüyle artar',L(320,90,320,230,'var(--ink)',4)+P('M320 90L312 20h16z M320 90l62 36-7 10z M320 90l-62 36 7 10z','var(--co)',1,'var(--co)')+A(60,90,200,90,'var(--hot)')+T(130,80,'v','middle',1)+T(470,130,'P = ½ρAv³C_p','middle',1)]
+,kolektor:['Kolektör verimi (T_i − T_a)/G ile doğrusal azalır',ax(70,210,500,180,'(T_i − T_a)/G','η')+L(70,60,520,200,'var(--co)',3)+T(76,56,'F_R(τα)','start',1)]
+,cekis:['Taşıt hareket dirençleri',P('M40 200L580 140','var(--ink)',2)+R(240,120,130,45,'var(--l1)','var(--co)',6)+A(380,140,470,130,'var(--hot)')+T(475,130,'F_t','start',1)+A(240,150,160,160,'var(--mut)')+T(155,160,'F_a + F_r','end')+A(305,170,305,225,'var(--mut)')+T(312,220,'W','start')]
+,fren:['Frenlemede yük ön dingile aktarılır',R(180,90,260,50,'var(--l1)','var(--co)',8)+C(220,155,15,'var(--ink)','var(--ink)')+C(400,155,15,'var(--ink)','var(--ink)')+A(220,215,220,175,'var(--hot)',4)+A(400,205,400,175,'var(--hot)',2)+C(310,105,5,'var(--hot)','var(--hot)')+T(318,100,'G','start')]
+,manometre:['U borulu manometre: P_A − P_B = (ρ_m − ρ)·g·h',P('M200 40V160a40 40 0 0 0 80 0V40','var(--co)',3)+P('M200 120V160a40 40 0 0 0 80 0V90','var(--hot)',6)+D(310,90,310,120)+T(318,110,'h','start',1)]
+,venturi:['Venturi: daralan kesitte hız artar, basınç düşer',P('M40 60H200L280 100H340L420 60H580M40 180H200L280 140H340L420 180H580','var(--co)',3)+A(60,120,180,120,'var(--hot)')+A(250,120,380,120,'var(--hot)',4)+T(110,110,'V₁','middle')+T(310,110,'V₂','middle')]
+,surukleme:['Küt cisim arkasında ayrılma ve iz bölgesi',C(250,120,45,'var(--l1)')+[70,100,140,170].map(y=>A(60,y,180,y,'var(--co)')).join('')+P('M290 90Q360 60 440 100M290 150Q360 180 440 140','var(--mut)',1.5,'none','4 3')+T(380,125,'iz','middle')]
+,sikistirilabilir:['Yakınsak-ıraksak lüle: boğazda M = 1',P('M40 60H200L300 110L560 50M40 180H200L300 130L560 190','var(--co)',3)+L(300,110,300,130,'var(--hot)',3)+T(300,100,'M = 1','middle',1)+T(120,125,'M < 1','middle')+T(460,125,'M > 1','middle')]
+,toplu:['Toplu kapasite: Bi < 0,1 ise cisimde sıcaklık düzgündür',C(200,120,60,'var(--hot)','var(--hot)')+T(200,125,'T(t)','middle',1)+[[290,80],[300,120],[290,160]].map(([x,y])=>A(x,y,x+70,y,'var(--co)')).join('')+T(450,125,'h, T∞','middle',1)]
+,isinim:['İki yüzey arasında ışınım ve kalkan',L(120,30,120,210,'var(--hot)',6)+L(500,30,500,210,'var(--co)',6)+L(310,30,310,210,'var(--mut)',2,'5 3')+A(130,80,300,80,'var(--hot)')+A(320,140,490,140,'var(--hot)')+T(310,225,'kalkan','middle')]
+,tasinim:['Silindir etrafında çapraz akış',C(330,120,50,'var(--hot)','var(--hot)')+[60,100,140,180].map(y=>A(60,y,250,y,'var(--co)')).join('')+T(330,125,'T_s','middle',1)+T(120,50,'V, T∞','middle',1)]
+,politropik:['P–v diyagramında politropik eğriler (Pvⁿ = sabit)',ax(70,210,500,180,'v','P')+P('M100 40Q130 170 540 190','var(--co)')+P('M100 40Q150 150 540 170','var(--hot)')+T(520,195,'n = k','end')+T(520,160,'n = 1','end')]
+,akisli:['Türbin ve kompresörde gerçek ve izentropik hal değişimi (T–s)',ax(70,210,500,180,'s','T')+L(200,170,200,60,'var(--co)',2,'5 3')+L(200,170,250,60,'var(--hot)',2.5)+C(200,170,4,'var(--ink)','var(--ink)')+T(190,60,'2s','end')+T(256,60,'2','start')+T(200,190,'1','middle')]
+,burulma:['Burulmada kayma gerilmesi merkezden yüzeye doğrusal artar',C(200,120,80,'var(--l1)')+A(200,120,280,120,'var(--hot)')+P('M200 120L200 40L240 40Z','var(--co)',1,'var(--co)')+T(290,124,'τ_max','start',1)+T(430,120,'τ = T·ρ/J','middle',1)]
+,isilgerilme:['Uzaması engellenen çubukta ısıl gerilme',L(60,60,60,180,'var(--ink)',6)+L(540,60,540,180,'var(--ink)',6)+R(66,100,468,40,'var(--hot)','var(--hot)')+T(300,90,'ΔT → σ = −EαΔT','middle',1)]
+,kayis:['Kayış tahriki: gergin ve gevşek kol',C(160,120,50,'none','var(--co)',3)+C(430,120,80,'none','var(--co)',3)+L(160,70,430,40,'var(--hot)',3)+L(160,170,430,200,'var(--mut)',2)+T(300,40,'T₁','middle',1)+T(300,205,'T₂','middle')]
 };
 for(const t of TOOLS){const f=F[t.id];if(!f||!t.theory)continue;const fig=`<figure class="thfig"><svg viewBox="0 0 620 245" role="img" aria-label="${f[0].replace(/"/g,'')}">${f[1]}</svg><figcaption>${f[0]}</figcaption></figure>`;const i=t.theory.indexOf('</p>');t.theory=i>0?t.theory.slice(0,i+4)+fig+t.theory.slice(i+4):fig+t.theory}
 })();
@@ -4233,7 +4439,7 @@ for(const [,fs] of t.groups)for(const f of fs){if(!vis(f.k)||f.o||(t.txt||[]).in
 document.querySelectorAll('#frm .box').forEach(b=>b.classList.remove('bad'));bad.forEach(k=>{const el=document.getElementById(`${t.id}-${k}`);if(el)el.parentNode.classList.add('bad')});
 if(bad.length)r={err:'İşaretli alanlara geçerli (pozitif) bir sayı girin.'};else{try{r=t.calc(toSI(t,v))}catch(e){r={err:'Hesaplanamadı. Girdileri kontrol edin.'}}}
 if(r.err){$('#res').innerHTML=`<div class="hero"><div class="lab">Sonuç</div><div class="num">—</div></div><div class="warn">${esc(r.err)}</div>`;$('#mini').classList.add('off');if(ro){ro.disconnect();ro=null}return}
-const [ml,mv,mu,dd]=r.main,big=dd<0?sig(mv,6):fmt(mv,dd);const md=r.modes?(r.modes.includes(v._dg)?v._dg:r.modes[0]):null,cap=(r.caps&&md?r.caps[md]:r.cap)||t.title;
+const [ml,mv,mu,dd]=r.main,big=typeof mv==="string"?`<span class="txtv">${esc(mv)}</span>`:dd<0?sig(mv,6):fmt(mv,dd);const md=r.modes?(r.modes.includes(v._dg)?v._dg:r.modes[0]):null,cap=(r.caps&&md?r.caps[md]:r.cap)||t.title;
 const tbl=r.table?`<div class="scroll"><table class="dtab"><thead><tr>${r.table.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${r.table.rows.map(row=>`<tr>${row.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'';
 const pin=allF(t).filter(f=>vis(f.k)&&v[f.k]!=='').map(f=>`${f.l.split(', ')[0]}${f.l.includes(', ')?' ('+f.l.split(', ').slice(1).join(', ')+')':''}: <b>${esc(f.o?v[f.k]:sig(+v[f.k],5))}${!f.o&&(v['_u_'+f.k]||f.u)?' '+esc(v['_u_'+f.k]||f.u):''}</b>`);$('#res').innerHTML=`<div class="ponly"><h3>Girdiler</h3><p>${pin.join(' · ')}</p></div><div class="hero" id="hero"><div class="lab">${esc(ml)}</div><div class="num">${big}${mu?`<small>${esc(mu)}</small>`:''}</div>${r.tag?`<div class="tag">${esc(r.tag)}</div>`:''}</div>${r.warn?`<div class="warn">${esc(r.warn)}</div>`:''}${r.kpis.length?`<div class="kpis">${r.kpis.map(kpi).join('')}</div>`:''}${r.extraBtn?`<div><button class="btn pri" id="xbtn" type="button">${esc(r.extraBtn[0])}</button></div>`:''}${tbl}${cmpHTML(r.cmp)}${r.draw?`${r.modes?`<div class="dtabs" role="tablist" aria-label="Diyagram">${r.modes.map(m=>`<button type="button" role="tab" class="dt" aria-selected="${m===md}" data-dg="${esc(m)}">${esc(m)}</button>`).join('')}</div>`:''}<div class="fig${r.tall?' tall':''}" id="fig"><svg id="svg" role="img" aria-label="${esc(cap)}"></svg></div><p class="figcap">${esc(cap)}</p>`:r.html?`<div>${r.html()}</div><p class="figcap">${esc(r.cap||"")}</p>`:''}${r.steps.length?`<div class="steps"><header><h2>Adım adım çözüm</h2><span class="hbtns">${SITE?'<button class="btn" id="share" type="button">Bağlantıyı kopyala</button>':''}<button class="btn" id="prn" type="button">Yazdır / PDF</button><button class="btn" data-fb="Hata bildirimi" type="button">Hata bildir</button><button class="btn" id="copy" type="button">Kopyala</button></span></header>${tblChips(t.id)}${stepsHTML(r.steps)}</div>`:''}${ADSLOT}`;
 $('#minil').textContent=ml;$('#miniv').textContent=big+(mu?' '+mu:'');
