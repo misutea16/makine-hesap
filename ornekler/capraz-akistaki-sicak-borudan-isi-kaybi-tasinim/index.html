@@ -274,6 +274,38 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 .szd{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0}
 .szd summary{cursor:pointer;font-weight:600}
 .kpi .num.txt{white-space:normal;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+/* ---- Telefon menüsü: dikey liste, yerinde açılan yıl ve ders grupları ---- */
+@media (max-width:760px){
+.top.open .tabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;margin:10px -4px 0;padding:4px 0 6px;border-top:1px solid #ffffff2e}
+.tabs>a,.tabs>.dd>summary{width:100%;justify-content:space-between;padding:12px 10px;min-height:48px;font-size:16px;border-radius:8px;color:#fff}
+.tabs>a+a,.tabs>a+.dd,.tabs>.dd+a,.tabs>.dd+.dd{border-top:1px solid #ffffff1f}
+.tabs>.dd>summary::after{content:"▾";font-size:14px;transition:transform .15s}
+.tabs>.dd[open]>summary::after{transform:rotate(180deg)}
+.tabs>.dd[open]>summary{background:#ffffff1a}
+.tabs>a[aria-current=page]{background:#ffffff26;color:#fff}
+.tabs>.dd>summary[aria-current=page]{background:#ffffff26;color:#fff}
+.dd{position:static}
+.ddm,.ddm.wide{position:static!important;left:auto!important;width:auto!important;max-width:none;max-height:none;columns:auto;display:block;margin:4px 0 8px;padding:4px;border-radius:10px;box-shadow:none;border:0;background:light-dark(#fff,#151b33)}
+.ddg{margin:0;gap:0;border-bottom:1px solid var(--line)}
+.ddg:last-child{border-bottom:0}
+.ddh{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);padding:12px 10px;min-height:46px;font-weight:600}
+.ddh::after{content:"+";font-size:18px;font-weight:400;color:var(--mut)}
+.ddg.op>.ddh::after{content:"−"}
+.ddg>a{display:none;padding:10px 12px 10px 22px;min-height:42px;font-size:15px}
+.ddg.op>a{display:flex}
+.ddg.op{padding-bottom:6px}
+.ddm>a{padding:12px 10px;min-height:46px}
+}
+/* ---- Telefon: ders etiketleri yatay kayar, çözüm düğmeleri ızgara ---- */
+@media (max-width:760px){
+.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-right:calc(-1 * max(4vw,16px));padding-right:16px;scroll-snap-type:x proximity}
+.fchips::-webkit-scrollbar{display:none}
+.fchips>*{flex:none;scroll-snap-align:start;white-space:nowrap}
+.steps>header{flex-direction:column;align-items:stretch;gap:10px}
+.steps>header h2{margin:0}
+.hbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;justify-content:stretch}
+.hbtns .btn{width:100%;justify-content:center;padding:9px 8px;font-size:14px;min-height:42px}
+}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -281,6 +313,6 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 <main id="app"><div class="ttl"><p class="crumb"><a href="../../ornekler/">Örnek sorular</a> › Isı Transferi</p><h1>Çapraz akıştaki sıcak borudan ısı kaybı</h1><span class="tag">YTÜ sınav tarzı</span></div><div class="exwrap"><section class="exq ytuq"><div class="ytutop"><span>Isı Transferi</span><span>Süre: 25 dk</span></div><table class="ytuh"><tr><th>Şık</th><th>a</th><th>b</th><th>Toplam</th></tr><tr><th>Puan</th><td>50</td><td>50</td><td><b>100</b></td></tr></table><h2>Soru</h2><p class="qtext">Dış çapı 0,03 m, boyu 5 m olan yalıtımsız bir buhar borusunun yüzey sıcaklığı 60 °C’dir. Boruya dik yönde 2 m/s hızla 10 °C’de rüzgâr esmektedir.</p><div class="ytudig"><label>Öğrenci numaranızın son hanesi: <select data-dig="tasinim-1"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></label><div class="scroll"><table class="dtab rt ytudt"><thead><tr><th>Son hane</th><th>Boru dış çapı D [m]</th><th>Rüzgâr hızı [m/s]</th><th>Yüzey sıcaklığı [°C]</th></tr></thead><tbody><tr class="sel"><th scope="row">0</th><td>0,03</td><td>2</td><td>60</td></tr><tr><th scope="row">1</th><td>0,04</td><td>3</td><td>70</td></tr><tr><th scope="row">2</th><td>0,05</td><td>4</td><td>80</td></tr><tr><th scope="row">3</th><td>0,06</td><td>5</td><td>90</td></tr><tr><th scope="row">4</th><td>0,08</td><td>6</td><td>100</td></tr><tr><th scope="row">5</th><td>0,1</td><td>8</td><td>110</td></tr><tr><th scope="row">6</th><td>0,12</td><td>10</td><td>120</td></tr><tr><th scope="row">7</th><td>0,15</td><td>12</td><td>130</td></tr><tr><th scope="row">8</th><td>0,2</td><td>15</td><td>140</td></tr><tr><th scope="row">9</th><td>0,25</td><td>20</td><td>150</td></tr></tbody></table></div><p class="tnote">Haneyi değiştirince soru ve çözüm yeni değerlerle yeniden hesaplanır.</p></div><figure class="exfig"><svg viewBox="0 0 640 120" role="img" aria-label="Şekil 1"><circle cx="330" cy="60" r="30" fill="var(--hot)" opacity=".8"/><line x1="140" y1="30" x2="280" y2="30" stroke="var(--co)" stroke-width="2.5"/><path d="M280,30L272.79642318117857,33.47972427288984L272.79642318117857,26.520275727110157Z" fill="var(--co)"/><line x1="140" y1="60" x2="280" y2="60" stroke="var(--co)" stroke-width="2.5"/><path d="M280,60L272.79642318117857,63.47972427288984L272.79642318117857,56.52027572711016Z" fill="var(--co)"/><line x1="140" y1="90" x2="280" y2="90" stroke="var(--co)" stroke-width="2.5"/><path d="M280,90L272.79642318117857,93.47972427288984L272.79642318117857,86.52027572711016Z" fill="var(--co)"/></svg><figcaption>Şekil 1</figcaption></figure><div class="qgrid"><div class="qbox"><h3>Verilenler</h3><ul><li><span>Çap; boy</span><b>D; L = 0,03 m; 5 m</b></li><li><span>Rüzgâr</span><b>V; T∞ = 2 m/s; 10 °C</b></li><li><span>Yüzey</span><b>T_s = 60 °C</b></li></ul></div><div class="qbox"><h3>İstenenler</h3><ol class="ytup" type="a"><li>Film sıcaklığında hava özelliklerini kullanarak Reynolds ve Nusselt sayılarını bulunuz. <b class="pt">(50P)</b></li><li>Taşınım katsayısını ve borudan ısı kaybını bulunuz. <b class="pt">(50P)</b></li></ol></div></div><p class="tip">Önce kendin çözmeyi dene. Takılırsan aşağıdan çözüme bak.</p></section><details class="sol"><summary><span class="c">Çözümü göster</span><span class="o">Çözümü gizle</span></summary><section><h2>Çözüm</h2><div class="ytupart"><h3><span class="pl">a)</span> Film sıcaklığında hava özelliklerini kullanarak Reynolds ve Nusselt sayılarını bulunuz. <span class="pt">(50P)</span></h3><ol class="stp"><li><div class="stt">Hava özellikleri (film sıcaklık 35,0 °C)</div><div class="eqs"><div class="eqg"><span class="l">k</span><span class="r">= <b>0,02625 W/mK</b></span></div><div class="eqg"><span class="l">ν</span><span class="r">= <b>1,66×10⁻⁵ m²/s</b></span></div><div class="eqg"><span class="l">Pr</span><span class="r">= <b>0,7269</b></span></div></div></li><li><div class="eqs"><div class="eqg"><span class="l">Re</span><span class="r">= V·L/ν</span><span class="l"></span><span class="r">= 2,000·0,03000/1,66×10⁻⁵</span><span class="l"></span><span class="r">= <b>3.625</b></span></div></div></li><li><div class="stt">Churchill–Bernstein</div><div class="eqs"><div class="eqg"><span class="l">Nu</span><span class="r">= 0,3 + 0,62Re^½Pr^⅓/[1 + (0,4/Pr)^⅔]^¼·[1 + (Re/282 000)^⅝]^⅘</span><span class="l"></span><span class="r">= <b>31,36</b></span></div></div></li></ol><ul class="anslist"><li>Reynolds sayısı: <b>3.625</b></li><li>Nusselt sayısı: <b>31,36</b></li></ul></div><div class="ytupart"><h3><span class="pl">b)</span> Taşınım katsayısını ve borudan ısı kaybını bulunuz. <span class="pt">(50P)</span></h3><ol class="stp"><li><div class="eqs"><div class="eqg"><span class="l">h</span><span class="r">= Nu·k/L</span><span class="l"></span><span class="r">= 31,36·0,02625/0,03000</span><span class="l"></span><span class="r">= <b>27,44 W/m²K</b></span></div></div></li><li><div class="eqs"><div class="eqg"><span class="l">Q̇</span><span class="r">= h·A·(T_s − T∞)</span><span class="l"></span><span class="r">= 27,44·0,4712·50,00</span><span class="l"></span><span class="r">= <b>646,6 W</b></span></div></div></li></ol><ul class="anslist"><li>Taşınım katsayısı: <b>27,44 W/m²·K</b></li><li>Isı kaybı: <b>646,6 W</b></li></ul></div></section></details><nav class="pn"><a class="btn" href="../../ornekler/termos-sisesinde-isinim-kalkaninin-etkisi-isinim/">← Termos şişesinde ışınım kalkanının etkisi</a><a class="btn" href="../../ornekler/piston-silindirde-havanin-politropik-sikistirilmasi-politropik/">Piston-silindirde havanın politropik sıkıştırılması →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrulayın. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-fb="Öneri">Geri bildirim</a></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-tasinim-1",ADSLOT='';</script><script src="../../app.js?v=30796a580f"></script>
+<script>const SITE=true,BASE="../../",START="ornek-tasinim-1",ADSLOT='';</script><script src="../../app.js?v=fea9ca48c3"></script>
 </body>
 </html>

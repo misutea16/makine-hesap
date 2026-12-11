@@ -274,6 +274,38 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 .szd{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0}
 .szd summary{cursor:pointer;font-weight:600}
 .kpi .num.txt{white-space:normal;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+/* ---- Telefon menüsü: dikey liste, yerinde açılan yıl ve ders grupları ---- */
+@media (max-width:760px){
+.top.open .tabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;margin:10px -4px 0;padding:4px 0 6px;border-top:1px solid #ffffff2e}
+.tabs>a,.tabs>.dd>summary{width:100%;justify-content:space-between;padding:12px 10px;min-height:48px;font-size:16px;border-radius:8px;color:#fff}
+.tabs>a+a,.tabs>a+.dd,.tabs>.dd+a,.tabs>.dd+.dd{border-top:1px solid #ffffff1f}
+.tabs>.dd>summary::after{content:"▾";font-size:14px;transition:transform .15s}
+.tabs>.dd[open]>summary::after{transform:rotate(180deg)}
+.tabs>.dd[open]>summary{background:#ffffff1a}
+.tabs>a[aria-current=page]{background:#ffffff26;color:#fff}
+.tabs>.dd>summary[aria-current=page]{background:#ffffff26;color:#fff}
+.dd{position:static}
+.ddm,.ddm.wide{position:static!important;left:auto!important;width:auto!important;max-width:none;max-height:none;columns:auto;display:block;margin:4px 0 8px;padding:4px;border-radius:10px;box-shadow:none;border:0;background:light-dark(#fff,#151b33)}
+.ddg{margin:0;gap:0;border-bottom:1px solid var(--line)}
+.ddg:last-child{border-bottom:0}
+.ddh{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);padding:12px 10px;min-height:46px;font-weight:600}
+.ddh::after{content:"+";font-size:18px;font-weight:400;color:var(--mut)}
+.ddg.op>.ddh::after{content:"−"}
+.ddg>a{display:none;padding:10px 12px 10px 22px;min-height:42px;font-size:15px}
+.ddg.op>a{display:flex}
+.ddg.op{padding-bottom:6px}
+.ddm>a{padding:12px 10px;min-height:46px}
+}
+/* ---- Telefon: ders etiketleri yatay kayar, çözüm düğmeleri ızgara ---- */
+@media (max-width:760px){
+.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-right:calc(-1 * max(4vw,16px));padding-right:16px;scroll-snap-type:x proximity}
+.fchips::-webkit-scrollbar{display:none}
+.fchips>*{flex:none;scroll-snap-align:start;white-space:nowrap}
+.steps>header{flex-direction:column;align-items:stretch;gap:10px}
+.steps>header h2{margin:0}
+.hbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;justify-content:stretch}
+.hbtns .btn{width:100%;justify-content:center;padding:9px 8px;font-size:14px;min-height:42px}
+}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -281,6 +313,6 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 <main id="app"><div class="ttl"><p class="crumb"><a href="../../ornekler/">Örnek sorular</a> › Mekanik Titreşimler</p><h1>İki diskli kademeli milin burulma titreşimi</h1><span class="tag">YTÜ sınav tarzı</span></div><div class="exwrap"><section class="exq ytuq"><div class="ytutop"><span>Mekanik Titreşimler</span><span>Süre: 25 dk</span></div><table class="ytuh"><tr><th>Şık</th><th>a</th><th>b</th><th>Toplam</th></tr><tr><th>Puan</th><td>40</td><td>60</td><td><b>100</b></td></tr></table><h2>Soru</h2><p class="qtext">Bir mil üzerinde çapı 400 mm, kütlesi 40 kg olan dolu bir disk ile çapı 600 mm, kütlesi 100 kg olan dolu bir disk bulunmaktadır. Diskler arasındaki çelik mil (G = 80 GPa) 60 mm çaplı 400 mm’lik ve 70 mm çaplı 600 mm’lik iki kademeden oluşur.</p><div class="ytudig"><label>Öğrenci numaranızın son hanesi: <select data-dig="burultit-1"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></label><div class="scroll"><table class="dtab rt ytudt"><thead><tr><th>Son hane</th><th>1. disk kütlesi [kg]</th><th>2. disk kütlesi [kg]</th><th>2. kademe çapı [mm]</th></tr></thead><tbody><tr class="sel"><th scope="row">0</th><td>40</td><td>100</td><td>70</td></tr><tr><th scope="row">1</th><td>50</td><td>120</td><td>80</td></tr><tr><th scope="row">2</th><td>60</td><td>150</td><td>90</td></tr><tr><th scope="row">3</th><td>30</td><td>90</td><td>75</td></tr><tr><th scope="row">4</th><td>45</td><td>110</td><td>85</td></tr><tr><th scope="row">5</th><td>55</td><td>130</td><td>80</td></tr><tr><th scope="row">6</th><td>35</td><td>80</td><td>70</td></tr><tr><th scope="row">7</th><td>70</td><td>160</td><td>100</td></tr><tr><th scope="row">8</th><td>25</td><td>70</td><td>65</td></tr><tr><th scope="row">9</th><td>80</td><td>200</td><td>95</td></tr></tbody></table></div><p class="tnote">Haneyi değiştirince soru ve çözüm yeni değerlerle yeniden hesaplanır.</p></div><figure class="exfig"><svg viewBox="0 0 640 110" role="img" aria-label="Şekil 1"><line x1="160" y1="60" x2="440" y2="60" stroke="var(--ink)" stroke-width="5"/><rect x="160" y="25" width="14" height="70" fill="var(--co)"/><rect x="430" y="10" width="18" height="100" fill="var(--hot)"/></svg><figcaption>Şekil 1</figcaption></figure><div class="qgrid"><div class="qbox"><h3>Verilenler</h3><ul><li><span>Diskler</span><b>m₁; m₂ = 40; 100 kg</b></li><li><span>Disk çapları</span><b>400; 600 mm</b></li><li><span>Mil kademeleri</span><b>d × l = 60 × 400; 70 × 600 mm</b></li></ul></div><div class="qbox"><h3>İstenenler</h3><ol class="ytup" type="a"><li>Disklerin kütle eylemsizlik momentlerini ve milin eşdeğer burulma rijitliğini bulunuz. <b class="pt">(40P)</b></li><li>Sistemin doğal frekansını, kritik devrini ve düğüm noktasının yerini bulunuz. <b class="pt">(60P)</b></li></ol></div></div><p class="tip">Önce kendin çözmeyi dene. Takılırsan aşağıdan çözüme bak.</p></section><details class="sol"><summary><span class="c">Çözümü göster</span><span class="o">Çözümü gizle</span></summary><section><h2>Çözüm</h2><div class="ytupart"><h3><span class="pl">a)</span> Disklerin kütle eylemsizlik momentlerini ve milin eşdeğer burulma rijitliğini bulunuz. <span class="pt">(40P)</span></h3><ol class="stp"><li><div class="stt">Dolu disk</div><div class="eqs"><div class="eqg"><span class="l">J</span><span class="r">= mD²/8</span></div><div class="eqg"><span class="l"><span class="ar">⇒</span> J₁</span><span class="r">= 0,8 kg·m²</span></div><div class="eqg"><span class="l">J₂</span><span class="r">= 4,5 kg·m²</span></div></div></li><li><div class="eqs"><div class="eqg"><span class="l">Kademeli mil d</span><span class="r">= 60 mm çaplı eşdeğer mile indirgenir: L_eş</span><span class="l"></span><span class="r">= Σ lᵢ(d/dᵢ)⁴</span><span class="l"></span><span class="r">= <b>723,9 mm</b></span></div></div></li><li><div class="eqs"><div class="eqg"><span class="l">k_t</span><span class="r">= G·I_p/L_eş</span><span class="l"></span><span class="r">= 80,00·10⁹·π·0,06⁴/32/0,7239</span><span class="l"></span><span class="r">= <b>140.617 N·m/rad</b></span></div></div></li></ol><ul class="anslist"><li>J₁: <b>0,8000 kg·m²</b></li><li>J₂: <b>4,5000 kg·m²</b></li><li>Milin burulma rijitliği, k_t: <b>140.617 N·m/rad</b></li></ul></div><div class="ytupart"><h3><span class="pl">b)</span> Sistemin doğal frekansını, kritik devrini ve düğüm noktasının yerini bulunuz. <span class="pt">(60P)</span></h3><ol class="stp"><li><div class="stt">İki disk serbest-serbest</div><div class="eqs"><div class="eqg"><span class="l">ω_n</span><span class="r">= √[k_t(J₁ + J₂)/(J₁J₂)]</span><span class="l"></span><span class="r">= <b>454,994 rad/s</b></span></div><div class="eqg"><span class="l"><span class="ar">⇒</span> f</span><span class="r">= 72,414 Hz, kritik devir 4.344,9 d/dk</span></div></div></li><li><div class="eqs"><div class="eqg"><span class="l">Düğüm noktası (titreşmeyen kesit) diskler zıt fazda döner; 1. diskten uzaklığı l₁</span><span class="r">= L·J₂/(J₁ + J₂)</span><span class="l"></span><span class="r">= <b>614,6 mm (eşdeğer milde). Büyük atalet düğüme yakındır.</b></span></div></div></li></ol><ul class="anslist"><li>Doğal frekans: <b>72,414 Hz</b></li><li>Kritik devir: <b>4.344,9 d/dk</b></li><li>Düğümün 1. diske uzaklığı (eşdeğer milde): <b>614,6 mm</b></li></ul></div></section></details><nav class="pn"><a class="btn" href="../../ornekler/hidroelektrik-santralde-pelton-turbini-pelton/">← Hidroelektrik santralde Pelton türbini</a><a class="btn" href="../../ornekler/iki-tedarikcinin-malzeme-dayaniminin-karsilastirilmasi-ikiorneklem/">İki tedarikçinin malzeme dayanımının karşılaştırılması →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrulayın. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-fb="Öneri">Geri bildirim</a></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-burultit-1",ADSLOT='';</script><script src="../../app.js?v=30796a580f"></script>
+<script>const SITE=true,BASE="../../",START="ornek-burultit-1",ADSLOT='';</script><script src="../../app.js?v=fea9ca48c3"></script>
 </body>
 </html>

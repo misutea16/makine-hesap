@@ -274,6 +274,38 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 .szd{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0}
 .szd summary{cursor:pointer;font-weight:600}
 .kpi .num.txt{white-space:normal;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+/* ---- Telefon menüsü: dikey liste, yerinde açılan yıl ve ders grupları ---- */
+@media (max-width:760px){
+.top.open .tabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;margin:10px -4px 0;padding:4px 0 6px;border-top:1px solid #ffffff2e}
+.tabs>a,.tabs>.dd>summary{width:100%;justify-content:space-between;padding:12px 10px;min-height:48px;font-size:16px;border-radius:8px;color:#fff}
+.tabs>a+a,.tabs>a+.dd,.tabs>.dd+a,.tabs>.dd+.dd{border-top:1px solid #ffffff1f}
+.tabs>.dd>summary::after{content:"▾";font-size:14px;transition:transform .15s}
+.tabs>.dd[open]>summary::after{transform:rotate(180deg)}
+.tabs>.dd[open]>summary{background:#ffffff1a}
+.tabs>a[aria-current=page]{background:#ffffff26;color:#fff}
+.tabs>.dd>summary[aria-current=page]{background:#ffffff26;color:#fff}
+.dd{position:static}
+.ddm,.ddm.wide{position:static!important;left:auto!important;width:auto!important;max-width:none;max-height:none;columns:auto;display:block;margin:4px 0 8px;padding:4px;border-radius:10px;box-shadow:none;border:0;background:light-dark(#fff,#151b33)}
+.ddg{margin:0;gap:0;border-bottom:1px solid var(--line)}
+.ddg:last-child{border-bottom:0}
+.ddh{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);padding:12px 10px;min-height:46px;font-weight:600}
+.ddh::after{content:"+";font-size:18px;font-weight:400;color:var(--mut)}
+.ddg.op>.ddh::after{content:"−"}
+.ddg>a{display:none;padding:10px 12px 10px 22px;min-height:42px;font-size:15px}
+.ddg.op>a{display:flex}
+.ddg.op{padding-bottom:6px}
+.ddm>a{padding:12px 10px;min-height:46px}
+}
+/* ---- Telefon: ders etiketleri yatay kayar, çözüm düğmeleri ızgara ---- */
+@media (max-width:760px){
+.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-right:calc(-1 * max(4vw,16px));padding-right:16px;scroll-snap-type:x proximity}
+.fchips::-webkit-scrollbar{display:none}
+.fchips>*{flex:none;scroll-snap-align:start;white-space:nowrap}
+.steps>header{flex-direction:column;align-items:stretch;gap:10px}
+.steps>header h2{margin:0}
+.hbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;justify-content:stretch}
+.hbtns .btn{width:100%;justify-content:center;padding:9px 8px;font-size:14px;min-height:42px}
+}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -281,6 +313,6 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 <main id="app"><div class="ttl"><p class="crumb"><a href="../../ornekler/">Örnek sorular</a> › Diferansiyel Denklemler</p><h1>Laplace dönüşümüyle başlangıç değer problemi</h1><span class="tag">YTÜ sınav tarzı</span></div><div class="exwrap"><section class="exq ytuq"><div class="ytutop"><span>Diferansiyel Denklemler</span><span>Süre: 25 dk</span></div><table class="ytuh"><tr><th>Şık</th><th>a</th><th>b</th><th>Toplam</th></tr><tr><th>Puan</th><td>40</td><td>60</td><td><b>100</b></td></tr></table><h2>Soru</h2><p class="qtext">y″ + 3y′ + 2y = 4·u(t), y(0) = 0, y′(0) = 1 başlangıç değer problemi Laplace dönüşümüyle çözülecektir.</p><div class="ytudig"><label>Öğrenci numaranızın son hanesi: <select data-dig="laplace-1"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></label><div class="scroll"><table class="dtab rt ytudt"><thead><tr><th>Son hane</th><th>y′ katsayısı</th><th>y katsayısı</th><th>Basamak genliği</th><th>y′(0)</th></tr></thead><tbody><tr class="sel"><th scope="row">0</th><td>3</td><td>2</td><td>4</td><td>1</td></tr><tr><th scope="row">1</th><td>5</td><td>6</td><td>6</td><td>0</td></tr><tr><th scope="row">2</th><td>4</td><td>3</td><td>9</td><td>2</td></tr><tr><th scope="row">3</th><td>6</td><td>8</td><td>8</td><td>-1</td></tr><tr><th scope="row">4</th><td>7</td><td>12</td><td>12</td><td>1</td></tr><tr><th scope="row">5</th><td>3</td><td>2</td><td>2</td><td>0</td></tr><tr><th scope="row">6</th><td>5</td><td>4</td><td>8</td><td>2</td></tr><tr><th scope="row">7</th><td>8</td><td>15</td><td>15</td><td>1</td></tr><tr><th scope="row">8</th><td>9</td><td>20</td><td>10</td><td>-2</td></tr><tr><th scope="row">9</th><td>6</td><td>5</td><td>10</td><td>0</td></tr></tbody></table></div><p class="tnote">Haneyi değiştirince soru ve çözüm yeni değerlerle yeniden hesaplanır.</p></div><figure class="exfig"><svg viewBox="0 0 640 100" role="img" aria-label="Şekil 1"><rect x="200" y="40" width="200" height="70" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><text x="300" y="80" text-anchor="middle">ℒ{y″ + by′ + cy}</text></svg><figcaption>Şekil 1</figcaption></figure><div class="qgrid"><div class="qbox"><h3>Verilenler</h3><ul><li><span>Denklem</span><b>y″ + 3y′ + 2y = 4u(t)</b></li><li><span>Başlangıç</span><b>y(0); y′(0) = 0; 1</b></li></ul></div><div class="qbox"><h3>İstenenler</h3><ol class="ytup" type="a"><li>Y(s) ifadesini bulunuz ve kutuplarını belirleyiniz. <b class="pt">(40P)</b></li><li>Kısmi kesirlere ayırarak y(t)’yi bulunuz; y(1) değerini ve son değeri hesaplayınız. <b class="pt">(60P)</b></li></ol></div></div><p class="tip">Önce kendin çözmeyi dene. Takılırsan aşağıdan çözüme bak.</p></section><details class="sol"><summary><span class="c">Çözümü göster</span><span class="o">Çözümü gizle</span></summary><section><h2>Çözüm</h2><div class="ytupart"><h3><span class="pl">a)</span> Y(s) ifadesini bulunuz ve kutuplarını belirleyiniz. <span class="pt">(40P)</span></h3><ol class="stp"><li><div class="stt">Laplace</div><div class="eqs"><div class="eqg"><span class="l">ℒ{y′}</span><span class="r">= sY − y(0)</span></div><div class="eqg"><span class="l">ℒ{y″}</span><span class="r">= s²Y − s·y(0) − y′(0)</span></div><div class="eqg"><span class="l">ℒ{f}</span><span class="r">= F(s)</span><span class="l"></span><span class="r">= <b>4/s</b></span></div></div></li><li><div class="eqs"><div class="eqg"><span class="l">(1s² + 3s + 2)·Y(s)</span><span class="r">= F(s) + 1·y(0)·s + 1·y′(0) + 3·y(0)</span></div></div></li><li><div class="eqs"><div class="eqg"><span class="l">Y(s)</span><span class="r">= (s + 4) / (s^3 + 3s^2 + 2s)</span></div></div></li><li><div class="stt">Kutuplar (paydanın kökleri)</div><div class="eqs"><div class="eqn">0</div><div class="eqn">-1</div><div class="eqn">-2</div></div></li></ol><ul class="anslist"><li>Küçük karakteristik kök: <b>-2,0000</b></li><li>Büyük karakteristik kök: <b>-1,0000</b></li></ul></div><div class="ytupart"><h3><span class="pl">b)</span> Kısmi kesirlere ayırarak y(t)’yi bulunuz; y(1) değerini ve son değeri hesaplayınız. <span class="pt">(60P)</span></h3><ol class="stp"><li><div class="stt">Kısmi kesirler (basit kutuplar)</div><div class="eqs"><div class="eqg"><span class="l">Y(s)</span><span class="r">= Σ Aᵢ/(s − pᵢ)</span></div><div class="eqg"><span class="l">Aᵢ</span><span class="r">= N(pᵢ)/D′(pᵢ)</span></div><div class="eqg"><span class="l"><span class="ar">⇒</span> A</span><span class="r">= <b>2</b></span></div><div class="eqg"><span class="l">A</span><span class="r">= <b>-3</b></span></div><div class="eqg"><span class="l">A</span><span class="r">= <b>1</b></span></div></div></li><li><div class="stt">Ters dönüşüm</div><div class="eqs"><div class="eqg"><span class="l">y(t)</span><span class="r">= 2 − 3·e^(−t) + e^(−2t)</span></div></div></li><li><div class="eqs"><div class="eqg"><span class="l">y(1)</span><span class="r">= <b>1,0317</b></span></div></div></li><li><div class="stt">Son değer teoremi</div><div class="eqs"><div class="eqg"><span class="l">lim y(t)</span><span class="r">= lim s·Y(s) (s → 0)</span><span class="l"></span><span class="r">= <b>2</b></span></div></div></li></ol><ul class="anslist"><li>y(1): <b>1,0317</b></li><li>Son değer, y(∞): <b>2,0000</b></li></ul></div></section></details><nav class="pn"><a class="btn" href="../../ornekler/tek-diskli-surtunmeli-kavrama-kavrama/">← Tek diskli sürtünmeli kavrama</a><a class="btn" href="../../ornekler/birim-geri-beslemeli-sistemde-kalici-hata-kalicihata/">Birim geri beslemeli sistemde kalıcı hata →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrulayın. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-fb="Öneri">Geri bildirim</a></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-laplace-1",ADSLOT='';</script><script src="../../app.js?v=30796a580f"></script>
+<script>const SITE=true,BASE="../../",START="ornek-laplace-1",ADSLOT='';</script><script src="../../app.js?v=fea9ca48c3"></script>
 </body>
 </html>

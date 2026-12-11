@@ -274,6 +274,38 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 .szd{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0}
 .szd summary{cursor:pointer;font-weight:600}
 .kpi .num.txt{white-space:normal;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+/* ---- Telefon menüsü: dikey liste, yerinde açılan yıl ve ders grupları ---- */
+@media (max-width:760px){
+.top.open .tabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;margin:10px -4px 0;padding:4px 0 6px;border-top:1px solid #ffffff2e}
+.tabs>a,.tabs>.dd>summary{width:100%;justify-content:space-between;padding:12px 10px;min-height:48px;font-size:16px;border-radius:8px;color:#fff}
+.tabs>a+a,.tabs>a+.dd,.tabs>.dd+a,.tabs>.dd+.dd{border-top:1px solid #ffffff1f}
+.tabs>.dd>summary::after{content:"▾";font-size:14px;transition:transform .15s}
+.tabs>.dd[open]>summary::after{transform:rotate(180deg)}
+.tabs>.dd[open]>summary{background:#ffffff1a}
+.tabs>a[aria-current=page]{background:#ffffff26;color:#fff}
+.tabs>.dd>summary[aria-current=page]{background:#ffffff26;color:#fff}
+.dd{position:static}
+.ddm,.ddm.wide{position:static!important;left:auto!important;width:auto!important;max-width:none;max-height:none;columns:auto;display:block;margin:4px 0 8px;padding:4px;border-radius:10px;box-shadow:none;border:0;background:light-dark(#fff,#151b33)}
+.ddg{margin:0;gap:0;border-bottom:1px solid var(--line)}
+.ddg:last-child{border-bottom:0}
+.ddh{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);padding:12px 10px;min-height:46px;font-weight:600}
+.ddh::after{content:"+";font-size:18px;font-weight:400;color:var(--mut)}
+.ddg.op>.ddh::after{content:"−"}
+.ddg>a{display:none;padding:10px 12px 10px 22px;min-height:42px;font-size:15px}
+.ddg.op>a{display:flex}
+.ddg.op{padding-bottom:6px}
+.ddm>a{padding:12px 10px;min-height:46px}
+}
+/* ---- Telefon: ders etiketleri yatay kayar, çözüm düğmeleri ızgara ---- */
+@media (max-width:760px){
+.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-right:calc(-1 * max(4vw,16px));padding-right:16px;scroll-snap-type:x proximity}
+.fchips::-webkit-scrollbar{display:none}
+.fchips>*{flex:none;scroll-snap-align:start;white-space:nowrap}
+.steps>header{flex-direction:column;align-items:stretch;gap:10px}
+.steps>header h2{margin:0}
+.hbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;justify-content:stretch}
+.hbtns .btn{width:100%;justify-content:center;padding:9px 8px;font-size:14px;min-height:42px}
+}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -281,6 +313,6 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 <main id="app"></main>
 <main><article class="theory" id="theory"><h2>Zorlanmış taşınım korelasyonları</h2><p>Taşınım katsayısı deneysel korelasyonlarla Nusselt sayısı üzerinden bulunur: Nu = hL/k = f(Re, Pr).</p><figure class="thfig"><svg viewBox="0 0 620 245" role="img" aria-label="Silindir etrafında çapraz akış"><circle cx="330" cy="120" r="50" fill="var(--hot)" stroke="var(--hot)" stroke-width="2"/><line x1="60" y1="60" x2="250" y2="60" stroke="var(--co)" stroke-width="2.5"/><path d="M250,60L242.8,63.5L242.8,56.5Z" fill="var(--co)"/><line x1="60" y1="100" x2="250" y2="100" stroke="var(--co)" stroke-width="2.5"/><path d="M250,100L242.8,103.5L242.8,96.5Z" fill="var(--co)"/><line x1="60" y1="140" x2="250" y2="140" stroke="var(--co)" stroke-width="2.5"/><path d="M250,140L242.8,143.5L242.8,136.5Z" fill="var(--co)"/><line x1="60" y1="180" x2="250" y2="180" stroke="var(--co)" stroke-width="2.5"/><path d="M250,180L242.8,183.5L242.8,176.5Z" fill="var(--co)"/><text x="330" y="125" text-anchor="middle" font-weight="600">T_s</text><text x="120" y="50" text-anchor="middle" font-weight="600">V, T∞</text></svg><figcaption>Silindir etrafında çapraz akış</figcaption></figure><ul><li><b>Düz levha</b>: laminer Nu = 0,664Re^½Pr^⅓; Re &gt; 5·10⁵’te türbülansa geçiş.</li><li><b>Silindir</b> (çapraz akış): Churchill–Bernstein, tüm Re·Pr &gt; 0,2 için.</li><li><b>Küre</b>: Whitaker, 3,5 &lt; Re &lt; 8·10⁴.</li><li><b>Boru içi</b>: laminer (Re &lt; 2300) tam gelişmiş akışta Nu = 3,66 (sabit T_s) veya 4,36 (sabit q̇); türbülanslı akışta Dittus–Boelter.</li></ul><p>Dış akışta özellikler film sıcaklığı T_f = (T_s + T∞)/2’de, iç akışta ortalama akışkan sıcaklığında alınır. Korelasyonların belirsizliği tipik olarak %10–25’tir.</p><h2>Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/capraz-akistaki-sicak-borudan-isi-kaybi-tasinim/">Çapraz akıştaki sıcak borudan ısı kaybı</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p></article></main>
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrulayın. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><a href="../hakkinda/">Hakkında</a> · <a href="../gizlilik/">Gizlilik politikası</a> · <a href="#" data-fb="Öneri">Geri bildirim</a></span></div></footer>
-<script>const SITE=true,BASE="../",START="tasinim",ADSLOT='';</script><script src="../app.js?v=30796a580f"></script>
+<script>const SITE=true,BASE="../",START="tasinim",ADSLOT='';</script><script src="../app.js?v=fea9ca48c3"></script>
 </body>
 </html>

@@ -274,6 +274,38 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 .szd{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0}
 .szd summary{cursor:pointer;font-weight:600}
 .kpi .num.txt{white-space:normal;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+/* ---- Telefon menüsü: dikey liste, yerinde açılan yıl ve ders grupları ---- */
+@media (max-width:760px){
+.top.open .tabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;margin:10px -4px 0;padding:4px 0 6px;border-top:1px solid #ffffff2e}
+.tabs>a,.tabs>.dd>summary{width:100%;justify-content:space-between;padding:12px 10px;min-height:48px;font-size:16px;border-radius:8px;color:#fff}
+.tabs>a+a,.tabs>a+.dd,.tabs>.dd+a,.tabs>.dd+.dd{border-top:1px solid #ffffff1f}
+.tabs>.dd>summary::after{content:"▾";font-size:14px;transition:transform .15s}
+.tabs>.dd[open]>summary::after{transform:rotate(180deg)}
+.tabs>.dd[open]>summary{background:#ffffff1a}
+.tabs>a[aria-current=page]{background:#ffffff26;color:#fff}
+.tabs>.dd>summary[aria-current=page]{background:#ffffff26;color:#fff}
+.dd{position:static}
+.ddm,.ddm.wide{position:static!important;left:auto!important;width:auto!important;max-width:none;max-height:none;columns:auto;display:block;margin:4px 0 8px;padding:4px;border-radius:10px;box-shadow:none;border:0;background:light-dark(#fff,#151b33)}
+.ddg{margin:0;gap:0;border-bottom:1px solid var(--line)}
+.ddg:last-child{border-bottom:0}
+.ddh{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);padding:12px 10px;min-height:46px;font-weight:600}
+.ddh::after{content:"+";font-size:18px;font-weight:400;color:var(--mut)}
+.ddg.op>.ddh::after{content:"−"}
+.ddg>a{display:none;padding:10px 12px 10px 22px;min-height:42px;font-size:15px}
+.ddg.op>a{display:flex}
+.ddg.op{padding-bottom:6px}
+.ddm>a{padding:12px 10px;min-height:46px}
+}
+/* ---- Telefon: ders etiketleri yatay kayar, çözüm düğmeleri ızgara ---- */
+@media (max-width:760px){
+.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-right:calc(-1 * max(4vw,16px));padding-right:16px;scroll-snap-type:x proximity}
+.fchips::-webkit-scrollbar{display:none}
+.fchips>*{flex:none;scroll-snap-align:start;white-space:nowrap}
+.steps>header{flex-direction:column;align-items:stretch;gap:10px}
+.steps>header h2{margin:0}
+.hbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;justify-content:stretch}
+.hbtns .btn{width:100%;justify-content:center;padding:9px 8px;font-size:14px;min-height:42px}
+}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -281,6 +313,6 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 <main id="app"></main>
 <main><article class="theory" id="theory"><h2>İş–enerji ilkesi</h2><p>Bir cismin kinetik enerjisindeki değişim, üzerine etkiyen bütün kuvvetlerin yaptığı işe eşittir: T₁ + ΣU₁→₂ = T₂. Yerçekimi ve yay korunumlu kuvvetlerdir; işleri potansiyel enerji farkı olarak yazılabilir. Sürtünme ise korunumlu değildir ve her zaman negatif iş yapar.</p><figure class="thfig"><svg viewBox="0 0 620 245" role="img" aria-label="İş-enerji: T₁ + ΣU = T₂"><line x1="60" y1="210" x2="560" y2="50" stroke="var(--ink)" stroke-width="3"/><rect x="180" y="145" width="40" height="28" rx="0" fill="var(--hot)" stroke="var(--hot)" stroke-width="2"/><path d="M470 90l12-16 12 10 12-16 12 10" fill="none" stroke="var(--co)" stroke-width="2.5" stroke-linejoin="round"/><line x1="200" y1="130" x2="260" y2="112" stroke="var(--co)" stroke-width="2.5"/><path d="M260,112L254.1,117.4L252.1,110.7Z" fill="var(--co)"/><text x="265" y="108" text-anchor="start" font-weight="600">v</text><line x1="220" y1="190" x2="460" y2="113" stroke="var(--mut)" stroke-width="1.3"/><path d="M460,113L454.2,118.5L452.1,111.9Z" fill="var(--mut)"/><path d="M220,190L225.8,184.5L227.9,191.1Z" fill="var(--mut)"/><text x="340" y="170" text-anchor="middle">d</text><text x="120" y="215" text-anchor="middle">θ</text></svg><figcaption>İş-enerji: T₁ + ΣU = T₂</figcaption></figure><div class="eq">½mv₁² + U_ağırlık + U_sürtünme + U_yay = ½mv₂² &nbsp;&nbsp; U_yay = −½k(x₂² − x₁²)</div><p>İvme veya zaman sorulmadığı, yalnızca hız ve konum ilişkisi istendiğinde iş–enerji yöntemi Newton yasasından çok daha kısa çözüm verir.</p><h2>Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/egik-duzlemde-kayan-blokun-yaya-carpmasi-isenerji/">Eğik düzlemde kayan blokun yaya çarpması</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p></article></main>
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrulayın. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><a href="../hakkinda/">Hakkında</a> · <a href="../gizlilik/">Gizlilik politikası</a> · <a href="#" data-fb="Öneri">Geri bildirim</a></span></div></footer>
-<script>const SITE=true,BASE="../",START="isenerji",ADSLOT='';</script><script src="../app.js?v=30796a580f"></script>
+<script>const SITE=true,BASE="../",START="isenerji",ADSLOT='';</script><script src="../app.js?v=fea9ca48c3"></script>
 </body>
 </html>

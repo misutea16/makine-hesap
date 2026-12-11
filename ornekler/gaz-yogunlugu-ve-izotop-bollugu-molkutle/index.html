@@ -274,6 +274,38 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 .szd{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0}
 .szd summary{cursor:pointer;font-weight:600}
 .kpi .num.txt{white-space:normal;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+/* ---- Telefon menüsü: dikey liste, yerinde açılan yıl ve ders grupları ---- */
+@media (max-width:760px){
+.top.open .tabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;margin:10px -4px 0;padding:4px 0 6px;border-top:1px solid #ffffff2e}
+.tabs>a,.tabs>.dd>summary{width:100%;justify-content:space-between;padding:12px 10px;min-height:48px;font-size:16px;border-radius:8px;color:#fff}
+.tabs>a+a,.tabs>a+.dd,.tabs>.dd+a,.tabs>.dd+.dd{border-top:1px solid #ffffff1f}
+.tabs>.dd>summary::after{content:"▾";font-size:14px;transition:transform .15s}
+.tabs>.dd[open]>summary::after{transform:rotate(180deg)}
+.tabs>.dd[open]>summary{background:#ffffff1a}
+.tabs>a[aria-current=page]{background:#ffffff26;color:#fff}
+.tabs>.dd>summary[aria-current=page]{background:#ffffff26;color:#fff}
+.dd{position:static}
+.ddm,.ddm.wide{position:static!important;left:auto!important;width:auto!important;max-width:none;max-height:none;columns:auto;display:block;margin:4px 0 8px;padding:4px;border-radius:10px;box-shadow:none;border:0;background:light-dark(#fff,#151b33)}
+.ddg{margin:0;gap:0;border-bottom:1px solid var(--line)}
+.ddg:last-child{border-bottom:0}
+.ddh{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);padding:12px 10px;min-height:46px;font-weight:600}
+.ddh::after{content:"+";font-size:18px;font-weight:400;color:var(--mut)}
+.ddg.op>.ddh::after{content:"−"}
+.ddg>a{display:none;padding:10px 12px 10px 22px;min-height:42px;font-size:15px}
+.ddg.op>a{display:flex}
+.ddg.op{padding-bottom:6px}
+.ddm>a{padding:12px 10px;min-height:46px}
+}
+/* ---- Telefon: ders etiketleri yatay kayar, çözüm düğmeleri ızgara ---- */
+@media (max-width:760px){
+.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-right:calc(-1 * max(4vw,16px));padding-right:16px;scroll-snap-type:x proximity}
+.fchips::-webkit-scrollbar{display:none}
+.fchips>*{flex:none;scroll-snap-align:start;white-space:nowrap}
+.steps>header{flex-direction:column;align-items:stretch;gap:10px}
+.steps>header h2{margin:0}
+.hbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;justify-content:stretch}
+.hbtns .btn{width:100%;justify-content:center;padding:9px 8px;font-size:14px;min-height:42px}
+}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -281,6 +313,6 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 <main id="app"><div class="ttl"><p class="crumb"><a href="../../ornekler/">Örnek sorular</a> › Genel Kimya</p><h1>Gaz yoğunluğu ve izotop bolluğu</h1><span class="tag">YTÜ sınav tarzı</span></div><div class="exwrap"><section class="exq ytuq"><div class="ytutop"><span>Genel Kimya</span><span>Süre: 15 dk</span></div><table class="ytuh"><tr><th>Şık</th><th>a</th><th>b</th><th>Toplam</th></tr><tr><th>Puan</th><td>40</td><td>60</td><td><b>100</b></td></tr></table><h2>Soru</h2><p class="qtext">-15 °C ve 728 mmHg’de bulunan CO2 gazı için hesap yapılacaktır (C: 12,011; H: 1,008; N: 14,007; O: 15,999; S: 32,06; Cl: 35,45 g/mol; R = 0,08206 L·atm/mol·K).</p><div class="ytudig"><label>Öğrenci numaranızın son hanesi: <select data-dig="molkutle-1"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></label><div class="scroll"><table class="dtab rt ytudt"><thead><tr><th>Son hane</th><th>Gaz</th><th>Sıcaklık [°C]</th><th>Basınç [mmHg]</th></tr></thead><tbody><tr class="sel"><th scope="row">0</th><td>CO2</td><td>-15</td><td>728</td></tr><tr><th scope="row">1</th><td>N2O</td><td>0</td><td>760</td></tr><tr><th scope="row">2</th><td>SO2</td><td>25</td><td>700</td></tr><tr><th scope="row">3</th><td>CH4</td><td>40</td><td>780</td></tr><tr><th scope="row">4</th><td>C3H8</td><td>-10</td><td>740</td></tr><tr><th scope="row">5</th><td>NO2</td><td>10</td><td>720</td></tr><tr><th scope="row">6</th><td>Cl2</td><td>30</td><td>750</td></tr><tr><th scope="row">7</th><td>NH3</td><td>50</td><td>690</td></tr><tr><th scope="row">8</th><td>C2H6</td><td>20</td><td>770</td></tr><tr><th scope="row">9</th><td>O2</td><td>5</td><td>730</td></tr></tbody></table></div><p class="tnote">Haneyi değiştirince soru ve çözüm yeni değerlerle yeniden hesaplanır.</p></div><figure class="exfig"><svg viewBox="0 0 640 100" role="img" aria-label="Şekil 1"><rect x="200" y="40" width="200" height="70" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><text x="300" y="80" text-anchor="middle">PV = nRT</text></svg><figcaption>Şekil 1</figcaption></figure><div class="qgrid"><div class="qbox"><h3>Verilenler</h3><ul><li><span>Gaz</span><b>CO2</b></li><li><span>Sıcaklık</span><b>T = -15 °C</b></li><li><span>Basınç</span><b>P = 728 mmHg</b></li></ul></div><div class="qbox"><h3>İstenenler</h3><ol class="ytup" type="a"><li>Gazın mol kütlesini bulunuz. <b class="pt">(40P)</b></li><li>Gazın bu koşullardaki yoğunluğunu ve 10 g gazın hacmini bulunuz. <b class="pt">(60P)</b></li></ol></div></div><p class="tip">Önce kendin çözmeyi dene. Takılırsan aşağıdan çözüme bak.</p></section><details class="sol"><summary><span class="c">Çözümü göster</span><span class="o">Çözümü gizle</span></summary><section><h2>Çözüm</h2><div class="ytupart"><h3><span class="pl">a)</span> Gazın mol kütlesini bulunuz. <span class="pt">(40P)</span></h3><ol class="stp"><li><div class="eqs"><div class="eqg"><span class="l">M</span><span class="r">= Σ nᵢ·Aᵢ</span><span class="l"></span><span class="r">= 1·12,011 (C) + 2·15,999 (O)</span><span class="l"></span><span class="r">= <b>44,009 g/mol</b></span></div></div></li></ol><ul class="anslist"><li>Mol kütlesi: <b>44,009 g/mol</b></li></ul></div><div class="ytupart"><h3><span class="pl">b)</span> Gazın bu koşullardaki yoğunluğunu ve 10 g gazın hacmini bulunuz. <span class="pt">(60P)</span></h3><ol class="stp"><li><div class="stt">Basınç</div><div class="eqs"><div class="eqg"><span class="l">P</span><span class="r">= 728,0 mmHg (Torr)</span><span class="l"></span><span class="r">= <b>0,95789 atm</b></span></div><div class="eqg"><span class="l">T</span><span class="r">= <b>258,15 K</b></span></div></div></li><li><div class="stt">İdeal gaz yoğunluğu</div><div class="eqs"><div class="eqg"><span class="l">d</span><span class="r">= P·M/(R·T)</span><span class="l"></span><span class="r">= 0,95789·44,009/(0,08206·258,15)</span><span class="l"></span><span class="r">= <b>1,9902 g/L</b></span></div></div></li><li><div class="stt">Hacim</div><div class="eqs"><div class="eqg"><span class="l">V</span><span class="r">= nRT/P</span><span class="l"></span><span class="r">= <b>5,0247 L</b></span></div></div></li></ol><ul class="anslist"><li>Yoğunluk: <b>1,9902 g/L</b></li><li>Hacim: <b>5,0247 L</b></li></ul></div></section></details><nav class="pn"><a class="btn" href="../../ornekler/duzgun-alandaki-kare-akim-ilmegi-manyetik/">← Düzgün alandaki kare akım ilmeği</a><a class="btn" href="../../ornekler/zayif-asit-cozeltisinin-ph-i-cozelti/">Zayıf asit çözeltisinin pH’ı →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrulayın. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-fb="Öneri">Geri bildirim</a></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-molkutle-1",ADSLOT='';</script><script src="../../app.js?v=30796a580f"></script>
+<script>const SITE=true,BASE="../../",START="ornek-molkutle-1",ADSLOT='';</script><script src="../../app.js?v=fea9ca48c3"></script>
 </body>
 </html>

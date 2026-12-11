@@ -274,6 +274,38 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 .szd{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0}
 .szd summary{cursor:pointer;font-weight:600}
 .kpi .num.txt{white-space:normal;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+/* ---- Telefon menüsü: dikey liste, yerinde açılan yıl ve ders grupları ---- */
+@media (max-width:760px){
+.top.open .tabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;margin:10px -4px 0;padding:4px 0 6px;border-top:1px solid #ffffff2e}
+.tabs>a,.tabs>.dd>summary{width:100%;justify-content:space-between;padding:12px 10px;min-height:48px;font-size:16px;border-radius:8px;color:#fff}
+.tabs>a+a,.tabs>a+.dd,.tabs>.dd+a,.tabs>.dd+.dd{border-top:1px solid #ffffff1f}
+.tabs>.dd>summary::after{content:"▾";font-size:14px;transition:transform .15s}
+.tabs>.dd[open]>summary::after{transform:rotate(180deg)}
+.tabs>.dd[open]>summary{background:#ffffff1a}
+.tabs>a[aria-current=page]{background:#ffffff26;color:#fff}
+.tabs>.dd>summary[aria-current=page]{background:#ffffff26;color:#fff}
+.dd{position:static}
+.ddm,.ddm.wide{position:static!important;left:auto!important;width:auto!important;max-width:none;max-height:none;columns:auto;display:block;margin:4px 0 8px;padding:4px;border-radius:10px;box-shadow:none;border:0;background:light-dark(#fff,#151b33)}
+.ddg{margin:0;gap:0;border-bottom:1px solid var(--line)}
+.ddg:last-child{border-bottom:0}
+.ddh{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);padding:12px 10px;min-height:46px;font-weight:600}
+.ddh::after{content:"+";font-size:18px;font-weight:400;color:var(--mut)}
+.ddg.op>.ddh::after{content:"−"}
+.ddg>a{display:none;padding:10px 12px 10px 22px;min-height:42px;font-size:15px}
+.ddg.op>a{display:flex}
+.ddg.op{padding-bottom:6px}
+.ddm>a{padding:12px 10px;min-height:46px}
+}
+/* ---- Telefon: ders etiketleri yatay kayar, çözüm düğmeleri ızgara ---- */
+@media (max-width:760px){
+.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-right:calc(-1 * max(4vw,16px));padding-right:16px;scroll-snap-type:x proximity}
+.fchips::-webkit-scrollbar{display:none}
+.fchips>*{flex:none;scroll-snap-align:start;white-space:nowrap}
+.steps>header{flex-direction:column;align-items:stretch;gap:10px}
+.steps>header h2{margin:0}
+.hbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;justify-content:stretch}
+.hbtns .btn{width:100%;justify-content:center;padding:9px 8px;font-size:14px;min-height:42px}
+}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -281,6 +313,6 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 <main id="app"></main>
 <main><article class="theory" id="theory"><h2>Coulomb yasası ve süperpozisyon</h2><p>İki noktasal yük arasındaki kuvvet F = k|q₁q₂|/r²’dir; aynı işaretli yükler iter, zıt işaretliler çeker. Bir yükün oluşturduğu elektrik alanı, birim pozitif deneme yüküne etkiyecek kuvvettir.</p><figure class="thfig"><svg viewBox="0 0 620 245" role="img" aria-label="Bileşke alan: her yükün alanı vektörel olarak toplanır"><circle cx="140" cy="170" r="16" fill="var(--hot)" stroke="var(--hot)" stroke-width="2"/><text x="140" y="175" text-anchor="middle" font-weight="600">+</text><circle cx="460" cy="170" r="16" fill="var(--co)" stroke="var(--co)" stroke-width="2"/><text x="460" y="175" text-anchor="middle" font-weight="600">−</text><line x1="140" y1="170" x2="300" y2="60" stroke="var(--mut)" stroke-width="1" stroke-dasharray="4 3"/><line x1="460" y1="170" x2="300" y2="60" stroke="var(--mut)" stroke-width="1" stroke-dasharray="4 3"/><line x1="300" y1="60" x2="370" y2="12" stroke="var(--hot)" stroke-width="2.5"/><path d="M370,12L366.0,18.9L362.1,13.2Z" fill="var(--hot)"/><text x="378" y="16" text-anchor="start">E₁</text><line x1="300" y1="60" x2="380" y2="115" stroke="var(--co)" stroke-width="2.5"/><path d="M380,115L372.1,113.8L376.0,108.1Z" fill="var(--co)"/><text x="386" y="120" text-anchor="start">E₂</text><line x1="300" y1="60" x2="450" y2="67" stroke="var(--ink)" stroke-width="3"/><path d="M450,67L442.6,70.1L443.0,63.2Z" fill="var(--ink)"/><text x="456" y="70" text-anchor="start" font-weight="600">E</text><circle cx="300" cy="60" r="5" fill="var(--ink)" stroke="var(--ink)" stroke-width="2"/><text x="290" y="52" text-anchor="end" font-weight="600">P</text></svg><figcaption>Bileşke alan: her yükün alanı vektörel olarak toplanır</figcaption></figure><div class="eq">E = k·q/r² (r̂ yönünde) &nbsp;&nbsp; V = k·q/r &nbsp;&nbsp; F = q₀E &nbsp;&nbsp; U = q₀V</div><p>Birden çok yükte alanlar <b>vektörel</b>, potansiyeller <b>skaler</b> olarak toplanır. Bu yüzden iki eşit ve zıt yükün tam ortasında V = 0 olur ama E sıfır değildir; iki eşit ve aynı işaretli yükün ortasında ise E = 0 olur, V sıfır değildir.</p><h2>Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/iki-noktasal-yukun-alani-ve-potansiyeli-coulomb/">İki noktasal yükün alanı ve potansiyeli</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p></article></main>
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrulayın. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><a href="../hakkinda/">Hakkında</a> · <a href="../gizlilik/">Gizlilik politikası</a> · <a href="#" data-fb="Öneri">Geri bildirim</a></span></div></footer>
-<script>const SITE=true,BASE="../",START="coulomb",ADSLOT='';</script><script src="../app.js?v=30796a580f"></script>
+<script>const SITE=true,BASE="../",START="coulomb",ADSLOT='';</script><script src="../app.js?v=fea9ca48c3"></script>
 </body>
 </html>

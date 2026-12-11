@@ -274,6 +274,38 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 .szd{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0}
 .szd summary{cursor:pointer;font-weight:600}
 .kpi .num.txt{white-space:normal;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+/* ---- Telefon menüsü: dikey liste, yerinde açılan yıl ve ders grupları ---- */
+@media (max-width:760px){
+.top.open .tabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;margin:10px -4px 0;padding:4px 0 6px;border-top:1px solid #ffffff2e}
+.tabs>a,.tabs>.dd>summary{width:100%;justify-content:space-between;padding:12px 10px;min-height:48px;font-size:16px;border-radius:8px;color:#fff}
+.tabs>a+a,.tabs>a+.dd,.tabs>.dd+a,.tabs>.dd+.dd{border-top:1px solid #ffffff1f}
+.tabs>.dd>summary::after{content:"▾";font-size:14px;transition:transform .15s}
+.tabs>.dd[open]>summary::after{transform:rotate(180deg)}
+.tabs>.dd[open]>summary{background:#ffffff1a}
+.tabs>a[aria-current=page]{background:#ffffff26;color:#fff}
+.tabs>.dd>summary[aria-current=page]{background:#ffffff26;color:#fff}
+.dd{position:static}
+.ddm,.ddm.wide{position:static!important;left:auto!important;width:auto!important;max-width:none;max-height:none;columns:auto;display:block;margin:4px 0 8px;padding:4px;border-radius:10px;box-shadow:none;border:0;background:light-dark(#fff,#151b33)}
+.ddg{margin:0;gap:0;border-bottom:1px solid var(--line)}
+.ddg:last-child{border-bottom:0}
+.ddh{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);padding:12px 10px;min-height:46px;font-weight:600}
+.ddh::after{content:"+";font-size:18px;font-weight:400;color:var(--mut)}
+.ddg.op>.ddh::after{content:"−"}
+.ddg>a{display:none;padding:10px 12px 10px 22px;min-height:42px;font-size:15px}
+.ddg.op>a{display:flex}
+.ddg.op{padding-bottom:6px}
+.ddm>a{padding:12px 10px;min-height:46px}
+}
+/* ---- Telefon: ders etiketleri yatay kayar, çözüm düğmeleri ızgara ---- */
+@media (max-width:760px){
+.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-right:calc(-1 * max(4vw,16px));padding-right:16px;scroll-snap-type:x proximity}
+.fchips::-webkit-scrollbar{display:none}
+.fchips>*{flex:none;scroll-snap-align:start;white-space:nowrap}
+.steps>header{flex-direction:column;align-items:stretch;gap:10px}
+.steps>header h2{margin:0}
+.hbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;justify-content:stretch}
+.hbtns .btn{width:100%;justify-content:center;padding:9px 8px;font-size:14px;min-height:42px}
+}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -281,6 +313,6 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 <main id="app"></main>
 <main><article class="theory" id="theory"><h2>Türk ve Alman kaynaklarındaki usul (Akkurt, DIN)</h2><p>Türk ders kitaplarında köşe dikişinin <b>hesap kalınlığı a</b> doğrudan verilir (a ≈ 0,7·t<sub>min</sub>, 3 mm ≤ a). Dikiş uçlarındaki krater bölgeleri taşıyıcı sayılmaz; her dikiş için boydan 2a düşülür:</p><figure class="thfig"><svg viewBox="0 0 620 245" role="img" aria-label="Köşe kaynağında yük, kaynağın en dar kesiti olan boğazdan taşınır: a ≈ 0,707·h."><rect x="80" y="160" width="360" height="30" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><rect x="230" y="30" width="40" height="130" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><path d="M270 160 L340 160 L270 90Z" fill="var(--hot)" fill-opacity=".85"/><line x1="270" y1="175" x2="340" y2="175" stroke="var(--mut)" stroke-width="1.3"/><path d="M340,175L332.8,178.5L332.8,171.5Z" fill="var(--mut)"/><path d="M270,175L277.2,171.5L277.2,178.5Z" fill="var(--mut)"/><text x="305" y="200" text-anchor="middle">h</text><line x1="270" y1="160" x2="305" y2="125" stroke="var(--ink)" stroke-width="1.3"/><path d="M305,125L302.4,132.6L297.4,127.6Z" fill="var(--ink)"/><path d="M270,160L272.6,152.4L277.6,157.4Z" fill="var(--ink)"/><text x="318" y="118" text-anchor="start" font-weight="600">a = 0,707h</text><text x="380" y="60" text-anchor="start" font-weight="600">τ = F / (a·L)</text><text x="380" y="86" text-anchor="start">L: dikiş boyu</text></svg><figcaption>Köşe kaynağında yük, kaynağın en dar kesiti olan boğazdan taşınır: a ≈ 0,707·h.</figcaption></figure><div class="eq">L<sub>h</sub> = L − 2a &nbsp;&nbsp; σ<sub>k</sub> = F/(a·ΣL<sub>h</sub>) ≤ σ<sub>em,k</sub> = v₁·v₂·σ<sub>em</sub></div><table><tr><th>Dikiş ve zorlanma</th><th>v₁</th></tr><tr><td>Alın dikişi – çekme</td><td>0,75</td></tr><tr><td>Alın dikişi – basma</td><td>0,85</td></tr><tr><td>Alın dikişi – eğilme</td><td>0,80</td></tr><tr><td>Alın dikişi – kesme</td><td>0,65</td></tr><tr><td>Köşe dikişi – tüm zorlanmalar</td><td>0,65</td></tr></table><p>v₂ dikiş kalitesi katsayısıdır: kontrollü (I. kalite) dikişte 1, normal dikişte 0,8 alınır. σ<sub>em</sub> = Re/S ana malzemenin emniyet gerilmesidir. Değerler kaynağa göre küçük farklılık gösterebilir; dersinizin tablosunu esas alın.</p><h3>Amerikan usulü</h3><p>Amerikan kaynaklarında (Shigley) ise ayak ölçüsü h verilir, boğaz a = 0,707·h hesaplanır ve emniyet gerilmesi elektrot dayanımından bulunur. Araçta iki usul de seçilebilir.</p><h2>Kaynak bağlantıları</h2><p>Kaynaklı bağlantılarda hesap, dikişin en zayıf kesitinde yapılır. <b>Alın kaynağında</b> tam nüfuziyet varsa dikiş kalınlığı sac kalınlığına eşittir ve kaynak, ana malzeme gibi çekme veya basmaya çalışır. <b>Köşe kaynağında</b> en dar kesit boğazdır; kuvvetin yönünden bağımsız olarak bu kesitte kayma gerilmesi hesaplanır (ihtiyatlı yaklaşım).</p><div class="eq">Köşe kaynağı: a = 0,707·h &nbsp;&nbsp; τ = F/(a·L) &nbsp;&nbsp;&nbsp; Alın kaynağı: σ = F/(t·L)</div><h3>Emniyet gerilmeleri (statik yük)</h3><table><tr><th>Yükleme</th><th>Emniyet gerilmesi</th></tr><tr><td>Alın kaynağı, çekme/basma</td><td>0,60·R<sub>e</sub> (ana malzeme)</td></tr><tr><td>Köşe kaynağı, kesme</td><td>0,30·R<sub>m</sub> (elektrot), ana malzemede 0,40·R<sub>e</sub>’yi aşmamalı</td></tr></table><h3>Bilmeniz gerekenler</h3><ul><li>Dikişin başında ve sonunda krater oluştuğu için hesapta her uçtan yaklaşık bir ayak ölçüsü kadar boy düşülebilir.</li><li>Değişken yüklü kaynaklarda yorulma belirleyicidir; dikiş geometrisi çentik etkisi yaratır ve emniyet gerilmeleri çok düşer.</li><li>Eksantrik yüklü kaynak gruplarında doğrudan kesmeye ek olarak moment kaynaklı kayma gerilmesi vektörel olarak eklenir.</li></ul><h2>Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/kose-kaynakli-baglanti-levhasi-kaynak/">Köşe kaynaklı bağlantı levhası</a></li><li><a href="../ornekler/alin-kaynagi-ve-kose-kaynaginin-karsilastirilmasi-kaynak/">Alın kaynağı ve köşe kaynağının karşılaştırılması</a></li><li><a href="../ornekler/kose-dikisli-baglanti-turk-usulu-v-v-krater-kaybi-kaynak/">Köşe dikişli bağlantı: Türk usulü (v₁·v₂, krater kaybı)</a></li><li><a href="../ornekler/kose-kaynakli-baglantinin-dayanim-kontrolu-kaynak/">Köşe kaynaklı bağlantının dayanım kontrolü</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p></article></main>
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrulayın. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><a href="../hakkinda/">Hakkında</a> · <a href="../gizlilik/">Gizlilik politikası</a> · <a href="#" data-fb="Öneri">Geri bildirim</a></span></div></footer>
-<script>const SITE=true,BASE="../",START="kaynak",ADSLOT='';</script><script src="../app.js?v=30796a580f"></script>
+<script>const SITE=true,BASE="../",START="kaynak",ADSLOT='';</script><script src="../app.js?v=fea9ca48c3"></script>
 </body>
 </html>

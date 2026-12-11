@@ -274,6 +274,38 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 .szd{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0}
 .szd summary{cursor:pointer;font-weight:600}
 .kpi .num.txt{white-space:normal;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+/* ---- Telefon menüsü: dikey liste, yerinde açılan yıl ve ders grupları ---- */
+@media (max-width:760px){
+.top.open .tabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;margin:10px -4px 0;padding:4px 0 6px;border-top:1px solid #ffffff2e}
+.tabs>a,.tabs>.dd>summary{width:100%;justify-content:space-between;padding:12px 10px;min-height:48px;font-size:16px;border-radius:8px;color:#fff}
+.tabs>a+a,.tabs>a+.dd,.tabs>.dd+a,.tabs>.dd+.dd{border-top:1px solid #ffffff1f}
+.tabs>.dd>summary::after{content:"▾";font-size:14px;transition:transform .15s}
+.tabs>.dd[open]>summary::after{transform:rotate(180deg)}
+.tabs>.dd[open]>summary{background:#ffffff1a}
+.tabs>a[aria-current=page]{background:#ffffff26;color:#fff}
+.tabs>.dd>summary[aria-current=page]{background:#ffffff26;color:#fff}
+.dd{position:static}
+.ddm,.ddm.wide{position:static!important;left:auto!important;width:auto!important;max-width:none;max-height:none;columns:auto;display:block;margin:4px 0 8px;padding:4px;border-radius:10px;box-shadow:none;border:0;background:light-dark(#fff,#151b33)}
+.ddg{margin:0;gap:0;border-bottom:1px solid var(--line)}
+.ddg:last-child{border-bottom:0}
+.ddh{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);padding:12px 10px;min-height:46px;font-weight:600}
+.ddh::after{content:"+";font-size:18px;font-weight:400;color:var(--mut)}
+.ddg.op>.ddh::after{content:"−"}
+.ddg>a{display:none;padding:10px 12px 10px 22px;min-height:42px;font-size:15px}
+.ddg.op>a{display:flex}
+.ddg.op{padding-bottom:6px}
+.ddm>a{padding:12px 10px;min-height:46px}
+}
+/* ---- Telefon: ders etiketleri yatay kayar, çözüm düğmeleri ızgara ---- */
+@media (max-width:760px){
+.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-right:calc(-1 * max(4vw,16px));padding-right:16px;scroll-snap-type:x proximity}
+.fchips::-webkit-scrollbar{display:none}
+.fchips>*{flex:none;scroll-snap-align:start;white-space:nowrap}
+.steps>header{flex-direction:column;align-items:stretch;gap:10px}
+.steps>header h2{margin:0}
+.hbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;justify-content:stretch}
+.hbtns .btn{width:100%;justify-content:center;padding:9px 8px;font-size:14px;min-height:42px}
+}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -281,6 +313,6 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 <main id="app"></main>
 <main><article class="theory" id="theory"><h2>İki boyutlu akışta akım fonksiyonu</h2><p>İki boyutlu sıkıştırılamaz akışta süreklilik denklemi ∂u/∂x + ∂v/∂y = 0’dır. Akım fonksiyonu ψ bu denklemi kendiliğinden sağlayacak şekilde tanımlanır:</p><figure class="thfig"><svg viewBox="0 0 620 245" role="img" aria-label="Akım çizgileri (ψ = sabit) hız vektörüne her noktada teğettir. İki akım çizgisi arasındaki ψ farkı aradan geçen debiye eşittir."><path d="M40,50 C200,50 250,34 300,32 S450,50 580,50" fill="none" stroke="var(--co)" stroke-width="2" stroke-linejoin="round"/><path d="M40,90 C200,90 250,82 300,81 S450,90 580,90" fill="none" stroke="var(--co)" stroke-width="2" stroke-linejoin="round"/><path d="M40,130 C200,130 250,130 300,130 S450,130 580,130" fill="none" stroke="var(--co)" stroke-width="2" stroke-linejoin="round"/><path d="M40,170 C200,170 250,178 300,179 S450,170 580,170" fill="none" stroke="var(--co)" stroke-width="2" stroke-linejoin="round"/><path d="M40,210 C200,210 250,226 300,228 S450,210 580,210" fill="none" stroke="var(--co)" stroke-width="2" stroke-linejoin="round"/><line x1="300" y1="102" x2="330" y2="102" stroke="var(--hot)" stroke-width="2"/><path d="M330,102L322.8,105.5L322.8,98.5Z" fill="var(--hot)"/><line x1="150" y1="170" x2="180" y2="170" stroke="var(--hot)" stroke-width="2"/><path d="M180,170L172.8,173.5L172.8,166.5Z" fill="var(--hot)"/><text x="590" y="54" text-anchor="start">ψ₁</text><text x="590" y="94" text-anchor="start">ψ₂</text><text x="300" y="22" text-anchor="middle" font-weight="600">u = ∂ψ/∂y,  v = −∂ψ/∂x</text></svg><figcaption>Akım çizgileri (ψ = sabit) hız vektörüne her noktada teğettir. İki akım çizgisi arasındaki ψ farkı aradan geçen debiye eşittir.</figcaption></figure><div class="eq">u = ∂ψ/∂y &nbsp;&nbsp; v = −∂ψ/∂x &nbsp;&nbsp; (kutupsal: v<sub>r</sub> = (1/r)·∂ψ/∂θ, v<sub>θ</sub> = −∂ψ/∂r)</div><p>ψ = sabit eğrileri akım çizgileridir; iki akım çizgisi arasındaki ψ farkı, birim derinlik başına debiye eşittir.</p><h3>Dönümsüzlük ve hız potansiyeli</h3><div class="eq">ω<sub>z</sub> = ∂v/∂x − ∂u/∂y &nbsp;&nbsp; ω = 0 ise u = ∂φ/∂x, v = ∂φ/∂y</div><p>Dönümsüz akışta hız potansiyeli φ vardır ve hem φ hem ψ Laplace denklemini sağlar (∇²φ = 0, ∇²ψ = 0). Hız potansiyeli, u = ∂φ/∂x ifadesinin x’e göre integrali alınıp v = ∂φ/∂y ile karşılaştırılarak bulunur.</p><h3>Basınç gradyanı</h3><p>Viskoz olmayan akışta Euler denklemi: ∂P/∂x = −ρ(u·∂u/∂x + v·∂u/∂y), ∂P/∂y = −ρ(u·∂v/∂x + v·∂v/∂y) (yerçekimi ihmal, sürekli akış).</p><table><tr><th>Temel potansiyel akış</th><th>ψ</th><th>φ</th></tr><tr><td>Düzgün akış (U, x yönü)</td><td>U·y</td><td>U·x</td></tr><tr><td>Kaynak / kuyu (debi q)</td><td>(q/2π)·θ</td><td>(q/2π)·ln r</td></tr><tr><td>Serbest girdap (Γ)</td><td>−(Γ/2π)·ln r</td><td>(Γ/2π)·θ</td></tr><tr><td>Dublet (K)</td><td>−K·sin θ/r</td><td>K·cos θ/r</td></tr></table><p>Bu araçta formüllerde x, y yanında r ve theta (θ) da kullanılabilir; örneğin kaynak için ψ = (2/(2*pi))*theta.</p><h2>Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/hiz-alani-sureklilik-donumsuzluk-ve-hiz-potansiyeli-akim/">Hız alanı: süreklilik, dönümsüzlük ve hız potansiyeli</a></li><li><a href="../ornekler/akim-fonksiyonundan-hiz-alani-ve-basinc-gradyani-akim/">Akım fonksiyonundan hız alanı ve basınç gradyanı</a></li><li><a href="../ornekler/zit-yonde-hareket-eden-levhalar-arasinda-couette-akisi-navier-stokes-akim/">Zıt yönde hareket eden levhalar arasında Couette akışı (Navier–Stokes)</a></li><li><a href="../ornekler/yakinsak-iraksak-lulede-helyum-bogaz-kosullari-akim/">Yakınsak–ıraksak lülede helyum: boğaz koşulları</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p></article></main>
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrulayın. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><a href="../hakkinda/">Hakkında</a> · <a href="../gizlilik/">Gizlilik politikası</a> · <a href="#" data-fb="Öneri">Geri bildirim</a></span></div></footer>
-<script>const SITE=true,BASE="../",START="akim",ADSLOT='';</script><script src="../app.js?v=30796a580f"></script>
+<script>const SITE=true,BASE="../",START="akim",ADSLOT='';</script><script src="../app.js?v=fea9ca48c3"></script>
 </body>
 </html>

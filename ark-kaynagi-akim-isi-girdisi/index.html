@@ -274,6 +274,38 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 .szd{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0}
 .szd summary{cursor:pointer;font-weight:600}
 .kpi .num.txt{white-space:normal;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+/* ---- Telefon menüsü: dikey liste, yerinde açılan yıl ve ders grupları ---- */
+@media (max-width:760px){
+.top.open .tabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;margin:10px -4px 0;padding:4px 0 6px;border-top:1px solid #ffffff2e}
+.tabs>a,.tabs>.dd>summary{width:100%;justify-content:space-between;padding:12px 10px;min-height:48px;font-size:16px;border-radius:8px;color:#fff}
+.tabs>a+a,.tabs>a+.dd,.tabs>.dd+a,.tabs>.dd+.dd{border-top:1px solid #ffffff1f}
+.tabs>.dd>summary::after{content:"▾";font-size:14px;transition:transform .15s}
+.tabs>.dd[open]>summary::after{transform:rotate(180deg)}
+.tabs>.dd[open]>summary{background:#ffffff1a}
+.tabs>a[aria-current=page]{background:#ffffff26;color:#fff}
+.tabs>.dd>summary[aria-current=page]{background:#ffffff26;color:#fff}
+.dd{position:static}
+.ddm,.ddm.wide{position:static!important;left:auto!important;width:auto!important;max-width:none;max-height:none;columns:auto;display:block;margin:4px 0 8px;padding:4px;border-radius:10px;box-shadow:none;border:0;background:light-dark(#fff,#151b33)}
+.ddg{margin:0;gap:0;border-bottom:1px solid var(--line)}
+.ddg:last-child{border-bottom:0}
+.ddh{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);padding:12px 10px;min-height:46px;font-weight:600}
+.ddh::after{content:"+";font-size:18px;font-weight:400;color:var(--mut)}
+.ddg.op>.ddh::after{content:"−"}
+.ddg>a{display:none;padding:10px 12px 10px 22px;min-height:42px;font-size:15px}
+.ddg.op>a{display:flex}
+.ddg.op{padding-bottom:6px}
+.ddm>a{padding:12px 10px;min-height:46px}
+}
+/* ---- Telefon: ders etiketleri yatay kayar, çözüm düğmeleri ızgara ---- */
+@media (max-width:760px){
+.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-right:calc(-1 * max(4vw,16px));padding-right:16px;scroll-snap-type:x proximity}
+.fchips::-webkit-scrollbar{display:none}
+.fchips>*{flex:none;scroll-snap-align:start;white-space:nowrap}
+.steps>header{flex-direction:column;align-items:stretch;gap:10px}
+.steps>header h2{margin:0}
+.hbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;justify-content:stretch}
+.hbtns .btn{width:100%;justify-content:center;padding:9px 8px;font-size:14px;min-height:42px}
+}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -281,6 +313,6 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 <main id="app"></main>
 <main><article class="theory" id="theory"><h2>Ark kaynağında akım seçimi</h2><p>Örtülü elektrotla ark kaynağında akım, elektrot çapıyla orantılı seçilir:</p><figure class="thfig"><svg viewBox="0 0 620 245" role="img" aria-label="Örtülü elektrotla ark kaynağı"><rect x="60" y="170" width="220" height="30" rx="0" fill="var(--l2)" stroke="var(--co)" stroke-width="2"/><rect x="290" y="170" width="220" height="30" rx="0" fill="var(--l2)" stroke="var(--co)" stroke-width="2"/><path d="M260 170 L285 140 L310 170" fill="none" stroke="var(--hot)" stroke-width="3" stroke-linejoin="round"/><line x1="300" y1="20" x2="285" y2="135" stroke="var(--co)" stroke-width="8"/><text x="320" y="60" text-anchor="start" font-weight="600">elektrot (d)</text><path d="M282 138 l-10 20 m10 -20 l10 20" fill="none" stroke="var(--hot)" stroke-width="2" stroke-linejoin="round"/><text x="170" y="225" text-anchor="middle">iş parçası (t)</text><text x="420" y="120" text-anchor="middle" font-weight="600" font-size="18">I = K·d</text></svg><figcaption>Örtülü elektrotla ark kaynağı</figcaption></figure><div class="eq">I = K·d &nbsp;&nbsp; (K = 30…60, ince saclarda küçük)</div><p>Isı girdisi kaynak dikişinin birim boyuna verilen enerjidir: Q = U·I·η·60/v (v mm/dk ise J/mm). Isı girdisi arttıkça ısı tesiri bölgesi genişler, soğuma yavaşlar.</p><ul><li><b>Ark gerilimi</b> ark boyunu belirler: aynı tel sürme hızında gerilim artarsa ark boyu uzar, dikiş genişler. Gerilim nüfuziyeti (penetrasyon) pek etkilemez.</li><li><b>Akım</b> nüfuziyeti ve erime hızını belirler.</li></ul><h3>Kaynak kusurları</h3><ul><li><b>Gözenek:</b> düşük akım, hızlı soğuma ve nemli elektrot neden olur.</li><li><b>Cüruf kalıntısı:</b> pasolar arası temizlik yapılmaması, düşük akım.</li><li><b>Yanma oluğu (undercut):</b> yüksek akım, uzun ark, hızlı ilerleme.</li><li><b>Yetersiz nüfuziyet / birleşme eksikliği:</b> düşük akım, yanlış ağız açısı.</li><li><b>Çatlak:</b> hızlı soğuma, hidrojen, yüksek karbon eşdeğeri.</li></ul><h2>Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/ark-kaynaginda-elektrot-capi-akim-ve-isi-girdisi-arkkaynak/">Ark kaynağında elektrot çapı, akım ve ısı girdisi</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p></article></main>
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrulayın. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><a href="../hakkinda/">Hakkında</a> · <a href="../gizlilik/">Gizlilik politikası</a> · <a href="#" data-fb="Öneri">Geri bildirim</a></span></div></footer>
-<script>const SITE=true,BASE="../",START="arkkaynak",ADSLOT='';</script><script src="../app.js?v=30796a580f"></script>
+<script>const SITE=true,BASE="../",START="arkkaynak",ADSLOT='';</script><script src="../app.js?v=fea9ca48c3"></script>
 </body>
 </html>

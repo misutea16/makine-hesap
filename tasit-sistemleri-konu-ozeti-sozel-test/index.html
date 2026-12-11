@@ -274,6 +274,38 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 .szd{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0}
 .szd summary{cursor:pointer;font-weight:600}
 .kpi .num.txt{white-space:normal;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+/* ---- Telefon menüsü: dikey liste, yerinde açılan yıl ve ders grupları ---- */
+@media (max-width:760px){
+.top.open .tabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;margin:10px -4px 0;padding:4px 0 6px;border-top:1px solid #ffffff2e}
+.tabs>a,.tabs>.dd>summary{width:100%;justify-content:space-between;padding:12px 10px;min-height:48px;font-size:16px;border-radius:8px;color:#fff}
+.tabs>a+a,.tabs>a+.dd,.tabs>.dd+a,.tabs>.dd+.dd{border-top:1px solid #ffffff1f}
+.tabs>.dd>summary::after{content:"▾";font-size:14px;transition:transform .15s}
+.tabs>.dd[open]>summary::after{transform:rotate(180deg)}
+.tabs>.dd[open]>summary{background:#ffffff1a}
+.tabs>a[aria-current=page]{background:#ffffff26;color:#fff}
+.tabs>.dd>summary[aria-current=page]{background:#ffffff26;color:#fff}
+.dd{position:static}
+.ddm,.ddm.wide{position:static!important;left:auto!important;width:auto!important;max-width:none;max-height:none;columns:auto;display:block;margin:4px 0 8px;padding:4px;border-radius:10px;box-shadow:none;border:0;background:light-dark(#fff,#151b33)}
+.ddg{margin:0;gap:0;border-bottom:1px solid var(--line)}
+.ddg:last-child{border-bottom:0}
+.ddh{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);padding:12px 10px;min-height:46px;font-weight:600}
+.ddh::after{content:"+";font-size:18px;font-weight:400;color:var(--mut)}
+.ddg.op>.ddh::after{content:"−"}
+.ddg>a{display:none;padding:10px 12px 10px 22px;min-height:42px;font-size:15px}
+.ddg.op>a{display:flex}
+.ddg.op{padding-bottom:6px}
+.ddm>a{padding:12px 10px;min-height:46px}
+}
+/* ---- Telefon: ders etiketleri yatay kayar, çözüm düğmeleri ızgara ---- */
+@media (max-width:760px){
+.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-right:calc(-1 * max(4vw,16px));padding-right:16px;scroll-snap-type:x proximity}
+.fchips::-webkit-scrollbar{display:none}
+.fchips>*{flex:none;scroll-snap-align:start;white-space:nowrap}
+.steps>header{flex-direction:column;align-items:stretch;gap:10px}
+.steps>header h2{margin:0}
+.hbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;justify-content:stretch}
+.hbtns .btn{width:100%;justify-content:center;padding:9px 8px;font-size:14px;min-height:42px}
+}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -375,6 +407,6 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 <section id="szopen"><h2>Açık uçlu sınav soruları</h2><p>Önce kendin cevapla, sonra örnek cevabı aç.</p><details class="szd"><summary>Toe açısını çizerek anlatınız. Toe-in ve toe-out aracın davranışını nasıl etkiler?</summary><p>Üstten görünüşte iki ön tekerlek çizilir; tekerleklerin ön uçları arasındaki mesafe arka uçlarından küçükse toe-in (içe toplanma), büyükse toe-out. Toe; lastik aşınmasını, düz gidiş kararlılığını ve virajlara giriş davranışını etkiler. Toe-in düz yolda kararlılık, toe-out daha çevik direksiyon tepkisi sağlar; aşırısı lastik aşındırır.</p></details><details class="szd"><summary>Kamber ve kaster açılarını tanımlayıp şekil üzerinde gösteriniz.</summary><p>Kamber: önden bakışta tekerleğin düşeyle açısı (üst dışa yatık pozitif, içe yatık negatif; nötrde ~−2°…+2°). Kaster: yandan bakışta direksiyon pivot ekseninin düşeyle açısı; pozitif kasterde eksen yere temas noktasının önünde değer ve tekerleği düz konuma geri toplar.</p></details><details class="szd"><summary>Body-on-frame ve monokok (unibody) gövdeyi karşılaştırınız.</summary><p>Body-on-frame: ayrı şasi + esnek takozlarla bağlı gövde; ağır yük, kamyon/pick-up, az adetli üretim, onarımı kolay, ağır. Monokok: şasi ile gövde tek parça; büyük adetlerde daha hafif, rijit ve ucuz; binek araçlarda baskın; ezilme bölgeleriyle çarpışma enerjisini yönetir.</p></details><details class="szd"><summary>Şasiye etki eden yük türlerini sayınız ve kısaca açıklayınız.</summary><p>Eğilme (ağırlıkla sarkma), yol darbelerinin oluşturduğu şekil değiştirmeler, lozenging (çerçevenin paralelkenara dönmesi), burulma (bir köşenin kalkması). Gövde hafif ama bunlara karşı dirençli olmalıdır.</p></details><details class="szd"><summary>Seri üretimin avantaj ve dezavantajlarını Ford Model T örneği üzerinden tartışınız.</summary><p>Avantaj: düşük maliyet, hızlı üretim, değiştirilebilir parçalar, üretim için tasarım, hareketli montaj hattı (1913). Dezavantaj: tekdüze iş, memnuniyetsizlik ve grevler, bürokratik büyük fabrikalar, düşük kalite, planlı eskitme anlayışı.</p></details><details class="szd"><summary>Benzinli ve dizel motorları ateşleme, sıkıştırma oranı, karışım oluşumu ve güç ayarı bakımından karşılaştırınız.</summary><p>Benzinli: buji ile ateşleme, düşük sıkıştırma (vuruntu sınırı), homojen karışım, kelebekle nicelik ayarı. Dizel: sıkıştırma ile ateşleme, yüksek sıkıştırma, silindire hava alınıp yakıt püskürtülür, yakıt miktarıyla nitelik ayarı; daha verimli ve düşük devirde yüksek torklu.</p></details><details class="szd"><summary>Sıvı soğutma sisteminin elemanlarını ve görevlerini açıklayınız.</summary><p>Su pompası (dolaşım), termostat (soğuk motorda radyatörü devre dışı bırakır, çabuk ısınma), radyatör (sıvıdan havaya ısı), fan (düşük hızda hava akışı), basınçlı kapak ve genleşme kabı (kaynama noktasını yükseltir), antifriz (donma ve korozyon), kalorifer peteği.</p></details><details class="szd"><summary>Bağımlı ve bağımsız süspansiyonu karşılaştırınız; birer örnek veriniz.</summary><p>Bağımlı: sağ-sol tekerlek rijit aksla bağlı, biri yaylanınca diğeri etkilenir; basit, dayanıklı, ağır taşıtlar (yaprak yaylı rijit aks, Hotchkiss). Bağımsız: her tekerlek ayrı hareket eder; daha iyi konfor ve yol tutuş (çift salıncak, McPherson, multi-link, trailing arm).</p></details><details class="szd"><summary>Yalpa merkezi ve yalpa eksenini tanımlayınız. Stabilizatörün görevi nedir?</summary><p>Yalpa merkezi: tekerleğin gövdeye göre ani dönme merkezi (Kennedy teoremi ile). Yalpa ekseni: ön ve arka yalpa merkezlerini birleştiren çizgi. Stabilizatör: sağ-sol tekerleği burulma çubuğuyla bağlayıp yalpa rijitliğini artırır, virajda gövde yatmasını azaltır.</p></details><details class="szd"><summary>Gövdede kullanılan çelik sınıflarını dayanımlarına göre sıralayınız; sıcak şekillendirmenin neden kullanıldığını açıklayınız.</summary><p>Yumuşak çelik (≤270 MPa) &lt; HSS (250–550) &lt; HSLA (~800) / AHSS (akma &gt;550) &lt; UHSS (≥780) &lt; bor/martenzit (1200–1800). Çok yüksek dayanımlı çelikler soğukta çatlar; ~950 °C'de şekillendirilip kalıpta su verilerek hafif ve çarpışmaya dayanıklı parçalar (B direği, marşpiyel) elde edilir.</p></details></section></article></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrulayın. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><a href="../hakkinda/">Hakkında</a> · <a href="../gizlilik/">Gizlilik politikası</a> · <a href="#" data-fb="Öneri">Geri bildirim</a></span></div></footer>
-<script>const SITE=true,BASE="../",START="sz-tasit",ADSLOT='';</script><script src="../app.js?v=30796a580f"></script>
+<script>const SITE=true,BASE="../",START="sz-tasit",ADSLOT='';</script><script src="../app.js?v=fea9ca48c3"></script>
 </body>
 </html>

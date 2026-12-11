@@ -274,6 +274,38 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 .szd{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0}
 .szd summary{cursor:pointer;font-weight:600}
 .kpi .num.txt{white-space:normal;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+/* ---- Telefon menüsü: dikey liste, yerinde açılan yıl ve ders grupları ---- */
+@media (max-width:760px){
+.top.open .tabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;margin:10px -4px 0;padding:4px 0 6px;border-top:1px solid #ffffff2e}
+.tabs>a,.tabs>.dd>summary{width:100%;justify-content:space-between;padding:12px 10px;min-height:48px;font-size:16px;border-radius:8px;color:#fff}
+.tabs>a+a,.tabs>a+.dd,.tabs>.dd+a,.tabs>.dd+.dd{border-top:1px solid #ffffff1f}
+.tabs>.dd>summary::after{content:"▾";font-size:14px;transition:transform .15s}
+.tabs>.dd[open]>summary::after{transform:rotate(180deg)}
+.tabs>.dd[open]>summary{background:#ffffff1a}
+.tabs>a[aria-current=page]{background:#ffffff26;color:#fff}
+.tabs>.dd>summary[aria-current=page]{background:#ffffff26;color:#fff}
+.dd{position:static}
+.ddm,.ddm.wide{position:static!important;left:auto!important;width:auto!important;max-width:none;max-height:none;columns:auto;display:block;margin:4px 0 8px;padding:4px;border-radius:10px;box-shadow:none;border:0;background:light-dark(#fff,#151b33)}
+.ddg{margin:0;gap:0;border-bottom:1px solid var(--line)}
+.ddg:last-child{border-bottom:0}
+.ddh{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);padding:12px 10px;min-height:46px;font-weight:600}
+.ddh::after{content:"+";font-size:18px;font-weight:400;color:var(--mut)}
+.ddg.op>.ddh::after{content:"−"}
+.ddg>a{display:none;padding:10px 12px 10px 22px;min-height:42px;font-size:15px}
+.ddg.op>a{display:flex}
+.ddg.op{padding-bottom:6px}
+.ddm>a{padding:12px 10px;min-height:46px}
+}
+/* ---- Telefon: ders etiketleri yatay kayar, çözüm düğmeleri ızgara ---- */
+@media (max-width:760px){
+.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-right:calc(-1 * max(4vw,16px));padding-right:16px;scroll-snap-type:x proximity}
+.fchips::-webkit-scrollbar{display:none}
+.fchips>*{flex:none;scroll-snap-align:start;white-space:nowrap}
+.steps>header{flex-direction:column;align-items:stretch;gap:10px}
+.steps>header h2{margin:0}
+.hbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;justify-content:stretch}
+.hbtns .btn{width:100%;justify-content:center;padding:9px 8px;font-size:14px;min-height:42px}
+}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -281,6 +313,6 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 <main id="app"></main>
 <main><article class="theory" id="theory"><h2>Sönümlü serbest titreşim</h2><div class="eq">m·ẍ + c·ẋ + k·x = 0 &nbsp;&nbsp; ωₙ = √(k/m) &nbsp;&nbsp; ζ = c/(2√(km))</div><p>Sönüm oranı ζ hareketin karakterini belirler: ζ &lt; 1 eksik sönümlü (genliği üstel azalan salınım), ζ = 1 kritik sönümlü (salınımsız en hızlı dönüş), ζ &gt; 1 aşırı sönümlü. Yapılarda ζ ≈ 0,01–0,05, otomobil süspansiyonunda ζ ≈ 0,2–0,4’tür.</p><figure class="thfig"><svg viewBox="0 0 620 245" role="img" aria-label="Sönümlü serbest titreşim ve üstel zarf"><line x1="60" y1="130" x2="580" y2="130" stroke="var(--ink)" stroke-width="1.3"/><path d="M580,130L572.8,133.5L572.8,126.5Z" fill="var(--ink)"/><line x1="60" y1="130" x2="60" y2="20" stroke="var(--ink)" stroke-width="1.3"/><path d="M60,20L63.5,27.2L56.5,27.2Z" fill="var(--ink)"/><text x="580" y="148" text-anchor="end" font-weight="600">t</text><text x="52" y="26" text-anchor="end" font-weight="600">x</text><path d="M60 30 L60 30 L70 46.98424658323444 L80 81.65162537437251 L90 124.01222515183876 L100 163.3224337128804 L110 190.68383516146682 L120 200.93606210473348 L130 193.47393120329565 L140 171.91034707200927 L150 142.78541152934028 L160 113.72478507566179 L170 91.5371265026201 L180 80.7032137647271 L190 82.5698944361846 L200 95.36378355557846 L210 114.93529118636161 L220 135.98168521679324 L230 153.41197584228397 L240 163.5186091576525 L250 164.70149538610846 L260 157.6216463641225 L270 144.8083732468396 L280 129.86963007750177 L290 116.53243025388431 L300 107.75625114904885 L310 105.11967951726356 L320 108.59541002267657 L330 116.72552571200536 L340 127.11385898741267 L350 137.08661809039975 L360 144.3486512509619 L370 147.4818973917227 L380 146.18572037995057 L390 141.2299063200658 L400 134.16156371225583 L410 126.86054523995871 L420 121.06358512639197 L430 117.97204328109775 L440 118.02645759859084 L450 120.88323570260388 L460 125.57769536489673 L470 130.8156201130085 L480 135.3114384220862 L490 138.08881230202027 L500 138.67709302105908 L510 137.16852101803207 L520 134.13739947301778 L530 130.45471223842873 L540 127.05265786339633 L550 124.69958905027465" fill="none" stroke="var(--co)" stroke-width="2.5" stroke-linejoin="round"/><path d="M60 30 L60 30 L70 35.404053109323456 L80 40.516068318563015 L90 45.35182751093859 L100 49.92625970831919 L110 54.25348716030335 L120 58.34686894262107 L130 62.219042199454975 L140 65.88196115700454 L150 69.34693402873665 L160 72.62465792625673 L170 75.72525188357781 L180 78.65828809674079 L190 81.43282147522876 L200 84.05741759640733 L210 86.54017914929219 L220 88.88877094928125 L230 91.1104436010777 L240 93.21205588285576 L250 95.20009592077447 L260 97.08070121920944 L270 98.85967760854024 L280 100.54251716898926 L290 102.13441518584692 L300 103.64028618842732 L310 105.06477912227038 L320 106.41229170143001 L330 107.68698398515701 L340 108.89279122089098 L350 110.03343599320982 L360 111.11243971624381 L370 112.13313350503348 L380 113.0986684593934 L390 114.01202539203061 L400 114.87602403095042 L410 115.69333172455919 L420 116.46647167633873 L430 117.19783073451471 L440 117.88966676076703 L450 118.54411560073123 L460 119.16319767781042 L470 119.74882423065394 L480 120.3028032135595 L490 120.82684487801434 L500 121.32256705260707 L510 121.79150013761011 L520 122.2350918296524 L530 122.65471159106819 L540 123.05165487771984 L550 123.42714713834695" fill="none" stroke="var(--mut)" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="4 3"/></svg><figcaption>Sönümlü serbest titreşim ve üstel zarf</figcaption></figure><p>Deneyde sönüm, ardışık genliklerin oranından <b>logaritmik azalma</b> ile ölçülür: δ = ln(x₁/x₂) ≈ 2πζ. Statik çökme δ_st ile doğal frekans arasında ωₙ = √(g/δ_st) bağıntısı vardır.</p><h2>Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/logaritmik-azalma-ile-sonum-oraninin-deneysel-bulunmasi-serbest/">Logaritmik azalma ile sönüm oranının deneysel bulunması</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p></article></main>
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrulayın. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><a href="../hakkinda/">Hakkında</a> · <a href="../gizlilik/">Gizlilik politikası</a> · <a href="#" data-fb="Öneri">Geri bildirim</a></span></div></footer>
-<script>const SITE=true,BASE="../",START="serbest",ADSLOT='';</script><script src="../app.js?v=30796a580f"></script>
+<script>const SITE=true,BASE="../",START="serbest",ADSLOT='';</script><script src="../app.js?v=fea9ca48c3"></script>
 </body>
 </html>

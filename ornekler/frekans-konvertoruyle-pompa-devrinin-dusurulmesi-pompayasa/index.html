@@ -274,6 +274,38 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 .szd{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0}
 .szd summary{cursor:pointer;font-weight:600}
 .kpi .num.txt{white-space:normal;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+/* ---- Telefon menüsü: dikey liste, yerinde açılan yıl ve ders grupları ---- */
+@media (max-width:760px){
+.top.open .tabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;margin:10px -4px 0;padding:4px 0 6px;border-top:1px solid #ffffff2e}
+.tabs>a,.tabs>.dd>summary{width:100%;justify-content:space-between;padding:12px 10px;min-height:48px;font-size:16px;border-radius:8px;color:#fff}
+.tabs>a+a,.tabs>a+.dd,.tabs>.dd+a,.tabs>.dd+.dd{border-top:1px solid #ffffff1f}
+.tabs>.dd>summary::after{content:"▾";font-size:14px;transition:transform .15s}
+.tabs>.dd[open]>summary::after{transform:rotate(180deg)}
+.tabs>.dd[open]>summary{background:#ffffff1a}
+.tabs>a[aria-current=page]{background:#ffffff26;color:#fff}
+.tabs>.dd>summary[aria-current=page]{background:#ffffff26;color:#fff}
+.dd{position:static}
+.ddm,.ddm.wide{position:static!important;left:auto!important;width:auto!important;max-width:none;max-height:none;columns:auto;display:block;margin:4px 0 8px;padding:4px;border-radius:10px;box-shadow:none;border:0;background:light-dark(#fff,#151b33)}
+.ddg{margin:0;gap:0;border-bottom:1px solid var(--line)}
+.ddg:last-child{border-bottom:0}
+.ddh{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);padding:12px 10px;min-height:46px;font-weight:600}
+.ddh::after{content:"+";font-size:18px;font-weight:400;color:var(--mut)}
+.ddg.op>.ddh::after{content:"−"}
+.ddg>a{display:none;padding:10px 12px 10px 22px;min-height:42px;font-size:15px}
+.ddg.op>a{display:flex}
+.ddg.op{padding-bottom:6px}
+.ddm>a{padding:12px 10px;min-height:46px}
+}
+/* ---- Telefon: ders etiketleri yatay kayar, çözüm düğmeleri ızgara ---- */
+@media (max-width:760px){
+.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-right:calc(-1 * max(4vw,16px));padding-right:16px;scroll-snap-type:x proximity}
+.fchips::-webkit-scrollbar{display:none}
+.fchips>*{flex:none;scroll-snap-align:start;white-space:nowrap}
+.steps>header{flex-direction:column;align-items:stretch;gap:10px}
+.steps>header h2{margin:0}
+.hbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;justify-content:stretch}
+.hbtns .btn{width:100%;justify-content:center;padding:9px 8px;font-size:14px;min-height:42px}
+}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -281,6 +313,6 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 <main id="app"><div class="ttl"><p class="crumb"><a href="../../ornekler/">Örnek sorular</a> › Atölye ve Pratik</p><h1>Frekans konvertörüyle pompa devrinin düşürülmesi</h1><span class="tag">YTÜ sınav tarzı</span></div><div class="exwrap"><section class="exq ytuq"><div class="ytutop"><span>Atölye ve Pratik</span><span>Süre: 15 dk</span></div><table class="ytuh"><tr><th>Şık</th><th>a</th><th>b</th><th>Toplam</th></tr><tr><th>Puan</th><td>60</td><td>40</td><td><b>100</b></td></tr></table><h2>Soru</h2><p class="qtext">Bir pompa 2900 d/dk’da 40 m³/h debi, 35 m basma yüksekliği vermekte ve 15 kW mil gücü çekmektedir. Frekans konvertörüyle devir 1800 d/dk’ya düşürülecektir (çark çapı değişmiyor).</p><div class="ytudig"><label>Öğrenci numaranızın son hanesi: <select data-dig="pompayasa-1"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></label><div class="scroll"><table class="dtab rt ytudt"><thead><tr><th>Son hane</th><th>Anma debisi [m³/h]</th><th>Yeni devir [d/dk]</th></tr></thead><tbody><tr class="sel"><th scope="row">0</th><td>40</td><td>1800</td></tr><tr><th scope="row">1</th><td>60</td><td>2000</td></tr><tr><th scope="row">2</th><td>80</td><td>2200</td></tr><tr><th scope="row">3</th><td>100</td><td>2400</td></tr><tr><th scope="row">4</th><td>120</td><td>2500</td></tr><tr><th scope="row">5</th><td>150</td><td>2600</td></tr><tr><th scope="row">6</th><td>180</td><td>2700</td></tr><tr><th scope="row">7</th><td>200</td><td>1900</td></tr><tr><th scope="row">8</th><td>250</td><td>2100</td></tr><tr><th scope="row">9</th><td>300</td><td>2300</td></tr></tbody></table></div><p class="tnote">Haneyi değiştirince soru ve çözüm yeni değerlerle yeniden hesaplanır.</p></div><figure class="exfig"><svg viewBox="0 0 640 120" role="img" aria-label="Şekil 1"><rect x="200" y="40" width="200" height="70" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><text x="300" y="80" text-anchor="middle">n₁ → n₂</text></svg><figcaption>Şekil 1</figcaption></figure><div class="qgrid"><div class="qbox"><h3>Verilenler</h3><ul><li><span>Anma noktası</span><b>Q; H; P = 40 m³/h; 35 m; 15 kW</b></li><li><span>Devirler</span><b>n₁ → n₂ = 2900 → 1800 d/dk</b></li></ul></div><div class="qbox"><h3>İstenenler</h3><ol class="ytup" type="a"><li>Benzerlik yasalarıyla yeni debiyi, basma yüksekliğini ve gücü bulunuz. <b class="pt">(60P)</b></li><li>Güçteki yüzde tasarrufu bulunuz. <b class="pt">(40P)</b></li></ol></div></div><p class="tip">Önce kendin çözmeyi dene. Takılırsan aşağıdan çözüme bak.</p></section><details class="sol"><summary><span class="c">Çözümü göster</span><span class="o">Çözümü gizle</span></summary><section><h2>Çözüm</h2><div class="ytupart"><h3><span class="pl">a)</span> Benzerlik yasalarıyla yeni debiyi, basma yüksekliğini ve gücü bulunuz. <span class="pt">(60P)</span></h3><ol class="stp"><li><div class="stt">Oranlar</div><div class="eqs"><div class="eqg"><span class="l">n₂/n₁</span><span class="r">= 1.800/2.900</span><span class="l"></span><span class="r">= <b>0,6207</b></span></div><div class="eqg"><span class="l">D₂/D₁</span><span class="r">= <b>1,0000</b></span></div></div></li><li><div class="stt">Yeni debi</div><div class="eqs"><div class="eqg"><span class="l">Q₂</span><span class="r">= Q₁·(n₂/n₁)·(D₂/D₁)³</span><span class="l"></span><span class="r">= 40,00·0,6207·1,0000</span><span class="l"></span><span class="r">= <b>24,83 m³/h</b></span></div></div></li><li><div class="stt">Yeni basma yüksekliği</div><div class="eqs"><div class="eqg"><span class="l">H₂</span><span class="r">= H₁·(n₂/n₁)²·(D₂/D₁)²</span><span class="l"></span><span class="r">= 35,00·0,3853·1,0000</span><span class="l"></span><span class="r">= <b>13,48</b></span></div></div></li><li><div class="stt">Yeni güç</div><div class="eqs"><div class="eqg"><span class="l">P₂</span><span class="r">= P₁·(n₂/n₁)³·(D₂/D₁)⁵</span><span class="l"></span><span class="r">= 15,00·0,2391·1,0000</span><span class="l"></span><span class="r">= <b>3,59 kW</b></span></div></div></li></ol><ul class="anslist"><li>Yeni debi: <b>24,83 m³/h</b></li><li>Yeni basma yüksekliği: <b>13,48</b></li><li>Yeni güç: <b>3,59 kW</b></li></ul></div><div class="ytupart"><h3><span class="pl">b)</span> Güçteki yüzde tasarrufu bulunuz. <span class="pt">(40P)</span></h3><ol class="stp"><li><div class="eqs"><div class="eqg"><span class="l">Tasarruf</span><span class="r">= (1 − P₂/P₁)·100</span><span class="l"></span><span class="r">= <b>%76,1 (güç devrin küpüyle değişir)</b></span></div></div></li></ol><ul class="anslist"><li>Güç tasarrufu: <b>76,1 %</b></li></ul></div></section></details><nav class="pn"><a class="btn" href="../../ornekler/tesisat-borusunda-akis-hizi-kontrolu-boruolcu/">← Tesisat borusunda akış hızı kontrolü</a><a class="btn" href="../../ornekler/montajda-civata-sikma-torkunun-belirlenmesi-sikma/">Montajda cıvata sıkma torkunun belirlenmesi →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrulayın. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-fb="Öneri">Geri bildirim</a></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-pompayasa-1",ADSLOT='';</script><script src="../../app.js?v=30796a580f"></script>
+<script>const SITE=true,BASE="../../",START="ornek-pompayasa-1",ADSLOT='';</script><script src="../../app.js?v=fea9ca48c3"></script>
 </body>
 </html>

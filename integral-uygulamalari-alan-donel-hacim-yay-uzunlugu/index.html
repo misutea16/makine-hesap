@@ -274,6 +274,38 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 .szd{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0}
 .szd summary{cursor:pointer;font-weight:600}
 .kpi .num.txt{white-space:normal;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+/* ---- Telefon menüsü: dikey liste, yerinde açılan yıl ve ders grupları ---- */
+@media (max-width:760px){
+.top.open .tabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;margin:10px -4px 0;padding:4px 0 6px;border-top:1px solid #ffffff2e}
+.tabs>a,.tabs>.dd>summary{width:100%;justify-content:space-between;padding:12px 10px;min-height:48px;font-size:16px;border-radius:8px;color:#fff}
+.tabs>a+a,.tabs>a+.dd,.tabs>.dd+a,.tabs>.dd+.dd{border-top:1px solid #ffffff1f}
+.tabs>.dd>summary::after{content:"▾";font-size:14px;transition:transform .15s}
+.tabs>.dd[open]>summary::after{transform:rotate(180deg)}
+.tabs>.dd[open]>summary{background:#ffffff1a}
+.tabs>a[aria-current=page]{background:#ffffff26;color:#fff}
+.tabs>.dd>summary[aria-current=page]{background:#ffffff26;color:#fff}
+.dd{position:static}
+.ddm,.ddm.wide{position:static!important;left:auto!important;width:auto!important;max-width:none;max-height:none;columns:auto;display:block;margin:4px 0 8px;padding:4px;border-radius:10px;box-shadow:none;border:0;background:light-dark(#fff,#151b33)}
+.ddg{margin:0;gap:0;border-bottom:1px solid var(--line)}
+.ddg:last-child{border-bottom:0}
+.ddh{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);padding:12px 10px;min-height:46px;font-weight:600}
+.ddh::after{content:"+";font-size:18px;font-weight:400;color:var(--mut)}
+.ddg.op>.ddh::after{content:"−"}
+.ddg>a{display:none;padding:10px 12px 10px 22px;min-height:42px;font-size:15px}
+.ddg.op>a{display:flex}
+.ddg.op{padding-bottom:6px}
+.ddm>a{padding:12px 10px;min-height:46px}
+}
+/* ---- Telefon: ders etiketleri yatay kayar, çözüm düğmeleri ızgara ---- */
+@media (max-width:760px){
+.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-right:calc(-1 * max(4vw,16px));padding-right:16px;scroll-snap-type:x proximity}
+.fchips::-webkit-scrollbar{display:none}
+.fchips>*{flex:none;scroll-snap-align:start;white-space:nowrap}
+.steps>header{flex-direction:column;align-items:stretch;gap:10px}
+.steps>header h2{margin:0}
+.hbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;justify-content:stretch}
+.hbtns .btn{width:100%;justify-content:center;padding:9px 8px;font-size:14px;min-height:42px}
+}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -281,6 +313,6 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 <main id="app"></main>
 <main><article class="theory" id="theory"><h2>Belirli integralin uygulamaları</h2><div class="eq">A = ∫ₐᵇ (f − g) dx &nbsp;&nbsp; V_x = π∫ₐᵇ (f² − g²) dx &nbsp;&nbsp; V_y = 2π∫ₐᵇ x(f − g) dx &nbsp;&nbsp; L = ∫ₐᵇ √(1 + f′²) dx</div><p><b>Disk/pul yöntemi</b>: dönme eksenine dik ince dilimler; <b>silindirik kabuk</b>: eksene paralel ince şeritler döndürülür. Hangisinin kolay olduğu, bölgenin hangi değişkene göre daha basit tarif edildiğine bağlıdır. Yay uzunluğu ve dönel yüzey alanı f′ içerdiğinden çoğu zaman yalnızca özel fonksiyonlarda kapalı biçimde çözülür.</p><figure class="thfig"><svg viewBox="0 0 620 245" role="img" aria-label="Disk yöntemi: dilim döndürülünce yarıçapı f(x) olan disk oluşur"><line x1="60" y1="130" x2="580" y2="130" stroke="var(--ink)" stroke-width="1.3"/><path d="M580,130L572.8,133.5L572.8,126.5Z" fill="var(--ink)"/><line x1="60" y1="130" x2="60" y2="20" stroke="var(--ink)" stroke-width="1.3"/><path d="M60,20L63.5,27.2L56.5,27.2Z" fill="var(--ink)"/><text x="580" y="148" text-anchor="end" font-weight="600">x</text><text x="52" y="26" text-anchor="end" font-weight="600">y</text><path d="M70 130C150 40 300 40 540 60" fill="none" stroke="var(--co)" stroke-width="3" stroke-linejoin="round"/><path d="M70 130C150 220 300 220 540 200" fill="none" stroke="var(--co)" stroke-width="1.5" stroke-linejoin="round" stroke-dasharray="5 4"/><rect x="300" y="63" width="14" height="134" rx="0" fill="var(--l1)" stroke="var(--hot)" stroke-width="2"/><path d="M300 130A7 67 0 0 1 300 63" fill="none" stroke="var(--hot)" stroke-width="1.5" stroke-linejoin="round"/><text x="318" y="100" text-anchor="start" font-weight="600">f(x)</text><text x="307" y="222" text-anchor="middle">dx</text><text x="450" y="240" text-anchor="middle" font-weight="600">dV = π f(x)² dx</text></svg><figcaption>Disk yöntemi: dilim döndürülünce yarıçapı f(x) olan disk oluşur</figcaption></figure><h2>Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/egriler-arasi-alan-ve-donel-cisim-hacmi-intuyg/">Eğriler arası alan ve dönel cisim hacmi</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p></article></main>
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrulayın. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><a href="../hakkinda/">Hakkında</a> · <a href="../gizlilik/">Gizlilik politikası</a> · <a href="#" data-fb="Öneri">Geri bildirim</a></span></div></footer>
-<script>const SITE=true,BASE="../",START="intuyg",ADSLOT='';</script><script src="../app.js?v=30796a580f"></script>
+<script>const SITE=true,BASE="../",START="intuyg",ADSLOT='';</script><script src="../app.js?v=fea9ca48c3"></script>
 </body>
 </html>

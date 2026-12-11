@@ -274,6 +274,38 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 .szd{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0}
 .szd summary{cursor:pointer;font-weight:600}
 .kpi .num.txt{white-space:normal;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+/* ---- Telefon menüsü: dikey liste, yerinde açılan yıl ve ders grupları ---- */
+@media (max-width:760px){
+.top.open .tabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;margin:10px -4px 0;padding:4px 0 6px;border-top:1px solid #ffffff2e}
+.tabs>a,.tabs>.dd>summary{width:100%;justify-content:space-between;padding:12px 10px;min-height:48px;font-size:16px;border-radius:8px;color:#fff}
+.tabs>a+a,.tabs>a+.dd,.tabs>.dd+a,.tabs>.dd+.dd{border-top:1px solid #ffffff1f}
+.tabs>.dd>summary::after{content:"▾";font-size:14px;transition:transform .15s}
+.tabs>.dd[open]>summary::after{transform:rotate(180deg)}
+.tabs>.dd[open]>summary{background:#ffffff1a}
+.tabs>a[aria-current=page]{background:#ffffff26;color:#fff}
+.tabs>.dd>summary[aria-current=page]{background:#ffffff26;color:#fff}
+.dd{position:static}
+.ddm,.ddm.wide{position:static!important;left:auto!important;width:auto!important;max-width:none;max-height:none;columns:auto;display:block;margin:4px 0 8px;padding:4px;border-radius:10px;box-shadow:none;border:0;background:light-dark(#fff,#151b33)}
+.ddg{margin:0;gap:0;border-bottom:1px solid var(--line)}
+.ddg:last-child{border-bottom:0}
+.ddh{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);padding:12px 10px;min-height:46px;font-weight:600}
+.ddh::after{content:"+";font-size:18px;font-weight:400;color:var(--mut)}
+.ddg.op>.ddh::after{content:"−"}
+.ddg>a{display:none;padding:10px 12px 10px 22px;min-height:42px;font-size:15px}
+.ddg.op>a{display:flex}
+.ddg.op{padding-bottom:6px}
+.ddm>a{padding:12px 10px;min-height:46px}
+}
+/* ---- Telefon: ders etiketleri yatay kayar, çözüm düğmeleri ızgara ---- */
+@media (max-width:760px){
+.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-right:calc(-1 * max(4vw,16px));padding-right:16px;scroll-snap-type:x proximity}
+.fchips::-webkit-scrollbar{display:none}
+.fchips>*{flex:none;scroll-snap-align:start;white-space:nowrap}
+.steps>header{flex-direction:column;align-items:stretch;gap:10px}
+.steps>header h2{margin:0}
+.hbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;justify-content:stretch}
+.hbtns .btn{width:100%;justify-content:center;padding:9px 8px;font-size:14px;min-height:42px}
+}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -281,6 +313,6 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 <main id="app"><div class="ttl"><p class="crumb"><a href="../../ornekler/">Örnek sorular</a> › Statik</p><h1>Üç kabloyla asılı kasa</h1><span class="tag">YTÜ sınav tarzı</span></div><div class="exwrap"><section class="exq ytuq"><div class="ytutop"><span>Statik</span><span>Süre: 20 dk</span></div><table class="ytuh"><tr><th>Şık</th><th>a</th><th>b</th><th>Toplam</th></tr><tr><th>Puan</th><td>40</td><td>60</td><td><b>100</b></td></tr></table><h2>Soru</h2><p class="qtext">Ağırlığı 12 kN olan bir kasa, tavana B(−3, −2, 0) m, C(4, −2, 0) m ve D(0, 3, 0) m noktalarından bağlanmış üç kabloyla A(0, 0, −6) m noktasında asılı olarak dengededir.</p><div class="ytudig"><label>Öğrenci numaranızın son hanesi: <select data-dig="kablo3b-1"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></label><div class="scroll"><table class="dtab rt ytudt"><thead><tr><th>Son hane</th><th>Kasa ağırlığı [kN]</th><th>Asılma derinliği [m]</th></tr></thead><tbody><tr class="sel"><th scope="row">0</th><td>12</td><td>6</td></tr><tr><th scope="row">1</th><td>10</td><td>5</td></tr><tr><th scope="row">2</th><td>15</td><td>7</td></tr><tr><th scope="row">3</th><td>8</td><td>4</td></tr><tr><th scope="row">4</th><td>18</td><td>8</td></tr><tr><th scope="row">5</th><td>14</td><td>6</td></tr><tr><th scope="row">6</th><td>20</td><td>5</td></tr><tr><th scope="row">7</th><td>9</td><td>7</td></tr><tr><th scope="row">8</th><td>16</td><td>6</td></tr><tr><th scope="row">9</th><td>11</td><td>4,5</td></tr></tbody></table></div><p class="tnote">Haneyi değiştirince soru ve çözüm yeni değerlerle yeniden hesaplanır.</p></div><figure class="exfig"><svg viewBox="0 0 640 110" role="img" aria-label="Şekil 1"><path d="M180 20L300 95M420 20L300 95M320 10L300 95" stroke="var(--co)" stroke-width="2.5" fill="none"/><rect x="285" y="95" width="30" height="22" fill="var(--hot)"/><text x="175" y="18" text-anchor="end">B</text><text x="425" y="18" text-anchor="start">C</text><text x="326" y="10" text-anchor="start">D</text></svg><figcaption>Şekil 1</figcaption></figure><div class="qgrid"><div class="qbox"><h3>Verilenler</h3><ul><li><span>Ağırlık</span><b>W = 12 kN</b></li><li><span>A</span><b>(0, 0, −6) m</b></li><li><span>B; C; D</span><b>(−3, −2, 0); (4, −2, 0); (0, 3, 0) m</b></li></ul></div><div class="qbox"><h3>İstenenler</h3><ol class="ytup" type="a"><li>Kablo doğrultularındaki birim vektörleri yazınız ve denge denklemlerini kurunuz. <b class="pt">(40P)</b></li><li>Kablo kuvvetlerini bulunuz. <b class="pt">(60P)</b></li></ol></div></div><p class="tip">Önce kendin çözmeyi dene. Takılırsan aşağıdan çözüme bak.</p></section><details class="sol"><summary><span class="c">Çözümü göster</span><span class="o">Çözümü gizle</span></summary><section><h2>Çözüm</h2><div class="ytupart"><h3><span class="pl">a)</span> Kablo doğrultularındaki birim vektörleri yazınız ve denge denklemlerini kurunuz. <span class="pt">(40P)</span></h3><ol class="stp"><li><div class="eqs"><div class="eqg"><span class="l">Birim vektör u_AB</span><span class="r">= (B − A)/|B − A|</span><span class="l"></span><span class="r">= <b>(-0,4286, -0,2857, 0,8571)</b></span></div><div class="eqg"><span class="l">|AB|</span><span class="r">= <b>7 m</b></span></div></div></li><li><div class="eqs"><div class="eqg"><span class="l">Birim vektör u_AC</span><span class="r">= (C − A)/|C − A|</span><span class="l"></span><span class="r">= <b>(0,5345, -0,2673, 0,8018)</b></span></div><div class="eqg"><span class="l">|AB|</span><span class="r">= <b>7,483 m</b></span></div></div></li><li><div class="eqs"><div class="eqg"><span class="l">Birim vektör u_AD</span><span class="r">= (D − A)/|D − A|</span><span class="l"></span><span class="r">= <b>(0, 0,4472, 0,8944)</b></span></div><div class="eqg"><span class="l">|AB|</span><span class="r">= <b>6,708 m</b></span></div></div></li><li><div class="stt">Denge</div><p class="why">Statik denge: ΣF = 0 ve ΣM = 0 yazılarak mesnet tepkileri bulunur.</p><div class="eqs"><div class="eqg"><span class="l">T_AB·u_AB + T_AC·u_AC + T_AD·u_AD + F</span><span class="r">= <b>0</b></span></div><div class="eqg"><span class="l">F</span><span class="r">= (0, 0, -12) kN</span></div></div></li></ol><ul class="anslist"><li>u_AB’nin z bileşeni: <b>0,8571</b></li><li>u_AD’nin z bileşeni: <b>0,8944</b></li></ul></div><div class="ytupart"><h3><span class="pl">b)</span> Kablo kuvvetlerini bulunuz. <span class="pt">(60P)</span></h3><ol class="stp"><li><div class="stt">Çözüm</div><div class="eqs"><div class="eqg"><span class="l">T_AB</span><span class="r">= <b>4,8 kN</b></span></div><div class="eqg"><span class="l">T_AC</span><span class="r">= <b>3,849 kN</b></span></div><div class="eqg"><span class="l">T_AD</span><span class="r">= <b>5,367 kN</b></span></div></div></li></ol><ul class="anslist"><li>T_AB: <b>4,800 kN</b></li><li>T_AC: <b>3,849 kN</b></li><li>T_AD: <b>5,367 kN</b></li></ul></div></section></details><nav class="pn"><a class="btn" href="../../ornekler/pimli-baglanti-elemaninda-gerilmeler-pimbag/">← Pimli bağlantı elemanında gerilmeler</a><a class="btn" href="../../ornekler/egik-duzlemde-kayan-blokun-yaya-carpmasi-isenerji/">Eğik düzlemde kayan blokun yaya çarpması →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrulayın. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-fb="Öneri">Geri bildirim</a></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-kablo3b-1",ADSLOT='';</script><script src="../../app.js?v=30796a580f"></script>
+<script>const SITE=true,BASE="../../",START="ornek-kablo3b-1",ADSLOT='';</script><script src="../../app.js?v=fea9ca48c3"></script>
 </body>
 </html>

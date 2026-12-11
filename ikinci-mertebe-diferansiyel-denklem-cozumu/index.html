@@ -274,6 +274,38 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 .szd{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0}
 .szd summary{cursor:pointer;font-weight:600}
 .kpi .num.txt{white-space:normal;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+/* ---- Telefon menüsü: dikey liste, yerinde açılan yıl ve ders grupları ---- */
+@media (max-width:760px){
+.top.open .tabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;margin:10px -4px 0;padding:4px 0 6px;border-top:1px solid #ffffff2e}
+.tabs>a,.tabs>.dd>summary{width:100%;justify-content:space-between;padding:12px 10px;min-height:48px;font-size:16px;border-radius:8px;color:#fff}
+.tabs>a+a,.tabs>a+.dd,.tabs>.dd+a,.tabs>.dd+.dd{border-top:1px solid #ffffff1f}
+.tabs>.dd>summary::after{content:"▾";font-size:14px;transition:transform .15s}
+.tabs>.dd[open]>summary::after{transform:rotate(180deg)}
+.tabs>.dd[open]>summary{background:#ffffff1a}
+.tabs>a[aria-current=page]{background:#ffffff26;color:#fff}
+.tabs>.dd>summary[aria-current=page]{background:#ffffff26;color:#fff}
+.dd{position:static}
+.ddm,.ddm.wide{position:static!important;left:auto!important;width:auto!important;max-width:none;max-height:none;columns:auto;display:block;margin:4px 0 8px;padding:4px;border-radius:10px;box-shadow:none;border:0;background:light-dark(#fff,#151b33)}
+.ddg{margin:0;gap:0;border-bottom:1px solid var(--line)}
+.ddg:last-child{border-bottom:0}
+.ddh{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);padding:12px 10px;min-height:46px;font-weight:600}
+.ddh::after{content:"+";font-size:18px;font-weight:400;color:var(--mut)}
+.ddg.op>.ddh::after{content:"−"}
+.ddg>a{display:none;padding:10px 12px 10px 22px;min-height:42px;font-size:15px}
+.ddg.op>a{display:flex}
+.ddg.op{padding-bottom:6px}
+.ddm>a{padding:12px 10px;min-height:46px}
+}
+/* ---- Telefon: ders etiketleri yatay kayar, çözüm düğmeleri ızgara ---- */
+@media (max-width:760px){
+.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-right:calc(-1 * max(4vw,16px));padding-right:16px;scroll-snap-type:x proximity}
+.fchips::-webkit-scrollbar{display:none}
+.fchips>*{flex:none;scroll-snap-align:start;white-space:nowrap}
+.steps>header{flex-direction:column;align-items:stretch;gap:10px}
+.steps>header h2{margin:0}
+.hbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;justify-content:stretch}
+.hbtns .btn{width:100%;justify-content:center;padding:9px 8px;font-size:14px;min-height:42px}
+}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -281,6 +313,6 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 <main id="app"></main>
 <main><article class="theory" id="theory"><h2>Sabit katsayılı lineer denklemler</h2><p>Homojen denklem a·y″ + b·y′ + c·y = 0’ın çözümü y = e^(rt) aranarak bulunur; r, karakteristik denklemin köküdür: a·r² + b·r + c = 0.</p><figure class="thfig"><svg viewBox="0 0 620 245" role="img" aria-label="İkinci mertebe sistem: sönüm oranına göre cevap biçimleri"><line x1="60" y1="200" x2="580" y2="200" stroke="var(--ink)" stroke-width="1.3"/><path d="M580,200L572.8,203.5L572.8,196.5Z" fill="var(--ink)"/><line x1="60" y1="200" x2="60" y2="30" stroke="var(--ink)" stroke-width="1.3"/><path d="M60,30L63.5,37.2L56.5,37.2Z" fill="var(--ink)"/><text x="580" y="218" text-anchor="end" font-weight="600">t</text><text x="52" y="36" text-anchor="end" font-weight="600">y</text><path d="M60 60 L60 60 L70 70.68080838542991 L80 88.71753520502634 L90 110.24568479430995 L100 131.46456603878698 L110 149.20386319468815 L120 161.30763277286272 L130 166.80552268559808 L140 165.87791394136806 L150 159.6519077235677 L160 149.8850642640584 L170 138.60208592807766 L180 127.7467646008459 L190 118.89963139751055 L200 113.09403995516257 L210 110.74346249504325 L220 111.67395084569479 L230 115.24069504483771 L240 120.49809316333372 L250 126.38932670668947 L260 131.92369846189413 L270 136.31671860504514 L280 139.0774141594634 L290 140.03772370783904 L300 139.32841069044858 L310 137.31335835627365 L320 134.49859956202718 L330 131.43375550147005 L340 128.62199532086152 L350 126.45086292411308 L360 125.15125742710703 L370 124.78646568040823 L380 125.26829651113866 L390 126.39370935450744 L400 127.89323636469929 L410 129.48204438979596 L420 130.90548811338803 L430 131.97309204127887 L440 132.57758442762002 L450 132.69839149023676 L460 132.39144765509928 L470 131.7689678223156 L480 130.97379015569592 L490 130.15301377615052 L500 129.43503738667192 L510 128.91295876297275 L520 128.63587602936698 L530 128.6081967927744 L540 128.7958305505064 L550 129.13726859924853" fill="none" stroke="var(--co)" stroke-width="2.5" stroke-linejoin="round"/><path d="M60 60Q150 125 560 130" fill="none" stroke="var(--hot)" stroke-width="2.5" stroke-linejoin="round"/><text x="500" y="90" text-anchor="end">eksik sönümlü</text><text x="500" y="150" text-anchor="end">aşırı sönümlü</text></svg><figcaption>İkinci mertebe sistem: sönüm oranına göre cevap biçimleri</figcaption></figure><table><tr><th>Diskriminant</th><th>Homojen çözüm</th></tr><tr><td>Δ &gt; 0 (iki gerçel kök)</td><td>C₁e^(r₁t) + C₂e^(r₂t)</td></tr><tr><td>Δ = 0 (çakışık kök)</td><td>(C₁ + C₂t)e^(rt)</td></tr><tr><td>Δ &lt; 0 (r = α ± iβ)</td><td>e^(αt)(C₁cos βt + C₂sin βt)</td></tr></table><p>Zorlamalı denklemde genel çözüm y = y_h + y_p’dir. Özel çözüm, sağ tarafın biçimine göre <b>belirsiz katsayılar</b> yöntemiyle aranır: sabit için A, cos ωt veya sin ωt için A·cos ωt + B·sin ωt. Sağ taraf homojen çözümün bir terimiyse deneme fonksiyonu t ile çarpılır (rezonans).</p><h2>Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/kutle-yay-sonumleyici-sisteminin-baslangic-deger-problemi-ode2/">Kütle-yay-sönümleyici sisteminin başlangıç değer problemi</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p></article></main>
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrulayın. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><a href="../hakkinda/">Hakkında</a> · <a href="../gizlilik/">Gizlilik politikası</a> · <a href="#" data-fb="Öneri">Geri bildirim</a></span></div></footer>
-<script>const SITE=true,BASE="../",START="ode2",ADSLOT='';</script><script src="../app.js?v=30796a580f"></script>
+<script>const SITE=true,BASE="../",START="ode2",ADSLOT='';</script><script src="../app.js?v=fea9ca48c3"></script>
 </body>
 </html>

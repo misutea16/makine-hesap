@@ -274,6 +274,38 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 .szd{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0}
 .szd summary{cursor:pointer;font-weight:600}
 .kpi .num.txt{white-space:normal;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+/* ---- Telefon menüsü: dikey liste, yerinde açılan yıl ve ders grupları ---- */
+@media (max-width:760px){
+.top.open .tabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;margin:10px -4px 0;padding:4px 0 6px;border-top:1px solid #ffffff2e}
+.tabs>a,.tabs>.dd>summary{width:100%;justify-content:space-between;padding:12px 10px;min-height:48px;font-size:16px;border-radius:8px;color:#fff}
+.tabs>a+a,.tabs>a+.dd,.tabs>.dd+a,.tabs>.dd+.dd{border-top:1px solid #ffffff1f}
+.tabs>.dd>summary::after{content:"▾";font-size:14px;transition:transform .15s}
+.tabs>.dd[open]>summary::after{transform:rotate(180deg)}
+.tabs>.dd[open]>summary{background:#ffffff1a}
+.tabs>a[aria-current=page]{background:#ffffff26;color:#fff}
+.tabs>.dd>summary[aria-current=page]{background:#ffffff26;color:#fff}
+.dd{position:static}
+.ddm,.ddm.wide{position:static!important;left:auto!important;width:auto!important;max-width:none;max-height:none;columns:auto;display:block;margin:4px 0 8px;padding:4px;border-radius:10px;box-shadow:none;border:0;background:light-dark(#fff,#151b33)}
+.ddg{margin:0;gap:0;border-bottom:1px solid var(--line)}
+.ddg:last-child{border-bottom:0}
+.ddh{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);padding:12px 10px;min-height:46px;font-weight:600}
+.ddh::after{content:"+";font-size:18px;font-weight:400;color:var(--mut)}
+.ddg.op>.ddh::after{content:"−"}
+.ddg>a{display:none;padding:10px 12px 10px 22px;min-height:42px;font-size:15px}
+.ddg.op>a{display:flex}
+.ddg.op{padding-bottom:6px}
+.ddm>a{padding:12px 10px;min-height:46px}
+}
+/* ---- Telefon: ders etiketleri yatay kayar, çözüm düğmeleri ızgara ---- */
+@media (max-width:760px){
+.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-right:calc(-1 * max(4vw,16px));padding-right:16px;scroll-snap-type:x proximity}
+.fchips::-webkit-scrollbar{display:none}
+.fchips>*{flex:none;scroll-snap-align:start;white-space:nowrap}
+.steps>header{flex-direction:column;align-items:stretch;gap:10px}
+.steps>header h2{margin:0}
+.hbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;justify-content:stretch}
+.hbtns .btn{width:100%;justify-content:center;padding:9px 8px;font-size:14px;min-height:42px}
+}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -281,6 +313,6 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 <main id="app"><div class="ttl"><p class="crumb"><a href="../../ornekler/">Örnek sorular</a> › Matematik ve Lineer Cebir</p><h1>Gradyent ve yönlü türev</h1><span class="tag">YTÜ sınav tarzı</span></div><div class="exwrap"><section class="exq ytuq"><div class="ytutop"><span>Matematik ve Lineer Cebir</span><span>Süre: 20 dk</span></div><table class="ytuh"><tr><th>Şık</th><th>a</th><th>b</th><th>Toplam</th></tr><tr><th>Puan</th><td>50</td><td>50</td><td><b>100</b></td></tr></table><h2>Soru</h2><p class="qtext">f(x, y) = 1x²y + xy² − 2y fonksiyonu ve P(1, 2) noktası veriliyor. u = (3, 4) yönü dikkate alınacaktır.</p><div class="ytudig"><label>Öğrenci numaranızın son hanesi: <select data-dig="cokdeg-1"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></label><div class="scroll"><table class="dtab rt ytudt"><thead><tr><th>Son hane</th><th>x²y katsayısı</th><th>P noktası</th><th>Yön vektörü</th></tr></thead><tbody><tr class="sel"><th scope="row">0</th><td>1</td><td>1 2</td><td>3 4</td></tr><tr><th scope="row">1</th><td>2</td><td>2 1</td><td>4 -3</td></tr><tr><th scope="row">2</th><td>3</td><td>1 -1</td><td>1 1</td></tr><tr><th scope="row">3</th><td>1</td><td>-1 2</td><td>-3 4</td></tr><tr><th scope="row">4</th><td>2</td><td>2 -1</td><td>5 12</td></tr><tr><th scope="row">5</th><td>3</td><td>1 1</td><td>1 -1</td></tr><tr><th scope="row">6</th><td>1</td><td>3 1</td><td>12 5</td></tr><tr><th scope="row">7</th><td>2</td><td>-2 1</td><td>4 3</td></tr><tr><th scope="row">8</th><td>1</td><td>2 3</td><td>-1 1</td></tr><tr><th scope="row">9</th><td>3</td><td>1 -2</td><td>3 -4</td></tr></tbody></table></div><p class="tnote">Haneyi değiştirince soru ve çözüm yeni değerlerle yeniden hesaplanır.</p></div><figure class="exfig"><svg viewBox="0 0 640 100" role="img" aria-label="Şekil 1"><rect x="200" y="40" width="200" height="70" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><text x="300" y="80" text-anchor="middle">∇f · û</text></svg><figcaption>Şekil 1</figcaption></figure><div class="qgrid"><div class="qbox"><h3>Verilenler</h3><ul><li><span>Fonksiyon</span><b>f = 1x²y + xy² − 2y</b></li><li><span>Nokta</span><b>P = (1, 2)</b></li><li><span>Yön</span><b>u = (3, 4)</b></li></ul></div><div class="qbox"><h3>İstenenler</h3><ol class="ytup" type="a"><li>P noktasında kısmi türevleri ve gradyentin büyüklüğünü bulunuz. <b class="pt">(50P)</b></li><li>u yönündeki yönlü türevi bulunuz ve P’deki teğet düzlemin denklemini yazınız. <b class="pt">(50P)</b></li></ol></div></div><p class="tip">Önce kendin çözmeyi dene. Takılırsan aşağıdan çözüme bak.</p></section><details class="sol"><summary><span class="c">Çözümü göster</span><span class="o">Çözümü gizle</span></summary><section><h2>Çözüm</h2><div class="ytupart"><h3><span class="pl">a)</span> P noktasında kısmi türevleri ve gradyentin büyüklüğünü bulunuz. <span class="pt">(50P)</span></h3><ol class="stp"><li><div class="stt">Kısmi türevler</div><div class="eqs"><div class="eqg"><span class="l">f_x</span><span class="r">= <b>8</b></span></div><div class="eqg"><span class="l">f_y</span><span class="r">= <b>3</b></span></div></div></li><li><div class="stt">Gradyent</div><div class="eqs"><div class="eqg"><span class="l">∇f</span><span class="r">= 8î + 3ĵ</span></div><div class="eqg"><span class="l">|∇f|</span><span class="r">= 8,544 (en hızlı artış yönü ve hızı)</span></div></div></li></ol><ul class="anslist"><li>∂f/∂x: <b>8,0000</b></li><li>∂f/∂y: <b>3,0000</b></li><li>|∇f|: <b>8,5440</b></li></ul></div><div class="ytupart"><h3><span class="pl">b)</span> u yönündeki yönlü türevi bulunuz ve P’deki teğet düzlemin denklemini yazınız. <span class="pt">(50P)</span></h3><ol class="stp"><li><div class="stt">Yönlü türev</div><div class="eqs"><div class="eqg"><span class="l">û</span><span class="r">= u/|u|</span><span class="l"></span><span class="r">= <b>(0,6, 0,8)</b></span></div><div class="eqg"><span class="l"><span class="ar">⇒</span> D_u f</span><span class="r">= ∇f·û</span><span class="l"></span><span class="r">= <b>7,2</b></span></div></div></li><li><div class="eqs"><div class="eqg"><span class="l">Teğet düzlem (z = f(x, y)): z</span><span class="r">= 2 + 8(x − 1) + 3(y − 2)</span></div></div></li></ol><ul class="anslist"><li>Yönlü türev: <b>7,2000</b></li><li>f(P): <b>2,0000</b></li></ul></div></section></details><nav class="pn"><a class="btn" href="../../ornekler/egriler-arasi-alan-ve-donel-cisim-hacmi-intuyg/">← Eğriler arası alan ve dönel cisim hacmi</a><a class="btn" href="../../ornekler/uzay-kuvvet-sisteminin-o-noktasina-indirgenmesi-kuvvet3b/">Uzay kuvvet sisteminin O noktasına indirgenmesi →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrulayın. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-fb="Öneri">Geri bildirim</a></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-cokdeg-1",ADSLOT='';</script><script src="../../app.js?v=30796a580f"></script>
+<script>const SITE=true,BASE="../../",START="ornek-cokdeg-1",ADSLOT='';</script><script src="../../app.js?v=fea9ca48c3"></script>
 </body>
 </html>

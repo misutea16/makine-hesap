@@ -274,6 +274,38 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 .szd{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0}
 .szd summary{cursor:pointer;font-weight:600}
 .kpi .num.txt{white-space:normal;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+/* ---- Telefon menüsü: dikey liste, yerinde açılan yıl ve ders grupları ---- */
+@media (max-width:760px){
+.top.open .tabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;margin:10px -4px 0;padding:4px 0 6px;border-top:1px solid #ffffff2e}
+.tabs>a,.tabs>.dd>summary{width:100%;justify-content:space-between;padding:12px 10px;min-height:48px;font-size:16px;border-radius:8px;color:#fff}
+.tabs>a+a,.tabs>a+.dd,.tabs>.dd+a,.tabs>.dd+.dd{border-top:1px solid #ffffff1f}
+.tabs>.dd>summary::after{content:"▾";font-size:14px;transition:transform .15s}
+.tabs>.dd[open]>summary::after{transform:rotate(180deg)}
+.tabs>.dd[open]>summary{background:#ffffff1a}
+.tabs>a[aria-current=page]{background:#ffffff26;color:#fff}
+.tabs>.dd>summary[aria-current=page]{background:#ffffff26;color:#fff}
+.dd{position:static}
+.ddm,.ddm.wide{position:static!important;left:auto!important;width:auto!important;max-width:none;max-height:none;columns:auto;display:block;margin:4px 0 8px;padding:4px;border-radius:10px;box-shadow:none;border:0;background:light-dark(#fff,#151b33)}
+.ddg{margin:0;gap:0;border-bottom:1px solid var(--line)}
+.ddg:last-child{border-bottom:0}
+.ddh{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);padding:12px 10px;min-height:46px;font-weight:600}
+.ddh::after{content:"+";font-size:18px;font-weight:400;color:var(--mut)}
+.ddg.op>.ddh::after{content:"−"}
+.ddg>a{display:none;padding:10px 12px 10px 22px;min-height:42px;font-size:15px}
+.ddg.op>a{display:flex}
+.ddg.op{padding-bottom:6px}
+.ddm>a{padding:12px 10px;min-height:46px}
+}
+/* ---- Telefon: ders etiketleri yatay kayar, çözüm düğmeleri ızgara ---- */
+@media (max-width:760px){
+.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-right:calc(-1 * max(4vw,16px));padding-right:16px;scroll-snap-type:x proximity}
+.fchips::-webkit-scrollbar{display:none}
+.fchips>*{flex:none;scroll-snap-align:start;white-space:nowrap}
+.steps>header{flex-direction:column;align-items:stretch;gap:10px}
+.steps>header h2{margin:0}
+.hbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;justify-content:stretch}
+.hbtns .btn{width:100%;justify-content:center;padding:9px 8px;font-size:14px;min-height:42px}
+}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -281,6 +313,6 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 <main id="app"></main>
 <main><article class="theory" id="theory"><h2>Isı üretimli iletim</h2><p>Elektrik direnç telleri, nükleer yakıt çubukları ve kimyasal tepkimeli ortamlarda malzemenin içinde ısı üretilir (ė, W/m³). Sürekli rejimde üretilen ısının tamamı yüzeyden çıkar; sıcaklık dağılımı paraboliktir.</p><figure class="thfig"><svg viewBox="0 0 620 245" role="img" aria-label="Isı üretimli düzlem duvarda sıcaklık paraboliktir; iki yüzü aynı ortamdaysa en yüksek sıcaklık ortadadır."><rect x="200" y="30" width="200" height="180" rx="0" fill="var(--l2)" stroke="var(--hot)" stroke-width="2"/><path d="M200.0,180.0L205.0,167.3L210.0,155.3L215.0,143.9L220.0,133.2L225.0,123.1L230.0,113.7L235.0,104.9L240.0,96.8L245.0,89.3L250.0,82.5L255.0,76.3L260.0,70.8L265.0,65.9L270.0,61.7L275.0,58.1L280.0,55.2L285.0,52.9L290.0,51.3L295.0,50.3L300.0,50.0L305.0,50.3L310.0,51.3L315.0,52.9L320.0,55.2L325.0,58.1L330.0,61.7L335.0,65.9L340.0,70.8L345.0,76.3L350.0,82.5L355.0,89.3L360.0,96.8L365.0,104.9L370.0,113.7L375.0,123.1L380.0,133.2L385.0,143.9L390.0,155.3L395.0,167.3L400.0,180.0" fill="none" stroke="var(--hot)" stroke-width="3" stroke-linejoin="round"/><line x1="300" y1="30" x2="300" y2="210" stroke="var(--mut)" stroke-width="1" stroke-dasharray="4 4"/><text x="300" y="26" text-anchor="middle">T_max</text><line x1="400" y1="150" x2="470" y2="150" stroke="var(--co)" stroke-width="2.5"/><path d="M470,150L462.8,153.5L462.8,146.5Z" fill="var(--co)"/><line x1="200" y1="150" x2="130" y2="150" stroke="var(--co)" stroke-width="2.5"/><path d="M130,150L137.2,146.5L137.2,153.5Z" fill="var(--co)"/><text x="475" y="154" text-anchor="start" font-weight="600">q</text><text x="125" y="154" text-anchor="end" font-weight="600">q</text><text x="300" y="230" text-anchor="middle" font-weight="600">T_max = T_s + ė·L² / (2k)</text></svg><figcaption>Isı üretimli düzlem duvarda sıcaklık paraboliktir; iki yüzü aynı ortamdaysa en yüksek sıcaklık ortadadır.</figcaption></figure><table><tr><th>Geometri</th><th>T(x) veya T(r)</th><th>T<sub>s</sub> (T∞ ve h verilirse)</th></tr><tr><td>Düzlem duvar (yarı kalınlık L)</td><td>T<sub>s</sub> + ė(L² − x²)/(2k)</td><td>T∞ + ėL/h</td></tr><tr><td>Uzun silindir (yarıçap r₀)</td><td>T<sub>s</sub> + ė(r₀² − r²)/(4k)</td><td>T∞ + ėr₀/(2h)</td></tr><tr><td>Küre (yarıçap r₀)</td><td>T<sub>s</sub> + ė(r₀² − r²)/(6k)</td><td>T∞ + ėr₀/(3h)</td></tr></table><p>Bir yüzü yalıtılmış L kalınlığındaki duvar, iki yüzü aynı ortamda olan 2L kalınlığındaki duvarın yarısı gibi davranır: yalıtılmış yüz simetri düzlemidir ve en yüksek sıcaklık orada oluşur.</p><h3>Bilmeniz gerekenler</h3><ul><li>En yüksek sıcaklık farkı T<sub>max</sub> − T<sub>s</sub>, boyutun karesiyle artar, iletkenlikle azalır.</li><li>Enerji dengesi her zaman kontrol olarak kullanılabilir: ė·V = h·A<sub>s</sub>·(T<sub>s</sub> − T∞).</li></ul><h2>Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/isi-uretimli-duzlem-duvar-isiuretim/">Isı üretimli düzlem duvar</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p></article></main>
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrulayın. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><a href="../hakkinda/">Hakkında</a> · <a href="../gizlilik/">Gizlilik politikası</a> · <a href="#" data-fb="Öneri">Geri bildirim</a></span></div></footer>
-<script>const SITE=true,BASE="../",START="isiuretim",ADSLOT='';</script><script src="../app.js?v=30796a580f"></script>
+<script>const SITE=true,BASE="../",START="isiuretim",ADSLOT='';</script><script src="../app.js?v=fea9ca48c3"></script>
 </body>
 </html>

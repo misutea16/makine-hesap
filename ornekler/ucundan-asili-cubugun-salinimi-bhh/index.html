@@ -274,6 +274,38 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 .szd{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0}
 .szd summary{cursor:pointer;font-weight:600}
 .kpi .num.txt{white-space:normal;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+/* ---- Telefon menüsü: dikey liste, yerinde açılan yıl ve ders grupları ---- */
+@media (max-width:760px){
+.top.open .tabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;margin:10px -4px 0;padding:4px 0 6px;border-top:1px solid #ffffff2e}
+.tabs>a,.tabs>.dd>summary{width:100%;justify-content:space-between;padding:12px 10px;min-height:48px;font-size:16px;border-radius:8px;color:#fff}
+.tabs>a+a,.tabs>a+.dd,.tabs>.dd+a,.tabs>.dd+.dd{border-top:1px solid #ffffff1f}
+.tabs>.dd>summary::after{content:"▾";font-size:14px;transition:transform .15s}
+.tabs>.dd[open]>summary::after{transform:rotate(180deg)}
+.tabs>.dd[open]>summary{background:#ffffff1a}
+.tabs>a[aria-current=page]{background:#ffffff26;color:#fff}
+.tabs>.dd>summary[aria-current=page]{background:#ffffff26;color:#fff}
+.dd{position:static}
+.ddm,.ddm.wide{position:static!important;left:auto!important;width:auto!important;max-width:none;max-height:none;columns:auto;display:block;margin:4px 0 8px;padding:4px;border-radius:10px;box-shadow:none;border:0;background:light-dark(#fff,#151b33)}
+.ddg{margin:0;gap:0;border-bottom:1px solid var(--line)}
+.ddg:last-child{border-bottom:0}
+.ddh{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);padding:12px 10px;min-height:46px;font-weight:600}
+.ddh::after{content:"+";font-size:18px;font-weight:400;color:var(--mut)}
+.ddg.op>.ddh::after{content:"−"}
+.ddg>a{display:none;padding:10px 12px 10px 22px;min-height:42px;font-size:15px}
+.ddg.op>a{display:flex}
+.ddg.op{padding-bottom:6px}
+.ddm>a{padding:12px 10px;min-height:46px}
+}
+/* ---- Telefon: ders etiketleri yatay kayar, çözüm düğmeleri ızgara ---- */
+@media (max-width:760px){
+.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-right:calc(-1 * max(4vw,16px));padding-right:16px;scroll-snap-type:x proximity}
+.fchips::-webkit-scrollbar{display:none}
+.fchips>*{flex:none;scroll-snap-align:start;white-space:nowrap}
+.steps>header{flex-direction:column;align-items:stretch;gap:10px}
+.steps>header h2{margin:0}
+.hbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;justify-content:stretch}
+.hbtns .btn{width:100%;justify-content:center;padding:9px 8px;font-size:14px;min-height:42px}
+}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -281,6 +313,6 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 <main id="app"><div class="ttl"><p class="crumb"><a href="../../ornekler/">Örnek sorular</a> › Fizik</p><h1>Ucundan asılı çubuğun salınımı</h1><span class="tag">YTÜ sınav tarzı</span></div><div class="exwrap"><section class="exq ytuq"><div class="ytutop"><span>Fizik</span><span>Süre: 20 dk</span></div><table class="ytuh"><tr><th>Şık</th><th>a</th><th>b</th><th>Toplam</th></tr><tr><th>Puan</th><td>50</td><td>50</td><td><b>100</b></td></tr></table><h2>Soru</h2><p class="qtext">Kütlesi 1 kg ve boyu 0.6 m olan ince homojen bir çubuk bir ucundan geçen yatay mil etrafında serbestçe dönebilmektedir. Çubuk düşeyden 6° ayrılarak serbest bırakılıyor (g = 10 m/s², küçük açı yaklaşımı).</p><div class="ytudig"><label>Öğrenci numaranızın son hanesi: <select data-dig="bhh-1"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></label><div class="scroll"><table class="dtab rt ytudt"><thead><tr><th>Son hane</th><th>Çubuk kütlesi [kg]</th><th>Çubuk boyu [m]</th></tr></thead><tbody><tr class="sel"><th scope="row">0</th><td>1</td><td>0,6</td></tr><tr><th scope="row">1</th><td>1,5</td><td>0,8</td></tr><tr><th scope="row">2</th><td>2</td><td>1</td></tr><tr><th scope="row">3</th><td>2,5</td><td>1,2</td></tr><tr><th scope="row">4</th><td>3</td><td>1,5</td></tr><tr><th scope="row">5</th><td>3,5</td><td>1,8</td></tr><tr><th scope="row">6</th><td>4</td><td>2</td></tr><tr><th scope="row">7</th><td>4,5</td><td>2,4</td></tr><tr><th scope="row">8</th><td>5</td><td>0,9</td></tr><tr><th scope="row">9</th><td>6</td><td>1,6</td></tr></tbody></table></div><p class="tnote">Haneyi değiştirince soru ve çözüm yeni değerlerle yeniden hesaplanır.</p></div><figure class="exfig"><svg viewBox="0 0 640 130" role="img" aria-label="Şekil 1"><line x1="300" y1="15" x2="330" y2="115" stroke="var(--co)" stroke-width="6"/><circle cx="300" cy="15" r="5" fill="var(--ink)"/><line x1="300" y1="15" x2="300" y2="120" stroke="var(--mut)" stroke-dasharray="4 3"/><text x="318" y="60" text-anchor="start">θ</text></svg><figcaption>Şekil 1</figcaption></figure><div class="qgrid"><div class="qbox"><h3>Verilenler</h3><ul><li><span>Kütle</span><b>m = 1 kg</b></li><li><span>Boy</span><b>L = 0.6 m</b></li><li><span>Genlik</span><b>θ₀ = 6 °</b></li></ul></div><div class="qbox"><h3>İstenenler</h3><ol class="ytup" type="a"><li>Dönme eksenine göre eylemsizlik momentini ve açısal frekansı bulunuz. <b class="pt">(50P)</b></li><li>Salınım periyodunu ve eşdeğer basit sarkaç boyunu bulunuz. <b class="pt">(50P)</b></li></ol></div></div><p class="tip">Önce kendin çözmeyi dene. Takılırsan aşağıdan çözüme bak.</p></section><details class="sol"><summary><span class="c">Çözümü göster</span><span class="o">Çözümü gizle</span></summary><section><h2>Çözüm</h2><div class="ytupart"><h3><span class="pl">a)</span> Dönme eksenine göre eylemsizlik momentini ve açısal frekansı bulunuz. <span class="pt">(50P)</span></h3><ol class="stp"><li><div class="stt">Uçtan asılı çubuk</div><div class="eqs"><div class="eqg"><span class="l">I_O</span><span class="r">= I_KM + m(L/2)²</span><span class="l"></span><span class="r">= mL²/12 + mL²/4</span><span class="l"></span><span class="r">= mL²/3</span><span class="l"></span><span class="r">= <b>0,12000 kg·m² (paralel eksen teoremi)</b></span></div></div></li><li><div class="stt">Periyot</div><div class="eqs"><div class="eqg"><span class="l">T</span><span class="r">= 2π/ω</span><span class="l"></span><span class="r">= <b>1,2566 s</b></span></div><div class="eqg"><span class="l">frekans f</span><span class="r">= 1/T</span><span class="l"></span><span class="r">= <b>0,7958 Hz</b></span></div></div></li><li><div class="eqs"><div class="eqg"><span class="l">ω</span><span class="r">= √(m·g·d/I_O)</span><span class="l"></span><span class="r">= √(1,000·10,00·0,3000/0,12000)</span><span class="l"></span><span class="r">= <b>5,0000 rad/s</b></span></div></div></li></ol><ul class="anslist"><li>Eylemsizlik momenti, I_O: <b>0,1200 kg·m²</b></li><li>Açısal frekans: <b>5,0000 rad/s</b></li></ul></div><div class="ytupart"><h3><span class="pl">b)</span> Salınım periyodunu ve eşdeğer basit sarkaç boyunu bulunuz. <span class="pt">(50P)</span></h3><ol class="stp"><li><div class="stt">Periyot</div><div class="eqs"><div class="eqg"><span class="l">T</span><span class="r">= 2π/ω</span><span class="l"></span><span class="r">= <b>1,2566 s</b></span></div><div class="eqg"><span class="l">frekans f</span><span class="r">= 1/T</span><span class="l"></span><span class="r">= <b>0,7958 Hz</b></span></div></div></li><li><div class="eqs"><div class="eqg"><span class="l">ω</span><span class="r">= √(m·g·d/I_O)</span><span class="l"></span><span class="r">= √(1,000·10,00·0,3000/0,12000)</span><span class="l"></span><span class="r">= <b>5,0000 rad/s</b></span></div></div></li><li><div class="stt">Eşdeğer basit sarkaç boyu</div><div class="eqs"><div class="eqg"><span class="l">L_eş</span><span class="r">= I_O/(m·d)</span><span class="l"></span><span class="r">= <b>0,4000 m</b></span></div></div></li></ol><ul class="anslist"><li>Periyot: <b>1,2566 s</b></li><li>Eşdeğer sarkaç boyu: <b>0,4000 m</b></li></ul></div></section></details><nav class="pn"><a class="btn" href="../../ornekler/konum-vektorleri-ve-ucgen-alani-vektor/">← Konum vektörleri ve üçgen alanı</a><a class="btn" href="../../ornekler/kutleli-makara-uzerinden-bagli-iki-blok-makara/">Kütleli makara üzerinden bağlı iki blok →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrulayın. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-fb="Öneri">Geri bildirim</a></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-bhh-1",ADSLOT='';</script><script src="../../app.js?v=30796a580f"></script>
+<script>const SITE=true,BASE="../../",START="ornek-bhh-1",ADSLOT='';</script><script src="../../app.js?v=fea9ca48c3"></script>
 </body>
 </html>

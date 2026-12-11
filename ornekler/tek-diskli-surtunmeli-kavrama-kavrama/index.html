@@ -274,6 +274,38 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 .szd{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0}
 .szd summary{cursor:pointer;font-weight:600}
 .kpi .num.txt{white-space:normal;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+/* ---- Telefon menüsü: dikey liste, yerinde açılan yıl ve ders grupları ---- */
+@media (max-width:760px){
+.top.open .tabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;margin:10px -4px 0;padding:4px 0 6px;border-top:1px solid #ffffff2e}
+.tabs>a,.tabs>.dd>summary{width:100%;justify-content:space-between;padding:12px 10px;min-height:48px;font-size:16px;border-radius:8px;color:#fff}
+.tabs>a+a,.tabs>a+.dd,.tabs>.dd+a,.tabs>.dd+.dd{border-top:1px solid #ffffff1f}
+.tabs>.dd>summary::after{content:"▾";font-size:14px;transition:transform .15s}
+.tabs>.dd[open]>summary::after{transform:rotate(180deg)}
+.tabs>.dd[open]>summary{background:#ffffff1a}
+.tabs>a[aria-current=page]{background:#ffffff26;color:#fff}
+.tabs>.dd>summary[aria-current=page]{background:#ffffff26;color:#fff}
+.dd{position:static}
+.ddm,.ddm.wide{position:static!important;left:auto!important;width:auto!important;max-width:none;max-height:none;columns:auto;display:block;margin:4px 0 8px;padding:4px;border-radius:10px;box-shadow:none;border:0;background:light-dark(#fff,#151b33)}
+.ddg{margin:0;gap:0;border-bottom:1px solid var(--line)}
+.ddg:last-child{border-bottom:0}
+.ddh{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);padding:12px 10px;min-height:46px;font-weight:600}
+.ddh::after{content:"+";font-size:18px;font-weight:400;color:var(--mut)}
+.ddg.op>.ddh::after{content:"−"}
+.ddg>a{display:none;padding:10px 12px 10px 22px;min-height:42px;font-size:15px}
+.ddg.op>a{display:flex}
+.ddg.op{padding-bottom:6px}
+.ddm>a{padding:12px 10px;min-height:46px}
+}
+/* ---- Telefon: ders etiketleri yatay kayar, çözüm düğmeleri ızgara ---- */
+@media (max-width:760px){
+.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-right:calc(-1 * max(4vw,16px));padding-right:16px;scroll-snap-type:x proximity}
+.fchips::-webkit-scrollbar{display:none}
+.fchips>*{flex:none;scroll-snap-align:start;white-space:nowrap}
+.steps>header{flex-direction:column;align-items:stretch;gap:10px}
+.steps>header h2{margin:0}
+.hbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;justify-content:stretch}
+.hbtns .btn{width:100%;justify-content:center;padding:9px 8px;font-size:14px;min-height:42px}
+}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -281,6 +313,6 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 <main id="app"><div class="ttl"><p class="crumb"><a href="../../ornekler/">Örnek sorular</a> › Makine Elemanları</p><h1>Tek diskli sürtünmeli kavrama</h1><span class="tag">YTÜ sınav tarzı</span></div><div class="exwrap"><section class="exq ytuq"><div class="ytutop"><span>Makine Elemanları</span><span>Süre: 15 dk</span></div><table class="ytuh"><tr><th>Şık</th><th>a</th><th>b</th><th>Toplam</th></tr><tr><th>Puan</th><td>60</td><td>40</td><td><b>100</b></td></tr></table><h2>Soru</h2><p class="qtext">Bir taşıtın tek diskli kuru kavramasında (iki sürtünme yüzeyi) balataların dış çapı 200 mm, iç çapı 120 mm, sürtünme katsayısı 0,3’tür. Kavramanın 150 N·m moment iletmesi istenmektedir; düzgün aşınma kabulü yapılacaktır.</p><div class="ytudig"><label>Öğrenci numaranızın son hanesi: <select data-dig="kavrama-1"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></label><div class="scroll"><table class="dtab rt ytudt"><thead><tr><th>Son hane</th><th>Dış çap [mm]</th><th>İç çap [mm]</th><th>İletilecek moment [N·m]</th></tr></thead><tbody><tr class="sel"><th scope="row">0</th><td>200</td><td>120</td><td>150</td></tr><tr><th scope="row">1</th><td>220</td><td>130</td><td>180</td></tr><tr><th scope="row">2</th><td>250</td><td>150</td><td>250</td></tr><tr><th scope="row">3</th><td>280</td><td>170</td><td>300</td></tr><tr><th scope="row">4</th><td>300</td><td>180</td><td>400</td></tr><tr><th scope="row">5</th><td>180</td><td>110</td><td>120</td></tr><tr><th scope="row">6</th><td>240</td><td>140</td><td>200</td></tr><tr><th scope="row">7</th><td>260</td><td>160</td><td>280</td></tr><tr><th scope="row">8</th><td>320</td><td>200</td><td>450</td></tr><tr><th scope="row">9</th><td>350</td><td>210</td><td>550</td></tr></tbody></table></div><p class="tnote">Haneyi değiştirince soru ve çözüm yeni değerlerle yeniden hesaplanır.</p></div><figure class="exfig"><svg viewBox="0 0 640 100" role="img" aria-label="Şekil 1"><rect x="270" y="10" width="20" height="90" fill="var(--co)"/><rect x="300" y="10" width="20" height="90" fill="var(--hot)"/></svg><figcaption>Şekil 1</figcaption></figure><div class="qgrid"><div class="qbox"><h3>Verilenler</h3><ul><li><span>Balata</span><b>D; d = 200; 120 mm</b></li><li><span>Sürtünme</span><b>μ; z = 0,3; 2</b></li><li><span>Moment</span><b>T = 150 N·m</b></li></ul></div><div class="qbox"><h3>İstenenler</h3><ol class="ytup" type="a"><li>Gerekli eksenel baskı kuvvetini bulunuz. <b class="pt">(60P)</b></li><li>Balatadaki en büyük basıncı bulunuz. <b class="pt">(40P)</b></li></ol></div></div><p class="tip">Önce kendin çözmeyi dene. Takılırsan aşağıdan çözüme bak.</p></section><details class="sol"><summary><span class="c">Çözümü göster</span><span class="o">Çözümü gizle</span></summary><section><h2>Çözüm</h2><div class="ytupart"><h3><span class="pl">a)</span> Gerekli eksenel baskı kuvvetini bulunuz. <span class="pt">(60P)</span></h3><ol class="stp"><li><div class="eqs"><div class="eqg"><span class="l">Düzgün aşınma (p·r = sabit): r_m</span><span class="r">= (R + r)/2</span><span class="l"></span><span class="r">= <b>80,00 mm</b></span></div><div class="eqg"><span class="l">p_max</span><span class="r">= F/[2πr(R − r)] (iç yarıçapta)</span></div></div></li><li><div class="stt">Moment</div><div class="eqs"><div class="eqg"><span class="l">T</span><span class="r">= z·μ·F·r_m</span><span class="l"></span><span class="r">= 2,000·0,3000·3.125,0·0,08000</span><span class="l"></span><span class="r">= <b>150,00 N·m</b></span></div></div></li></ol><ul class="anslist"><li>Sürtünme (efektif) yarıçapı, r_m: <b>80,00 mm</b></li><li>Baskı kuvveti: <b>3.125,00 N</b></li></ul></div><div class="ytupart"><h3><span class="pl">b)</span> Balatadaki en büyük basıncı bulunuz. <span class="pt">(40P)</span></h3><ol class="stp"><li><div class="stt">En büyük basınç</div><div class="eqs"><div class="eqg"><span class="l">p_max</span><span class="r">= 0,2072 MPa (balata malzemesinin izin verdiği değerle karşılaştırılır)</span></div></div></li></ol><ul class="anslist"><li>En büyük basınç, p_max: <b>0,2072 MPa</b></li></ul></div></section></details><nav class="pn"><a class="btn" href="../../ornekler/konveyor-tahrikinde-makarali-zincir-zincir/">← Konveyör tahrikinde makaralı zincir</a><a class="btn" href="../../ornekler/laplace-donusumuyle-baslangic-deger-problemi-laplace/">Laplace dönüşümüyle başlangıç değer problemi →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrulayın. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-fb="Öneri">Geri bildirim</a></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-kavrama-1",ADSLOT='';</script><script src="../../app.js?v=30796a580f"></script>
+<script>const SITE=true,BASE="../../",START="ornek-kavrama-1",ADSLOT='';</script><script src="../../app.js?v=fea9ca48c3"></script>
 </body>
 </html>

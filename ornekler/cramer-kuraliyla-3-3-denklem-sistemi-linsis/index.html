@@ -274,6 +274,38 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 .szd{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0}
 .szd summary{cursor:pointer;font-weight:600}
 .kpi .num.txt{white-space:normal;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+/* ---- Telefon menüsü: dikey liste, yerinde açılan yıl ve ders grupları ---- */
+@media (max-width:760px){
+.top.open .tabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;margin:10px -4px 0;padding:4px 0 6px;border-top:1px solid #ffffff2e}
+.tabs>a,.tabs>.dd>summary{width:100%;justify-content:space-between;padding:12px 10px;min-height:48px;font-size:16px;border-radius:8px;color:#fff}
+.tabs>a+a,.tabs>a+.dd,.tabs>.dd+a,.tabs>.dd+.dd{border-top:1px solid #ffffff1f}
+.tabs>.dd>summary::after{content:"▾";font-size:14px;transition:transform .15s}
+.tabs>.dd[open]>summary::after{transform:rotate(180deg)}
+.tabs>.dd[open]>summary{background:#ffffff1a}
+.tabs>a[aria-current=page]{background:#ffffff26;color:#fff}
+.tabs>.dd>summary[aria-current=page]{background:#ffffff26;color:#fff}
+.dd{position:static}
+.ddm,.ddm.wide{position:static!important;left:auto!important;width:auto!important;max-width:none;max-height:none;columns:auto;display:block;margin:4px 0 8px;padding:4px;border-radius:10px;box-shadow:none;border:0;background:light-dark(#fff,#151b33)}
+.ddg{margin:0;gap:0;border-bottom:1px solid var(--line)}
+.ddg:last-child{border-bottom:0}
+.ddh{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);padding:12px 10px;min-height:46px;font-weight:600}
+.ddh::after{content:"+";font-size:18px;font-weight:400;color:var(--mut)}
+.ddg.op>.ddh::after{content:"−"}
+.ddg>a{display:none;padding:10px 12px 10px 22px;min-height:42px;font-size:15px}
+.ddg.op>a{display:flex}
+.ddg.op{padding-bottom:6px}
+.ddm>a{padding:12px 10px;min-height:46px}
+}
+/* ---- Telefon: ders etiketleri yatay kayar, çözüm düğmeleri ızgara ---- */
+@media (max-width:760px){
+.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-right:calc(-1 * max(4vw,16px));padding-right:16px;scroll-snap-type:x proximity}
+.fchips::-webkit-scrollbar{display:none}
+.fchips>*{flex:none;scroll-snap-align:start;white-space:nowrap}
+.steps>header{flex-direction:column;align-items:stretch;gap:10px}
+.steps>header h2{margin:0}
+.hbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;justify-content:stretch}
+.hbtns .btn{width:100%;justify-content:center;padding:9px 8px;font-size:14px;min-height:42px}
+}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -281,6 +313,6 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 <main id="app"><div class="ttl"><p class="crumb"><a href="../../ornekler/">Örnek sorular</a> › Matematik ve Lineer Cebir</p><h1>Cramer kuralıyla 3×3 denklem sistemi</h1><span class="tag">YTÜ sınav tarzı</span></div><div class="exwrap"><section class="exq ytuq"><div class="ytutop"><span>Matematik ve Lineer Cebir</span><span>Süre: 20 dk</span></div><table class="ytuh"><tr><th>Şık</th><th>a</th><th>b</th><th>Toplam</th></tr><tr><th>Puan</th><td>30</td><td>70</td><td><b>100</b></td></tr></table><h2>Soru</h2><p class="qtext">2x + y − z = 3 ; x + 3y + 2z = 13 ; 3x − y + 4z = 11 denklem sistemi veriliyor.</p><div class="ytudig"><label>Öğrenci numaranızın son hanesi: <select data-dig="linsis-2"><option value="0" selected>0</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option></select></label><div class="scroll"><table class="dtab rt ytudt"><thead><tr><th>Son hane</th><th>a₁₁ katsayısı</th><th>a₂₃ katsayısı</th><th>b₁</th></tr></thead><tbody><tr class="sel"><th scope="row">0</th><td>2</td><td>2</td><td>3</td></tr><tr><th scope="row">1</th><td>3</td><td>1</td><td>5</td></tr><tr><th scope="row">2</th><td>1</td><td>-1</td><td>4</td></tr><tr><th scope="row">3</th><td>4</td><td>3</td><td>7</td></tr><tr><th scope="row">4</th><td>2</td><td>-2</td><td>2</td></tr><tr><th scope="row">5</th><td>3</td><td>4</td><td>6</td></tr><tr><th scope="row">6</th><td>5</td><td>1</td><td>8</td></tr><tr><th scope="row">7</th><td>1</td><td>2</td><td>1</td></tr><tr><th scope="row">8</th><td>2</td><td>5</td><td>9</td></tr><tr><th scope="row">9</th><td>4</td><td>-3</td><td>5</td></tr></tbody></table></div><p class="tnote">Haneyi değiştirince soru ve çözüm yeni değerlerle yeniden hesaplanır.</p></div><figure class="exfig"><svg viewBox="0 0 640 110" role="img" aria-label="Şekil 1"><text x="300" y="60" text-anchor="middle">[ 2 1 −1 ; 1 3 2 ; 3 −1 4 ] · x = [ 3 ; 13 ; 11 ]</text></svg><figcaption>Şekil 1</figcaption></figure><div class="qgrid"><div class="qbox"><h3>Verilenler</h3><ul><li><span>Katsayı matrisi</span><b>A = [2 1 −1; 1 3 2; 3 −1 4]</b></li><li><span>Sağ taraf</span><b>b = [3; 13; 11]</b></li></ul></div><div class="qbox"><h3>İstenenler</h3><ol class="ytup" type="a"><li>Katsayı matrisinin determinantını bulunuz; sistemin tek çözümü olup olmadığını belirtiniz. <b class="pt">(30P)</b></li><li>Cramer kuralıyla x, y ve z’yi bulunuz. <b class="pt">(70P)</b></li></ol></div></div><p class="tip">Önce kendin çözmeyi dene. Takılırsan aşağıdan çözüme bak.</p></section><details class="sol"><summary><span class="c">Çözümü göster</span><span class="o">Çözümü gizle</span></summary><section><h2>Çözüm</h2><div class="ytupart"><h3><span class="pl">a)</span> Katsayı matrisinin determinantını bulunuz; sistemin tek çözümü olup olmadığını belirtiniz. <span class="pt">(30P)</span></h3><ol class="stp"><li><div class="stt">Determinant (kısmi pivotlamalı Gauss)</div><div class="eqs"><div class="eqg"><span class="l">det(A)</span><span class="r">= <b>40,0000</b></span></div></div></li><li><div class="stt">Cramer</div><div class="eqs"><div class="eqg"><span class="l">x1</span><span class="r">= det(A1)/det(A)</span><span class="l"></span><span class="r">= 58,0000/40,0000</span><span class="l"></span><span class="r">= <b>1,45000</b></span></div></div></li></ol><ul class="anslist"><li>Determinant: <b>40,000</b></li></ul></div><div class="ytupart"><h3><span class="pl">b)</span> Cramer kuralıyla x, y ve z’yi bulunuz. <span class="pt">(70P)</span></h3><ol class="stp"><li><div class="stt">Cramer</div><div class="eqs"><div class="eqg"><span class="l">x1</span><span class="r">= det(A1)/det(A)</span><span class="l"></span><span class="r">= 58,0000/40,0000</span><span class="l"></span><span class="r">= <b>1,45000</b></span></div></div></li><li><div class="stt">Cramer</div><div class="eqs"><div class="eqg"><span class="l">x2</span><span class="r">= det(A2)/det(A)</span><span class="l"></span><span class="r">= 94,0000/40,0000</span><span class="l"></span><span class="r">= <b>2,35000</b></span></div></div></li><li><div class="stt">Cramer</div><div class="eqs"><div class="eqg"><span class="l">x3</span><span class="r">= det(A3)/det(A)</span><span class="l"></span><span class="r">= 90,0000/40,0000</span><span class="l"></span><span class="r">= <b>2,25000</b></span></div></div></li></ol><ul class="anslist"><li>x1: <b>1,4500</b></li><li>x2: <b>2,3500</b></li><li>x3: <b>2,2500</b></li></ul></div></section></details><nav class="pn"><a class="btn" href="../../ornekler/gauss-yok-etme-yontemiyle-denklem-sistemi-linsis/">← Gauss yok etme yöntemiyle denklem sistemi</a><a class="btn" href="../../ornekler/gerilme-tansorunden-asal-gerilmeler-ozdeger-problemi-ozdeger/">Gerilme tansöründen asal gerilmeler (özdeğer problemi) →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrulayın. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-fb="Öneri">Geri bildirim</a></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-linsis-2",ADSLOT='';</script><script src="../../app.js?v=30796a580f"></script>
+<script>const SITE=true,BASE="../../",START="ornek-linsis-2",ADSLOT='';</script><script src="../../app.js?v=fea9ca48c3"></script>
 </body>
 </html>

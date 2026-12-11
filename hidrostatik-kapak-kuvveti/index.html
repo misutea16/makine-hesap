@@ -274,6 +274,38 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 .szd{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0}
 .szd summary{cursor:pointer;font-weight:600}
 .kpi .num.txt{white-space:normal;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+/* ---- Telefon menüsü: dikey liste, yerinde açılan yıl ve ders grupları ---- */
+@media (max-width:760px){
+.top.open .tabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;margin:10px -4px 0;padding:4px 0 6px;border-top:1px solid #ffffff2e}
+.tabs>a,.tabs>.dd>summary{width:100%;justify-content:space-between;padding:12px 10px;min-height:48px;font-size:16px;border-radius:8px;color:#fff}
+.tabs>a+a,.tabs>a+.dd,.tabs>.dd+a,.tabs>.dd+.dd{border-top:1px solid #ffffff1f}
+.tabs>.dd>summary::after{content:"▾";font-size:14px;transition:transform .15s}
+.tabs>.dd[open]>summary::after{transform:rotate(180deg)}
+.tabs>.dd[open]>summary{background:#ffffff1a}
+.tabs>a[aria-current=page]{background:#ffffff26;color:#fff}
+.tabs>.dd>summary[aria-current=page]{background:#ffffff26;color:#fff}
+.dd{position:static}
+.ddm,.ddm.wide{position:static!important;left:auto!important;width:auto!important;max-width:none;max-height:none;columns:auto;display:block;margin:4px 0 8px;padding:4px;border-radius:10px;box-shadow:none;border:0;background:light-dark(#fff,#151b33)}
+.ddg{margin:0;gap:0;border-bottom:1px solid var(--line)}
+.ddg:last-child{border-bottom:0}
+.ddh{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);padding:12px 10px;min-height:46px;font-weight:600}
+.ddh::after{content:"+";font-size:18px;font-weight:400;color:var(--mut)}
+.ddg.op>.ddh::after{content:"−"}
+.ddg>a{display:none;padding:10px 12px 10px 22px;min-height:42px;font-size:15px}
+.ddg.op>a{display:flex}
+.ddg.op{padding-bottom:6px}
+.ddm>a{padding:12px 10px;min-height:46px}
+}
+/* ---- Telefon: ders etiketleri yatay kayar, çözüm düğmeleri ızgara ---- */
+@media (max-width:760px){
+.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-right:calc(-1 * max(4vw,16px));padding-right:16px;scroll-snap-type:x proximity}
+.fchips::-webkit-scrollbar{display:none}
+.fchips>*{flex:none;scroll-snap-align:start;white-space:nowrap}
+.steps>header{flex-direction:column;align-items:stretch;gap:10px}
+.steps>header h2{margin:0}
+.hbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;justify-content:stretch}
+.hbtns .btn{width:100%;justify-content:center;padding:9px 8px;font-size:14px;min-height:42px}
+}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -281,6 +313,6 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 <main id="app"></main>
 <main><article class="theory" id="theory"><h2>Düzlem yüzeylere hidrostatik kuvvet</h2><p>Durgun sıvıda basınç derinlikle doğrusal artar: P = ρgh. Düz bir kapağa etkiyen bileşke kuvvet, kapağın ağırlık merkezindeki basınçla alanın çarpımıdır:</p><figure class="thfig"><svg viewBox="0 0 620 245" role="img" aria-label="Düz kapağa etkiyen hidrostatik kuvvet basınç prizmasının hacmidir: F = ρg·h_c·A. Basınç merkezi ağırlık merkezinin altındadır."><line x1="120" y1="30" x2="120" y2="210" stroke="var(--co)" stroke-width="8"/><path d="M120,30 L120,210 L280,210 Z" fill="var(--l2)" stroke="var(--hot)" stroke-width="1.5" stroke-linejoin="round"/><line x1="146.7" y1="60" x2="124" y2="60" stroke="var(--hot)" stroke-width="1.6"/><path d="M124,60L131.2,56.5L131.2,63.5Z" fill="var(--hot)"/><line x1="182.3" y1="100" x2="124" y2="100" stroke="var(--hot)" stroke-width="1.6"/><path d="M124,100L131.2,96.5L131.2,103.5Z" fill="var(--hot)"/><line x1="217.9" y1="140" x2="124" y2="140" stroke="var(--hot)" stroke-width="1.6"/><path d="M124,140L131.2,136.5L131.2,143.5Z" fill="var(--hot)"/><line x1="253.5" y1="180" x2="124" y2="180" stroke="var(--hot)" stroke-width="1.6"/><path d="M124,180L131.2,176.5L131.2,183.5Z" fill="var(--hot)"/><line x1="60" y1="30" x2="300" y2="30" stroke="var(--co)" stroke-width="1.5" stroke-dasharray="6 4"/><text x="310" y="34" text-anchor="start">serbest yüzey</text><line x1="330" y1="150" x2="128" y2="150" stroke="var(--ink)" stroke-width="3"/><path d="M128,150L135.2,146.5L135.2,153.5Z" fill="var(--ink)"/><text x="338" y="154" text-anchor="start" font-weight="600">F (basınç merkezinde)</text><line x1="100" y1="120" x2="140" y2="120" stroke="var(--mut)" stroke-width="1"/><text x="150" y="124" text-anchor="start">h_c</text><text x="340" y="190" text-anchor="start" font-weight="600">y_p = y_c + I_xc / (y_c·A)</text></svg><figcaption>Düz kapağa etkiyen hidrostatik kuvvet basınç prizmasının hacmidir: F = ρg·h_c·A. Basınç merkezi ağırlık merkezinin altındadır.</figcaption></figure><div class="eq">F<sub>R</sub> = ρ·g·h<sub>c</sub>·A &nbsp;&nbsp; y<sub>p</sub> = y<sub>c</sub> + I<sub>xx,c</sub>/(y<sub>c</sub>·A)</div><p>Basınç merkezi ağırlık merkezinden her zaman daha derindedir. Serbest yüzeyden başlayan düşey dikdörtgen kapakta basınç dağılımı üçgendir ve kuvvet tabandan h/3 yükseklikte etkir.</p><h3>Menteşeli kapaklar</h3><p>Alt kenarından menteşeli bir kapak, iki taraftaki sıvıların menteşeye göre momentleri eşit olduğunda açılmanın eşiğindedir. Her iki sıvı da kapağın tabanından başlıyor ve kapak boyunu aşmıyorsa:</p><div class="eq">M = ρ·g·b·h³/6 &nbsp;&nbsp; ρ₁h₁³ = ρ₂h₂³</div><h3>Bilmeniz gerekenler</h3><ul><li>Atmosfer basıncı her iki tarafta da etkidiği için hesapta gösterge basıncı kullanılır.</li><li>Sıvı kapak üst kenarını aşarsa basınç dağılımı yamuk olur; kuvvet ve moment integralle (veya üçgen + dikdörtgen ayrıştırmasıyla) bulunur.</li></ul><h2>Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/iki-siviyi-ayiran-menteseli-kapak-kapak/">İki sıvıyı ayıran menteşeli kapak</a></li><li><a href="../ornekler/doner-silindirli-viskozimetre-ve-cok-akiskanli-manometre-kapak/">Döner silindirli viskozimetre ve çok akışkanlı manometre</a></li><li><a href="../ornekler/yuzen-blogun-dengesi-ve-kararliligi-kapak/">Yüzen bloğun dengesi ve kararlılığı</a></li><li><a href="../ornekler/su-jetiyle-havada-tutulan-levha-momentum-denklemi-kapak/">Su jetiyle havada tutulan levha (momentum denklemi)</a></li><li><a href="../ornekler/kendi-ekseni-etrafinda-donen-acik-silindirik-kap-rijit-cisim-donmesi-kapak/">Kendi ekseni etrafında dönen açık silindirik kap (rijit cisim dönmesi)</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p></article></main>
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrulayın. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><a href="../hakkinda/">Hakkında</a> · <a href="../gizlilik/">Gizlilik politikası</a> · <a href="#" data-fb="Öneri">Geri bildirim</a></span></div></footer>
-<script>const SITE=true,BASE="../",START="kapak",ADSLOT='';</script><script src="../app.js?v=30796a580f"></script>
+<script>const SITE=true,BASE="../",START="kapak",ADSLOT='';</script><script src="../app.js?v=fea9ca48c3"></script>
 </body>
 </html>

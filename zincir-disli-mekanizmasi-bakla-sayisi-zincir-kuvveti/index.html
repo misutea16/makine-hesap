@@ -274,6 +274,38 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 .szd{border:1px solid var(--line);border-radius:10px;padding:.6rem .8rem;margin:.6rem 0}
 .szd summary{cursor:pointer;font-weight:600}
 .kpi .num.txt{white-space:normal;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+/* ---- Telefon menüsü: dikey liste, yerinde açılan yıl ve ders grupları ---- */
+@media (max-width:760px){
+.top.open .tabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:0;margin:10px -4px 0;padding:4px 0 6px;border-top:1px solid #ffffff2e}
+.tabs>a,.tabs>.dd>summary{width:100%;justify-content:space-between;padding:12px 10px;min-height:48px;font-size:16px;border-radius:8px;color:#fff}
+.tabs>a+a,.tabs>a+.dd,.tabs>.dd+a,.tabs>.dd+.dd{border-top:1px solid #ffffff1f}
+.tabs>.dd>summary::after{content:"▾";font-size:14px;transition:transform .15s}
+.tabs>.dd[open]>summary::after{transform:rotate(180deg)}
+.tabs>.dd[open]>summary{background:#ffffff1a}
+.tabs>a[aria-current=page]{background:#ffffff26;color:#fff}
+.tabs>.dd>summary[aria-current=page]{background:#ffffff26;color:#fff}
+.dd{position:static}
+.ddm,.ddm.wide{position:static!important;left:auto!important;width:auto!important;max-width:none;max-height:none;columns:auto;display:block;margin:4px 0 8px;padding:4px;border-radius:10px;box-shadow:none;border:0;background:light-dark(#fff,#151b33)}
+.ddg{margin:0;gap:0;border-bottom:1px solid var(--line)}
+.ddg:last-child{border-bottom:0}
+.ddh{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-size:14px;letter-spacing:0;text-transform:none;color:var(--ink);padding:12px 10px;min-height:46px;font-weight:600}
+.ddh::after{content:"+";font-size:18px;font-weight:400;color:var(--mut)}
+.ddg.op>.ddh::after{content:"−"}
+.ddg>a{display:none;padding:10px 12px 10px 22px;min-height:42px;font-size:15px}
+.ddg.op>a{display:flex}
+.ddg.op{padding-bottom:6px}
+.ddm>a{padding:12px 10px;min-height:46px}
+}
+/* ---- Telefon: ders etiketleri yatay kayar, çözüm düğmeleri ızgara ---- */
+@media (max-width:760px){
+.fchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:4px;margin-right:calc(-1 * max(4vw,16px));padding-right:16px;scroll-snap-type:x proximity}
+.fchips::-webkit-scrollbar{display:none}
+.fchips>*{flex:none;scroll-snap-align:start;white-space:nowrap}
+.steps>header{flex-direction:column;align-items:stretch;gap:10px}
+.steps>header h2{margin:0}
+.hbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;justify-content:stretch}
+.hbtns .btn{width:100%;justify-content:center;padding:9px 8px;font-size:14px;min-height:42px}
+}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -281,6 +313,6 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 <main id="app"></main>
 <main><article class="theory" id="theory"><h2>Zincir mekanizmaları</h2><p>Zincir, kaymasız ve kesin çevrim oranlı bir güç iletimi sağlar; kayışa göre daha büyük kuvvetleri daha küçük eksen mesafelerinde taşır. Zincir dişliye çokgen (poligon) gibi sarıldığı için zincir hızı her diş geçişinde dalgalanır.</p><figure class="thfig"><svg viewBox="0 0 620 245" role="img" aria-label="Zincir dişliye çokgen gibi sarılır: poligon etkisi"><circle cx="170" cy="120" r="60" fill="none" stroke="var(--co)" stroke-width="3"/><circle cx="440" cy="120" r="95" fill="none" stroke="var(--co)" stroke-width="3"/><line x1="170" y1="60" x2="440" y2="25" stroke="var(--hot)" stroke-width="3"/><line x1="170" y1="180" x2="440" y2="215" stroke="var(--mut)" stroke-width="2"/><text x="300" y="30" text-anchor="middle" font-weight="600">gergin kol (F_t)</text><text x="170" y="125" text-anchor="middle">z₁</text><text x="440" y="125" text-anchor="middle">z₂</text><line x1="170" y1="235" x2="440" y2="235" stroke="var(--mut)" stroke-width="1.3"/><path d="M440,235L432.8,238.5L432.8,231.5Z" fill="var(--mut)"/><path d="M170,235L177.2,231.5L177.2,238.5Z" fill="var(--mut)"/><text x="305" y="230" text-anchor="middle">C</text></svg><figcaption>Zincir dişliye çokgen gibi sarılır: poligon etkisi</figcaption></figure><div class="eq">d = p/sin(π/z) &nbsp;&nbsp; v = z·p·n &nbsp;&nbsp; L_p = 2C/p + (z₁ + z₂)/2 + (z₂ − z₁)²p/(4π²C)</div><p>Bakla sayısı çift seçilir (birleştirme baklası için). Küçük dişlide 17–25 diş, eksen mesafesi 30–50 adım önerilir.</p><h2>Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/konveyor-tahrikinde-makarali-zincir-zincir/">Konveyör tahrikinde makaralı zincir</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p></article></main>
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrulayın. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><a href="../hakkinda/">Hakkında</a> · <a href="../gizlilik/">Gizlilik politikası</a> · <a href="#" data-fb="Öneri">Geri bildirim</a></span></div></footer>
-<script>const SITE=true,BASE="../",START="zincir",ADSLOT='';</script><script src="../app.js?v=30796a580f"></script>
+<script>const SITE=true,BASE="../",START="zincir",ADSLOT='';</script><script src="../app.js?v=fea9ca48c3"></script>
 </body>
 </html>
