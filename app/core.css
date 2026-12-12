@@ -324,3 +324,12 @@ table.ytuh{display:block;max-width:100%;overflow-x:auto}
 }
 .hyr[hidden]{display:none!important}
 .mainx{padding:clamp(18px,3vw,36px) max(4vw,16px) 0;max-width:1240px;margin:0 auto}
+.tema{font:inherit;font-size:18px;line-height:1;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:10px;width:40px;height:40px;cursor:pointer;margin-left:auto}
+.tema:hover{background:rgba(255,255,255,.12)}
+.brandrow .tema+.mnu{margin-left:8px}
+.cerez{position:fixed;left:12px;right:12px;bottom:12px;z-index:50;max-width:760px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);box-shadow:0 8px 30px rgba(0,0,0,.18);font-size:14px}
+.cerez p{margin:0;flex:1 1 320px;line-height:1.45}.cerez div{display:flex;gap:8px}
+.cerez .btn.pri{background:var(--co);color:#fff;border-color:var(--co)}
+.cerez[hidden]{display:none}
+@media print{:root{color-scheme:light!important}.cerez,.tema{display:none!important}}
+.tema{align-self:center}
