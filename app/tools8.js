@@ -6,7 +6,7 @@
 TOOLS.push({id:'ikikademe',slug:'iki-kademeli-sogutma-cevrimi-flas-odasi-r134a',name:'İki kademeli soğutma',course:29,
 title:'İki Kademeli Sıkıştırmalı Soğutma Çevrimi (Flaş Odalı, R-134a): COP ve Tek Kademeyle Karşılaştırma',
 desc:'Ara basınçta flaş (açık genleşme) odası olan iki kademeli R-134a çevriminde durum noktaları, flaş odasındaki buhar oranı, alçak ve yüksek basınç kademesi debileri, güçler, COP ve aynı basınçlar arasındaki tek kademeli çevrimle karşılaştırma.',
-intro:'Evaporatör ve kondenser sıcaklıklarını (veya basınçlarını), ara basıncı ve kompresör verimini girin. Ara basınç boş bırakılırsa yaklaşık en uygun değer P_ara = √(P_e·P_k) alınır. Durum noktaları R-134a tablolarından bulunur.',
+intro:'Evaporatör ve kondenser sıcaklıklarını (veya basınçlarını), ara basıncı ve kompresör verimini gir. Ara basınç boş bırakılırsa yaklaşık en uygun değer P_ara = √(P_e·P_k) alınır. Durum noktaları R-134a tablolarından bulunur.',
 icon:'<path d="M8 44V8h36v36" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M8 26h36" stroke="var(--hot)" stroke-width="3" stroke-dasharray="4 3"/><circle cx="26" cy="26" r="6" fill="var(--l1)" stroke="var(--co)" stroke-width="2.5"/>',
 groups:[['Basınç seviyeleri',[F('gir','Giriş türü','','Sıcaklıklarla',['Sıcaklıklarla','Basınçlarla']),F('Te','Evaporatör (doyma) sıcaklığı, T_e','°C',-20),F('Tc','Kondenser (doyma) sıcaklığı, T_k','°C',40),F('Pe','Evaporatör basıncı, P_e','kPa',140),F('Pc','Kondenser basıncı, P_k','kPa',800),F('Pi','Ara basınç, P_ara (boşsa √(P_e·P_k))','kPa','')]],['Çevrim',[F('ek','Kompresörlerin izentropik verimi, η_k','',1),F('dm','Debi tanımı','','Soğutma yükü',['Soğutma yükü','Kondenser debisi']),F('QL','Soğutma yükü, Q̇_L','kW',20),F('md','Kondenserden geçen debi, ṁ_Y','kg/s',.1)]]],
 show(v,k){if(k==='Te'||k==='Tc')return v.gir==='Sıcaklıklarla';if(k==='Pe'||k==='Pc')return v.gir==='Basınçlarla';if(k==='QL')return v.dm==='Soğutma yükü';if(k==='md')return v.dm==='Kondenser debisi';return true},
@@ -15,7 +15,7 @@ calc(v){let se,sc;if(v.gir==='Sıcaklıklarla'){se=r134Sat(v.Te);sc=r134Sat(v.Tc
  if(!se||!sc)return {err:'Sıcaklık/basınç R-134a tablosu dışında (−40…100 °C).'};if(sc.P<=se.P)return {err:'Kondenser basıncı evaporatör basıncından büyük olmalı.'};if(v.ek<=0||v.ek>1)return {err:'Kompresör verimi 0–1 arasında olmalı.'};
  const auto=v.Pi===''||!isFinite(v.Pi),Pi=auto?Math.sqrt(se.P*sc.P):v.Pi;if(Pi<=se.P||Pi>=sc.P)return {err:'Ara basınç evaporatör ve kondenser basınçları arasında olmalı.'};const si=r134SatP(Pi);if(!si)return {err:'Ara basınç tablo dışında.'};
  const h1=se.hg,s1=se.sg,p2s=r134P(Pi,'s',s1);if(p2s.err)return {err:p2s.err};const h2=h1+(p2s.h-h1)/v.ek,p2=r134P(Pi,'h',h2);
- const h3=sc.hf,h4=h3,x4=(h4-si.hf)/(si.hg-si.hf);if(x4<0||x4>1)return {err:'Kısılma sonrası durum flaş odasında iki fazlı değil; basınçları kontrol edin.'};
+ const h3=sc.hf,h4=h3,x4=(h4-si.hf)/(si.hg-si.hf);if(x4<0||x4>1)return {err:'Kısılma sonrası durum flaş odasında iki fazlı değil; basınçları kontrol et.'};
  const h5=si.hf,h6=h5,x6=(h6-se.hf)/(se.hg-se.hf),h7=si.hg,h9=x4*h7+(1-x4)*h2,p9=r134P(Pi,'h',h9);if(p9.err)return {err:p9.err};
  const p10s=r134P(sc.P,'s',p9.s);if(p10s.err)return {err:p10s.err};const h10=h9+(p10s.h-h9)/v.ek,p10=r134P(sc.P,'h',h10);
  const qL=(1-x4)*(h1-h6),wL=(1-x4)*(h2-h1),wH=h10-h9,w=wL+wH,qH=h10-h3,cop=qL/w;
@@ -43,13 +43,13 @@ theory:`<h2>İki kademeli sıkıştırma neden yapılır?</h2><p>Evaporatör ile
 TOOLS.push({id:'gazsogutma',slug:'gazli-sogutma-cevrimi-ters-brayton',name:'Gazlı soğutma çevrimi',course:29,
 title:'Gazlı Soğutma Çevrimi (Ters Brayton): Sıcaklıklar, Net İş, Soğutma Yükü ve COP',
 desc:'Hava (ideal gaz) ile çalışan ters Brayton soğutma çevriminde kompresör ve türbin çıkış sıcaklıkları, kompresör ve türbin işi, net iş, birim kütle başına soğutma, COP ve istenen soğutma yükü için hava debisi.',
-intro:'Kompresör girişi (soğutulan ortamdan çıkan hava) ve türbin girişi (ısı atımından sonraki hava) sıcaklıklarını, basınç oranını ve kompresör/türbin verimlerini girin. Özgül ısılar sabit kabul edilir.',
+intro:'Kompresör girişi (soğutulan ortamdan çıkan hava) ve türbin girişi (ısı atımından sonraki hava) sıcaklıklarını, basınç oranını ve kompresör/türbin verimlerini gir. Özgül ısılar sabit kabul edilir.',
 icon:'<path d="M6 36L18 16h16l12 20z" fill="var(--l1)" stroke="var(--co)" stroke-width="3" stroke-linejoin="round"/><path d="M12 44h28" stroke="var(--hot)" stroke-width="3"/><circle cx="26" cy="27" r="3" fill="var(--co)"/>',
 groups:[['Çevrim',[F('T1','Kompresör girişi, T₁','°C',-23),F('T3','Türbin girişi, T₃','°C',27),F('rp','Basınç oranı, P₂/P₁','',4),F('ec','Kompresör izentropik verimi, η_k','',0.8),F('et','Türbin izentropik verimi, η_t','',0.85)]],['Akışkan ve yük',[F('cp','Özgül ısı, c_p','kJ/kgK',1.005),F('k','Özgül ısılar oranı, k','',1.4),F('QL','Soğutma yükü, Q̇_L','kW',15)]]],
 calc(v){if(v.rp<=1)return {err:'Basınç oranı 1’den büyük olmalı.'};if(v.ec<=0||v.ec>1||v.et<=0||v.et>1)return {err:'Verimler 0–1 arasında olmalı.'};
  const T1=v.T1+273.15,T3=v.T3+273.15,e=(v.k-1)/v.k,r=v.rp**e,T2s=T1*r,T2=T1+(T2s-T1)/v.ec,T4s=T3/r,T4=T3-v.et*(T3-T4s);
  const wc=v.cp*(T2-T1),wt=v.cp*(T3-T4),wn=wc-wt,qL=v.cp*(T1-T4),qH=v.cp*(T2-T3);
- if(T4>=T1)return {err:`Türbin çıkışı (${fmt(T4-273.15,1)} °C) kompresör girişinden soğuk değil; çevrim soğutma yapmıyor. Basınç oranını artırın veya T₃’ü düşürün.`};
+ if(T4>=T1)return {err:`Türbin çıkışı (${fmt(T4-273.15,1)} °C) kompresör girişinden soğuk değil; çevrim soğutma yapmıyor. Basınç oranını artır veya T₃’ü düşür.`};
  if(T2<=T3)return {err:`Kompresör çıkışı (${fmt(T2-273.15,1)} °C) türbin girişinden sıcak olmalı; aksi hâlde çevre ısı atılamaz.`};
  const cop=qL/wn,md=v.QL/qL;
  return {main:['Soğutma etkinlik katsayısı, COP',cop,'',3],tag:`T₄ = ${fmt(T4-273.15,1)} °C · ṁ = ${fmt(md,3)} kg/s`,
@@ -70,7 +70,7 @@ const FUELS=[ // [ad, C, H, S (kütle kesri), HHV kJ/kg] : ders sunusundaki değ
 TOOLS.push({id:'yakitemisyon',slug:'fosil-yakit-co2-so2-emisyonu-santral-yakit-tuketimi',name:'Yakıt tüketimi ve CO₂ emisyonu',course:32,
 title:'Fosil Yakıt Yanması: Santral Yakıt Tüketimi, CO₂ ve SO₂ Emisyonu, kg CO₂/kWh',
 desc:'Kütlesel bileşimi (C, H, S) ve üst ısıl değeri bilinen yakıtın santralde ya da belirli bir miktarda yakılmasıyla açığa çıkan ısı, üretilen elektrik, yakıt tüketimi, CO₂, SO₂ ve su buharı miktarı, birim elektrik başına CO₂ ve teorik hava ihtiyacı.',
-intro:'Yakıtı seçin (ders sunusundaki bileşim ve ısıl değerler) ya da kendi bileşiminizi girin. Santral gücü ve verimiyle yıllık yakıt ve emisyonu, ya da yakılan yakıt miktarıyla enerji ve emisyonu hesaplayın. Yakıttaki karbonun tamamının CO₂’ye, kükürdün SO₂’ye, hidrojenin H₂O’ya dönüştüğü (tam yanma) kabul edilir.',
+intro:'Yakıtı seç (ders sunusundaki bileşim ve ısıl değerler) ya da kendi bileşimini gir. Santral gücü ve verimiyle yıllık yakıt ve emisyonu, ya da yakılan yakıt miktarıyla enerji ve emisyonu hesapla. Yakıttaki karbonun tamamının CO₂’ye, kükürdün SO₂’ye, hidrojenin H₂O’ya dönüştüğü (tam yanma) kabul edilir.',
 icon:'<path d="M26 6c8 10 14 16 14 26a14 14 0 0 1-28 0c0-6 4-10 6-14 2 6 4 8 8 8-2-8 0-14 0-20z" fill="var(--l2)" stroke="var(--hot)" stroke-width="2.5" stroke-linejoin="round"/>',
 groups:[['Yakıt',[F('fu','Yakıt','',FUELS[1][0],FUELS.map(f=>f[0])),F('C','Karbon, C','%',80),F('H','Hidrojen, H','%',5),F('S','Kükürt, S','%',1),F('HV','Üst ısıl değer, HHV','kJ/kg',30000)]],['Hesap',[F('md','Hesap türü','','Santral (güç → yakıt)',['Santral (güç → yakıt)','Yakıt miktarı → enerji']),F('P','Net elektrik gücü','MW',500),F('eta','Santral (ısıl) verimi','%',38),F('h','Yıllık çalışma süresi','h',7000),F('m','Yakılan yakıt','kg',1000)]]],
 show(v,k){if(['C','H','S','HV'].includes(k))return v.fu==='Özel bileşim';if(k==='P'||k==='h')return v.md==='Santral (güç → yakıt)';if(k==='m')return v.md!=='Santral (güç → yakıt)';return true},
@@ -99,7 +99,7 @@ theory:`<h2>Fosil yakıtların yanması ve emisyonlar</h2><p>Yakıttaki her elem
 TOOLS.push({id:'nukleer',slug:'nukleer-santral-uranyum-235-yakit-ihtiyaci',name:'Nükleer yakıt ihtiyacı',course:32,
 title:'Nükleer Santral: Fisyona Uğrayan U-235 Miktarı, Zenginleştirilmiş Yakıt ve Eşdeğer Kömür',
 desc:'Elektrik gücü, verim ve kapasite faktöründen yıllık ısıl enerji, fisyona uğrayan U-235 kütlesi, gereken zenginleştirilmiş uranyum, aynı ısı için yakılması gereken karbon (kömür) ve önlenen CO₂.',
-intro:'Santralin net elektrik gücünü, ısıl verimini ve kapasite faktörünü girin. 1 kg U-235’in tamamen fisyonu 6,73 × 10¹⁰ kJ ısı verir (ders sunusu). Zenginleştirme oranı, yakıttaki U-235 payıdır.',
+intro:'Santralin net elektrik gücünü, ısıl verimini ve kapasite faktörünü gir. 1 kg U-235’in tamamen fisyonu 6,73 × 10¹⁰ kJ ısı verir (ders sunusu). Zenginleştirme oranı, yakıttaki U-235 payıdır.',
 icon:'<circle cx="26" cy="26" r="5" fill="var(--hot)"/><ellipse cx="26" cy="26" rx="20" ry="8" fill="none" stroke="var(--co)" stroke-width="2.5"/><ellipse cx="26" cy="26" rx="20" ry="8" fill="none" stroke="var(--co)" stroke-width="2.5" transform="rotate(60 26 26)"/><ellipse cx="26" cy="26" rx="20" ry="8" fill="none" stroke="var(--co)" stroke-width="2.5" transform="rotate(120 26 26)"/>',
 groups:[['Santral',[F('P','Net elektrik gücü','MW',4800),F('eta','Isıl verim','%',33),F('kf','Kapasite faktörü','%',83)]],['Yakıt',[F('zen','Zenginleştirme (U-235 oranı)','%',4),F('ef','U-235 fisyon enerjisi','kJ/kg',6.73e10),F('HVk','Karşılaştırma: kömür/karbon ısıl değeri','kJ/kg',32800),F('Ck','Kömürün karbon oranı','%',100)]]],
 calc(v){if(v.eta<=0||v.eta>100||v.kf<=0||v.kf>100||v.zen<=0||v.zen>100)return {err:'Verim, kapasite faktörü ve zenginleştirme 0–100 % arasında olmalı.'};
@@ -116,7 +116,7 @@ const BGK=[ // [kaynak, biyogaz verimi aralığı L/kg organik kuru madde, metan
 TOOLS.push({id:'biyogaz',slug:'biyogaz-uretimi-hesabi-buswell-esitligi',name:'Biyogaz üretimi',course:32,
 title:'Biyogaz Üretimi: Hammadde ve Hayvan Gübresinden Biyogaz, Metan, Elektrik Eşdeğeri ve Buswell Eşitliği',
 desc:'Hammadde miktarı ve verimden günlük biyogaz ve elektrik; hayvan sayısı ve canlı ağırlıktan yaş gübre ve biyogaz; elementel bileşimden Buswell eşitliğiyle teorik metan verimi ve biyogazdaki metan oranı.',
-intro:'Hesap türünü seçin. Biyogaz verimleri ve metan oranları ders sunusundaki tablodan (TÜBA 2022) gelir; tablodaki aralığın ortası varsayılan alınır, kendi değerinizi yazabilirsiniz. 1 m³ biyogaz ≈ 4,70 kWh elektrik kabulü sunudaki örnekten alınmıştır.',
+intro:'Hesap türünü seç. Biyogaz verimleri ve metan oranları ders sunusundaki tablodan (TÜBA 2022) gelir; tablodaki aralığın ortası varsayılan alınır, kendi değerini yazabilirsin. 1 m³ biyogaz ≈ 4,70 kWh elektrik kabulü sunudaki örnekten alınmıştır.',
 icon:'<path d="M10 22h32v20a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z" fill="var(--l3)" stroke="var(--co)" stroke-width="2.5"/><path d="M16 22c0-8 20-8 20 0" fill="none" stroke="var(--co)" stroke-width="2.5"/><path d="M26 14V4M22 8l4-4 4 4" fill="none" stroke="var(--hot)" stroke-width="2.5"/>',
 groups:[['Hesap',[F('md','Hesap türü','','Hammadde ve verim',['Hammadde ve verim','Hayvan gübresi','Buswell eşitliği'])]],
  ['Hammadde',[F('Q','Hammadde miktarı','ton/gün',5),F('Y','Biyogaz verimi','m³/ton',185)]],
@@ -128,7 +128,7 @@ pos:['Q','Y','N','W','okm','c','mo','ke'],blank:['go','Yg'],
 calc(v){
  if(v.md==='Buswell eşitliği'){const {c,hh:h,o,n,s}=v;if(c<=0)return {err:'c sıfırdan büyük olmalı.'};
   const x=(4*c+h-2*o-3*n-2*s)/8,y=(4*c-h-2*o+3*n+2*s)/4,co2=c-x,M=12.011*c+1.008*h+15.999*o+14.007*n+32.06*s,L=x*22.414/M*1000,fr=x/(x+co2);
-  if(x<=0)return {err:'Bu bileşim metan vermiyor (x ≤ 0).'};if(co2<0)return {err:'Bu bileşimde CO₂ katsayısı negatif çıkıyor; bileşimi kontrol edin.'};
+  if(x<=0)return {err:'Bu bileşim metan vermiyor (x ≤ 0).'};if(co2<0)return {err:'Bu bileşimde CO₂ katsayısı negatif çıkıyor; bileşimi kontrol et.'};
   return {main:['Teorik metan verimi',L,'L CH₄/kg (0 °C, 1 atm)',1],tag:`Biyogazda CH₄ = %${fmt(fr*100,1)}`,
   kpis:[['CH₄ katsayısı, x',x,'mol',4],['CO₂ katsayısı, c − x',co2,'mol',4],['Gereken su, y',y,'mol',4],['NH₃',n,'mol',2],['H₂S',s,'mol',2],['Mol kütlesi, M',M,'g/mol',2],['Biyogazda metan oranı',fr*100,'%',1],['Toplam biyogaz verimi',(x+co2)*22.414/M*1000,'L/kg',1],['Metan kütle verimi',x*16.043/M,'kg CH₄/kg',4]],
   warn:'Sunudaki x ifadesinde S teriminin işareti +2S yazılmış; H ve O atom dengesi kurulduğunda x = (4c + h − 2o − 3n − 2s)/8 çıkar. Kükürt yoksa (s = 0) iki ifade aynıdır.',

@@ -34,10 +34,10 @@ const matTab=(M,d=4)=>({head:['']. concat(M[0].map((_,j)=>`${j+1}. sütun`)),row
 TOOLS.push({id:'linsis',slug:'lineer-denklem-sistemi-determinant-ters-matris',name:'Lineer denklem sistemi',course:10,
 title:'Lineer Denklem Sistemi, Determinant ve Ters Matris (Gauss Yok Etme)',
 desc:'Ax = b sisteminin Gauss yok etme yöntemiyle çözümü; determinant, rank, ters matris ve 3×3’e kadar Cramer kuralı.',
-intro:'Katsayı matrisini satırları noktalı virgülle, elemanları boşlukla ayırarak yazın. Sağ taraf vektörünü de noktalı virgülle girin. Örnek: 2 1 -1; -3 -1 2; -2 1 2',
+intro:'Katsayı matrisini satırları noktalı virgülle, elemanları boşlukla ayırarak yaz. Sağ taraf vektörünü de noktalı virgülle gir. Örnek: 2 1 -1; -3 -1 2; -2 1 2',
 icon:'<text x="4" y="32" font-size="22" font-weight="700" fill="var(--co)">[A]</text><text x="30" y="32" font-size="18" fill="var(--hot)">x</text>',
 groups:[['Sistem',[F('A','Katsayı matrisi A','','2 1 -1; -3 -1 2; -2 1 2',null),F('b','Sağ taraf b','','8; -11; -3',null)]]],txt:['A','b'],
-calc(v){const A=parseMat(v.A),b=parseList(v.b),n=A.length;if(!n||A.some(r=>r.length!==n)||A.flat().some(isNaN))return {err:'A kare matris olmalı: her satırda satır sayısı kadar eleman yazın.'};if(b.length!==n||b.some(isNaN))return {err:`b vektöründe ${n} eleman olmalı.`};if(n>8)return {err:'En fazla 8×8 matris girin.'};
+calc(v){const A=parseMat(v.A),b=parseList(v.b),n=A.length;if(!n||A.some(r=>r.length!==n)||A.flat().some(isNaN))return {err:'A kare matris olmalı: her satırda satır sayısı kadar eleman yaz.'};if(b.length!==n||b.some(isNaN))return {err:`b vektöründe ${n} eleman olmalı.`};if(n>8)return {err:'En fazla 8×8 matris gir.'};
 const det=detM(A),rk=rankM(A),rkAb=rankM(A.map((r,i)=>[...r,b[i]]));const st=[`Boyut: ${n}×${n}; rank(A) = ${rk}, rank([A|b]) = ${rkAb}`,`Determinant (kısmi pivotlamalı Gauss): det(A) = ${sig(det,6)}`];
 if(Math.abs(det)<1e-12){st.push(rk===rkAb?`det(A) = 0 ve rank(A) = rank([A|b]) < ${n} → sonsuz çözüm vardır`:'det(A) = 0 ve rank(A) ≠ rank([A|b]) → sistemin çözümü yoktur (tutarsız)');return {main:['Determinant, det(A)',det,'',6],tag:rk===rkAb?'Sonsuz çözüm':'Çözüm yok',kpis:[['rank(A)',rk,'',0],['rank([A|b])',rkAb,'',0]],steps:st}}
 const {x}=gauss(A,b),Ai=invM(A);if(n<=3){x.forEach((xi,j)=>{const Aj=A.map((r,i)=>r.map((a,k)=>k===j?b[i]:a));st.push(`Cramer: x${j+1} = det(A${j+1})/det(A) = ${sig(detM(Aj),6)}/${sig(det,6)} = ${sig(xi,6)}`)})}else st.push(`Geri yerine koyma ile çözüm: x = ${fmtV(x,6)}`);
@@ -51,10 +51,10 @@ function nullVec(A,l){const n=A.length,B=A.map((r,i)=>r.map((a,j)=>a-(i===j?l:0)
 TOOLS.push({id:'ozdeger',slug:'ozdeger-ozvektor-hesaplama',name:'Özdeğer ve özvektör',course:10,
 title:'Özdeğer ve Özvektör Hesabı (Karakteristik Denklem)',
 desc:'2×2’den 6×6’ya kadar matrisin karakteristik polinomu, gerçel ve karmaşık özdeğerleri, birim özvektörleri, iz ve determinant kontrolü.',
-intro:'Kare matrisi satırları noktalı virgülle ayırarak girin. Karakteristik denklem det(A − λI) = 0 çözülür; gerçel özdeğerler için normalize özvektör verilir.',
+intro:'Kare matrisi satırları noktalı virgülle ayırarak gir. Karakteristik denklem det(A − λI) = 0 çözülür; gerçel özdeğerler için normalize özvektör verilir.',
 icon:'<text x="6" y="34" font-size="26" font-weight="700" fill="var(--co)">λ</text><path d="M28 30l14-14" stroke="var(--hot)" stroke-width="3"/>',
 groups:[['Matris',[F('A','Kare matris A','','4 1 2; 1 3 0; 2 0 5',null)]]],txt:['A'],
-calc(v){const A=parseMat(v.A),n=A.length;if(!n||A.some(r=>r.length!==n)||A.flat().some(isNaN))return {err:'Kare matris girin, örnek: 2 1; 1 2'};if(n>6)return {err:'En fazla 6×6.'};const co=charPoly(A),L=polyRoots(co),tr=A.reduce((s,r,i)=>s+r[i],0),det=detM(A);
+calc(v){const A=parseMat(v.A),n=A.length;if(!n||A.some(r=>r.length!==n)||A.flat().some(isNaN))return {err:'Kare matris gir, örnek: 2 1; 1 2'};if(n>6)return {err:'En fazla 6×6.'};const co=charPoly(A),L=polyRoots(co),tr=A.reduce((s,r,i)=>s+r[i],0),det=detM(A);
 const poly=co.map((c,k)=>{const p=n-k;const cs=k?(c<0?' − ':' + ')+sig(Math.abs(c),5):'';return k===0?`λ${p>1?sup(p):''}`:`${cs}${p?'·λ'+(p>1?sup(p):''):''}`}).join('');const lt=l=>l[1]?`${nz(l[0],5)} ${l[1]<0?'−':'+'} ${nz(Math.abs(l[1]),5)}i`:nz(l[0],6);
 const rows=L.map((l,k)=>{const vv=l[1]?null:nullVec(A,l[0]);return [`λ${k+1}`,lt(l),vv?fmtV(vv,4):'karmaşık']});
 return {main:['Özdeğerler',L.map(lt).join(' ; '),''],kpis:[['İz (Σλ)',tr,'',-1],['Determinant (Πλ)',det,'',-1],['Simetrik mi?',A.every((r,i)=>r.every((a,j)=>Math.abs(a-A[j][i])<1e-12))?'Evet (özdeğerler gerçel)':'Hayır','']],
@@ -66,7 +66,7 @@ theory:`<h2>Özdeğer problemi</h2><p>A·v = λ·v eşitliğini sağlayan sıfı
 TOOLS.push({id:'egikatis',slug:'egik-atis-hesaplama',name:'Eğik atış',course:11,
 title:'Eğik Atış: Uçuş Süresi, Menzil, Maksimum Yükseklik ve Yörünge',
 desc:'İlk hız, atış açısı ve atış yüksekliğinden uçuş süresi, menzil, tepe noktası ve çarpma hızı; hava direnci ihmal.',
-intro:'İlk hızı, yatayla açıyı ve atış noktasının zeminden yüksekliğini girin. Hava direnci ihmal edilir.',
+intro:'İlk hızı, yatayla açıyı ve atış noktasının zeminden yüksekliğini gir. Hava direnci ihmal edilir.',
 icon:'<path d="M6 42Q24 0 46 42" fill="none" stroke="var(--co)" stroke-width="3" stroke-dasharray="4 3"/><circle cx="6" cy="42" r="4" fill="var(--hot)"/>',
 groups:[['Atış',[F('v0','İlk hız, v₀','m/s',25),F('th','Atış açısı, θ','°',40),F('h0','Atış yüksekliği, h₀','m',2),F('g','Yerçekimi, g','m/s²',9.81)]]],
 calc(v){const t=v.th*Math.PI/180,vx=v.v0*Math.cos(t),vy=v.v0*Math.sin(t),g=v.g;if(!(g>0))return {err:'g pozitif olmalı.'};const disc=vy*vy+2*g*v.h0;if(disc<0)return {err:'Cisim zemine ulaşmıyor.'};const T=(vy+Math.sqrt(disc))/g,R=vx*T,tp=Math.max(0,vy/g),H=v.h0+vy*tp-g*tp*tp/2,vyf=vy-g*T,vf=Math.hypot(vx,vyf),af=Math.atan2(-vyf,vx)*180/Math.PI;
@@ -78,7 +78,7 @@ theory:`<h2>Eğik atış</h2><p>Hava direnci ihmal edildiğinde yatay hareket sa
 TOOLS.push({id:'carpisma',slug:'carpisma-momentum-sekme-katsayisi',name:'Çarpışma (1B)',course:11,
 title:'Tek Boyutlu Çarpışma: Momentumun Korunumu ve Sekme Katsayısı',
 desc:'İki cismin merkezi çarpışmasında çarpışma sonrası hızlar, kinetik enerji kaybı ve impuls; esnek, esnek olmayan ve tam plastik durumlar.',
-intro:'Kütleleri, çarpışmadan önceki hızları (sağa pozitif) ve sekme katsayısını girin: e = 1 tam esnek, e = 0 tam plastik (birlikte hareket).',
+intro:'Kütleleri, çarpışmadan önceki hızları (sağa pozitif) ve sekme katsayısını gir: e = 1 tam esnek, e = 0 tam plastik (birlikte hareket).',
 icon:'<circle cx="16" cy="26" r="10" fill="var(--co)"/><circle cx="38" cy="26" r="8" fill="var(--hot)"/><path d="M2 26h4M48 26h4" stroke="var(--ink)" stroke-width="2"/>',
 groups:[['Cisimler',[F('m1','1. kütle, m₁','kg',2),F('v1','1. hız, v₁','m/s',6),F('m2','2. kütle, m₂','kg',3),F('v2','2. hız, v₂','m/s',-2),F('e','Sekme katsayısı, e','',0.6)]]],
 calc(v){const M=v.m1+v.m2;if(!(v.m1>0&&v.m2>0))return {err:'Kütleler pozitif olmalı.'};const u1=(v.m1*v.v1+v.m2*v.v2-v.m2*v.e*(v.v1-v.v2))/M,u2=(v.m1*v.v1+v.m2*v.v2+v.m1*v.e*(v.v1-v.v2))/M,K0=.5*v.m1*v.v1**2+.5*v.m2*v.v2**2,K1=.5*v.m1*u1**2+.5*v.m2*u2**2,J=v.m1*(u1-v.v1);if(v.v1-v.v2<=0)return {err:'Cisimler birbirine yaklaşmıyor (v₁ > v₂ olmalı); çarpışma olmaz.'};
@@ -89,7 +89,7 @@ theory:`<h2>Çarpışmalar</h2><p>Çarpışma süresince dış kuvvetlerin impul
 TOOLS.push({id:'rcdevre',slug:'rc-devresi-kondansator-sarj-desarj',name:'RC devresi',course:11,
 title:'RC Devresi: Kondansatörün Şarjı ve Deşarjı, Zaman Sabiti',
 desc:'Seri RC devresinde zaman sabiti, verilen andaki kondansatör gerilimi, akım ve depolanan enerji; şarj ve deşarj eğrileri.',
-intro:'Direnç, kapasite, kaynak gerilimi ve zamanı girin. Şarjda kondansatör başlangıçta boştur, deşarjda başlangıç gerilimi V₀’dır.',
+intro:'Direnç, kapasite, kaynak gerilimi ve zamanı gir. Şarjda kondansatör başlangıçta boştur, deşarjda başlangıç gerilimi V₀’dır.',
 icon:'<path d="M4 26h10l3-6 4 12 4-12 4 12 3-6h4M36 16v20M42 16v20M42 26h8" fill="none" stroke="var(--co)" stroke-width="2.5"/>',
 groups:[['Devre',[F('mod','Durum','','Şarj',['Şarj','Deşarj']),F('R','Direnç, R','kΩ',10),F('C','Kapasite, C','µF',100),F('V','Kaynak / başlangıç gerilimi','V',12),F('t','Zaman, t','s',1.5)]]],
 calc(v){const R=v.R*1e3,C=v.C*1e-6,tau=R*C,ch=v.mod==='Şarj';if(!(tau>0))return {err:'R ve C pozitif olmalı.'};const ex=Math.exp(-v.t/tau),Vc=ch?v.V*(1-ex):v.V*ex,I=v.V/R*ex,E=.5*C*Vc*Vc;
@@ -101,8 +101,8 @@ theory:`<h2>RC devresi</h2><p>Kondansatör gerilimi ani değişemez; seri RC dev
 /* ===================== GENEL KİMYA ===================== */
 TOOLS.push({id:'idealgaz',slug:'ideal-gaz-denklemi-hesaplama',name:'İdeal gaz denklemi',course:12,
 title:'İdeal Gaz Denklemi: PV = nRT ile Basınç, Hacim, Sıcaklık veya Mol Hesabı',
-desc:'Bilinmeyeni seçin; diğer üç değerden basınç, hacim, sıcaklık veya madde miktarını, kütle ve yoğunlukla birlikte hesaplayın.',
-intro:'Hangi büyüklüğü hesaplamak istediğinizi seçin ve diğerlerini girin. Gazın mol kütlesi verilirse kütle ve yoğunluk da hesaplanır.',
+desc:'Bilinmeyeni seç; diğer üç değerden basınç, hacim, sıcaklık veya madde miktarını, kütle ve yoğunlukla birlikte hesapla.',
+intro:'Hangi büyüklüğü hesaplamak istediğini seç ve diğerlerini gir. Gazın mol kütlesi verilirse kütle ve yoğunluk da hesaplanır.',
 icon:'<rect x="10" y="8" width="30" height="36" rx="6" fill="none" stroke="var(--co)" stroke-width="3"/><circle cx="20" cy="22" r="2.5" fill="var(--hot)"/><circle cx="30" cy="30" r="2.5" fill="var(--hot)"/><circle cx="22" cy="35" r="2.5" fill="var(--hot)"/>',
 groups:[['Bilinmeyen',[F('bil','Hesaplanacak','','Hacim, V',['Basınç, P','Hacim, V','Sıcaklık, T','Madde miktarı, n'])]],['Değerler',[F('P','Basınç, P','kPa',101.325),F('V','Hacim, V','L',10),F('T','Sıcaklık','°C',25),F('n','Madde miktarı, n','mol',0.5),F('M','Mol kütlesi, M (bilinmiyorsa 0)','g/mol',28.97)]]],
 show(v,k){return !v.bil.startsWith({P:'Basınç',V:'Hacim',T:'Sıcaklık',n:'Madde'}[k]||'#')},
@@ -115,7 +115,7 @@ theory:`<h2>İdeal gaz denklemi</h2><div class="eq">P·V = n·R_u·T = m·R·T &
 TOOLS.push({id:'yanma',slug:'yanma-stokiyometri-hava-yakit-orani',name:'Yanma ve hava-yakıt oranı',course:12,
 title:'Yanma Stokiyometrisi: Teorik Hava, Hava-Yakıt Oranı, Ürünler ve Çiğ Noktası',
 desc:'CₓHᵧOz yakıtının hava fazlalık katsayısıyla yanması: denkleştirilmiş denklem, kütlesel hava-yakıt oranı, ürünlerin mol kesirleri ve egzozun çiğ noktası.',
-intro:'Yakıtın formülündeki C, H ve O atom sayılarını ve hava fazlalığını (yüzde) girin. Kuru hava %21 O₂ ve %79 N₂ (3,76 mol N₂/mol O₂) alınır; tam yanma kabul edilir.',
+intro:'Yakıtın formülündeki C, H ve O atom sayılarını ve hava fazlalığını (yüzde) gir. Kuru hava %21 O₂ ve %79 N₂ (3,76 mol N₂/mol O₂) alınır; tam yanma kabul edilir.',
 icon:'<path d="M26 44c-10 0-14-8-10-16 2 4 4 4 5 2-2-8 4-14 8-18 0 6 6 8 8 16 1 8-3 16-11 16z" fill="var(--hot)"/>',
 groups:[['Yakıt',[F('yk','Hazır yakıt','','Oktan (C₈H₁₈)',['Metan (CH₄)','Propan (C₃H₈)','Bütan (C₄H₁₀)','Oktan (C₈H₁₈)','Dodekan (C₁₂H₂₆, dizel)','Metanol (CH₃OH)','Etanol (C₂H₅OH)','Elle gir']),F('x','C atomu, x','',8),F('y','H atomu, y','',18),F('z','O atomu, z','',0)]],['Yanma',[F('ex','Hava fazlalığı','%',20),F('P','Toplam basınç','kPa',101.325)]]],
 show(v,k){return 'xyz'.includes(k)?v.yk==='Elle gir':true},
@@ -131,7 +131,7 @@ loads.forEach(([i,fx,fy])=>{Fv[2*i]+=fx;Fv[2*i+1]+=fy});const fixed=new Set();su
 const Kf=free.map(a=>free.map(b=>K[a][b])),Ff=free.map(a=>Fv[a]);const r=gauss(Kf,Ff);if(!r.x)return {err:'Sistem kararsız (mekanizma): elemanlar veya mesnetler yetersiz.'};const U=Array(2*n).fill(0);free.forEach((d,k)=>U[d]=r.x[k]);
 const N0=geo.map(g=>g.kk*((U[2*g.j]-U[2*g.i])*g.c+(U[2*g.j+1]-U[2*g.i+1])*g.s));const nm=Math.max(...N0.map(Math.abs))||1,N=N0.map(x=>Math.abs(x)<nm*1e-9?0:x);const R=[...fixed].sort((a,b)=>a-b).map(d=>[d,K[d].reduce((s,k,b)=>s+k*U[b],0)-Fv[d]]);return {U,N,R,geo,K,free,fixed,dof:mem.length+fixed.size-2*n}}
 function trussParse(v){const nodes=String(v.nd).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>s.split(/[\s,]+/).map(nP));const mem=String(v.el).split(/[;\n,]+/).map(s=>s.trim()).filter(Boolean).map(s=>s.split(/[-\s]+/).map(x=>+x-1));const sup=String(v.ms).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>{const [a,b]=s.split(':');return [+a-1,(b||'').toLowerCase()]});const loads=String(v.yk).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>{const [a,b]=s.split(':');const [fx,fy]=(b||'').trim().split(/\s+/).map(nP);return [+a-1,fx||0,fy||0]});
-if(nodes.some(p=>p.length!==2||p.some(isNaN)))return {err:'Düğümleri “x y” çiftleri olarak, noktalı virgülle ayırarak yazın.'};const n=nodes.length;if(mem.some(m=>m.length!==2||m.some(i=>!(i>=0&&i<n))||m[0]===m[1]))return {err:'Elemanları “1-2; 2-3” şeklinde, var olan düğüm numaralarıyla yazın.'};if(sup.some(s=>!(s[0]>=0&&s[0]<n)||!/^[xy]+$/.test(s[1])))return {err:'Mesnetleri “1:xy; 4:y” şeklinde yazın (xy = sabit mafsal, y = kayıcı).'};if(loads.some(l=>!(l[0]>=0&&l[0]<n)))return {err:'Yükleri “3: 0 -10” şeklinde yazın (Fx Fy).'};return {nodes,mem,sup,loads}}
+if(nodes.some(p=>p.length!==2||p.some(isNaN)))return {err:'Düğümleri “x y” çiftleri olarak, noktalı virgülle ayırarak yaz.'};const n=nodes.length;if(mem.some(m=>m.length!==2||m.some(i=>!(i>=0&&i<n))||m[0]===m[1]))return {err:'Elemanları “1-2; 2-3” şeklinde, var olan düğüm numaralarıyla yaz.'};if(sup.some(s=>!(s[0]>=0&&s[0]<n)||!/^[xy]+$/.test(s[1])))return {err:'Mesnetleri “1:xy; 4:y” şeklinde yaz (xy = sabit mafsal, y = kayıcı).'};if(loads.some(l=>!(l[0]>=0&&l[0]<n)))return {err:'Yükleri “3: 0 -10” şeklinde yaz (Fx Fy).'};return {nodes,mem,sup,loads}}
 function trussDraw(W,H,nodes,mem,N,sup,loads,U,sc){const xs=nodes.map(p=>p[0]),ys=nodes.map(p=>p[1]),xa=Math.min(...xs),xb=Math.max(...xs),ya=Math.min(...ys),yb=Math.max(...ys),s=Math.min((W-120)/Math.max(xb-xa,1e-9),(H-90)/Math.max(yb-ya,1e-9)),X=x=>60+(x-xa)*s+((W-120)-(xb-xa)*s)/2,Y=y=>H-45-(y-ya)*s-((H-90)-(yb-ya)*s)/2;let o='';const mx=Math.max(...N.map(Math.abs))||1;
 mem.forEach(([i,j],k)=>{const t=N[k],col=Math.abs(t)<mx*1e-6?'var(--mut)':t>0?'var(--co)':'var(--hot)';o+=`<line x1="${X(nodes[i][0])}" y1="${Y(nodes[i][1])}" x2="${X(nodes[j][0])}" y2="${Y(nodes[j][1])}" stroke="${col}" stroke-width="${2+4*Math.abs(t)/mx}"/>`+lbl((X(nodes[i][0])+X(nodes[j][0]))/2,(Y(nodes[i][1])+Y(nodes[j][1]))/2-5,sig(t,3),'middle')});
 if(U&&sc){mem.forEach(([i,j])=>{o+=`<line x1="${X(nodes[i][0]+U[2*i]*sc)}" y1="${Y(nodes[i][1]+U[2*i+1]*sc)}" x2="${X(nodes[j][0]+U[2*j]*sc)}" y2="${Y(nodes[j][1]+U[2*j+1]*sc)}" stroke="var(--ink)" stroke-dasharray="5 4" stroke-width="1.5"/>`})}
@@ -140,7 +140,7 @@ const fm=Math.max(...loads.map(l=>Math.hypot(l[1],l[2])))||1;loads.forEach(([i,f
 TOOLS.push({id:'kafes',slug:'kafes-sistem-cubuk-kuvvetleri',name:'Kafes sistem çözümü',course:13,
 title:'Düzlem Kafes Sistem: Çubuk Kuvvetleri ve Mesnet Tepkileri',
 desc:'Düğüm koordinatları, çubuklar, mesnetler ve yüklerden tüm çubuk kuvvetleri (çekme/basma) ve mesnet tepkileri; izostatik kontrol ve çizim.',
-intro:'Düğümleri “x y” çiftleri halinde, çubukları “1-2”, mesnetleri “1:xy” (sabit mafsal) veya “4:y” (kayıcı), yükleri “düğüm: Fx Fy” şeklinde yazın. Birimler tutarlı olmalıdır (örneğin m ve kN).',
+intro:'Düğümleri “x y” çiftleri halinde, çubukları “1-2”, mesnetleri “1:xy” (sabit mafsal) veya “4:y” (kayıcı), yükleri “düğüm: Fx Fy” şeklinde yaz. Birimler tutarlı olmalıdır (örneğin m ve kN).',
 icon:'<path d="M6 40h40L26 12z M16 40l10-28 10 28" fill="none" stroke="var(--co)" stroke-width="3"/>',
 groups:[['Geometri',[F('nd','Düğümler (x y)','','0 0; 3 0; 6 0; 1.5 2.5; 4.5 2.5',null),F('el','Çubuklar','','1-2; 2-3; 1-4; 2-4; 2-5; 3-5; 4-5',null)]],['Mesnet ve yük',[F('ms','Mesnetler','','1:xy; 3:y',null),F('yk','Yükler (düğüm: Fx Fy)','','4: 0 -10; 5: 0 -10',null)]]],txt:['nd','el','ms','yk'],
 calc(v){const p=trussParse(v);if(p.err)return p;const r=trussSolve(p.nodes,p.mem,p.sup,p.loads);if(r.err)return r;const {N,R}=r,dof=r.dof;
@@ -154,10 +154,10 @@ theory:`<h2>Kafes sistemler</h2><p>Kafes, uçlarından mafsallarla birleştirilm
 TOOLS.push({id:'bileske',slug:'kuvvet-bileskesi-moment-hesabi',name:'Kuvvet bileşkesi ve moment',course:13,
 title:'Düzlem Kuvvet Sisteminin Bileşkesi, Momenti ve Bileşke Doğrusu',
 desc:'Şiddet, açı ve uygulama noktasıyla verilen kuvvetlerin bileşkesi, yönü, bir noktaya göre toplam moment ve bileşkenin etki doğrusunun x eksenini kestiği nokta.',
-intro:'Her kuvveti “F açı x y” olarak yazın (açı +x ekseninden saat yönünün tersine, derece). Kuvvetleri noktalı virgülle ayırın. Ek kuvvet çifti (moment) varsa ayrıca girin.',
+intro:'Her kuvveti “F açı x y” olarak yaz (açı +x ekseninden saat yönünün tersine, derece). Kuvvetleri noktalı virgülle ayır. Ek kuvvet çifti (moment) varsa ayrıca gir.',
 icon:'<path d="M8 40L30 18M8 40L44 34" stroke="var(--co)" stroke-width="3"/><path d="M8 40L40 10" stroke="var(--hot)" stroke-width="3.5"/>',
 groups:[['Kuvvetler',[F('fs','Kuvvetler (F açı x y)','','500 30 0 0; 300 120 2 1; 400 270 4 0',null),F('M0','Ek kuvvet çifti (saat yönü tersine +)','N·m',0),F('xo','Moment noktası x','m',0),F('yo','Moment noktası y','m',0)]]],txt:['fs'],
-calc(v){const L=String(v.fs).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>s.split(/\s+/).map(nP));if(!L.length||L.some(f=>f.length<2||f.some(isNaN)))return {err:'Her kuvveti “F açı x y” şeklinde yazın.'};const fx=L.map(([F,a])=>F*Math.cos(a*Math.PI/180)),fy=L.map(([F,a])=>F*Math.sin(a*Math.PI/180)),Rx=fx.reduce((a,b)=>a+b,0),Ry=fy.reduce((a,b)=>a+b,0),R=Math.hypot(Rx,Ry),th=Math.atan2(Ry,Rx)*180/Math.PI,Mo=L.reduce((s,[F,a,x=0,y=0],k)=>s+(x-v.xo)*fy[k]-(y-v.yo)*fx[k],0)+v.M0,xi=Math.abs(Ry)>1e-12?v.xo+Mo/Ry:NaN;
+calc(v){const L=String(v.fs).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>s.split(/\s+/).map(nP));if(!L.length||L.some(f=>f.length<2||f.some(isNaN)))return {err:'Her kuvveti “F açı x y” şeklinde yaz.'};const fx=L.map(([F,a])=>F*Math.cos(a*Math.PI/180)),fy=L.map(([F,a])=>F*Math.sin(a*Math.PI/180)),Rx=fx.reduce((a,b)=>a+b,0),Ry=fy.reduce((a,b)=>a+b,0),R=Math.hypot(Rx,Ry),th=Math.atan2(Ry,Rx)*180/Math.PI,Mo=L.reduce((s,[F,a,x=0,y=0],k)=>s+(x-v.xo)*fy[k]-(y-v.yo)*fx[k],0)+v.M0,xi=Math.abs(Ry)>1e-12?v.xo+Mo/Ry:NaN;
 return {main:['Bileşke kuvvet, R',R,'N',3],kpis:[['R_x',Rx,'N',3],['R_y',Ry,'N',3],['Yön (+x’ten)',th,'°',2],['Noktaya göre moment, M_O',Mo,'N·m',3],['Etki doğrusunun y = y_O doğrusunu kestiği x',xi,'m',4]],
 steps:L.map(([F,a,x=0,y=0],k)=>`F${k+1}: F_x = ${sig(F)}·cos ${sig(a)}° = ${fmt(fx[k],3)} ; F_y = ${fmt(fy[k],3)} ; moment kolu (${sig(x-v.xo)}, ${sig(y-v.yo)})`).concat([`R_x = ΣF_x = ${fmt(Rx,3)} N ; R_y = ΣF_y = ${fmt(Ry,3)} N`,`R = √(R_x² + R_y²) = ${fmt(R,3)} N ; θ = atan2(R_y, R_x) = ${fmt(th,2)}°`,`M_O = Σ(x·F_y − y·F_x)${v.M0?' + M':''} = ${fmt(Mo,3)} N·m (saat yönü tersine +)`,`Bileşke doğrusu: M_O = x·R_y → x = ${isFinite(xi)?fmt(xi-v.xo,4):'—'} m (O noktasından)`]),
 cap:'Kuvvetler (mavi) ve bileşke (kırmızı).',draw(W,H){const pts=L.map(([F,a,x=0,y=0])=>[x,y]).concat([[v.xo,v.yo]]);const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),xa=Math.min(...xs)-1,xb=Math.max(...xs)+1,ya=Math.min(...ys)-1,yb=Math.max(...ys)+1,s=Math.min((W-80)/(xb-xa),(H-60)/(yb-ya)),X=x=>40+(x-xa)*s,Y=y=>H-30-(y-ya)*s,fm=Math.max(...L.map(f=>f[0]),R);let o=`<circle cx="${X(v.xo)}" cy="${Y(v.yo)}" r="5" fill="var(--ink)"/>`+lbl(X(v.xo)+6,Y(v.yo)+16,'O');L.forEach(([F,a,x=0,y=0],k)=>{const l=60*F/fm,ar=a*Math.PI/180;o+=`<line x1="${X(x)}" y1="${Y(y)}" x2="${X(x)+l*Math.cos(ar)}" y2="${Y(y)-l*Math.sin(ar)}" stroke="var(--co)" stroke-width="3"/><circle cx="${X(x)+l*Math.cos(ar)}" cy="${Y(y)-l*Math.sin(ar)}" r="3.5" fill="var(--co)"/>`+lbl(X(x)+l*Math.cos(ar)+4,Y(y)-l*Math.sin(ar),'F'+(k+1))});if(isFinite(xi)){const l=60*R/fm,ar=th*Math.PI/180;o+=`<line x1="${X(xi)}" y1="${Y(v.yo)}" x2="${X(xi)+l*Math.cos(ar)}" y2="${Y(v.yo)-l*Math.sin(ar)}" stroke="var(--hot)" stroke-width="4"/>`+lbl(X(xi)+l*Math.cos(ar)+4,Y(v.yo)-l*Math.sin(ar),'R','start','var(--hot)')}return o}}},
@@ -166,7 +166,7 @@ theory:`<h2>Kuvvet sistemlerinin indirgenmesi</h2><p>Düzlemdeki bir kuvvet sist
 TOOLS.push({id:'surtunme',slug:'egik-duzlem-surtunme-hesabi',name:'Eğik düzlemde sürtünme',course:13,
 title:'Eğik Düzlemde Sürtünme: Kayma Kontrolü, Gerekli Kuvvet ve İvme',
 desc:'Eğik düzlemdeki bloğun kendiliğinden kayıp kaymadığı, yukarı itmek ve kaymasını önlemek için gereken kuvvet ile uygulanan kuvvet altındaki ivme.',
-intro:'Bloğun kütlesini, düzlem açısını, statik ve kinetik sürtünme katsayılarını, uygulanan kuvveti ve kuvvetin düzlemle yaptığı açıyı girin (kuvvet düzleme paralel ve yukarı yönde iken açı 0).',
+intro:'Bloğun kütlesini, düzlem açısını, statik ve kinetik sürtünme katsayılarını, uygulanan kuvveti ve kuvvetin düzlemle yaptığı açıyı gir (kuvvet düzleme paralel ve yukarı yönde iken açı 0).',
 icon:'<path d="M4 44h44L4 14z" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="14" y="20" width="12" height="10" transform="rotate(34 20 25)" fill="var(--co)"/>',
 groups:[['Blok ve düzlem',[F('m','Kütle, m','kg',20),F('th','Düzlem açısı, θ','°',25),F('ms','Statik sürtünme, μ_s','',0.35),F('mk','Kinetik sürtünme, μ_k','',0.28)]],['Kuvvet',[F('P','Uygulanan kuvvet, P','N',150),F('al','Kuvvetin düzlemle açısı, α','°',0)]]],
 calc(v){const g=9.81,t=v.th*Math.PI/180,a=v.al*Math.PI/180,W=v.m*g,Wp=W*Math.sin(t),Wn=W*Math.cos(t),self=Math.tan(t)>v.ms,Pup=W*(Math.sin(t)+v.ms*Math.cos(t))/(Math.cos(a)+v.ms*Math.sin(a)),Phold=W*(Math.sin(t)-v.ms*Math.cos(t))/(Math.cos(a)-v.ms*Math.sin(a));const N=Wn-v.P*Math.sin(a),Pp=v.P*Math.cos(a);if(N<0)return {err:'Kuvvetin dik bileşeni bloğu düzlemden kaldırıyor (N < 0).'};let st,acc=0,Ff;const need=Pp-Wp;if(Math.abs(need)<=v.ms*N){st='Blok dengede (statik sürtünme yeterli)';Ff=-need}else{const dir=Math.sign(need);Ff=-dir*v.mk*N;acc=(need+Ff)/v.m;st=dir>0?'Blok yukarı doğru hızlanır':'Blok aşağı doğru kayar'}
@@ -179,7 +179,7 @@ const PAPER=[['A4',297,210],['A3',420,297],['A2',594,420],['A1',841,594],['A0',1
 TOOLS.push({id:'olcek',slug:'teknik-resim-olcek-kagit-boyutu',name:'Ölçek ve kâğıt boyutu',course:14,
 title:'Teknik Resim: Ölçek Seçimi ve Kâğıt Boyutu (ISO 5455, ISO 5457)',
 desc:'Parçanın gerçek boyutlarından görünüş sayısına göre uygun standart ölçek ve A serisi kâğıt; gerçek ve resim ölçüsü dönüşümü.',
-intro:'Parçanın en büyük boyutlarını ve çizilecek görünüş düzenini girin. Çerçeve ve antet payı düşülerek her standart ölçekte sığan en küçük kâğıt bulunur.',
+intro:'Parçanın en büyük boyutlarını ve çizilecek görünüş düzenini gir. Çerçeve ve antet payı düşülerek her standart ölçekte sığan en küçük kâğıt bulunur.',
 icon:'<rect x="6" y="8" width="40" height="32" fill="none" stroke="var(--co)" stroke-width="3"/><rect x="30" y="30" width="16" height="10" fill="var(--hot)" opacity=".6"/>',
 groups:[['Parça',[F('L','Uzunluk','mm',380),F('B','Genişlik','mm',120),F('Hh','Yükseklik','mm',90),F('gv','Görünüş düzeni','','Ön + üst + yan (3 görünüş)',['Tek görünüş','Ön + üst (2 görünüş)','Ön + üst + yan (3 görünüş)'])]],['Dönüşüm',[F('sc','Ölçek','','1:2',SCALES.map(s=>s.join(':'))),F('Lg','Gerçek ölçü (resim ölçüsüne çevrilecek)','mm',250)]]],
 calc(v){const gv=v.gv[0]==='T'?1:v.gv[0]==='Ö'&&v.gv.includes('yan')?3:2;const w=gv===1?v.L:gv===2?v.L:v.L+v.B,h=gv===1?v.Hh:v.Hh+v.B,gap=gv===1?0:30*(gv-1);const fit=SCALES.map(([a,b])=>{const k=a/b,W_=w*k+gap+40,H_=h*k+gap*(gv>1?1:0)/(gv-1||1)+40+55;const p=PAPER.find(([n,pw,ph])=>W_<=pw-30&&H_<=ph-20);return [`${a}:${b}`,k,W_,H_,p?p[0]:'sığmıyor']});const best=fit.filter(f=>f[4]!=='sığmıyor').sort((a,b)=>PAPER.findIndex(p=>p[0]===a[4])-PAPER.findIndex(p=>p[0]===b[4])||b[1]-a[1])[0];const [a,b]=v.sc.split(':').map(Number),k=a/b;
@@ -193,7 +193,7 @@ const RA_PROC=[['Kum döküm, oksijenle kesme',12.5,50],['Dövme',3.2,12.5],['Ka
 TOOLS.push({id:'puruz',slug:'yuzey-puruzlulugu-ra-n-sinifi',name:'Yüzey pürüzlülüğü',course:14,
 title:'Yüzey Pürüzlülüğü: Ra, Rz ve N Sınıfı Dönüşümü, İmalat Yöntemi Seçimi',
 desc:'Ra değerinin ISO 1302 N sınıfı karşılığı, yaklaşık Rz, tornalamada ilerleme ve uç yarıçapından teorik pürüzlülük ve bu kaliteyi veren imalat yöntemleri.',
-intro:'İstenen Ra değerini girin. Tornalama için ilerleme ve kesici uç yarıçapı verilirse teorik pürüzlülük de hesaplanır.',
+intro:'İstenen Ra değerini gir. Tornalama için ilerleme ve kesici uç yarıçapı verilirse teorik pürüzlülük de hesaplanır.',
 icon:'<path d="M4 30l4-6 4 8 4-10 4 8 4-6 4 10 4-8 4 6 4-4 4 6" fill="none" stroke="var(--co)" stroke-width="2.5"/>',
 groups:[['Pürüzlülük',[F('Ra','Ortalama pürüzlülük, Ra','µm',1.6)]],['Tornalama (isteğe bağlı)',[F('f','İlerleme, f','mm/dev',0.15),F('r','Uç yarıçapı, r','mm',0.8)]]],
 calc(v){const c=RA_N.reduce((a,b)=>Math.abs(Math.log(b[0]/v.Ra))<Math.abs(Math.log(a[0]/v.Ra))?b:a),Rt=v.f>0&&v.r>0?v.f**2/(8*v.r)*1000:NaN,Rat=v.f>0&&v.r>0?v.f**2/(32*v.r)*1000:NaN,pr=RA_PROC.filter(p=>v.Ra>=p[1]&&v.Ra<=p[2]).map(p=>p[0]);
@@ -207,7 +207,7 @@ const FK_O=[[0.2,'Hemen hemen imkânsız'],[0.5,'Beklenmez fakat mümkün'],[1,'
 TOOLS.push({id:'finekinney',slug:'fine-kinney-risk-degerlendirme',name:'Fine-Kinney risk analizi',course:15,
 title:'Fine-Kinney Risk Değerlendirmesi: Risk Skoru ve Eylem Önceliği',
 desc:'Olasılık, frekans ve şiddet seçimlerinden risk skoru R = O × F × Ş, risk sınıfı ve yapılması gereken eylem; Türkiye’de iş güvenliği uzmanlarının en yaygın yöntemi.',
-intro:'Tehlike için olasılık, maruz kalma sıklığı ve sonucun şiddetini seçin. Kontrol önleminden sonraki durumu da girerseniz riskteki azalma hesaplanır.',
+intro:'Tehlike için olasılık, maruz kalma sıklığı ve sonucun şiddetini seç. Kontrol önleminden sonraki durumu da girersen riskteki azalma hesaplanır.',
 icon:'<path d="M26 6L48 44H4z" fill="none" stroke="var(--hot)" stroke-width="3"/><path d="M26 20v12" stroke="var(--hot)" stroke-width="4"/><circle cx="26" cy="38" r="2.5" fill="var(--hot)"/>',
 groups:[['Mevcut durum',[F('o','Olasılık','',FK_O[3].join(' – '),FK_O.map(z=>z.join(' – '))),F('f','Frekans','',FK_F[4].join(' – '),FK_F.map(z=>z.join(' – '))),F('s','Şiddet','',FK_S[2].join(' – '),FK_S.map(z=>z.join(' – ')))]],['Önlem sonrası',[F('o2','Olasılık','',FK_O[1].join(' – '),FK_O.map(z=>z.join(' – '))),F('f2','Frekans','',FK_F[4].join(' – '),FK_F.map(z=>z.join(' – '))),F('s2','Şiddet','',FK_S[2].join(' – '),FK_S.map(z=>z.join(' – ')))]]],
 calc(v){const n=s=>nP(s.split(' – ')[0]),cls=R=>R>400?['Tolerans gösterilemez risk','İşe hemen son verilmeli, risk azaltılmadan çalışılmamalı']:R>200?['Esaslı risk','Acil önlem alınmalı, iş derhal düzeltilmeli']:R>70?['Önemli risk','Kısa dönemde (yaklaşık bir yıl içinde) iyileştirme yapılmalı']:R>20?['Olası risk','Gözetim altında uygulanmalı']:['Önemsiz risk','Önlem öncelikli değildir'];const R1=n(v.o)*n(v.f)*n(v.s),R2=n(v.o2)*n(v.f2)*n(v.s2),c1=cls(R1),c2=cls(R2);
@@ -219,10 +219,10 @@ theory:`<h2>Fine-Kinney yöntemi</h2><p>Risk; tehlikenin gerçekleşme olasılı
 TOOLS.push({id:'gurultu',slug:'gurultu-maruziyeti-db-toplama',name:'Gürültü maruziyeti',course:15,
 title:'Gürültü: Desibel Toplama ve Günlük Maruziyet Düzeyi (L_EX,8h)',
 desc:'Birden fazla kaynağın toplam ses basınç düzeyi ve farklı sürelerde maruz kalınan düzeylerden 8 saatlik günlük maruziyet; Gürültü Yönetmeliği eylem değerleriyle karşılaştırma.',
-intro:'Gün içinde maruz kalınan düzeyleri “dB(A) süre(saat)” çiftleri olarak, noktalı virgülle ayırarak girin. Aynı anda çalışan kaynakları toplamak için kaynak düzeylerini ayrıca girin.',
+intro:'Gün içinde maruz kalınan düzeyleri “dB(A) süre(saat)” çiftleri olarak, noktalı virgülle ayırarak gir. Aynı anda çalışan kaynakları toplamak için kaynak düzeylerini ayrıca gir.',
 icon:'<path d="M6 20h8l10-10v32L14 32H6z" fill="var(--co)"/><path d="M32 16c4 4 4 16 0 20M38 10c8 8 8 24 0 32" fill="none" stroke="var(--hot)" stroke-width="3"/>',
 groups:[['Günlük maruziyet',[F('ex','Düzey ve süre (dB(A) saat)','','92 2; 85 4; 70 2',null)]],['Aynı anda çalışan kaynaklar',[F('ks','Kaynak düzeyleri (dB)','','85; 88; 82',null)]]],txt:['ex','ks'],
-calc(v){const E=String(v.ex).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>s.split(/\s+/).map(nP)),K=parseList(v.ks);if(E.some(e=>e.length!==2||e.some(isNaN)))return {err:'Maruziyetleri “dB süre” çiftleri olarak yazın, örnek: 92 2; 85 4'};const Ts=E.reduce((s,e)=>s+e[1],0),Lex=10*Math.log10(E.reduce((s,[L,t])=>s+t*10**(L/10),0)/8),Lt=K.length?10*Math.log10(K.reduce((s,L)=>s+10**(L/10),0)):NaN;const cl=Lex>=87?'Maruziyet sınır değeri (87 dB(A)) aşılıyor: KKD ile bile bu değer aşılmamalı':Lex>=85?'Üst eylem değeri (85 dB(A)) aşılıyor: KKD kullanımı zorunlu, gürültü azaltma programı gerekli':Lex>=80?'Alt eylem değeri (80 dB(A)) aşılıyor: KKD sağlanmalı, eğitim ve odyometrik test önerilir':'Eylem değerlerinin altında';
+calc(v){const E=String(v.ex).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>s.split(/\s+/).map(nP)),K=parseList(v.ks);if(E.some(e=>e.length!==2||e.some(isNaN)))return {err:'Maruziyetleri “dB süre” çiftleri olarak yaz, örnek: 92 2; 85 4'};const Ts=E.reduce((s,e)=>s+e[1],0),Lex=10*Math.log10(E.reduce((s,[L,t])=>s+t*10**(L/10),0)/8),Lt=K.length?10*Math.log10(K.reduce((s,L)=>s+10**(L/10),0)):NaN;const cl=Lex>=87?'Maruziyet sınır değeri (87 dB(A)) aşılıyor: KKD ile bile bu değer aşılmamalı':Lex>=85?'Üst eylem değeri (85 dB(A)) aşılıyor: KKD kullanımı zorunlu, gürültü azaltma programı gerekli':Lex>=80?'Alt eylem değeri (80 dB(A)) aşılıyor: KKD sağlanmalı, eğitim ve odyometrik test önerilir':'Eylem değerlerinin altında';
 return {main:['Günlük maruziyet, L_EX,8h',Lex,'dB(A)',1],tag:cl,kpis:[['Toplam maruziyet süresi',Ts,'saat',2],['Kaynakların toplam düzeyi',Lt,'dB',1],['İzin verilen süre (85 dB(A) için, 3 dB kuralı)',8/2**((Lex-85)/3),'saat',2]],
 steps:[`Günlük maruziyet: L_EX,8h = 10·log[(1/8)·Σ t_i·10^(L_i/10)]`].concat(E.map(([L,t])=>`${sig(L)} dB(A), ${sig(t)} saat → t·10^(L/10) = ${sig(t*10**(L/10),4)}`)).concat([`L_EX,8h = ${fmt(Lex,2)} dB(A)`,K.length?`Kaynak toplamı: L = 10·log(Σ10^(L_i/10)) = ${fmt(Lt,2)} dB (desibeller aritmetik toplanmaz; iki eşit kaynak +3 dB verir)`:'']).filter(Boolean)}},
 theory:`<h2>Gürültü ve desibel</h2><p>Ses basınç düzeyi logaritmik bir büyüklüktür: L = 20·log(p/p₀), p₀ = 20 µPa. Bu yüzden düzeyler doğrudan toplanmaz; enerjileri toplanıp tekrar desibele çevrilir. Eşit iki kaynak toplam düzeyi <b>3 dB</b> artırır; 10 dB fark varsa küçük kaynağın etkisi ihmal edilebilir.</p><p>Çalışanların Gürültüyle İlgili Risklerden Korunmalarına Dair Yönetmelik’e göre: <b>alt eylem değeri 80 dB(A)</b>, <b>üst eylem değeri 85 dB(A)</b>, <b>maruziyet sınır değeri 87 dB(A)</b> (kulak koruyucunun etkisi dahil). Düzeydeki her 3 dB artış izin verilen süreyi yarıya indirir.</p>`});
@@ -241,7 +241,7 @@ const meanSd=a=>{const n=a.length,m=a.reduce((s,x)=>s+x,0)/n,s=Math.sqrt(a.reduc
 TOOLS.push({id:'ode2',slug:'ikinci-mertebe-diferansiyel-denklem-cozumu',name:'2. mertebe sabit katsayılı DD',course:16,
 title:'İkinci Mertebe Sabit Katsayılı Diferansiyel Denklem: a·y″ + b·y′ + c·y = f(t)',
 desc:'Karakteristik denklem kökleri, sönüm durumu, homojen ve özel çözüm, başlangıç koşullarıyla kesin çözüm ve grafiği; sabit veya sinüs biçimli zorlama.',
-intro:'Katsayıları, sağ tarafı ve başlangıç koşullarını girin. Kütle-yay-sönümleyici (m·x″ + c·x′ + k·x = F) ve RLC devresi aynı denklemdir.',
+intro:'Katsayıları, sağ tarafı ve başlangıç koşullarını gir. Kütle-yay-sönümleyici (m·x″ + c·x′ + k·x = F) ve RLC devresi aynı denklemdir.',
 icon:'<path d="M4 26c4-20 8-20 12 0s8 16 12 0 8-10 12 0 6 6 8 0" fill="none" stroke="var(--co)" stroke-width="3"/>',
 groups:[['Denklem',[F('a','a (y″ katsayısı)','',1),F('b','b (y′ katsayısı)','',2),F('c','c (y katsayısı)','',10),F('ft','Sağ taraf f(t)','','F₀·cos(ωt)',['0 (homojen)','F₀ (sabit)','F₀·cos(ωt)','F₀·sin(ωt)']),F('F0','F₀','',10),F('w','ω','rad/s',2)]],['Başlangıç',[F('y0','y(0)','',1),F('v0','y′(0)','',0),F('tm','Grafik süresi','s',8)]]],
 show(v,k){if(k==='F0')return !v.ft.startsWith('0');if(k==='w')return v.ft.includes('ω');return true},
@@ -257,7 +257,7 @@ theory:`<h2>Sabit katsayılı lineer denklemler</h2><p>Homojen denklem a·y″ +
 TOOLS.push({id:'ode1',slug:'birinci-mertebe-lineer-diferansiyel-denklem',name:'1. mertebe lineer DD',course:16,
 title:'Birinci Mertebe Lineer Diferansiyel Denklem: y′ + p·y = q (Newton Soğuma, Tank, RC)',
 desc:'Sabit katsayılı birinci mertebe denklemin integral çarpanıyla çözümü, zaman sabiti, istenen değere ulaşma süresi ve grafik; Newton soğuma yasası uygulaması.',
-intro:'p ve q katsayılarını ve başlangıç değerini girin. Newton soğuma yasası için p = hA/(mc), q = p·T∞ olur; araç bunları da hesaplayabilir.',
+intro:'p ve q katsayılarını ve başlangıç değerini gir. Newton soğuma yasası için p = hA/(mc), q = p·T∞ olur; araç bunları da hesaplayabilir.',
 icon:'<path d="M4 10c10 0 14 30 42 30" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M4 40h44" stroke="var(--ink)" stroke-width="1.5"/>',
 groups:[['Denklem',[F('md','Giriş biçimi','','Newton soğuma (h, A, m, c, T∞)',['Doğrudan (p, q)','Newton soğuma (h, A, m, c, T∞)']),F('p','p','1/s',0.05),F('q','q','',1),F('h','h','W/m²·K',25),F('A','Yüzey alanı, A','m²',0.05),F('m','Kütle, m','kg',1.2),F('cc','Özgül ısı, c','J/kg·K',450),F('Ti','Ortam sıcaklığı, T∞','°C',20)]],['Başlangıç ve hedef',[F('y0','y(0)','',200),F('yh','Hedef değer','',50),F('tm','Grafik süresi','s',0)]]],
 show(v,k){const n=v.md.startsWith('New');if(k==='p'||k==='q')return !n;if(['h','A','m','cc','Ti'].includes(k))return n;return true},
@@ -272,14 +272,14 @@ const nder=(f,x)=>{const h=1e-6*Math.max(1,Math.abs(x));return (f(x+h)-f(x-h))/(
 TOOLS.push({id:'kok',slug:'kok-bulma-newton-raphson-ikiye-bolme',name:'Kök bulma',course:17,
 title:'Kök Bulma: İkiye Bölme, Regula Falsi, Newton-Raphson ve Kiriş Yöntemleri',
 desc:'f(x) = 0 denkleminin kökünü seçilen yöntemle adım adım bulur; iterasyon tablosu, yaklaşık bağıl hata ve yakınsama grafiği.',
-intro:'Fonksiyonu x değişkeniyle yazın (örnek: x^3 - 2*x - 5 veya cos(x) - x). Aralık yöntemleri için a ve b, açık yöntemler için başlangıç değeri x₀ = a kullanılır.',
+intro:'Fonksiyonu x değişkeniyle yaz (örnek: x^3 - 2*x - 5 veya cos(x) - x). Aralık yöntemleri için a ve b, açık yöntemler için başlangıç değeri x₀ = a kullanılır.',
 icon:'<path d="M4 40C16 40 20 4 48 8" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M4 26h44" stroke="var(--ink)" stroke-width="1.5"/><circle cx="22" cy="26" r="4" fill="var(--hot)"/>',
 groups:[['Fonksiyon',[F('fx','f(x)','','x^3 - 2*x - 5',null),F('yon','Yöntem','','Newton-Raphson',['İkiye bölme','Regula falsi','Newton-Raphson','Kiriş (sekant)'])]],['Başlangıç',[F('a','a (veya x₀)','',2),F('b','b (veya x₁)','',3),F('tol','Durdurma ölçütü (bağıl hata)','%',0.0001),F('nmax','En çok iterasyon','',50)]]],txt:['fx'],
 calc(v){const f0=tryX(v.fx);if(f0.bad)return {err:f0.bad};const f=x=>f0({x});let a=v.a,b=v.b;const rows=[],tol=v.tol/100,yon=v.yon;let x=NaN,ea=1,k=0,xo;try{f(a)}catch(e){return {err:e.message}}
 if(yon==='İkiye bölme'||yon==='Regula falsi'){if(f(a)*f(b)>0)return {err:`f(a) = ${nz(f(a),5)} ve f(b) = ${nz(f(b),5)} aynı işaretli; aralıkta kök garantisi yok.`};for(k=1;k<=v.nmax;k++){xo=x;x=yon==='İkiye bölme'?(a+b)/2:b-f(b)*(a-b)/(f(a)-f(b));ea=k>1?Math.abs((x-xo)/x):1;rows.push([k,nz(a,8),nz(b,8),nz(x,10),nz(f(x),4),k>1?nz(ea*100,4):'—']);if(f(a)*f(x)<0)b=x;else a=x;if(k>1&&ea<tol||f(x)===0)break}}
 else if(yon==='Newton-Raphson'){x=a;for(k=1;k<=v.nmax;k++){const d=nder(f,x);if(!d)return {err:`f′(${nz(x)}) = 0, Newton adımı tanımsız.`};xo=x;x=xo-f(xo)/d;ea=Math.abs((x-xo)/x);rows.push([k,nz(xo,10),nz(f(xo),5),nz(d,5),nz(x,10),nz(ea*100,4)]);if(ea<tol)break}}
 else{let x0=a,x1=b;for(k=1;k<=v.nmax;k++){const d=f(x1)-f(x0);if(!d)break;x=x1-f(x1)*(x1-x0)/d;ea=Math.abs((x-x1)/x);rows.push([k,nz(x0,8),nz(x1,8),nz(x,10),nz(f(x),4),nz(ea*100,4)]);x0=x1;x1=x;if(ea<tol)break}}
-if(!isFinite(x))return {err:'Yöntem ıraksadı; başlangıç değerini değiştirin.'};const head=yon==='Newton-Raphson'?['i','xᵢ','f(xᵢ)','f′(xᵢ)','xᵢ₊₁','ε_a [%]']:yon==='Kiriş (sekant)'?['i','xᵢ₋₁','xᵢ','xᵢ₊₁','f(xᵢ₊₁)','ε_a [%]']:['i','a','b','x_r','f(x_r)','ε_a [%]'];
+if(!isFinite(x))return {err:'Yöntem ıraksadı; başlangıç değerini değiştir.'};const head=yon==='Newton-Raphson'?['i','xᵢ','f(xᵢ)','f′(xᵢ)','xᵢ₊₁','ε_a [%]']:yon==='Kiriş (sekant)'?['i','xᵢ₋₁','xᵢ','xᵢ₊₁','f(xᵢ₊₁)','ε_a [%]']:['i','a','b','x_r','f(x_r)','ε_a [%]'];
 return {main:['Kök, x',x,'',-1],kpis:[['f(kök)',f(x),'',-1],['İterasyon sayısı',rows.length,'',0],['Son bağıl hata',ea*100,'%',-1]],warn:ea>=tol?'İzin verilen iterasyon sayısında istenen hassasiyete ulaşılamadı.':'',
 steps:[yon==='İkiye bölme'?'İkiye bölme: x_r = (a + b)/2; f(a)·f(x_r) < 0 ise b = x_r, değilse a = x_r':yon==='Regula falsi'?'Regula falsi: x_r = b − f(b)(a − b)/[f(a) − f(b)] (kiriş doğrusunun x eksenini kestiği nokta)':yon==='Newton-Raphson'?'Newton-Raphson: xᵢ₊₁ = xᵢ − f(xᵢ)/f′(xᵢ) (türev merkezi farkla sayısal alınır)':'Kiriş: xᵢ₊₁ = xᵢ − f(xᵢ)(xᵢ₋₁ − xᵢ)/[f(xᵢ₋₁) − f(xᵢ)]',`Durdurma: ε_a = |(x_yeni − x_eski)/x_yeni| < %${nz(v.tol)}`,`${rows.length} iterasyonda kök x = ${nz(x,10)}`],
 table:{head,rows},cap:'f(x) grafiği ve bulunan kök.',draw(W,H){const lo=Math.min(v.a,v.b,x)-Math.abs(v.b-v.a)*.3-0.5,hi=Math.max(v.a,v.b,x)+Math.abs(v.b-v.a)*.3+0.5,P=[];for(let i=0;i<=200;i++){const xx=lo+(hi-lo)*i/200;let yy;try{yy=f(xx)}catch(e){yy=NaN}P.push([xx,yy])}const ys=P.map(p=>p[1]).filter(isFinite).sort((p,q)=>p-q),yr=[ys[Math.floor(ys.length*.03)],ys[Math.floor(ys.length*.97)]];return gplot(W,H,[{pts:P}],{xl:'x',yl:'f(x)',mark:[[x,0]],yr:[Math.min(yr[0],0),Math.max(yr[1],0)]})}}},
@@ -288,7 +288,7 @@ theory:`<h2>Kök bulma yöntemleri</h2><ul><li><b>Aralık (kapalı) yöntemler</
 TOOLS.push({id:'integral',slug:'sayisal-integral-simpson-yamuk',name:'Sayısal integral',course:17,
 title:'Sayısal İntegral: Yamuk, Simpson 1/3, Simpson 3/8 ve Gauss Kuadratürü',
 desc:'f(x) fonksiyonunun belirli integrali için yamuk, Simpson 1/3, Simpson 3/8 ve 2-3 noktalı Gauss-Legendre sonuçları; karşılaştırma ve hata tahmini.',
-intro:'Fonksiyonu x ile yazın ve integral sınırları ile aralık sayısını (n) girin. Simpson 1/3 için n çift, Simpson 3/8 için n 3’ün katı olmalıdır.',
+intro:'Fonksiyonu x ile yaz ve integral sınırları ile aralık sayısını (n) gir. Simpson 1/3 için n çift, Simpson 3/8 için n 3’ün katı olmalıdır.',
 icon:'<path d="M6 40V20Q20 6 30 16T46 12V40z" fill="var(--co)" opacity=".3"/><path d="M6 20Q20 6 30 16T46 12" fill="none" stroke="var(--co)" stroke-width="3"/>',
 groups:[['İntegral',[F('fx','f(x)','','exp(-x^2)',null),F('a','Alt sınır, a','',0),F('b','Üst sınır, b','',2),F('n','Aralık sayısı, n','',6)]]],txt:['fx'],
 calc(v){const f0=tryX(v.fx);if(f0.bad)return {err:f0.bad};const f=x=>f0({x}),a=v.a,b=v.b,n=Math.round(v.n);if(n<1)return {err:'n en az 1 olmalı.'};const h=(b-a)/n,xs=Array.from({length:n+1},(_,i)=>a+i*h);let ys;try{ys=xs.map(f)}catch(e){return {err:e.message}}
@@ -303,7 +303,7 @@ theory:`<h2>Newton-Cotes ve Gauss formülleri</h2><p>Sayısal integralde fonksiy
 TOOLS.push({id:'regresyon',slug:'egri-uydurma-en-kucuk-kareler-regresyon',name:'Eğri uydurma (regresyon)',course:17,
 title:'En Küçük Kareler ile Eğri Uydurma: Doğrusal, Polinom, Üstel ve Kuvvet Modelleri',
 desc:'Deney verisine doğrusal, 2. ve 3. derece polinom, üstel ve kuvvet modelleri uydurur; katsayılar, belirlilik katsayısı R², standart hata ve grafik.',
-intro:'x ve y değerlerini aynı sırayla, noktalı virgül veya boşlukla ayırarak girin.',
+intro:'x ve y değerlerini aynı sırayla, noktalı virgül veya boşlukla ayırarak gir.',
 icon:'<circle cx="10" cy="36" r="3" fill="var(--hot)"/><circle cx="20" cy="28" r="3" fill="var(--hot)"/><circle cx="32" cy="22" r="3" fill="var(--hot)"/><circle cx="42" cy="12" r="3" fill="var(--hot)"/><path d="M4 40L48 8" stroke="var(--co)" stroke-width="2.5"/>',
 groups:[['Veri',[F('xs','x değerleri','','1 2 3 4 5 6 7',null),F('ys','y değerleri','','2.4 3.1 4.9 6.8 9.9 13.6 18.2',null),F('md','Model','','2. derece polinom',['Doğrusal','2. derece polinom','3. derece polinom','Üstel (y = a·e^(bx))','Kuvvet (y = a·x^b)']),F('xp','Tahmin için x','',8)]]],txt:['xs','ys'],
 calc(v){const X=parseList(v.xs),Y=parseList(v.ys);if(X.length!==Y.length||X.length<3||X.concat(Y).some(isNaN))return {err:'x ve y aynı sayıda (en az 3) sayı olmalı.'};const md=v.md;let deg=md.startsWith('Doğ')?1:md.startsWith('2')?2:md.startsWith('3')?3:1;const lin=md.startsWith('Ü')?'exp':md.startsWith('K')?'pow':'';if(lin==='exp'&&Y.some(y=>y<=0))return {err:'Üstel modelde tüm y değerleri pozitif olmalı.'};if(lin==='pow'&&X.concat(Y).some(z=>z<=0))return {err:'Kuvvet modelinde x ve y pozitif olmalı.'};
@@ -319,7 +319,7 @@ theory:`<h2>En küçük kareler yöntemi</h2><p>Ölçüm verisinden geçen en iy
 TOOLS.push({id:'odesay',slug:'euler-runge-kutta-diferansiyel-denklem-sayisal',name:'Euler ve Runge-Kutta',course:17,
 title:'Diferansiyel Denklemin Sayısal Çözümü: Euler, Heun ve 4. Mertebe Runge-Kutta',
 desc:'y′ = f(x, y) başlangıç değer probleminin Euler, Heun (düzeltilmiş Euler) ve RK4 ile adım adım çözümü; yöntemlerin karşılaştırma tablosu ve grafiği.',
-intro:'Sağ tarafı x ve y ile yazın (örnek: -2*x*y veya x - y). Başlangıç değeri, adım boyu ve adım sayısını girin. Kesin çözüm biliniyorsa yazarak hatayı görebilirsiniz.',
+intro:'Sağ tarafı x ve y ile yaz (örnek: -2*x*y veya x - y). Başlangıç değeri, adım boyu ve adım sayısını gir. Kesin çözüm biliniyorsa yazarak hatayı görebilirsin.',
 icon:'<path d="M4 40l10-8 10-10 10-6 10-2" fill="none" stroke="var(--hot)" stroke-width="2.5" stroke-dasharray="4 3"/><path d="M4 40C20 20 30 14 46 12" fill="none" stroke="var(--co)" stroke-width="3"/>',
 groups:[['Problem',[F('fx','y′ = f(x, y)','','x - y',null),F('x0','x₀','',0),F('y0','y₀ = y(x₀)','',1),F('h','Adım boyu, h','',0.2),F('n','Adım sayısı','',10),F('ex','Kesin çözüm (isteğe bağlı, x ile)','','x - 1 + 2*exp(-x)',null)]]],txt:['fx','ex'],
 calc(v){const f0=tryX(v.fx);if(f0.bad)return {err:f0.bad};const f=(x,y)=>f0({x,y});let fe=null;if(String(v.ex).trim()){const e0=tryX(v.ex);if(e0.bad)return {err:'Kesin çözüm: '+e0.bad};fe=x=>e0({x})}const n=Math.min(2000,Math.round(v.n)),h=v.h;if(!(n>=1&&h))return {err:'Adım sayısı ≥ 1 ve h ≠ 0 olmalı.'};
@@ -336,7 +336,7 @@ const ROLL=[['Dolu silindir / disk',0.5],['İnce cidarlı halka / boru',1],['Dol
 TOOLS.push({id:'yuvarlanma',slug:'egik-duzlemde-yuvarlanma-rijit-cisim',name:'Eğik düzlemde yuvarlanma',course:18,
 title:'Rijit Cisim: Eğik Düzlemde Kaymadan Yuvarlanma, İvme ve Gerekli Sürtünme',
 desc:'Disk, halka, küre gibi cisimlerin eğik düzlemde yuvarlanma ivmesi, düzlem sonundaki hız, süre, açısal hız ve kaymama için gereken en küçük sürtünme katsayısı.',
-intro:'Cismin şeklini, kütlesini, yarıçapını, düzlem açısını, yol uzunluğunu ve statik sürtünme katsayısını girin. Sürtünme yetersizse cismin kayarak yuvarlandığı durum çözülür.',
+intro:'Cismin şeklini, kütlesini, yarıçapını, düzlem açısını, yol uzunluğunu ve statik sürtünme katsayısını gir. Sürtünme yetersizse cismin kayarak yuvarlandığı durum çözülür.',
 icon:'<path d="M4 44h44L4 14z" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="20" cy="22" r="8" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M20 22l5-5" stroke="var(--hot)" stroke-width="2"/>',
 groups:[['Cisim',[F('sk','Şekil','',ROLL[0][0],ROLL.map(r=>r[0])),F('kk','k²/r² (atalet oranı)','',0.5),F('m','Kütle, m','kg',5),F('r','Yarıçap, r','m',0.15)]],['Düzlem',[F('th','Açı, θ','°',30),F('L','Yol uzunluğu, L','m',3),F('mu','Statik sürtünme, μ_s','',0.25),F('mk','Kinetik sürtünme, μ_k','',0.2)]]],
 show(v,k){return k==='kk'?v.sk.startsWith('Elle'):true},
@@ -349,7 +349,7 @@ theory:`<h2>Kaymadan yuvarlanma</h2><p>Kaymadan yuvarlanan bir cisimde temas nok
 TOOLS.push({id:'darbe2d',slug:'egik-merkezi-darbe-carpisma',name:'Eğik merkezi darbe',course:18,
 title:'Eğik Merkezi Darbe: İki Küresel Cismin Düzlemde Çarpışması',
 desc:'Çarpışma doğrultusu (n) ve teğet doğrultu (t) bileşenleriyle eğik merkezi darbede çarpışma sonrası hız büyüklükleri, yönleri ve enerji kaybı.',
-intro:'Her cismin hız büyüklüğünü ve yönünü, çarpışma doğrultusuna (merkezleri birleştiren doğru, +n) göre derece cinsinden girin. Yüzeyler sürtünmesiz kabul edilir.',
+intro:'Her cismin hız büyüklüğünü ve yönünü, çarpışma doğrultusuna (merkezleri birleştiren doğru, +n) göre derece cinsinden gir. Yüzeyler sürtünmesiz kabul edilir.',
 icon:'<circle cx="18" cy="20" r="10" fill="var(--co)"/><circle cx="36" cy="32" r="9" fill="var(--hot)"/><path d="M4 6l10 10M50 46l-10-10" stroke="var(--ink)" stroke-width="2"/>',
 groups:[['1. cisim',[F('m1','Kütle, m₁','kg',1),F('v1','Hız, v₁','m/s',9),F('a1','Yön (n ekseninden)','°',30)]],['2. cisim',[F('m2','Kütle, m₂','kg',2),F('v2','Hız, v₂','m/s',12),F('a2','Yön (n ekseninden)','°',220)]],['Darbe',[F('e','Sekme katsayısı, e','',0.9)]]],
 calc(v){const r=Math.PI/180,n1=v.v1*Math.cos(v.a1*r),t1=v.v1*Math.sin(v.a1*r),n2=v.v2*Math.cos(v.a2*r),t2=v.v2*Math.sin(v.a2*r);if(n1-n2<=0)return {err:'Cisimler n doğrultusunda birbirine yaklaşmıyor (v₁ₙ > v₂ₙ olmalı).'};const M=v.m1+v.m2,u1=(v.m1*n1+v.m2*n2-v.m2*v.e*(n1-n2))/M,u2=u1+v.e*(n1-n2),V1=Math.hypot(u1,t1),V2=Math.hypot(u2,t2),K0=.5*v.m1*v.v1**2+.5*v.m2*v.v2**2,K1=.5*v.m1*V1**2+.5*v.m2*V2**2;
@@ -361,7 +361,7 @@ theory:`<h2>Eğik merkezi darbe</h2><p>Çarpışan cisimlerin kütle merkezleri 
 TOOLS.push({id:'cekme',slug:'cekme-deneyi-akma-cekme-dayanimi-uzama',name:'Çekme deneyi değerlendirme',course:19,
 title:'Çekme Deneyi Değerlendirmesi: Akma ve Çekme Dayanımı, Kopma Uzaması, Kesit Daralması',
 desc:'Deney numunesi ölçüleri ve deney cihazından okunan kuvvetler ile boylardan Re, Rm, elastisite modülü, % kopma uzaması, % kesit daralması ve gerçek gerilme.',
-intro:'Silindirik numunenin ilk çapını ve ölçü boyunu, akma ve en büyük kuvveti, kopma sonrası boyu ve kopma bölgesindeki çapı girin. Elastik bölgedeki bir okuma (kuvvet ve uzama) elastisite modülünü verir.',
+intro:'Silindirik numunenin ilk çapını ve ölçü boyunu, akma ve en büyük kuvveti, kopma sonrası boyu ve kopma bölgesindeki çapı gir. Elastik bölgedeki bir okuma (kuvvet ve uzama) elastisite modülünü verir.',
 icon:'<path d="M18 6h16v8l-5 6v12l5 6v8H18v-8l5-6V20l-5-6z" fill="none" stroke="var(--co)" stroke-width="2.5"/><path d="M26 2v4M26 46v4" stroke="var(--hot)" stroke-width="3"/>',
 groups:[['Numune',[F('d0','İlk çap, d₀','mm',10),F('L0','Ölçü boyu, L₀','mm',50)]],['Deney okumaları',[F('Fe','Akma kuvveti, F_e','kN',22.5),F('Fm','En büyük kuvvet, F_m','kN',34.2),F('Lu','Kopma sonrası boy, L_u','mm',62.5),F('du','Kopma yerindeki çap, d_u','mm',6.2),F('Fel','Elastik bölgede kuvvet','kN',15),F('dLel','Bu kuvvetteki uzama','mm',0.0455)]]],
 calc(v){const A0=Math.PI*v.d0**2/4,Au=Math.PI*v.du**2/4,Re=v.Fe*1000/A0,Rm=v.Fm*1000/A0,A=(v.Lu-v.L0)/v.L0*100,Z=(A0-Au)/A0*100,E=v.Fel*1000/A0/(v.dLel/v.L0)/1000,ef=Math.log(A0/Au),sf=v.Fm*1000/Au;
@@ -373,7 +373,7 @@ theory:`<h2>Çekme deneyi (TS EN ISO 6892-1)</h2><p>Standart numune sabit hızla
 TOOLS.push({id:'fec',slug:'demir-karbon-diyagrami-kaldirac-kurali',name:'Fe-C diyagramı ve kaldıraç kuralı',course:19,
 title:'Demir-Karbon Diyagramı: Kaldıraç Kuralı ile Ferrit, Perlit ve Sementit Oranları',
 desc:'Karbon oranı verilen yavaş soğutulmuş çeliğin oda sıcaklığındaki faz ve mikroyapı oranları; ötektoid altı, ötektoid ve ötektoid üstü çelikler ile dökme demir bölgesi.',
-intro:'Karbon oranını (ağırlıkça %) girin. Hesap, Fe-Fe₃C dengesinde 727 °C’nin hemen altı içindir (ötektoid 0,76 %C, ferritte en çok 0,022 %C, sementit 6,70 %C).',
+intro:'Karbon oranını (ağırlıkça %) gir. Hesap, Fe-Fe₃C dengesinde 727 °C’nin hemen altı içindir (ötektoid 0,76 %C, ferritte en çok 0,022 %C, sementit 6,70 %C).',
 icon:'<path d="M6 44V8M6 44h40" stroke="var(--ink)" stroke-width="2"/><path d="M6 14L22 30 30 30M22 30L46 10" fill="none" stroke="var(--co)" stroke-width="2.5"/><circle cx="22" cy="30" r="3" fill="var(--hot)"/>',
 groups:[['Alaşım',[F('C','Karbon oranı','%',0.45)]]],
 calc(v){const C=v.C,ca=.022,ce=.76,cc=6.7;if(!(C>=0&&C<=6.7))return {err:'Karbon oranı 0 ile 6,70 arasında olmalı.'};const fa=(cc-C)/(cc-ca),fc=1-fa;let pro,prf,pf,txt;if(C<=ca){txt='Ferritik (saf demire yakın)';pro=1;pf=0;prf='ferrit'}else if(C<ce){txt='Ötektoid altı çelik';pro=(ce-C)/(ce-ca);pf=1-pro;prf='ötektoid öncesi ferrit'}else if(C===ce){txt='Ötektoid çelik';pro=0;pf=1;prf='—'}else if(C<=2.14){txt='Ötektoid üstü çelik';pro=(C-ce)/(cc-ce);pf=1-pro;prf='ötektoid öncesi sementit'}else{txt='Dökme demir bölgesi (beyaz dökme demir, Fe-Fe₃C)';pro=NaN;pf=NaN;prf='—'}
@@ -386,10 +386,10 @@ theory:`<h2>Demir-sementit faz diyagramı</h2><p>Önemli noktalar: <b>ötektoid<
 TOOLS.push({id:'olcumseri',slug:'olcum-serisi-ortalama-standart-sapma-belirsizlik',name:'Ölçüm serisi analizi',course:20,
 title:'Ölçüm Serisi: Ortalama, Standart Sapma, Belirsizlik, Güven Aralığı ve Chauvenet Ölçütü',
 desc:'Tekrarlı ölçümlerden ortalama, standart sapma, ortalamanın standart belirsizliği, t dağılımıyla güven aralığı ve Chauvenet ölçütüyle şüpheli ölçümlerin ayıklanması.',
-intro:'Aynı büyüklüğün tekrarlı ölçümlerini noktalı virgül veya boşlukla ayırarak girin. Cihaz çözünürlüğü ve kalibrasyon belirsizliği varsa ekleyin.',
+intro:'Aynı büyüklüğün tekrarlı ölçümlerini noktalı virgül veya boşlukla ayırarak gir. Cihaz çözünürlüğü ve kalibrasyon belirsizliği varsa ekle.',
 icon:'<path d="M6 40h40" stroke="var(--ink)" stroke-width="2"/><rect x="10" y="28" width="6" height="12" fill="var(--co)"/><rect x="18" y="16" width="6" height="24" fill="var(--co)"/><rect x="26" y="10" width="6" height="30" fill="var(--co)"/><rect x="34" y="22" width="6" height="18" fill="var(--co)"/>',
 groups:[['Ölçümler',[F('xs','Ölçülen değerler','','12.42 12.45 12.39 12.47 12.44 12.41 12.62 12.43 12.40 12.46',null),F('gv','Güven düzeyi','','%95',['%90','%95','%99'])]],['Cihaz',[F('res','Çözünürlük','',0.01),F('uc','Kalibrasyon belirsizliği (standart)','',0.005)]]],txt:['xs'],
-calc(v){let X=parseList(v.xs);if(X.length<3||X.some(isNaN))return {err:'En az 3 sayısal ölçüm girin.'};const P=+v.gv.slice(1)/100;const all=meanSd(X);const crit=n=>invPhi(1-1/(4*n));const out=X.filter(x=>Math.abs(x-all.m)/all.s>crit(all.n));const Y=X.filter(x=>!out.includes(x)),s=meanSd(Y),uA=s.s/Math.sqrt(s.n),ures=v.res/(2*Math.sqrt(3)),uc=Math.sqrt(uA**2+ures**2+v.uc**2),nu=s.n-1,t=tInv(1-(1-P)/2,nu),k=uc>uA?invPhi(1-(1-P)/2):t,U=k*uc;
+calc(v){let X=parseList(v.xs);if(X.length<3||X.some(isNaN))return {err:'En az 3 sayısal ölçüm gir.'};const P=+v.gv.slice(1)/100;const all=meanSd(X);const crit=n=>invPhi(1-1/(4*n));const out=X.filter(x=>Math.abs(x-all.m)/all.s>crit(all.n));const Y=X.filter(x=>!out.includes(x)),s=meanSd(Y),uA=s.s/Math.sqrt(s.n),ures=v.res/(2*Math.sqrt(3)),uc=Math.sqrt(uA**2+ures**2+v.uc**2),nu=s.n-1,t=tInv(1-(1-P)/2,nu),k=uc>uA?invPhi(1-(1-P)/2):t,U=k*uc;
 return {main:['Sonuç',`${nz(s.m,6)} ± ${nz(U,3)}`,''],tag:out.length?`Chauvenet ölçütüyle atılan değer(ler): ${out.map(x=>nz(x)).join(', ')}`:'Atılacak şüpheli ölçüm yok',kpis:[['Ortalama',s.m,'',-1],['Standart sapma, s',s.s,'',-1],['Ortalamanın standart belirsizliği, s/√n (A tipi)',uA,'',-1],['Çözünürlük belirsizliği, d/(2√3) (B tipi)',ures,'',-1],['Birleşik standart belirsizlik, u_c',uc,'',-1],[`Genişletilmiş belirsizlik (${v.gv})`,U,'',-1]],
 steps:[`n = ${all.n}, ortalama = ${nz(all.m,6)}, s = ${nz(all.s,4)}`,`Chauvenet: |xᵢ − x̄|/s > ${nz(crit(all.n),3)} olan ölçümler şüphelidir (beklenen sayı < 0,5) → ${out.length?out.map(x=>nz(x)).join(', ')+' atıldı':'yok'}`,`Kalan ${s.n} ölçüm: x̄ = ${nz(s.m,6)}, s = ${nz(s.s,4)}`,`A tipi belirsizlik: u_A = s/√n = ${nz(uA,4)}`,`B tipi: çözünürlük u_r = ${nz(v.res)}/(2√3) = ${nz(ures,4)} ; kalibrasyon u_k = ${nz(v.uc)}`,`Birleşik: u_c = √(u_A² + u_r² + u_k²) = ${nz(uc,4)}`,`Genişletilmiş: U = k·u_c, k = ${nz(k,4)} (${uc>uA?'normal':'t, ν = '+nu}) → U = ${nz(U,4)}`],
 cap:'Ölçümler, ortalama ve genişletilmiş belirsizlik sınırları.',draw(W,H){const xs=X.map((x,i)=>[i+1,x]);return gplot(W,H,[{pts:xs,dots:1},{pts:[[1,s.m],[X.length,s.m]],col:'var(--co)'},{pts:[[1,s.m+U],[X.length,s.m+U]],col:'var(--mut)',dash:1,w:1.5},{pts:[[1,s.m-U],[X.length,s.m-U]],col:'var(--mut)',dash:1,w:1.5}],{xl:'ölçüm no',yl:'değer'})}}},
@@ -398,10 +398,10 @@ theory:`<h2>Ölçüm belirsizliği (GUM)</h2><p>Her ölçüm, gerçek değerin �
 TOOLS.push({id:'belirsizlik',slug:'belirsizlik-yayilimi-hata-hesabi',name:'Belirsizlik yayılımı',course:20,
 title:'Belirsizlik Yayılımı: Dolaylı Ölçümde Toplam Belirsizlik (Kısmi Türev Yöntemi)',
 desc:'Ölçülen büyüklüklerden hesaplanan bir sonucun birleşik belirsizliği; her değişkenin duyarlılık katsayısı ve toplam belirsizliğe katkı yüzdesi.',
-intro:'Sonucu veren formülü değişken adlarıyla yazın (örnek: P = V^2/R için V^2/R). Değişkenleri “ad değer belirsizlik” olarak noktalı virgülle ayırarak girin.',
+intro:'Sonucu veren formülü değişken adlarıyla yaz (örnek: P = V^2/R için V^2/R). Değişkenleri “ad değer belirsizlik” olarak noktalı virgülle ayırarak gir.',
 icon:'<text x="4" y="32" font-size="20" font-weight="700" fill="var(--co)">±</text><path d="M24 26h22" stroke="var(--hot)" stroke-width="3"/><path d="M40 20l6 6-6 6" fill="none" stroke="var(--hot)" stroke-width="3"/>',
 groups:[['Formül',[F('fx','Sonuç formülü','','V^2/R',null),F('vs','Değişkenler (ad değer belirsizlik)','','V 12 0.1; R 4.7 0.05',null)]]],txt:['fx','vs'],
-calc(v){const f0=tryX(v.fx);if(f0.bad)return {err:f0.bad};const L=String(v.vs).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>s.split(/\s+/));if(L.some(z=>z.length<3||isNaN(nP(z[1]))||isNaN(nP(z[2]))))return {err:'Her değişkeni “ad değer belirsizlik” biçiminde yazın.'};const V=Object.fromEntries(L.map(z=>[z[0],nP(z[1])]));const miss=f0.vars.filter(x=>V[x]==null);if(miss.length)return {err:'Değeri verilmeyen değişken: '+miss.join(', ')};let y;try{y=f0(V)}catch(e){return {err:e.message}}
+calc(v){const f0=tryX(v.fx);if(f0.bad)return {err:f0.bad};const L=String(v.vs).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>s.split(/\s+/));if(L.some(z=>z.length<3||isNaN(nP(z[1]))||isNaN(nP(z[2]))))return {err:'Her değişkeni “ad değer belirsizlik” biçiminde yaz.'};const V=Object.fromEntries(L.map(z=>[z[0],nP(z[1])]));const miss=f0.vars.filter(x=>V[x]==null);if(miss.length)return {err:'Değeri verilmeyen değişken: '+miss.join(', ')};let y;try{y=f0(V)}catch(e){return {err:e.message}}
 const parts=L.map(([n,x,u])=>{const xv=nP(x),uv=nP(u),h=1e-6*Math.max(1,Math.abs(xv)),c=(f0({...V,[n]:xv+h})-f0({...V,[n]:xv-h}))/(2*h);return {n,xv,uv,c,cu:c*uv}});const uc=Math.sqrt(parts.reduce((s,p)=>s+p.cu**2,0)),wc=parts.reduce((s,p)=>s+Math.abs(p.cu),0);
 return {main:['Sonuç',`${nz(y,6)} ± ${nz(uc,3)}`,''],kpis:[['Sonuç, y',y,'',-1],['Birleşik standart belirsizlik, u_c',uc,'',-1],['Bağıl belirsizlik',Math.abs(uc/y)*100,'%',3],['En kötü durum (doğrusal toplam)',wc,'',-1],['Genişletilmiş (k = 2)',2*uc,'',-1]],
 steps:[`y = ${v.fx} = ${nz(y,6)}`,`Duyarlılık katsayıları (sayısal kısmi türev): cᵢ = ∂y/∂xᵢ`].concat(parts.map(p=>`∂y/∂${p.n} = ${nz(p.c,5)} → katkı cᵢ·uᵢ = ${nz(p.c,5)}·${nz(p.uv)} = ${nz(p.cu,4)}`)).concat([`u_c = √Σ(cᵢuᵢ)² = ${nz(uc,4)} (bağımsız değişkenler)`]),
@@ -411,7 +411,7 @@ theory:`<h2>Belirsizliğin yayılımı</h2><p>y = f(x₁, x₂, …) bağıntıs
 TOOLS.push({id:'kopru',slug:'wheatstone-koprusu-gerinim-olcer',name:'Gerinim ölçer köprüsü',course:20,
 title:'Wheatstone Köprüsü ile Gerinim Ölçümü: Çeyrek, Yarım ve Tam Köprü',
 desc:'Gerinim ölçer faktörü, uyarma gerilimi ve köprü tipine göre şekil değişiminden çıkış gerilimi veya ölçülen gerilimden şekil değişimi ve gerilme.',
-intro:'Köprü düzenini ve hesap yönünü seçin. Yarım köprüde ikinci ölçer zıt işaretli (eğilme) veya Poisson düzeninde, tam köprüde dört aktif kol (eğilme) kabul edilir.',
+intro:'Köprü düzenini ve hesap yönünü seç. Yarım köprüde ikinci ölçer zıt işaretli (eğilme) veya Poisson düzeninde, tam köprüde dört aktif kol (eğilme) kabul edilir.',
 icon:'<path d="M26 6L46 26 26 46 6 26z" fill="none" stroke="var(--co)" stroke-width="2.5"/><path d="M6 26h40" stroke="var(--hot)" stroke-width="2" stroke-dasharray="3 3"/>',
 groups:[['Köprü',[F('tp','Köprü düzeni','','Çeyrek köprü (1 aktif)',['Çeyrek köprü (1 aktif)','Yarım köprü (eğilme, ±ε)','Yarım köprü (Poisson, ε ve −νε)','Tam köprü (eğilme, 4 aktif)']),F('GF','Ölçer faktörü, k','',2.1),F('Vx','Uyarma gerilimi','V',5),F('nu','Poisson oranı, ν','',0.3)]],['Ölçüm',[F('yon','Hesap','','Gerilimden şekil değişimi',['Şekil değişiminden gerilim','Gerilimden şekil değişimi']),F('eps','Şekil değişimi','µm/m',500),F('Vo','Ölçülen çıkış gerilimi','mV',2.6),F('E','Elastisite modülü','GPa',210)]]],
 show(v,k){if(k==='nu')return v.tp.includes('Poisson');if(k==='eps')return v.yon.startsWith('Şekil');if(k==='Vo')return v.yon.startsWith('Ger');return true},
@@ -424,7 +424,7 @@ theory:`<h2>Wheatstone köprüsü</h2><p>Gerinim ölçerin direnci şekil deği�
 TOOLS.push({id:'normal',slug:'normal-dagilim-olasilik-z-tablosu',name:'Normal dağılım',course:21,
 title:'Normal Dağılım: Olasılık Hesabı, Z Değeri ve Yüzdelik (Ters Hesap)',
 desc:'Ortalama ve standart sapması verilen normal dağılımda iki değer arasında, altında veya üstünde kalma olasılığı; istenen olasılığa karşılık gelen değer ve tolerans dışı oranı.',
-intro:'Ortalamayı ve standart sapmayı girin. Aralık sınırlarından olasılık hesaplanır; istenen olasılık (yüzdelik) girilirse karşılık gelen değer bulunur.',
+intro:'Ortalamayı ve standart sapmayı gir. Aralık sınırlarından olasılık hesaplanır; istenen olasılık (yüzdelik) girilirse karşılık gelen değer bulunur.',
 icon:'<path d="M4 42C14 42 18 8 26 8s12 34 22 34" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M20 42V22c2-8 10-8 12 0v20z" fill="var(--co)" opacity=".25"/>',
 groups:[['Dağılım',[F('mu','Ortalama, μ','',50),F('s','Standart sapma, σ','',2)]],['Aralık',[F('a','Alt sınır, a','',47),F('b','Üst sınır, b','',53),F('p','Yüzdelik (ters hesap)','%',95)]]],pos:['s'],
 calc(v){const za=(v.a-v.mu)/v.s,zb=(v.b-v.mu)/v.s,Pa=Phi(za),Pb=Phi(zb),Pin=Pb-Pa,xp=v.mu+v.s*invPhi(v.p/100);
@@ -436,7 +436,7 @@ theory:`<h2>Normal (Gauss) dağılım</h2><p>Birçok rastgele etkinin toplamı o
 TOOLS.push({id:'binom',slug:'binom-poisson-dagilimi-olasilik',name:'Binom ve Poisson dağılımı',course:21,
 title:'Binom ve Poisson Dağılımı: Kusurlu Parça ve Arıza Sayısı Olasılıkları',
 desc:'n denemede k başarı (kusurlu parça) olasılığı, en çok ve en az k olasılığı, ortalama ve varyans; Poisson yaklaşımı ile karşılaştırma.',
-intro:'Binomda deneme sayısını ve tek denemedeki olasılığı girin. Poisson için ortalama λ = n·p kullanılır veya doğrudan λ girebilirsiniz.',
+intro:'Binomda deneme sayısını ve tek denemedeki olasılığı gir. Poisson için ortalama λ = n·p kullanılır veya doğrudan λ girebilirsin.',
 icon:'<rect x="6" y="30" width="6" height="12" fill="var(--co)"/><rect x="14" y="14" width="6" height="28" fill="var(--co)"/><rect x="22" y="8" width="6" height="34" fill="var(--co)"/><rect x="30" y="20" width="6" height="22" fill="var(--co)"/><rect x="38" y="34" width="6" height="8" fill="var(--co)"/>',
 groups:[['Dağılım',[F('tp','Dağılım','','Binom',['Binom','Poisson']),F('n','Deneme sayısı, n','',20),F('p','Tek deneme olasılığı, p','',0.05),F('lam','Ortalama, λ (Poisson)','',1),F('k','k (olay sayısı)','',2)]]],
 show(v,k){if(k==='lam')return v.tp==='Poisson';if(k==='n'||k==='p')return v.tp==='Binom';return true},
@@ -449,7 +449,7 @@ theory:`<h2>Kesikli dağılımlar</h2><p><b>Binom dağılımı</b>: birbirinden 
 TOOLS.push({id:'ttest',slug:'hipotez-testi-t-testi-guven-araligi',name:'Hipotez testi (t testi)',course:21,
 title:'Tek Örneklem t Testi ve Ortalama için Güven Aralığı',
 desc:'Örneklem ortalaması, standart sapması ve boyutundan güven aralığı, test istatistiği t, p değeri ve H₀ hipotezinin reddedilip reddedilmediği.',
-intro:'Ham veriyi girin veya veri alanını boş bırakıp ortalama, standart sapma ve örneklem boyutunu yazın. Karşılaştırılacak μ₀ değerini ve hipotez yönünü seçin.',
+intro:'Ham veriyi gir veya veri alanını boş bırakıp ortalama, standart sapma ve örneklem boyutunu yaz. Karşılaştırılacak μ₀ değerini ve hipotez yönünü seç.',
 icon:'<text x="6" y="34" font-size="24" font-weight="700" fill="var(--co)">H₀</text>',
 groups:[['Veri',[F('xs','Ham veri (isteğe bağlı)','','',null),F('xm','Örneklem ortalaması, x̄','',10.12),F('s','Standart sapma, s','',0.25),F('n','Örneklem boyutu, n','',16)]],['Test',[F('mu0','Hipotez değeri, μ₀','',10),F('al','Anlamlılık düzeyi, α','',0.05),F('h1','Karşıt hipotez H₁','','μ ≠ μ₀ (çift yönlü)',['μ ≠ μ₀ (çift yönlü)','μ > μ₀ (sağ yönlü)','μ < μ₀ (sol yönlü)'])]]],txt:['xs'],
 calc(v){let m=v.xm,s=v.s,n=Math.round(v.n);const X=String(v.xs).trim()?parseList(v.xs):[];if(X.length){if(X.length<2||X.some(isNaN))return {err:'Ham veride en az 2 sayı olmalı.'};({m,s,n}=meanSd(X))}if(!(n>=2&&s>0))return {err:'n ≥ 2 ve s > 0 olmalı.'};const nu=n-1,se=s/Math.sqrt(n),t=(m-v.mu0)/se,two=v.h1.startsWith('μ ≠'),right=v.h1.includes('>');const p=two?2*(1-tCDF(Math.abs(t),nu)):right?1-tCDF(t,nu):tCDF(t,nu);const tc=two?tInv(1-v.al/2,nu):tInv(1-v.al,nu),lo=m-tInv(1-v.al/2,nu)*se,hi=m+tInv(1-v.al/2,nu)*se;const rej=p<v.al;
@@ -461,10 +461,10 @@ theory:`<h2>Hipotez testi</h2><p>Sıfır hipotezi H₀ (örneğin “makinenin o
 TOOLS.push({id:'fem1d',slug:'sonlu-elemanlar-1b-cubuk-rijitlik-matrisi',name:'1B çubuk elemanları',course:22,
 title:'Sonlu Elemanlar: 1 Boyutlu Çubuk (Yay) Elemanları ile Eksenel Yük Analizi',
 desc:'Seri bağlı çubuk elemanlarından global rijitlik matrisinin kurulması, sınır koşulları, düğüm yer değiştirmeleri, eleman gerilmeleri ve mesnet tepkileri.',
-intro:'Her elemanı “E[GPa] A[mm²] L[mm]” olarak, noktalı virgülle ayırarak yazın; elemanlar 1, 2, 3… düğümleri arasında sırayla dizilir. Sabit düğümleri ve düğüm yüklerini girin.',
+intro:'Her elemanı “E[GPa] A[mm²] L[mm]” olarak, noktalı virgülle ayırarak yaz; elemanlar 1, 2, 3… düğümleri arasında sırayla dizilir. Sabit düğümleri ve düğüm yüklerini gir.',
 icon:'<rect x="4" y="20" width="14" height="12" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><rect x="18" y="22" width="14" height="8" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><rect x="32" y="23" width="14" height="6" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><path d="M46 26h6" stroke="var(--hot)" stroke-width="3"/>',
 groups:[['Elemanlar',[F('el','Elemanlar (E A L)','','200 600 300; 200 400 300; 70 300 400',null)]],['Sınır koşulları',[F('fx','Sabit düğümler','','1',null),F('ld','Düğüm yükleri (düğüm: F[kN])','','3: 60; 4: -30',null)]]],txt:['el','fx','ld'],
-calc(v){const E=String(v.el).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>s.split(/\s+/).map(nP));if(!E.length||E.some(e=>e.length!==3||e.some(x=>!(x>0))))return {err:'Her elemanı pozitif “E A L” üçlüsü olarak yazın.'};const n=E.length+1,fx=parseList(v.fx).map(x=>x-1),ld=String(v.ld).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>s.split(':').map(nP));if(fx.some(i=>!(i>=0&&i<n)))return {err:`Sabit düğüm 1…${n} arasında olmalı.`};if(!fx.length)return {err:'En az bir sabit düğüm gerekli.'};
+calc(v){const E=String(v.el).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>s.split(/\s+/).map(nP));if(!E.length||E.some(e=>e.length!==3||e.some(x=>!(x>0))))return {err:'Her elemanı pozitif “E A L” üçlüsü olarak yaz.'};const n=E.length+1,fx=parseList(v.fx).map(x=>x-1),ld=String(v.ld).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>s.split(':').map(nP));if(fx.some(i=>!(i>=0&&i<n)))return {err:`Sabit düğüm 1…${n} arasında olmalı.`};if(!fx.length)return {err:'En az bir sabit düğüm gerekli.'};
 const k=E.map(([e,a,l])=>e*1000*a/l),K=Array.from({length:n},()=>Array(n).fill(0)),Fv=Array(n).fill(0);k.forEach((ki,i)=>{K[i][i]+=ki;K[i+1][i+1]+=ki;K[i][i+1]-=ki;K[i+1][i]-=ki});ld.forEach(([i,f])=>{if(i>=1&&i<=n)Fv[i-1]+=f*1000});const free=[...Array(n).keys()].filter(i=>!fx.includes(i));const r=gauss(free.map(a=>free.map(b=>K[a][b])),free.map(a=>Fv[a]));if(!r.x)return {err:'Sistem tekil.'};const U=Array(n).fill(0);free.forEach((d,j)=>U[d]=r.x[j]);const S=E.map(([e,a,l],i)=>e*1000*(U[i+1]-U[i])/l),Nf=S.map((s,i)=>s*E[i][1]),R=fx.map(i=>[i,K[i].reduce((s,kk,j)=>s+kk*U[j],0)-Fv[i]]);
 return {main:['En büyük yer değiştirme',Math.max(...U.map(Math.abs)),'mm',5],kpis:R.map(([i,f])=>[`Düğüm ${i+1} tepkisi`,f/1000,'kN',3]).concat([['En büyük gerilme',Math.max(...S.map(Math.abs)),'MPa',2]]),
 steps:[`Eleman rijitlikleri: kᵢ = EᵢAᵢ/Lᵢ → ${k.map((x,i)=>`k${i+1} = ${nz(x,5)} N/mm`).join(' ; ')}`,`Eleman matrisi: kᵢ·[1 −1; −1 1]; global K (${n}×${n}) bileşenler toplanarak kurulur`,`Sınır koşulları: ${fx.map(i=>'u'+(i+1)).join(', ')} = 0 → ilgili satır ve sütunlar silinir`,`Çözüm K·u = F: ${U.map((u,i)=>`u${i+1} = ${nz(u,5)}`).join(' ; ')} mm`,`Gerilmeler: σᵢ = Eᵢ(u_{i+1} − uᵢ)/Lᵢ → ${S.map((s,i)=>`σ${i+1} = ${fmt(s,2)}`).join(' ; ')} MPa`,`Tepkiler: R = K·u − F → ${R.map(([i,f])=>`R${i+1} = ${fmt(f/1000,3)} kN`).join(' ; ')}`],
@@ -474,7 +474,7 @@ theory:`<h2>Doğrudan rijitlik yöntemi</h2><p>Sonlu elemanlar yönteminde yapı
 TOOLS.push({id:'fem2d',slug:'sonlu-elemanlar-duzlem-kafes-yer-degistirme',name:'Düzlem kafes (SEY)',course:22,
 title:'Sonlu Elemanlar: Düzlem Kafes Elemanı ile Yer Değiştirme ve Gerilme Analizi',
 desc:'Düzlem kafes elemanlarının dönüşüm matrisiyle global rijitlik matrisi, düğüm yer değiştirmeleri, eleman gerilmeleri ve şekil değiştirmiş biçim çizimi.',
-intro:'Düğümleri “x y” [mm], elemanları “1-2”, mesnetleri “1:xy” veya “3:y”, yükleri “düğüm: Fx Fy” [N] olarak girin. Tüm elemanlar aynı E ve A’ya sahip kabul edilir.',
+intro:'Düğümleri “x y” [mm], elemanları “1-2”, mesnetleri “1:xy” veya “3:y”, yükleri “düğüm: Fx Fy” [N] olarak gir. Tüm elemanlar aynı E ve A’ya sahip kabul edilir.',
 icon:'<path d="M6 40h40L26 12z" fill="none" stroke="var(--co)" stroke-width="2.5"/><path d="M6 40h40L30 16z" fill="none" stroke="var(--hot)" stroke-width="1.5" stroke-dasharray="3 3"/>',
 groups:[['Geometri',[F('nd','Düğümler (x y) [mm]','','0 0; 1000 0; 1000 800',null),F('el','Elemanlar','','1-2; 2-3; 1-3',null)]],['Malzeme, mesnet, yük',[F('E','Elastisite modülü, E','GPa',200),F('A','Kesit alanı, A','mm²',300),F('ms','Mesnetler','','1:xy; 2:y',null),F('yk','Yükler (düğüm: Fx Fy) [N]','','3: 20000 -30000',null)]]],txt:['nd','el','ms','yk'],
 calc(v){const p=trussParse(v);if(p.err)return p;const EA=p.mem.map(()=>v.E*1000*v.A),r=trussSolve(p.nodes,p.mem,p.sup,p.loads,EA);if(r.err)return r;const {U,N,R}=r,S=N.map(x=>x/v.A),um=Math.max(...U.map(Math.abs));
