@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mühendis Hesap</title>
+<meta name="claude:search" content="Makine mühendisliği öğrencileri için Türkçe hesap uygulaması. Boru akışı ve basınç kaybı, ısı değiştirici, mil ve cıvata seçimi, doymuş buhar tablosu ve birim dönüştürücü araçları adım adım çözümle sonuç verir. Mavi başlık şeritli, teknik veri sayfası görünümünde bir mühendislik hesap makinesi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, exact and calm
+   IDEA an engineering datasheet: title strip, ruled panels, one result printed large
+   PICTURE per tool a real engineering chart: Moody curve, temperature profile, bolt capacity, T-v dome
+   COLOUR white, ink #0b1020, cobalt #1240e0 strip and marks, pale #eef2ff zones, signal orange #ff6b1a for the operating point
+   TYPE Space Grotesk for titles and figures + Inter for text
+   LAYOUT laptop: inputs left 340px, result+chart right; phone: title, result+chart, inputs, steps */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b1020,#e8ebf5);--mut:light-dark(#5a6178,#9aa1b8);--line:light-dark(#d5dbea,#252b40);--zone:light-dark(#eef2ff,#121831);--co:light-dark(#1240e0,#6f8dff);--strip:#1240e0;--hot:light-dark(#e0451a,#ff7a4d);--acc:#ff6b1a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:"Space Grotesk",Inter,sans-serif}
+button,input,select{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--strip);color:#fff;padding:14px max(4vw,16px) 0}
+.top h1{margin:0;font-size:clamp(24px,3.2vw,34px);line-height:1.05;letter-spacing:-.02em;font-weight:700}
+.top p{margin:4px 0 12px;color:#d6defc;font-size:14px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;color:#d6defc;text-decoration:none;padding:10px 14px;border-radius:8px 8px 0 0;font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center}
+.tabs a:hover{color:#fff;background:#ffffff1a}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+.tabs a:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+</style>
+<header class="top">
+<h1>Mühendis Hesap</h1>
+<p>Makine mühendisliği hesapları, adım adım çözümle</p>
+<nav class="tabs" id="tabs" aria-label="Araçlar"></nav>
+</header>
+<style>
+main{padding:clamp(18px,3vw,36px) max(4vw,16px);max-width:1240px;margin:0 auto}
+.tool{display:grid;grid-template-columns:370px minmax(0,1fr);gap:28px;align-items:start}
+.inp{background:var(--zone);border:1px solid var(--line);border-radius:12px;padding:16px}
+.inp h2{font-size:15px;margin:0 0 10px;font-weight:600}
+.grp+.grp{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 168px;gap:8px;align-items:center;margin:6px 0}
+.f label{font-size:14px;line-height:1.3}
+.f label small{display:block;color:var(--mut);font-size:13px}
+.box{display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:8px;height:44px;padding:0 8px}
+.box:focus-within{border-color:var(--co);box-shadow:0 0 0 3px color-mix(in srgb,var(--co) 25%,transparent)}
+.box input,.box select{border:0;background:transparent;width:100%;font-size:16px;outline:0;padding:0;height:42px}
+.box input{text-align:right;font-variant-numeric:tabular-nums}
+.box span{color:var(--mut);font-size:13px;padding-left:6px;white-space:nowrap}
+.acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500}
+.btn:hover{border-color:var(--co);color:var(--co)}
+.btn:focus-visible{outline:2px solid var(--co);outline-offset:2px}
+.res{display:grid;gap:18px}
+.hero{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.hero .main .num{font-size:clamp(40px,6vw,64px);font-weight:600;line-height:1;letter-spacing:-.02em;color:var(--co);white-space:nowrap}
+.hero .main .num small{font-size:.38em;color:var(--mut);margin-left:6px;font-weight:500}
+.hero .lab{font-size:14px;color:var(--mut)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.kpi{padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+.kpi .num{font-size:22px;font-weight:600;white-space:nowrap}
+.kpi .num small{font-size:13px;color:var(--mut);margin-left:3px;font-weight:500}
+.kpi .lab{font-size:13px;color:var(--mut)}
+.warn{background:color-mix(in srgb,var(--acc) 14%,var(--bg));border-left:4px solid var(--acc);padding:10px 14px;border-radius:6px;font-size:14px}
+.fig{position:relative;min-height:320px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.figcap{font-size:14px;color:var(--mut);margin:-8px 0 0}
+.steps{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.steps header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 8px 8px 16px;background:var(--zone)}
+.steps h2{font-size:16px;margin:0;font-weight:600}
+.steps ol{margin:0;padding:12px 16px 14px 40px;font-variant-numeric:tabular-nums}
+.steps li{padding:4px 0;overflow-wrap:anywhere}
+.note{font-size:13px;color:var(--mut)}
+.bars{display:grid;gap:4px}
+.bar{display:grid;grid-template-columns:3.2em minmax(0,1fr) 6.5em;gap:8px;align-items:center;font-size:14px}
+.bar i{display:block;height:18px;border-radius:3px;background:color-mix(in srgb,var(--co) 30%,transparent)}
+.bar.ok i{background:var(--co)}.bar.pick{font-weight:600}.bar.pick i{background:var(--acc)}
+.bar b{font-weight:500;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}.res{order:-1}.f{grid-template-columns:minmax(0,1fr) 168px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<main id="app" aria-live="polite"></main>
+<footer style="padding:18px max(4vw,16px) 28px;border-top:1px solid var(--line);font-size:13px;color:var(--mut);max-width:1240px;margin:0 auto">
+Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrulayın. Buhar verileri IAPWS-IF97 ile hesaplanmıştır. Girdiler bu tarayıcıda hatırlanır.
+</footer>
+<script>
+{
+const STEAM=__STEAM__;
+const $=s=>document.querySelector(s);
+const fmt=(x,d=3)=>!isFinite(x)?'—':x.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const sig=(x,n=4)=>{if(!isFinite(x))return '—';if(x===0)return '0';const a=Math.abs(x);if(a>=1e6||a<1e-3){const e=Math.floor(Math.log10(a));return fmt(x/10**e,Math.max(0,n-2))+'×'+sup(e)}const d=Math.max(0,n-1-Math.floor(Math.log10(a)));return fmt(x,Math.min(d,6));};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=v=>parseFloat(String(v).replace(',','.'));
+let store={};try{store=JSON.parse(localStorage.getItem('mh-v1')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('mh-v1',JSON.stringify(store))}catch(e){}};
+
+/* ---------- veri ---------- */
+const MATS=[['Ticari çelik',.045],['Paslanmaz çelik',.002],['Dövme demir',.046],['Galvanizli demir',.15],['Dökme demir',.26],['Beton (ortalama)',1],['Bakır / pirinç',.0015],['PVC / plastik',.0015],['Cam (pürüzsüz)',0]];
+const SHAFTS=[10,12,14,15,16,17,18,20,22,24,25,28,30,32,35,38,40,42,45,48,50,55,60,65,70,75,80,85,90,95,100,110,120,130,140,150];
+const BOLTS=[['M3',3,5.03],['M4',4,8.78],['M5',5,14.2],['M6',6,20.1],['M8',8,36.6],['M10',10,58],['M12',12,84.3],['M14',14,115],['M16',16,157],['M20',20,245],['M24',24,353],['M30',30,561],['M36',36,817]];
+const CLS={'4.6':[225,225],'4.8':[310,310],'5.6':[280,280],'5.8':[380,380],'8.8':[580,600],'10.9':[830,830],'12.9':[970,970]};
+const UNITS={'Uzunluk':{m:1,mm:1e-3,cm:1e-2,km:1e3,in:.0254,ft:.3048,yd:.9144,mi:1609.344},'Alan':{'m²':1,'mm²':1e-6,'cm²':1e-4,'in²':6.4516e-4,'ft²':.09290304},'Hacim':{'m³':1,L:1e-3,mL:1e-6,'in³':1.6387064e-5,'ft³':.028316846592,'gal (ABD)':.003785411784},'Kütle':{kg:1,g:1e-3,ton:1e3,lbm:.45359237,oz:.028349523125},'Kuvvet':{N:1,kN:1e3,kgf:9.80665,lbf:4.4482216152605},'Basınç':{Pa:1,kPa:1e3,MPa:1e6,bar:1e5,atm:101325,psi:6894.757293168,mmHg:133.322387415,mSS:9806.65},'Enerji':{J:1,kJ:1e3,kWh:3.6e6,cal:4.184,kcal:4184,Btu:1055.05585262},'Güç':{W:1,kW:1e3,'hp (mekanik)':745.69987158227,'PS (metrik)':735.49875,'Btu/h':.29307107017},'Tork':{'N·m':1,'kN·m':1e3,'lbf·ft':1.3558179483314,'lbf·in':.1129848290276},'Hız':{'m/s':1,'km/h':1/3.6,'ft/s':.3048,mph:.44704,knot:1852/3600},'Debi':{'m³/s':1,'L/s':1e-3,'m³/h':1/3600,'L/min':1/60000,'gpm (ABD)':.003785411784/60},'Yoğunluk':{'kg/m³':1,'g/cm³':1e3,'lbm/ft³':16.01846337396},'Dinamik viskozite':{'Pa·s':1,cP:1e-3,P:.1},'Sıcaklık':{'°C':0,K:0,'°F':0,'°R':0}};
+
+/* ---------- yardımcılar ---------- */
+const colebrook=(Re,eD)=>{let f=.25/Math.log10(eD/3.7+5.74/Re**.9)**2;for(let i=0;i<50;i++){const g=1/(-2*Math.log10(eD/3.7+2.51/(Re*Math.sqrt(f))))**2;if(Math.abs(g-f)<1e-12){f=g;break}f=g}return f};
+const fric=(Re,eD)=>Re<2300?64/Re:colebrook(Re,eD);
+const lmtd=(a,b)=>Math.abs(a-b)<1e-9*Math.max(1,a)?a:(a-b)/Math.log(a/b);
+function interp(tab,x,col){let i=0;while(i<tab.length-2&&tab[i+1][0]<=x)i++;const a=tab[i],b=tab[i+1],w=(x-a[0])/(b[0]-a[0]);return {v:a[col]+w*(b[col]-a[col]),a,b,w}}
+const ax=(v,lo,hi,a,b,log)=>log?a+(Math.log10(v)-Math.log10(lo))/(Math.log10(hi)-Math.log10(lo))*(b-a):a+(v-lo)/(hi-lo)*(b-a);
+const ticks=(lo,hi)=>{const out=[];for(let e=Math.floor(Math.log10(lo));e<=Math.ceil(Math.log10(hi));e++)if(10**e>=lo*.999&&10**e<=hi*1.001)out.push(10**e);return out};
+const sup=e=>'10'+String(e).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹⁻'['0123456789-'.indexOf(c)]).join('');
+
+/* ---------- araçlar ---------- */
+const TOOLS=[
+{id:'boru',name:'Boru akışı',groups:[['Akış ve boru',[['Q','Hacimsel debi','m³/s',.01],['D','Boru iç çapı','m',.05],['L','Boru uzunluğu','m',50],['mat','Boru malzemesi','',null,MATS.map(m=>m[0])],['ek','Pürüzlülük (boşsa malzemeden)','mm','']]],['Akışkan (su 20 °C)',[['rho','Yoğunluk, ρ','kg/m³',998.21],['mu','Dinamik viskozite, μ','Pa·s',.0010016]]],['Kayıp ve pompa',[['K','Yerel kayıplar, ΣK','',2.5],['dz','Yükseklik farkı, Δz','m',0],['eta','Pompa verimi, η','',.75]]]],
+calc(v){const eps=v.ek===''||isNaN(num(v.ek))?MATS.find(m=>m[0]===v.mat)[1]:num(v.ek);const A=Math.PI*v.D**2/4,V=v.Q/A,Re=v.rho*V*v.D/v.mu,eD=eps/1000/v.D,f=fric(Re,eD),dyn=v.rho*V*V/2,dPf=f*v.L/v.D*dyn,dPk=v.K*dyn,dP=dPf+dPk,hL=dP/(v.rho*9.81),Hp=hL+v.dz,Ps=v.rho*9.81*v.Q*Hp/v.eta/1000;
+const rej=Re<2300?'laminer':Re<4000?'geçiş bölgesi':'türbülanslı';
+return {main:['Toplam basınç kaybı',dP/1000,'kPa',2],kpis:[['Reynolds sayısı',Re,'',0,rej],['Sürtünme katsayısı, f',f,'',5],['Ortalama hız',V,'m/s',3],['Kayıp yüksekliği',hL,'m',2],['Pompa mil gücü',Ps,'kW',3],['Bağıl pürüzlülük',eD,'',6]],
+warn:Re>=2300&&Re<4000?'Akış geçiş bölgesinde (2300 < Re < 4000). Sürtünme katsayısı belirsizdir; türbülanslı bağıntı gösteriliyor.':'',
+steps:[`A = π·D²/4 = π·(${sig(v.D)})²/4 = ${sig(A)} m²`,`V = Q/A = ${sig(v.Q)} / ${sig(A)} = ${fmt(V,3)} m/s`,`Re = ρVD/μ = ${sig(v.rho)}·${fmt(V,3)}·${sig(v.D)} / ${sig(v.mu)} = ${fmt(Re,0)} → ${rej}`,`ε/D = ${sig(eps)} mm / ${sig(v.D*1000)} mm = ${sig(eD)}`,Re<2300?`Laminer: f = 64/Re = 64/${fmt(Re,0)} = ${fmt(f,5)}`:`Colebrook: 1/√f = −2·log(ε/(3,7D) + 2,51/(Re·√f)) → iterasyonla f = ${fmt(f,5)}`,`ΔP_sürtünme = f·(L/D)·ρV²/2 = ${fmt(f,5)}·(${sig(v.L)}/${sig(v.D)})·${fmt(dyn,1)} = ${fmt(dPf,0)} Pa`,`ΔP_yerel = ΣK·ρV²/2 = ${sig(v.K)}·${fmt(dyn,1)} = ${fmt(dPk,0)} Pa`,`ΔP = ${fmt(dP/1000,2)} kPa ; hL = ΔP/(ρg) = ${fmt(hL,2)} m`,`Pompa: Hp = hL + Δz = ${fmt(Hp,2)} m ; Ẇ = ρgQHp/η = ${fmt(Ps,3)} kW`],
+cap:'Moody diyagramı: bu borunun ε/D eğrisi ve çalışma noktası. Kesikli çizgi laminer akış (f = 64/Re).',
+draw(W,H){const m={l:52,r:16,t:14,b:38},x0=m.l,x1=W-m.r,y0=H-m.b,y1=m.t,R=[600,1e8],F=[.008,.1];const X=r=>ax(r,R[0],R[1],x0,x1,1),Y=q=>ax(Math.min(Math.max(q,F[0]),F[1]),F[0],F[1],y0,y1,1);let s='';
+for(const t of ticks(R[0],R[1]))if(W>=520||Math.log10(t)%2===0)s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${y1}" y2="${y0}" stroke="var(--line)"/><text x="${X(t)}" y="${y0+18}" text-anchor="middle">${sup(Math.log10(t))}</text>`;
+for(const q of [.01,.02,.03,.05,.1])s+=`<line x1="${x0}" x2="${x1}" y1="${Y(q)}" y2="${Y(q)}" stroke="var(--line)"/><text x="${x0-6}" y="${Y(q)+4}" text-anchor="end">${String(q).replace('.',',')}</text>`;
+let p='';for(let r=600;r<2300;r*=1.08)p+=(p?'L':'M')+X(r)+','+Y(64/r);s+=`<path d="${p}" fill="none" stroke="var(--co)" stroke-dasharray="5 4" stroke-width="2"/>`;
+const eDs=[0,1e-4,1e-3,.01].filter(e=>Math.abs(e-eD)>eD*.3);for(const e of eDs){let q='';for(let r=4000;r<=1e8;r*=1.1)q+=(q?'L':'M')+X(r)+','+Y(colebrook(r,e));s+=`<path d="${q}" fill="none" stroke="var(--mut)" stroke-opacity=".45" stroke-width="1.2"/><text x="${x1-4}" y="${Y(colebrook(1e8,e))-5}" text-anchor="end">${e?String(e).replace('.',','):'pürüzsüz'}</text>`}
+let q='';for(let r=4000;r<=1e8;r*=1.1)q+=(q?'L':'M')+X(r)+','+Y(colebrook(r,eD));s+=`<path d="${q}" fill="none" stroke="var(--co)" stroke-width="3"/>`;
+if(Re>=R[0]&&Re<=R[1]){const px=X(Re),py=Y(f);s+=`<circle cx="${px}" cy="${py}" r="7" fill="var(--acc)" stroke="var(--bg)" stroke-width="3"/><text x="${px+(px>W*.7?-12:12)}" y="${py-12}" text-anchor="${px>W*.7?'end':'start'}" style="fill:var(--ink);font-weight:600">Re ${fmt(Re,0)}, f ${fmt(f,4)}</text>`}
+s+=`<text x="${(x0+x1)/2}" y="${H-4}" text-anchor="middle">Reynolds sayısı</text><text x="12" y="${y1+4}" transform="rotate(-90 12 ${(y0+y1)/2}) translate(${-(y0-y1)/2+20} 0)">f</text>`;return s}};}},
+
+{id:'isi',name:'Isı değiştirici',groups:[['Düzen',[['tip','Akış düzeni','',null,['Ters akış','Paralel akış']],['U','Isı transfer katsayısı, U','W/m²K',1200],['A','Isı transfer alanı, A','m²',10]]],['Sıcak akışkan (su)',[['mh','Debi, ṁh','kg/s',2],['cph','Özgül ısı, cp','J/kgK',4180],['Thi','Giriş sıcaklığı','°C',90]]],['Soğuk akışkan (su)',[['mc','Debi, ṁc','kg/s',1.5],['cpc','Özgül ısı, cp','J/kgK',4180],['Tci','Giriş sıcaklığı','°C',20]]],['Gerekli alan (LMTD)',[['ThoT','Hedef sıcak çıkış','°C',50]]]],
+calc(v){const cf=v.tip==='Ters akış',Ch=v.mh*v.cph,Cc=v.mc*v.cpc,Cmin=Math.min(Ch,Cc),Cmax=Math.max(Ch,Cc),Cr=Cmin/Cmax,NTU=v.U*v.A/Cmin;
+const e=cf?(Math.abs(1-Cr)<1e-9?NTU/(1+NTU):(1-Math.exp(-NTU*(1-Cr)))/(1-Cr*Math.exp(-NTU*(1-Cr)))):(1-Math.exp(-NTU*(1+Cr)))/(1+Cr);
+const q=e*Cmin*(v.Thi-v.Tci),Tho=v.Thi-q/Ch,Tco=v.Tci+q/Cc;
+const qB=Ch*(v.Thi-v.ThoT),TcoB=v.Tci+qB/Cc,e1=cf?v.Thi-TcoB:v.Thi-v.Tci,e2=cf?v.ThoT-v.Tci:v.ThoT-TcoB,okB=e1>0&&e2>0&&v.ThoT<v.Thi,lmB=okB?lmtd(e1,e2):NaN,AB=okB?qB/(v.U*lmB):NaN;
+return {main:['Isı transferi, q',q/1000,'kW',2],kpis:[['Sıcak çıkış',Tho,'°C',2],['Soğuk çıkış',Tco,'°C',2],['Etkinlik, ε',e,'',4],['NTU',NTU,'',3],['Cr = Cmin/Cmax',Cr,'',4],['Hedef için gerekli alan',AB,'m²',3,okB?`${fmt(v.ThoT,1)} °C çıkış için`:'mümkün değil']],
+warn:okB?'':`Hedef ${fmt(v.ThoT,1)} °C çıkış bu akışlarla mümkün değil: sıcaklıklar kesişiyor.`,
+steps:[`Ch = ṁh·cp = ${fmt(Ch,1)} W/K ; Cc = ${fmt(Cc,1)} W/K → Cmin = ${fmt(Cmin,1)}, Cr = ${fmt(Cr,4)}`,`NTU = UA/Cmin = ${sig(v.U)}·${sig(v.A)} / ${fmt(Cmin,1)} = ${fmt(NTU,4)}`,`${v.tip}: ε = ${fmt(e,4)}`,`q = ε·Cmin·(Th,g − Tc,g) = ${fmt(e,4)}·${fmt(Cmin,1)}·(${sig(v.Thi)} − ${sig(v.Tci)}) = ${fmt(q/1000,3)} kW`,`Th,ç = Th,g − q/Ch = ${fmt(Tho,2)} °C ; Tc,ç = Tc,g + q/Cc = ${fmt(Tco,2)} °C`,okB?`Gerekli alan: q = ${fmt(qB/1000,3)} kW, LMTD = (${fmt(e1,2)} − ${fmt(e2,2)}) / ln(${fmt(e1,2)}/${fmt(e2,2)}) = ${fmt(lmB,3)} °C → A = q/(U·LMTD) = ${fmt(AB,3)} m²`:'Gerekli alan: hedef sıcaklık fiziksel olarak mümkün değil.'],
+cap:'Alan boyunca sıcaklık profili. Turuncu sıcak, mavi soğuk akışkan; oklar akış yönü.',
+draw(W,H){const m={l:46,r:60,t:16,b:36},x0=m.l,x1=W-m.r,y0=H-m.b,y1=m.t,n=80,a=cf?1/Ch-1/Cc:1/Ch+1/Cc;const d0=v.Thi-(cf?Tco:v.Tci),th=[],tc=[];for(let i=0;i<=n;i++){const Ax=v.A*i/n,Q=Math.abs(a)<1e-12?v.U*d0*Ax:d0*(1-Math.exp(-v.U*a*Ax))/a,h=v.Thi-Q/Ch;th.push(h);tc.push(h-d0*Math.exp(-v.U*a*Ax))}
+const lo=Math.min(v.Tci,...tc)-5,hi=v.Thi+5;const X=i=>x0+i/n*(x1-x0),Y=t=>ax(t,lo,hi,y0,y1);let s='';
+const st=(hi-lo)>80?20:10;for(let t=Math.ceil(lo/st)*st;t<=hi;t+=st)s+=`<line x1="${x0}" x2="${x1}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${x0-6}" y="${Y(t)+4}" text-anchor="end">${t}</text>`;
+s+=`<path d="M${x0},${Y(th[0])}${th.map((t,i)=>'L'+X(i)+','+Y(t)).join('')}L${x1},${Y(tc[n])}${tc.map((t,i)=>'L'+X(n-i)+','+Y(tc[n-i])).join('')}Z" fill="var(--zone)"/>`;
+s+=`<path d="${th.map((t,i)=>(i?'L':'M')+X(i)+','+Y(t)).join('')}" fill="none" stroke="var(--hot)" stroke-width="3"/><path d="${tc.map((t,i)=>(i?'L':'M')+X(i)+','+Y(t)).join('')}" fill="none" stroke="var(--co)" stroke-width="3"/>`;
+const arr=(x,y,dir,c)=>`<path d="M${x-dir*14},${y-6}L${x},${y}L${x-dir*14},${y+6}" fill="none" stroke="${c}" stroke-width="2.5"/>`;
+s+=arr(X(n/2)+10,Y(th[n/2])-10,1,'var(--hot)')+arr(X(n/2)+(cf?-10:10),Y(tc[n/2])+12,cf?-1:1,'var(--co)');
+s+=`<text x="${x1+6}" y="${Y(th[n])+4}" style="fill:var(--hot);font-weight:600">${fmt(th[n],1)}</text><text x="${x1+6}" y="${Y(tc[n])+4}" style="fill:var(--co);font-weight:600">${fmt(tc[n],1)}</text>`;
+s+=`<text x="${x0}" y="${H-6}">giriş (A = 0)</text><text x="${x1}" y="${H-6}" text-anchor="end">A = ${sig(v.A)} m²</text><text x="${x0}" y="${y1-2}">°C</text>`;return s}};}},
+
+{id:'mil',name:'Mil ve cıvata',groups:[['Mil (statik)',[['M','Eğilme momenti, M','N·m',250],['T','Burulma momenti, T','N·m',400],['Sy','Akma dayanımı, Sy','MPa',355],['n','Emniyet katsayısı','',2]]],['Cıvata (eksenel çekme)',[['F','Cıvata başına yük, F','kN',20],['cls','Dayanım sınıfı','','8.8',Object.keys(CLS)],['nb','Emniyet katsayısı','',2]]]],
+calc(v){const dT=Math.cbrt(32*v.n/(Math.PI*v.Sy*1e6)*Math.hypot(v.M,v.T))*1000,dV=Math.cbrt(16*v.n/(Math.PI*v.Sy*1e6)*Math.sqrt(4*v.M**2+3*v.T**2))*1000,ds=SHAFTS.find(d=>d>=dV);
+const d3=ds?(ds/1000)**3:NaN,sg=32*v.M/(Math.PI*d3)/1e6,ta=16*v.T/(Math.PI*d3)/1e6,sv=Math.hypot(sg,Math.sqrt(3)*ta),nr=v.Sy/sv;
+const cap=BOLTS.map(([nm,d,As])=>{const Sp=CLS[v.cls][d>16?1:0];return {nm,As,Sp,c:As*Sp/v.nb/1000}}),pick=cap.find(b=>b.c>=v.F);
+this.cap=cap;this.pick=pick;
+return {main:['Önerilen mil çapı',ds||NaN,'mm',0],kpis:[['von Mises çapı',dV,'mm',2],['Tresca çapı',dT,'mm',2],['Mildeki gerçek emniyet',nr,'',2],['Önerilen cıvata',pick?pick.nm:'—','',0,pick?`As ${fmt(pick.As,1)} mm²`:'M36 yetmiyor'],['Cıvatadaki gerçek emniyet',pick?pick.As*pick.Sp/(v.F*1000):NaN,'',2]],
+warn:(ds?'':'Gerekli çap 150 mm tablosunu aşıyor. ')+'Statik yük içindir: dönen millerde yorulma, cıvatalarda ön yükleme ve kesme ayrıca kontrol edilmelidir.',
+steps:[`von Mises: d = [16n/(πSy)·√(4M² + 3T²)]^(1/3) = [16·${sig(v.n)}/(π·${sig(v.Sy)}·10⁶)·√(4·${sig(v.M)}² + 3·${sig(v.T)}²)]^(1/3) = ${fmt(dV,2)} mm`,`Tresca: d = [32n/(πSy)·√(M² + T²)]^(1/3) = ${fmt(dT,2)} mm`,ds?`Standart çap d = ${ds} mm → σ = 32M/(πd³) = ${fmt(sg,2)} MPa, τ = 16T/(πd³) = ${fmt(ta,2)} MPa`:'Standart çap bulunamadı.',ds?`σ' = √(σ² + 3τ²) = ${fmt(sv,2)} MPa → n = Sy/σ' = ${fmt(nr,2)}`:'',pick?`Cıvata: taşıma = As·Sp/n ≥ F → ${pick.nm}: ${fmt(pick.As,1)}·${pick.Sp}/${sig(v.nb)} = ${fmt(pick.c,2)} kN ≥ ${sig(v.F)} kN`:'Cıvata: M36 bile yetmiyor.'].filter(Boolean),
+cap:`Cıvata taşıma kapasiteleri (${v.cls} sınıfı, n = ${sig(v.nb)}). Turuncu: yükü taşıyan en küçük cıvata.`,html:true};},
+html(){const mx=Math.max(...this.cap.map(b=>b.c));return '<div class="bars">'+this.cap.map(b=>`<div class="bar ${b===this.pick?'pick':b.c>=state.mil.F?'ok':''}"><span>${b.nm}</span><i style="width:${Math.max(1,b.c/mx*100)}%"></i><b>${fmt(b.c,1)} kN</b></div>`).join('')+'</div>'}},
+
+{id:'buhar',name:'Buhar tablosu',groups:[['Doymuş durum',[['by','Verilen','',null,['Sıcaklık','Basınç']],['x','Değer (°C veya kPa)','',152.5],['q','Kuruluk derecesi, x','',.9]]]],
+calc(v){const byT=v.by==='Sıcaklık',tab=byT?STEAM.T:STEAM.P,lo=tab[0][0],hi=tab[tab.length-1][0];if(!(v.x>=lo&&v.x<=hi))return {main:['Aralık dışı',NaN,'',0],kpis:[],warn:`Geçerli aralık: ${sig(lo)} – ${sig(hi)} ${byT?'°C':'kPa'}.`,steps:[],cap:'',draw:()=>''};
+const g=c=>interp(tab,v.x,c).v,P=byT?g(1):v.x,T=byT?v.x:g(1),vf=g(2),vg=g(3),uf=g(4),ug=g(5),hf=g(6),hfg=g(7),hg=g(8),sf=g(9),sgv=g(10),I=interp(tab,v.x,8),q=Math.min(Math.max(v.q,0),1),vm=vf+q*(vg-vf),hm=hf+q*hfg,sm=sf+q*(sgv-sf),um=uf+q*(ug-uf);
+return {main:[`Karışım entalpisi (x = ${fmt(q,2)})`,hm,'kJ/kg',1],kpis:[[byT?'Doyma basıncı':'Doyma sıcaklığı',byT?P:T,byT?'kPa':'°C',byT?2:2],['hf / hg',hf,'kJ/kg',1,`hg = ${fmt(hg,1)}`],['hfg',hfg,'kJ/kg',1],['vf / vg',vg,'m³/kg',5,`vf = ${sig(vf)}`],['sf / sg',sgv,'kJ/kgK',4,`sf = ${fmt(sf,4)}`],['Karışım v, s, u',vm,'m³/kg',5,`s = ${fmt(sm,4)}, u = ${fmt(um,1)}`]],warn:'',
+steps:[`Tablo aralığı: ${sig(I.a[0])} – ${sig(I.b[0])} ${byT?'°C':'kPa'}, ağırlık w = (x − x₁)/(x₂ − x₁) = ${fmt(I.w,4)}`,`hg = hg₁ + w·(hg₂ − hg₁) = ${fmt(I.a[8],2)} + ${fmt(I.w,4)}·(${fmt(I.b[8],2)} − ${fmt(I.a[8],2)}) = ${fmt(hg,2)} kJ/kg`,`h = hf + x·hfg = ${fmt(hf,2)} + ${fmt(q,3)}·${fmt(hfg,2)} = ${fmt(hm,2)} kJ/kg`,`v = vf + x(vg − vf) = ${sig(vm)} m³/kg ; s = sf + x(sg − sf) = ${fmt(sm,4)} kJ/kgK`],
+cap:'T–v diyagramı (v logaritmik): doyma eğrisi ve bu durum. Kubbe içi ıslak buhar bölgesi.',
+draw(W,H){const m={l:46,r:16,t:16,b:36},x0=m.l,x1=W-m.r,y0=H-m.b,y1=m.t,V=[5e-4,300],Tr=[0,380],X=x=>ax(x,V[0],V[1],x0,x1,1),Y=t=>ax(t,Tr[0],Tr[1],y0,y1);let s='';
+for(const t of ticks(V[0],V[1]))s+=`<line x1="${X(t)}" x2="${X(t)}" y1="${y1}" y2="${y0}" stroke="var(--line)"/><text x="${X(t)}" y="${y0+18}" text-anchor="middle">${sup(Math.log10(t))}</text>`;
+for(let t=0;t<=350;t+=50)s+=`<line x1="${x0}" x2="${x1}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/><text x="${x0-6}" y="${Y(t)+4}" text-anchor="end">${t}</text>`;
+const D=STEAM.T,L=D.map(r=>X(r[2])+','+Y(r[0])),Rr=D.slice().reverse().map(r=>X(r[3])+','+Y(r[0]));s+=`<path d="M${L.join('L')}L${X(.003106)},${Y(373.95)}L${Rr.join('L')}Z" fill="var(--zone)" stroke="var(--co)" stroke-width="2.5"/>`;
+s+=`<line x1="${X(vf)}" x2="${X(vg)}" y1="${Y(T)}" y2="${Y(T)}" stroke="var(--co)" stroke-dasharray="4 3"/><circle cx="${X(vm)}" cy="${Y(T)}" r="7" fill="var(--acc)" stroke="var(--bg)" stroke-width="3"/><text x="${X(vm)+(X(vm)>W*.7?-12:12)}" y="${Y(T)-12}" text-anchor="${X(vm)>W*.7?'end':'start'}" style="fill:var(--ink);font-weight:600">${fmt(T,1)} °C, ${fmt(P,1)} kPa</text>`;
+s+=`<text x="${(x0+x1)/2}" y="${H-4}" text-anchor="middle">özgül hacim v [m³/kg]</text><text x="${x0}" y="${y1-3}">°C</text>`;return s}};}},
+
+{id:'birim',name:'Birim dönüştürücü',groups:[['Dönüştür',[['cat','Tür','',null,Object.keys(UNITS)],['val','Değer','',10],['fr','Kaynak birim','',null,'units'],['to','Hedef birim','',null,'units']]]],
+calc(v){const U=UNITS[v.cat],ks=Object.keys(U);const fr=ks.includes(v.fr)?v.fr:ks[0],to=ks.includes(v.to)?v.to:ks[1];let r,all;
+if(v.cat==='Sıcaklık'){const toK={'°C':x=>x+273.15,K:x=>x,'°F':x=>(x-32)*5/9+273.15,'°R':x=>x*5/9},fromK={'°C':k=>k-273.15,K:k=>k,'°F':k=>(k-273.15)*9/5+32,'°R':k=>k*9/5};const k=toK[fr](v.val);r=fromK[to](k);all=ks.map(u=>[u,fromK[u](k)])}
+else{r=v.val*U[fr]/U[to];all=ks.map(u=>[u,v.val*U[fr]/U[u]])}
+return {main:[`${sig(v.val)} ${fr} =`,r,to,-1],kpis:all.filter(a=>a[0]!==to).map(a=>[a[0],a[1],'',-1]),warn:v.cat==='Sıcaklık'?'Sıcaklık FARKI dönüştürürken öteleme yoktur: 1 K = 1 °C, 1 °F = 5/9 K.':'',steps:[v.cat==='Sıcaklık'?`${sig(v.val)} ${fr} → ${fmt(r,2)} ${to}`:`${sig(v.val)} ${fr} × (${sig(U[fr],6)} / ${sig(U[to],6)}) = ${sig(r,6)} ${to}`],cap:'',draw:null};}}
+];
+
+/* ---------- durum ---------- */
+const state={};
+for(const t of TOOLS){state[t.id]={};for(const [,fs] of t.groups)for(const f of fs)state[t.id][f[0]]=f[3]??(Array.isArray(f[4])?f[4][0]:'');Object.assign(state[t.id],store[t.id]||{})}
+if(!store.birim){state.birim.fr='bar';state.birim.to='psi';state.birim.cat='Basınç'}
+
+$('#tabs').innerHTML=TOOLS.map(t=>`<a href="#${t.id}" id="tab-${t.id}">${esc(t.name)}</a>`).join('');
+let cur=null,ro=null;
+function field(t,f){const [k,lab,unit,,opts]=f,v=state[t.id][k];let o=opts==='units'?Object.keys(UNITS[state[t.id].cat]):opts;
+const ctl=o?`<select id="${t.id}-${k}" data-k="${k}">${o.map(x=>`<option${x==v?' selected':''}>${esc(x)}</option>`).join('')}</select>`:`<input id="${t.id}-${k}" data-k="${k}" inputmode="decimal" value="${esc(v===''?'':String(v).replace('.',','))}" autocomplete="off">`;
+return `<div class="f"><label for="${t.id}-${k}">${esc(lab)}</label><div class="box">${ctl}${unit?`<span>${esc(unit)}</span>`:''}</div></div>`}
+function show(id){const t=TOOLS.find(x=>x.id===id)||TOOLS[0];cur=t;document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.id==='tab-'+t.id)||a.setAttribute('aria-current','page'));document.querySelectorAll('.tabs a').forEach(a=>{if(a.id==='tab-'+t.id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+$('#app').innerHTML=`<section class="tool"><form class="inp" id="frm">${t.groups.map(([g,fs])=>`<div class="grp"><h2>${esc(g)}</h2>${fs.map(f=>field(t,f)).join('')}</div>`).join('')}<div class="acts"><button type="button" class="btn" id="reset">Örnek değerlere dön</button></div></form><div class="res" id="res"></div></section>`;
+$('#frm').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;const el=e.target;state[t.id][k]=el.tagName==='SELECT'?el.value:(el.value.trim()===''?'':num(el.value));if(t.id==='birim'&&k==='cat'){const ks=Object.keys(UNITS[el.value]);state.birim.fr=ks[0];state.birim.to=ks[1];store[t.id]=state[t.id];save();show(t.id);return}store[t.id]=state[t.id];save();render()});
+$('#frm').addEventListener('submit',e=>e.preventDefault());
+$('#reset').addEventListener('click',()=>{for(const [,fs] of t.groups)for(const f of fs)state[t.id][f[0]]=f[3]??(Array.isArray(f[4])?f[4][0]:'');if(t.id==='birim'){state.birim.cat='Basınç';state.birim.fr='bar';state.birim.to='psi'}delete store[t.id];save();show(t.id)});
+render()}
+function kpi(k){const [lab,val,unit,d,sub]=k;const txt=typeof val==='string'?esc(val):(d<0?sig(val,6):fmt(val,d));return `<div class="kpi"><div class="num">${txt}${unit?`<small>${esc(unit)}</small>`:''}</div><div class="lab">${esc(lab)}${sub?` · ${esc(sub)}`:''}</div></div>`}
+function render(){const t=cur,v=state[t.id];const bad=Object.entries(v).find(([k,x])=>typeof x==='number'&&!isFinite(x));let r;
+if(bad)r={main:['Girdi eksik',NaN,'',0],kpis:[],warn:'Tüm sayısal alanları doldurun.',steps:[],cap:''};else{try{r=t.calc(v)}catch(e){r={main:['Hesaplanamadı',NaN,'',0],kpis:[],warn:'Girdileri kontrol edin.',steps:[],cap:''}}}
+const [ml,mv,mu,md]=r.main;const big=md<0?sig(mv,6):fmt(mv,md);
+$('#res').innerHTML=`<div class="hero"><div class="main"><div class="lab">${esc(ml)}</div><div class="num">${big}${mu?`<small>${esc(mu)}</small>`:''}</div></div></div>${r.warn?`<div class="warn">${esc(r.warn)}</div>`:''}${r.kpis.length?`<div class="kpis">${r.kpis.map(kpi).join('')}</div>`:''}${r.draw?`<div class="fig" id="fig"><svg id="svg" role="img" aria-label="${esc(r.cap)}"></svg></div><p class="figcap">${esc(r.cap)}</p>`:r.html?`<div>${t.html()}</div><p class="figcap">${esc(r.cap)}</p>`:''}${r.steps.length?`<div class="steps"><header><h2>Adım adım çözüm</h2><button class="btn" id="copy" type="button">Kopyala</button></header><ol>${r.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>`:''}`;
+if(ro){ro.disconnect();ro=null}
+if(r.draw){const svg=$('#svg'),fig=$('#fig');const draw=()=>{const W=fig.clientWidth,H=fig.clientHeight;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=r.draw(W,H)};ro=new ResizeObserver(draw);ro.observe(fig)}
+const cp=$('#copy');if(cp)cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(r.steps.map((s,i)=>`${i+1}) ${s}`).join('\n'));cp.textContent='Kopyalandı'}catch(e){cp.textContent='Kopyalanamadı'}setTimeout(()=>cp.textContent='Kopyala',1600)})}
+const route=()=>show((location.hash||'#boru').slice(1));
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
