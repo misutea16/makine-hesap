@@ -215,7 +215,7 @@ const TOOLS=[];
 TOOLS.push({id:'boru',slug:'boru-akisi-basinc-kaybi',name:'Boru akışı',course:0,
 title:'Boru Akışı ve Basınç Kaybı Hesabı',
 desc:'Reynolds sayısı, Colebrook ile sürtünme katsayısı, basınç kaybı ve pompa gücü.',
-intro:'Debi, boru ve akışkanı girin; Reynolds sayısı, Colebrook-White sürtünme katsayısı, basınç kaybı ve pompa gücü anında hesaplanır.',
+intro:'Debi, boru ve akışkanı gir; Reynolds sayısı, Colebrook-White sürtünme katsayısı, basınç kaybı ve pompa gücü anında hesaplanır.',
 icon:'<rect x="4" y="18" width="44" height="16" rx="3" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><path d="M10 26h28m-6-5 6 5-6 5" fill="none" stroke="var(--co)" stroke-width="2.5"/>',
 groups:[['Akış ve boru',[F('Q','Hacimsel debi','m³/s',.01),F('D','Boru iç çapı','m',.05),F('L','Boru uzunluğu','m',50),F('mat','Boru malzemesi','','Ticari çelik',MATS.map(m=>m[0])),F('ek','Pürüzlülük (boşsa malzemeden)','mm','')]],['Akışkan (varsayılan su, 20 °C)',[F('rho','Yoğunluk, ρ','kg/m³',998.21),F('mu','Dinamik viskozite, μ','Pa·s',.0010016)]],['Kayıp ve pompa',[F('fm','Sürtünme katsayısı','','Hesapla (laminer / Colebrook)',['Hesapla (laminer / Colebrook)','Doğrudan gir']),F('fv','Sürtünme katsayısı, f','',.02),F('K','Yerel kayıplar toplamı, ΣK','',2.5),F('dz','Yükseklik farkı, Δz','m',0),F('eta','Pompa verimi, η','',.75)]]],
 pos:['Q','D','L','rho','mu','eta'],
@@ -239,7 +239,7 @@ theory:''});
 TOOLS.push({id:'isi',slug:'isi-degistirici-ntu-lmtd',name:'Isı değiştirici',course:1,
 title:'Isı Değiştirici Hesabı (ε-NTU ve LMTD)',
 desc:'ε-NTU ile çıkış sıcaklıkları, gerekli alan; ters akış, paralel akış, gövde-boru ve çapraz akışlı ısı değiştiriciler (Çengel ε-NTU bağıntıları).',
-intro:'Akışkanları ve alanı girin; ε-NTU yöntemiyle ısı transferi ve çıkış sıcaklıkları, LMTD yöntemiyle hedef sıcaklık için gereken alan hesaplanır.',
+intro:'Akışkanları ve alanı gir; ε-NTU yöntemiyle ısı transferi ve çıkış sıcaklıkları, LMTD yöntemiyle hedef sıcaklık için gereken alan hesaplanır.',
 icon:'<rect x="4" y="12" width="44" height="28" rx="4" fill="var(--l2)" stroke="var(--hot)" stroke-width="2"/><path d="M8 22h36M8 30h36" stroke="var(--co)" stroke-width="3"/>',
 groups:[['Düzen',[F('tip','Akış düzeni','','Ters akış',['Ters akış','Paralel akış','Gövde-boru (1 gövde geçişi, 2, 4… boru geçişi)','Çapraz akış (iki akışkan karışmamış)','Çapraz akış (C_max karışmış, C_min karışmamış)','Çapraz akış (C_min karışmış, C_max karışmamış)']),F('U','Toplam ısı transfer katsayısı, U','W/m²K',1200),F('A','Isı transfer alanı, A','m²',10)]],['Sıcak akışkan',[F('mh','Debi, ṁh','kg/s',2),F('cph','Özgül ısı, cp','J/kgK',4180),F('Thi','Giriş sıcaklığı','°C',90)]],['Soğuk akışkan',[F('mc','Debi, ṁc','kg/s',1.5),F('cpc','Özgül ısı, cp','J/kgK',4180),F('Tci','Giriş sıcaklığı','°C',20)]],['Gerekli alan (LMTD)',[F('ThoT','Hedef sıcak çıkış sıcaklığı','°C',50)]]],
 pos:['U','A','mh','cph','mc','cpc'],
@@ -269,7 +269,7 @@ theory:''});
 TOOLS.push({id:'duvar',slug:'isil-direnc-yalitim-hesabi',name:'Isıl direnç',course:1,
 title:'Isıl Direnç ve Yalıtım Hesabı',
 desc:'Çok katmanlı düzlem duvar ve boru yalıtımında ısı kaybı ve ara yüzey sıcaklıkları.',
-intro:'Katmanları ve iki taraftaki akışkan koşullarını girin; ısıl direnç ağıyla ısı kaybı, her katmandaki sıcaklık ve borular için kritik yalıtım yarıçapı hesaplanır.',
+intro:'Katmanları ve iki taraftaki akışkan koşullarını gir; ısıl direnç ağıyla ısı kaybı, her katmandaki sıcaklık ve borular için kritik yalıtım yarıçapı hesaplanır.',
 icon:'<rect x="8" y="8" width="10" height="36" fill="var(--l1)"/><rect x="18" y="8" width="14" height="36" fill="var(--l2)"/><rect x="32" y="8" width="10" height="36" fill="var(--l3)"/><path d="M4 12 18 20 32 34 46 40" fill="none" stroke="var(--hot)" stroke-width="2.5"/>',
 groups:[['Geometri',[F('geo','Geometri','','Düzlem duvar',['Düzlem duvar','Silindir (boru)','Küre']),F('Aw','Duvar alanı, A','m²',10),F('r1','İç yarıçap, r₁','mm',25),F('Lc','Boru uzunluğu','m',1),F('nl','Katman sayısı','','2',['1','2','3'])]],['Katmanlar (içten dışa)',[F('t1','1. katman kalınlığı','mm',200),F('k1','1. katman k','W/mK',.72),F('t2','2. katman kalınlığı','mm',50),F('k2','2. katman k','W/mK',.04),F('t3','3. katman kalınlığı','mm',20),F('k3','3. katman k','W/mK',.17)]],['Akışkanlar',[F('Ti','İç ortam sıcaklığı','°C',22),F('hi','İç taşınım katsayısı, hᵢ','W/m²K',10),F('To','Dış ortam sıcaklığı','°C',-5),F('ho','Dış taşınım katsayısı, hₒ','W/m²K',25)]]],
 show(v,k){const cyl=v.geo!=='Düzlem duvar',n=+v.nl;if(k==='Aw')return !cyl;if(k==='r1')return cyl;if(k==='Lc')return v.geo==='Silindir (boru)';if(k==='t2'||k==='k2')return n>=2;if(k==='t3'||k==='k3')return n>=3;return true},
@@ -304,7 +304,7 @@ theory:''});
 TOOLS.push({id:'buhar',slug:'buhar-tablosu-hesaplama',name:'Buhar tablosu',course:2,
 title:'Su ve Buhar Özellikleri Hesabı',
 desc:'Doymuş, kızgın buhar ve sıkıştırılmış sıvı; P-h ve P-s ile kuruluk derecesi.',
-intro:'Sıcaklık, basınç, entalpi veya entropiden suyun tüm özelliklerini bulun. Kızgın buhar ve sıkıştırılmış sıvı IAPWS-IF97 denklemleriyle tablosuz hesaplanır.',
+intro:'Sıcaklık, basınç, entalpi veya entropiden suyun tüm özelliklerini bul. Kızgın buhar ve sıkıştırılmış sıvı IAPWS-IF97 denklemleriyle tablosuz hesaplanır.',
 icon:'<path d="M8 44C10 20 18 8 26 8s16 12 18 36" fill="var(--l1)" stroke="var(--co)" stroke-width="2.5"/><circle cx="32" cy="30" r="4" fill="var(--acc)"/>',
 groups:[['Durum',[F('by','Bilinenler','','Basınç + entalpi',['Sıcaklık (doymuş)','Basınç (doymuş)','Basınç + sıcaklık','Basınç + entalpi','Basınç + entropi']),F('P','Basınç, P','kPa',10),F('T','Sıcaklık, T','°C',152.5),F('x','Kuruluk derecesi, x','',.9),F('h','Entalpi, h','kJ/kg',2300),F('s','Entropi, s','kJ/kgK',6.8)]]],
 show(v,k){const b=v.by;if(k==='P')return b!=='Sıcaklık (doymuş)';if(k==='T')return b==='Sıcaklık (doymuş)'||b==='Basınç + sıcaklık';if(k==='x')return b.includes('doymuş');if(k==='h')return b==='Basınç + entalpi';if(k==='s')return b==='Basınç + entropi';return true},
@@ -342,7 +342,7 @@ function bisectT23(P){return bisect(t=>p23(t)-P,623.15,863.15)}
 TOOLS.push({id:'rankine',slug:'rankine-cevrimi-hesabi',name:'Rankine çevrimi',course:2,
 title:'Rankine Çevrimi Hesabı (Buharlı Güç Santrali)',
 desc:'İdeal ve gerçek Rankine çevrimi, ara ısıtma; verim, net iş, türbin çıkış kuruluğu, T-s diyagramı.',
-intro:'Kazan ve kondenser basınçlarını, türbin giriş sıcaklığını girin; her durumun özellikleri, ısıl verim, net iş, türbin çıkışındaki kuruluk derecesi ve gereken buhar debisi hesaplanır. Su özellikleri IAPWS-IF97 ile tablosuz hesaplanır.',
+intro:'Kazan ve kondenser basınçlarını, türbin giriş sıcaklığını gir; her durumun özellikleri, ısıl verim, net iş, türbin çıkışındaki kuruluk derecesi ve gereken buhar debisi hesaplanır. Su özellikleri IAPWS-IF97 ile tablosuz hesaplanır.',
 icon:'<path d="M10 42V30l6-14h14l8 8 4 18Z" fill="var(--l1)" stroke="var(--co)" stroke-width="2.5"/><circle cx="38" cy="24" r="3.5" fill="var(--acc)"/>',
 groups:[['Çevrim',[F('Ph','Kazan basıncı','kPa',3000),F('T3','Türbin giriş sıcaklığı','°C',350),F('Pl','Kondenser basıncı','kPa',10),F('rh','Ara ısıtma','','Yok',['Yok','Var']),F('Prh','Ara ısıtma basıncı','kPa',800),F('Trh','Ara ısıtma sonrası sıcaklık','°C',350)]],['Verimler ve güç',[F('ett','Türbin izentropik verimi','',1),F('etp','Pompa izentropik verimi','',1),F('Wt','Hedef net güç','MW',50)]]],
 show(v,k){if(k==='Prh'||k==='Trh')return v.rh==='Var';return true},
@@ -393,7 +393,7 @@ theory:''});
 TOOLS.push({id:'cevrim',slug:'otto-diesel-brayton-cevrimi',name:'Gaz çevrimleri',course:2,
 title:'Otto, Diesel, Seiliger ve Brayton Çevrimi Hesabı',
 desc:'Otto, Diesel, Seiliger (karma) ve Brayton çevrimlerinde durum noktaları, verim, net iş, T-s ve P-v diyagramı, karşılaştırma tablosu.',
-intro:'Çevrimi seçip sıkıştırma oranını ve ısı girişini belirleyin; dört durumun sıcaklık ve basıncı, ısıl verim, net iş ve ortalama efektif basınç hesaplanır.',
+intro:'Çevrimi seçip sıkıştırma oranını ve ısı girişini belirle; dört durumun sıcaklık ve basıncı, ısıl verim, net iş ve ortalama efektif basınç hesaplanır.',
 icon:'<path d="M10 10C14 30 24 38 42 40L42 28C30 24 22 18 18 10Z" fill="var(--l1)" stroke="var(--co)" stroke-width="2.5"/>',
 groups:[['Çevrim',[F('cyc','Çevrim türü','','Otto',['Otto','Diesel','Seiliger (karma)','Brayton']),F('T1','Giriş sıcaklığı, T₁','K',300),F('P1','Giriş basıncı, P₁','kPa',100),F('r','Sıkıştırma oranı, r = v₁/v₂','',8),F('qin','Verilen ısı, q_giren','kJ/kg',1800),F('al','Basınç artış oranı, α = P₃/P₂','',1.5),F('rc','Kesme (yanma) oranı, r_c','',2),F('rp','Basınç oranı, r_p','',10),F('T3','Türbin giriş sıcaklığı, T₃','K',1400),F('etc','Kompresör izentropik verimi','',1),F('ett','Türbin izentropik verimi','',1)]],['Gaz (soğuk hava standardı)',[F('k','Özgül ısılar oranı, k','',1.4),F('cp','cp','kJ/kgK',1.005)]]],
 show(v,k){const c=v.cyc;if(k==='r')return c!=='Brayton';if(k==='qin')return c==='Otto';if(k==='rc')return c==='Diesel'||c==='Seiliger (karma)';if(k==='al')return c==='Seiliger (karma)';if(['rp','T3','etc','ett'].includes(k))return c==='Brayton';return true},
@@ -431,12 +431,12 @@ const R=rects(sh,v);let A=0,Sy=0,Sx=0;for(const [x,y,w,hh,s] of R){A+=s*w*hh;Sy+
 TOOLS.push({id:'kesit',slug:'kesit-atalet-momenti-hesabi',name:'Kesit özellikleri',course:3,
 title:'Kesit Özellikleri: Atalet Momenti ve Mukavemet Momenti',
 desc:'Alan, ağırlık merkezi, atalet ve mukavemet momenti; I, T, U, kutu, boru.',
-intro:'Kesit şeklini ve ölçülerini girin; alan, ağırlık merkezi, atalet momentleri, mukavemet momentleri ve atalet yarıçapları hesaplanır. Sonucu tek tıkla kiriş aracına aktarabilirsiniz.',
+intro:'Kesit şeklini ve ölçülerini gir; alan, ağırlık merkezi, atalet momentleri, mukavemet momentleri ve atalet yarıçapları hesaplanır. Sonucu tek tıkla kiriş aracına aktarabilirsin.',
 icon:'<path d="M10 8h32v7H30v22h12v7H10v-7h12V15H10Z" fill="var(--l1)" stroke="var(--co)" stroke-width="2.5"/>',
 groups:[['Kesit',[F('sh','Şekil','','I profil',Object.keys(SHAPES)),F('b','Genişlik, b','mm',100),F('h','Yükseklik, h','mm',200),F('t','Et kalınlığı, t','mm',6),F('d','Dış çap, d','mm',60),F('tf','Başlık kalınlığı, t_f','mm',8.5),F('tw','Gövde kalınlığı, t_w','mm',5.6)]]],
 show(v,k){return ['sh'].includes(k)||SHAPES[v.sh].includes(k)},
 pos:['b','h','t','d','tf','tw'],
-calc(v){const sh=v.sh;if(sh==='Kutu profil'&&2*v.t>=Math.min(v.b,v.h))return {err:'Et kalınlığı, genişlik ve yüksekliğin yarısından küçük olmalı.'};if(sh==='Boru'&&2*v.t>=v.d)return {err:'Et kalınlığı çapın yarısından küçük olmalı.'};if(['I profil','T profil','U profil'].includes(sh)&&(v.tf*2>=v.h||v.tw>=v.b))return {err:'Başlık ve gövde kalınlıklarını kontrol edin.'};
+calc(v){const sh=v.sh;if(sh==='Kutu profil'&&2*v.t>=Math.min(v.b,v.h))return {err:'Et kalınlığı, genişlik ve yüksekliğin yarısından küçük olmalı.'};if(sh==='Boru'&&2*v.t>=v.d)return {err:'Et kalınlığı çapın yarısından küçük olmalı.'};if(['I profil','T profil','U profil'].includes(sh)&&(v.tf*2>=v.h||v.tw>=v.b))return {err:'Başlık ve gövde kalınlıklarını kontrol et.'};
 const S=section(sh,v),ytop=S.H-S.yb,Wx=S.Ix/Math.max(S.yb,ytop),Wy=S.Iy/Math.max(S.xb-S.xl,S.xr-S.xb);
 const kp=[['Alan, A',S.A/100,'cm²',2],['Ağırlık merkezi, ȳ (alttan)',S.yb,'mm',2],['Iy (zayıf eksen)',S.Iy/1e4,'cm⁴',2],['Mukavemet momenti, Wx',Wx/1e3,'cm³',2],['Mukavemet momenti, Wy',Wy/1e3,'cm³',2],['Atalet yarıçapı, iₓ',Math.sqrt(S.Ix/S.A),'mm',2],['Atalet yarıçapı, i_y',Math.sqrt(S.Iy/S.A),'mm',2],['Birim ağırlık (çelik)',S.A*1e-6*7850,'kg/m',2]];
 if(S.J)kp.push(['Polar atalet momenti, J',S.J/1e4,'cm⁴',2]);
@@ -458,7 +458,7 @@ theory:''});
 TOOLS.push({id:'kiris',slug:'kiris-moment-sehim-hesabi',name:'Kiriş analizi',course:3,
 title:'Kiriş Hesabı: Kesme Kuvveti, Moment ve Sehim',
 desc:'Basit mesnetli ve konsol kirişte tepkiler, kesme-moment diyagramı, sehim ve gerilme.',
-intro:'Mesnet tipini ve yükleri girin; mesnet tepkileri, kesme kuvveti ve eğilme momenti diyagramları, elastik eğri, en büyük sehim ve gerilme hesaplanır.',
+intro:'Mesnet tipini ve yükleri gir; mesnet tepkileri, kesme kuvveti ve eğilme momenti diyagramları, elastik eğri, en büyük sehim ve gerilme hesaplanır.',
 icon:'<path d="M6 30h40" stroke="var(--co)" stroke-width="4"/><path d="M8 30l-4 8h8zM44 30l-4 8h8z" fill="var(--co)"/><path d="M26 10v14m-4-4 4 4 4-4" fill="none" stroke="var(--acc)" stroke-width="2.5"/>',
 groups:[['Kiriş',[F('sup','Mesnet tipi','','Basit mesnetli',['Basit mesnetli','Konsol (ankastre)']),F('L','Açıklık, L','m',4)]],['Yükler',[F('P','Tekil yük, P (aşağı)','kN',10),F('a','Tekil yükün yeri, a','m',2),F('w','Yayılı yük, w (aşağı)','kN/m',5),F('P2','İkinci tekil yük, P₂ (aşağı)','kN',0),F('a2','İkinci yükün yeri, a₂','m',3)]],['Malzeme ve kesit',[F('E','Elastisite modülü, E','GPa',210),F('I','Atalet momenti, I','cm⁴',1943),F('W','Mukavemet momenti, W','cm³',194.3)]]],
 pos:['L','E','I','W'],
@@ -487,13 +487,13 @@ const panel=(arr,k,title,col,fmtv)=>{const t0=top+ph*k+gap,t1=t0+ph-2*gap,mx=Mat
 o+=`<path d="M${x0},${mid}L${pathOf(pts).slice(1)}L${x1},${mid}Z" fill="${col}" fill-opacity=".18"/><path d="${pathOf(pts)}" fill="none" stroke="${col}" stroke-width="2.5"/>`;let im=0;arr.forEach((q,i)=>{if(Math.abs(q)>Math.abs(arr[im]))im=i});const px=X(xs[im]),py=Yp(arr[im]),rt=px>(x0+x1)*.6;o+=`<circle cx="${px}" cy="${py}" r="4" fill="${col}"/>`+lbl(px+(rt?-8:8),py+(arr[im]>0?-8:16),fmtv(arr[im]),rt?'end':'start','var(--ink)');return o+lbl(x0-8,mid+4,title,'end')};
 s+=panel(V,1,'V',`var(--co)`,q=>`${fmt(q/1e3,2)} kN`)+panel(M,2,'M',`var(--hot)`,q=>`${fmt(q/1e3,2)} kN·m`)+panel(y,3,'y',`var(--co)`,q=>`${fmt(q*1e3,2)} mm`);
 return s+lbl(x0,H-6,'0')+lbl(x1,H-6,`${sig(L)} m`,'end')}
-TOOLS[TOOLS.length-1].theory=`<h2>Kirişlerde kesme, moment ve sehim</h2><p>Statikçe belirli kirişlerde önce denge denklemleriyle mesnet tepkileri bulunur. Ardından herhangi bir kesitteki kesme kuvveti V(x) ve eğilme momenti M(x) yazılır. Yayılı yük, kesme diyagramının eğimini; kesme kuvveti, moment diyagramının eğimini verir.</p><div class="eq">dV/dx = −w(x) &nbsp;&nbsp; dM/dx = V(x) &nbsp;&nbsp; EI·d²y/dx² = M(x)</div><h3>Sehim</h3><p>Elastik eğri, moment denkleminin iki kez integre edilmesiyle bulunur. İntegrasyon sabitleri sınır koşullarından gelir: basit mesnetli kirişte iki uçta y = 0, konsolda ankastre uçta y = 0 ve y′ = 0. Bu araç integrasyonu sayısal yapar, böylece tekil ve yayılı yükün her kombinasyonu süperpozisyon tablosuna gerek kalmadan çözülür.</p><h3>Standart sonuçlar</h3><table><tr><th>Durum</th><th>M<sub>max</sub></th><th>δ<sub>max</sub></th></tr><tr><td>Basit mesnetli, ortada P</td><td>PL/4</td><td>PL³/(48EI)</td></tr><tr><td>Basit mesnetli, yayılı w</td><td>wL²/8</td><td>5wL⁴/(384EI)</td></tr><tr><td>Konsol, uçta P</td><td>PL</td><td>PL³/(3EI)</td></tr><tr><td>Konsol, yayılı w</td><td>wL²/2</td><td>wL⁴/(8EI)</td></tr></table><h3>Bilmeniz gerekenler</h3><ul><li>Eğilme gerilmesi σ = M/W; W değerini kesit özellikleri aracından aktarabilirsiniz.</li><li>Çelik için E ≈ 200-210 GPa, alüminyum için ≈ 70 GPa.</li><li>Kirişin kendi ağırlığını yayılı yük olarak eklemeyi unutmayın.</li></ul>`;
+TOOLS[TOOLS.length-1].theory=`<h2>Kirişlerde kesme, moment ve sehim</h2><p>Statikçe belirli kirişlerde önce denge denklemleriyle mesnet tepkileri bulunur. Ardından herhangi bir kesitteki kesme kuvveti V(x) ve eğilme momenti M(x) yazılır. Yayılı yük, kesme diyagramının eğimini; kesme kuvveti, moment diyagramının eğimini verir.</p><div class="eq">dV/dx = −w(x) &nbsp;&nbsp; dM/dx = V(x) &nbsp;&nbsp; EI·d²y/dx² = M(x)</div><h3>Sehim</h3><p>Elastik eğri, moment denkleminin iki kez integre edilmesiyle bulunur. İntegrasyon sabitleri sınır koşullarından gelir: basit mesnetli kirişte iki uçta y = 0, konsolda ankastre uçta y = 0 ve y′ = 0. Bu araç integrasyonu sayısal yapar, böylece tekil ve yayılı yükün her kombinasyonu süperpozisyon tablosuna gerek kalmadan çözülür.</p><h3>Standart sonuçlar</h3><table><tr><th>Durum</th><th>M<sub>max</sub></th><th>δ<sub>max</sub></th></tr><tr><td>Basit mesnetli, ortada P</td><td>PL/4</td><td>PL³/(48EI)</td></tr><tr><td>Basit mesnetli, yayılı w</td><td>wL²/8</td><td>5wL⁴/(384EI)</td></tr><tr><td>Konsol, uçta P</td><td>PL</td><td>PL³/(3EI)</td></tr><tr><td>Konsol, yayılı w</td><td>wL²/2</td><td>wL⁴/(8EI)</td></tr></table><h3>Bilmen gerekenler</h3><ul><li>Eğilme gerilmesi σ = M/W; W değerini kesit özellikleri aracından aktarabilirsin.</li><li>Çelik için E ≈ 200-210 GPa, alüminyum için ≈ 70 GPa.</li><li>Kirişin kendi ağırlığını yayılı yük olarak eklemeyi unutma.</li></ul>`;
 
 /* 8. Mil ve cıvata */
 TOOLS.push({id:'mil',slug:'mil-capi-civata-secimi',name:'Mil ve cıvata',course:4,
 title:'Mil Çapı Hesabı ve Cıvata Seçimi',
 desc:'Tresca ve von Mises ile mil çapı, standart çap; ISO 898-1 ile cıvata seçimi.',
-intro:'Mildeki moment ve torku girin; statik dayanıma göre gereken çap ve standart çap önerilir. Eksenel yüke göre yeten en küçük cıvata seçilir.',
+intro:'Mildeki moment ve torku gir; statik dayanıma göre gereken çap ve standart çap önerilir. Eksenel yüke göre yeten en küçük cıvata seçilir.',
 icon:'<rect x="4" y="20" width="44" height="12" rx="2" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><path d="M14 16v20M38 16v20" stroke="var(--co)" stroke-width="2.5"/>',
 groups:[['Mil (statik)',[F('M','Eğilme momenti, M','N·m',250),F('T','Burulma momenti, T','N·m',400),F('Sy','Akma dayanımı, Sy','MPa',355),F('n','Emniyet katsayısı','',2)]],['Cıvata (eksenel çekme)',[F('F','Cıvata başına yük, F','kN',20),F('cls','Dayanım sınıfı','','8.8',Object.keys(CLS)),F('nb','Emniyet katsayısı','',2)]]],
 pos:['Sy','n','nb','F'],
@@ -502,7 +502,7 @@ const d3=ds?(ds/1000)**3:NaN,sg=32*v.M/(Math.PI*d3)/1e6,ta=16*v.T/(Math.PI*d3)/1
 const cap=BOLTS.map(([nm,d,As])=>{const Sp=CLS[v.cls][d>16?1:0];return {nm,As,Sp,c:As*Sp/v.nb/1000}}),pick=cap.find(b=>b.c>=v.F);
 return {main:['Önerilen mil çapı',ds||NaN,'mm',0],kpis:[['von Mises çapı',dV,'mm',2],['Tresca çapı',dT,'mm',2],['Mildeki gerçek emniyet',nr,'',2],['Önerilen cıvata',pick?pick.nm:'—','',0,pick?`As ${fmt(pick.As,1)} mm²`:'M36 yetmiyor'],['Cıvatadaki gerçek emniyet',pick?pick.As*pick.Sp/(v.F*1000):NaN,'',2]],
 warn:(ds?'':'Gerekli çap 150 mm tablosunu aşıyor. ')+'Statik yük içindir: dönen millerde yorulma, cıvatalarda ön yükleme ve kesme ayrıca kontrol edilmelidir.',
-steps:[`Mil çapı (von Mises): d = [16n/(πSy)·√(4M² + 3T²)]^(1/3) = [16·${sig(v.n)}/(π·${sig(v.Sy)}·10⁶)·√(4·${sig(v.M)}² + 3·${sig(v.T)}²)]^(1/3) = ${fmt(dV,2)} mm`,`Mil çapı (Tresca): d = [32n/(πSy)·√(M² + T²)]^(1/3) = ${fmt(dT,2)} mm`,ds?`Standart çap: d = ${ds} mm → σ = 32M/(πd³) = ${fmt(sg,2)} MPa, τ = 16T/(πd³) = ${fmt(ta,2)} MPa`:'Standart çap bulunamadı.',ds?`Eşdeğer gerilme ve güvenlik: σ' = √(σ² + 3τ²) = ${fmt(sv,2)} MPa → n = Sy/σ' = ${fmt(nr,2)}`:'',pick?`Cıvata seçimi: taşıma = As·Sp/n ≥ F → ${pick.nm}: ${fmt(pick.As,1)}·${pick.Sp}/${sig(v.nb)} = ${fmt(pick.c,2)} kN ≥ ${sig(v.F)} kN`:'Cıvata seçimi: M48 bile yetmiyor; cıvata sayısını artırın.'].filter(Boolean),
+steps:[`Mil çapı (von Mises): d = [16n/(πSy)·√(4M² + 3T²)]^(1/3) = [16·${sig(v.n)}/(π·${sig(v.Sy)}·10⁶)·√(4·${sig(v.M)}² + 3·${sig(v.T)}²)]^(1/3) = ${fmt(dV,2)} mm`,`Mil çapı (Tresca): d = [32n/(πSy)·√(M² + T²)]^(1/3) = ${fmt(dT,2)} mm`,ds?`Standart çap: d = ${ds} mm → σ = 32M/(πd³) = ${fmt(sg,2)} MPa, τ = 16T/(πd³) = ${fmt(ta,2)} MPa`:'Standart çap bulunamadı.',ds?`Eşdeğer gerilme ve güvenlik: σ' = √(σ² + 3τ²) = ${fmt(sv,2)} MPa → n = Sy/σ' = ${fmt(nr,2)}`:'',pick?`Cıvata seçimi: taşıma = As·Sp/n ≥ F → ${pick.nm}: ${fmt(pick.As,1)}·${pick.Sp}/${sig(v.nb)} = ${fmt(pick.c,2)} kN ≥ ${sig(v.F)} kN`:'Cıvata seçimi: M48 bile yetmiyor; cıvata sayısını artır.'].filter(Boolean),
 cap:`Cıvata taşıma kapasiteleri (${v.cls} sınıfı, n = ${sig(v.nb)}). Turuncu: yükü taşıyan en küçük cıvata.`,
 html(){const mx=Math.max(...cap.map(b=>b.c));return '<div class="bars">'+cap.map(b=>`<div class="bar ${b===pick?'pick':b.c>=v.F?'ok':''}"><span>${b.nm}</span><i style="width:${Math.max(1,b.c/mx*100)}%"></i><b>${fmt(b.c,1)} kN</b></div>`).join('')+'</div>'}}},
 theory:''});
@@ -523,7 +523,7 @@ const nY=Yt/(sa+Math.abs(sm));return {tor,Rz,b1,b2,kc,ke,sD0,q,sa_,bk,sD,smax,sm
 TOOLS.push({id:'yorulma',hideGiven:['cm','dr'],slug:'yorulma-guvenlik-katsayisi-hesabi',name:'Yorulma',course:4,
 title:'Yorulma Hesabı: Güvenlik Katsayısı, Çentik ve Boyut Faktörü',
 desc:'Tam değişken, titreşimli ve genel değişken gerilmede sürekli mukavemet sınırı, yüzey, boyut, güvenilirlik ve çentik faktörleri; Goodman, Soderberg ve Gerber ile güvenlik katsayısı, Haigh diyagramı.',
-intro:'Malzemeyi, yüzey durumunu, parça çapını, çentiği ve gerilmeleri girin. Düzeltilmiş sürekli mukavemet sınırı, çentik faktörü βk ve dört kritere göre güvenlik katsayısı hesaplanır; çalışma noktası Haigh diyagramında gösterilir.',
+intro:'Malzemeyi, yüzey durumunu, parça çapını, çentiği ve gerilmeleri gir. Düzeltilmiş sürekli mukavemet sınırı, çentik faktörü βk ve dört kritere göre güvenlik katsayısı hesaplanır; çalışma noktası Haigh diyagramında gösterilir.',
 icon:'<path d="M4 26C9 10 14 10 19 26S29 42 34 26S44 10 48 26" fill="none" stroke="var(--co)" stroke-width="3"/><line x1="4" y1="26" x2="48" y2="26" stroke="var(--l1)" stroke-width="2"/>',
 groups:[['Malzeme',[F('Rm','Çekme dayanımı, Rm','MPa',600),F('Re','Akma dayanımı, Re','MPa',400)]],
 ['Parça',[F('yuk','Yükleme türü','','Eğilme',Object.keys(LOADK)),F('yuz','Yüzey durumu','','Tornalanmış',Object.keys(SURF)),F('Rz','Yüzey pürüzlülüğü, Rz','µm',10),F('d','Parça çapı, d','mm',30),F('gv','Güvenilirlik','','%90',Object.keys(RELI))]],
@@ -573,7 +573,7 @@ function milyorReq(v){let d=30;for(let i=0;i<60;i++){const c=milyorCore(v,d),dn=
 TOOLS.push({id:'milyor',slug:'mil-yorulma-capi-hesabi',name:'Mil (yorulma)',course:4,
 title:'Yorulmaya Göre Mil Çapı Hesabı (Değişken Eğilme ve Burulma)',
 desc:'Dönen millerde değişken eğilme ve burulma altında von Mises–Goodman ile gerekli mil çapı, standart çap, güvenlik ve akma kontrolü.',
-intro:'Mildeki eğilme ve burulma momentlerinin genlik ve ortalama değerlerini, malzemeyi, yüzeyi ve kademe geometrisini girin. Gerekli çap, seçilen standart çap ve bu çaptaki yorulma ve akma güvenliği hesaplanır.',
+intro:'Mildeki eğilme ve burulma momentlerinin genlik ve ortalama değerlerini, malzemeyi, yüzeyi ve kademe geometrisini gir. Gerekli çap, seçilen standart çap ve bu çaptaki yorulma ve akma güvenliği hesaplanır.',
 icon:'<rect x="4" y="22" width="44" height="8" rx="2" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><path d="M14 12v28M34 14v24" stroke="var(--co)" stroke-width="3"/><path d="M40 8a8 8 0 1 1 0 8" fill="none" stroke="var(--hot)" stroke-width="2"/>',
 groups:[['Yükler (kritik kesitte)',[F('Ma','Eğilme momenti genliği, Ma','N·m',150),F('Mm','Ortalama eğilme momenti, Mm','N·m',0),F('Ta','Burulma momenti genliği, Ta','N·m',0),F('Tm','Ortalama burulma momenti, Tm','N·m',200)]],
 ['Malzeme ve yüzey',[F('Rm','Çekme dayanımı, Rm','MPa',700),F('Re','Akma dayanımı, Re','MPa',490),F('yuz','Yüzey durumu','','Tornalanmış',Object.keys(SURF)),F('Rz','Yüzey pürüzlülüğü, Rz','µm',10),F('gv','Güvenilirlik','','%90',Object.keys(RELI))]],
@@ -581,7 +581,7 @@ groups:[['Yükler (kritik kesitte)',[F('Ma','Eğilme momenti genliği, Ma','N·m
 ['Tasarım',[F('n','İstenen güvenlik katsayısı, n','',2)]]],
 show(v,k){if(k==='Rz')return v.yuz==='Rz değerini gir';return true},
 pos:['Rm','Re','r','n','Rz'],
-calc(v){if(v.Re>v.Rm)return {err:'Akma dayanımı çekme dayanımından büyük olamaz.'};if(v.Ktb<1||v.Ktt<1)return {err:'Kt değerleri en az 1 olmalı.'};if(v.Ma<0||v.Mm<0||v.Ta<0||v.Tm<0)return {err:'Moment değerlerini pozitif girin (genlik ve ortalamanın büyüklüğü).'};if(v.Ma+v.Mm+v.Ta+v.Tm===0)return {err:'En az bir moment sıfırdan büyük olmalı.'};
+calc(v){if(v.Re>v.Rm)return {err:'Akma dayanımı çekme dayanımından büyük olamaz.'};if(v.Ktb<1||v.Ktt<1)return {err:'Kt değerleri en az 1 olmalı.'};if(v.Ma<0||v.Mm<0||v.Ta<0||v.Tm<0)return {err:'Moment değerlerini pozitif gir (genlik ve ortalamanın büyüklüğü).'};if(v.Ma+v.Mm+v.Ta+v.Tm===0)return {err:'En az bir moment sıfırdan büyük olmalı.'};
 const dr=milyorReq(v),ds=SHAFTS.find(x=>x>=dr),D=ds||dr,c=milyorCore(v,D),dm=D/1000,k32=32/(Math.PI*dm**3)/1e6,k16=16/(Math.PI*dm**3)/1e6,sa=c.Kf*v.Ma*k32,sm=c.Kf*v.Mm*k32,ta=c.Kfs*v.Ta*k16,tm=c.Kfs*v.Tm*k16,sae=Math.hypot(sa,Math.sqrt(3)*ta),sme=Math.hypot(sm,Math.sqrt(3)*tm),nf=milyorN(v,D),smax=Math.hypot(sa+sm,Math.sqrt(3)*(ta+tm)),ny=v.Re/smax,cr=milyorCore(v,dr);
 const steps=[`Malzeme sürekli mukavemeti: σD′ = 0,5·Rm = ${fmt(c.sD0,1)} MPa`,
 `Yüzey ve güvenilirlik faktörleri: b₁ = ${fmt(c.b1,3)} ; k_e = ${fmt(c.ke,3)}`,
@@ -594,7 +594,7 @@ ds?`Standart çap: d = ${ds} mm → b₂ = ${fmt(c.b2,3)}, σD = b₁·b₂·k_e
 `Eşdeğer gerilmeler: σa′ = √(σa² + 3τa²) = ${fmt(sae,1)} MPa ; σm′ = √(σm² + 3τm²) = ${fmt(sme,1)} MPa`,
 `Yorulma güvenliği (Goodman): 1/n = σa′/σD + σm′/Rm = ${fmt(sae,1)}/${fmt(c.Se,1)} + ${fmt(sme,1)}/${fmt(v.Rm,0)} → n = ${fmt(nf,2)}`,
 `Akma kontrolü: σmax′ = √[(σa + σm)² + 3(τa + τm)²] = ${fmt(smax,1)} MPa → n_ak = Re/σmax′ = ${fmt(ny,2)}`];
-return {main:['Gerekli mil çapı',dr,'mm',2],tag:ds?`Standart çap: ${ds} mm`:'',kpis:[['Seçilen standart çap',D,'mm',0],['Yorulma güvenliği (standart çapta)',nf,'',2],['Akma güvenliği',ny,'',2],['Parçanın sürekli mukavemeti, σD',c.Se,'MPa',1],['Çentik etki faktörü (eğilme), βk',c.Kf,'',3],['Çentik etki faktörü (burulma), βk,τ',c.Kfs,'',3],['Eşdeğer genlik, σa′',sae,'MPa',1],['Eşdeğer ortalama, σm′',sme,'MPa',1]],warn:ny<1?'Akma güvenliği 1’in altında: ilk yüklemede akma olur, çapı büyütün.':ny<nf?'Akma güvenliği yorulma güvenliğinden düşük: akma belirleyici.':'',steps,
+return {main:['Gerekli mil çapı',dr,'mm',2],tag:ds?`Standart çap: ${ds} mm`:'',kpis:[['Seçilen standart çap',D,'mm',0],['Yorulma güvenliği (standart çapta)',nf,'',2],['Akma güvenliği',ny,'',2],['Parçanın sürekli mukavemeti, σD',c.Se,'MPa',1],['Çentik etki faktörü (eğilme), βk',c.Kf,'',3],['Çentik etki faktörü (burulma), βk,τ',c.Kfs,'',3],['Eşdeğer genlik, σa′',sae,'MPa',1],['Eşdeğer ortalama, σm′',sme,'MPa',1]],warn:ny<1?'Akma güvenliği 1’in altında: ilk yüklemede akma olur, çapı büyüt.':ny<nf?'Akma güvenliği yorulma güvenliğinden düşük: akma belirleyici.':'',steps,
 cap:'Haigh diyagramı (eşdeğer gerilmelerle): Goodman doğrusu ve standart çaptaki çalışma noktası. Kesikli çizgi akma sınırı.',
 draw(W,H){const m={l:58,r:20,t:24,b:40},x0=m.l,x1=W-m.r,y0=H-m.b,y1=m.t,xh=v.Rm*1.05,yh=Math.max(v.Re,c.Se,sae)*1.1,X=z=>ax(z,0,xh,x0,x1),Y=z=>ax(z,0,yh,y0,y1);let o='';
 for(const t of nice(0,xh,6))o+=`<line x1="${X(t)}" x2="${X(t)}" y1="${y1}" y2="${y0}" stroke="var(--line)"/>`+lbl(X(t),y0+18,fmt(t,0),'middle');
@@ -615,13 +615,13 @@ o+=lbl((x0+x1)/2,H-4,xt,'middle')+lbl(x0+6,y1-8,yt,'start');return {o,X,Y,x0,x1,
 TOOLS.push({id:'kama',slug:'kama-hesabi-ezilme-kontrolu',name:'Kama',course:4,
 title:'Kama Hesabı: Ezilme ve Kesme Kontrolü (DIN 6885)',
 desc:'Uygu kamasında mil çapına göre standart kama boyutları, yüzey basıncı (ezilme) ve kesme gerilmesi kontrolü, gereken kama boyu.',
-intro:'İletilen burulma momentini, mil çapını ve kama boyunu girin. DIN 6885’e göre kama kesiti seçilir; göbek yüzeyindeki ezilme basıncı, kamadaki kesme gerilmesi ve gereken en kısa kama boyu hesaplanır.',
+intro:'İletilen burulma momentini, mil çapını ve kama boyunu gir. DIN 6885’e göre kama kesiti seçilir; göbek yüzeyindeki ezilme basıncı, kamadaki kesme gerilmesi ve gereken en kısa kama boyu hesaplanır.',
 icon:'<circle cx="26" cy="26" r="18" fill="var(--l1)" stroke="var(--co)" stroke-width="2.5"/><rect x="21" y="6" width="10" height="10" fill="var(--hot)"/>',
 groups:[['Yük ve mil',[F('T','Burulma momenti, T','N·m',250),F('d','Mil çapı, d','mm',40)]],['Kama',[F('tip','Kama tipi','','A (yuvarlak uçlu)',['A (yuvarlak uçlu)','B (düz uçlu)']),F('L','Kama boyu, L','mm',56)]],['Emniyet değerleri',[F('pem','Emniyetli yüzey basıncı, p_em','MPa',100),F('tem','Emniyetli kesme gerilmesi, τ_em','MPa',60)]]],
 pos:['T','d','L','pem','tem'],
 calc(v){const k=kamaOf(v.d);if(!k)return {err:'Mil çapı 6–150 mm aralığında olmalı (DIN 6885 tablosu).'};const [,,b,h,t1,t2]=k,Lt=v.tip.startsWith('A')?v.L-b:v.L;if(Lt<=0)return {err:'Kama boyu kama genişliğinden büyük olmalı.'};
 const F=2*v.T/(v.d/1000),hc=h-t1,p=F/(hc*Lt),tau=F/(b*Lt),Lreq=F/(hc*v.pem)+(v.tip.startsWith('A')?b:0),np=v.pem/p,nt=v.tem/tau;
-return {main:['Yüzey basıncı (ezilme), p',p,'MPa',1],tag:p<=v.pem&&tau<=v.tem?'Kama yeterli':'Kama yetersiz: boyu artırın veya iki kama kullanın',
+return {main:['Yüzey basıncı (ezilme), p',p,'MPa',1],tag:p<=v.pem&&tau<=v.tem?'Kama yeterli':'Kama yetersiz: boyu artır veya iki kama kullan',
 kpis:[['Kama kesiti, b × h',`${b} × ${h}`,'mm',-1],['Mil kanal derinliği, t₁',t1,'mm',1],['Göbek kanal derinliği, t₂',t2,'mm',1],['Taşıyan boy, L_t',Lt,'mm',1],['Çevresel kuvvet, F',F/1000,'kN',2],['Kesme gerilmesi, τ',tau,'MPa',1],['Ezilme güvenliği, p_em/p',np,'',2],['Gereken kama boyu',Lreq,'mm',1]],warn:v.L>1.6*v.d?'Kama boyu mil çapının 1,5 katını geçiyorsa iki kama (180° aralıklı) veya kamalı mil düşünülmelidir.':'',
 steps:[`Kama seçimi (DIN 6885): ${k[0]} < d ≤ ${k[1]} mm → b × h = ${b} × ${h} mm ; t₁ = ${fmt(t1,1)} mm ; t₂ = ${fmt(t2,1)} mm`,`Çevresel kuvvet: F = 2T/d = 2·${sig(v.T)}/${sig(v.d/1000)} = ${fmt(F,0)} N`,`Taşıyan boy: L_t = ${v.tip.startsWith('A')?`L − b = ${sig(v.L)} − ${b}`:'L'} = ${fmt(Lt,1)} mm`,`Ezilme (göbek tarafı): p = F/[(h − t₁)·L_t] = ${fmt(F,0)}/(${fmt(hc,1)}·${fmt(Lt,1)}) = ${fmt(p,1)} MPa → p_em/p = ${fmt(np,2)}`,`Kesme: τ = F/(b·L_t) = ${fmt(F,0)}/(${b}·${fmt(Lt,1)}) = ${fmt(tau,1)} MPa → τ_em/τ = ${fmt(nt,2)}`,`Gereken boy: L_t,min = F/[(h − t₁)·p_em] = ${fmt(F/(hc*v.pem),1)} mm → L_min = ${fmt(Lreq,1)} mm`],
 cap:'Mil–kama–göbek kesiti: kama mil kanalına t₁, göbek kanalına h − t₁ kadar oturur. Ezilme göbek tarafındaki dar yüzeyde kontrol edilir.',
@@ -634,13 +634,13 @@ theory:''});
 TOOLS.push({id:'civata',slug:'civata-on-gerilme-sikma-momenti',name:'Cıvata ön gerilme',course:4,
 title:'Cıvata Ön Gerilme, Sıkma Momenti ve Bağlantı Güvenliği',
 desc:'Ön gerilmeli cıvata bağlantısında ön gerilme kuvveti, sıkma momenti, dış yükün cıvata ve parçalar arasında paylaşımı, ayrılma ve akma güvenliği; gerilme (kuvvet–uzama) diyagramı.',
-intro:'Cıvata boyutunu, mukavemet sınıfını ve dış eksenel yükü girin. Ön gerilme kuvveti ve sıkma momenti bulunur; dış yükün ne kadarının cıvataya geldiği, bağlantının ayrılmaya ve cıvatanın akmaya karşı güvenliği hesaplanır.',
+intro:'Cıvata boyutunu, mukavemet sınıfını ve dış eksenel yükü gir. Ön gerilme kuvveti ve sıkma momenti bulunur; dış yükün ne kadarının cıvataya geldiği, bağlantının ayrılmaya ve cıvatanın akmaya karşı güvenliği hesaplanır.',
 icon:'<rect x="20" y="4" width="12" height="44" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><rect x="12" y="4" width="28" height="8" fill="var(--co)"/><rect x="6" y="18" width="40" height="22" fill="none" stroke="var(--mut)" stroke-width="2"/>',
 groups:[['Cıvata',[F('m','Cıvata','','M12',BOLTS.map(b=>b[0])),F('cls','Mukavemet sınıfı','','8.8',Object.keys(CLS)),F('bt','Bağlantı türü','','Sökülebilir (Fi = 0,75·Fp)',['Sökülebilir (Fi = 0,75·Fp)','Kalıcı (Fi = 0,90·Fp)']),F('K','Sıkma momenti katsayısı, K','',.2)]],['Yük',[F('P','Cıvata başına dış eksenel yük, P','kN',12),F('C','Bağlantı rijitlik oranı, C','',.25)]]],
 pos:['K'],
 calc(v){const B=BOLTS.find(b=>b[0]===v.m),d=B[1],As=B[2],Sp=CLS[v.cls][d>16?1:0],Fp=As*Sp,nu=v.bt.startsWith('Kalıcı')?.9:.75,Fi=nu*Fp,T=v.K*Fi*d/1000,P=v.P*1000;if(v.C<=0||v.C>=1)return {err:'C 0 ile 1 arasında olmalı.'};if(v.P<0)return {err:'Dış yük negatif olamaz.'};
 const Fb=v.C*P+Fi,Fm=(1-v.C)*P-Fi,nL=P>0?(Fp-Fi)/(v.C*P):Infinity,n0=P>0?Fi/(P*(1-v.C)):Infinity,sb=Fb/As,P0=Fi/(1-v.C);
-return {main:['Sıkma momenti, T',T,'N·m',1],tag:n0>1&&nL>1?'Bağlantı ayrılmıyor, cıvata akmıyor':n0<=1?'Bağlantı ayrılıyor: ön gerilmeyi artırın':'Cıvata akma sınırını aşıyor',
+return {main:['Sıkma momenti, T',T,'N·m',1],tag:n0>1&&nL>1?'Bağlantı ayrılmıyor, cıvata akmıyor':n0<=1?'Bağlantı ayrılıyor: ön gerilmeyi artır':'Cıvata akma sınırını aşıyor',
 kpis:[['Ön gerilme kuvveti, Fi',Fi/1000,'kN',2],['Sınama yükü, Fp = As·Sp',Fp/1000,'kN',2],['Gerilme alanı, As',As,'mm²',1],['Cıvata kuvveti, Fb = C·P + Fi',Fb/1000,'kN',2],['Parçalardaki kuvvet, Fm',Fm/1000,'kN',2],['Cıvata gerilmesi, σb',sb,'MPa',0],['Yük güvenliği, n_L',nL,'',2],['Ayrılma güvenliği, n₀',n0,'',2],['Ayrılma yükü, P₀',P0/1000,'kN',2]],warn:'',
 steps:[`Cıvata: ${v.m} → d = ${d} mm, As = ${fmt(As,1)} mm² ; sınıf ${v.cls} → Sp = ${Sp} MPa`,`Sınama yükü: Fp = As·Sp = ${fmt(As,1)}·${Sp} = ${fmt(Fp/1000,2)} kN`,`Ön gerilme: Fi = ${fmt(nu,2)}·Fp = ${fmt(Fi/1000,2)} kN`,`Sıkma momenti: T = K·Fi·d = ${sig(v.K)}·${fmt(Fi,0)}·${sig(d/1000)} = ${fmt(T,1)} N·m`,`Dış yük paylaşımı: Fb = C·P + Fi = ${sig(v.C)}·${fmt(P,0)} + ${fmt(Fi,0)} = ${fmt(Fb/1000,2)} kN ; Fm = (1 − C)·P − Fi = ${fmt(Fm/1000,2)} kN`,`Yük güvenliği: n_L = (Fp − Fi)/(C·P) = ${fmt(nL,2)}`,`Ayrılma güvenliği: n₀ = Fi/[P·(1 − C)] = ${fmt(n0,2)} → ayrılma yükü P₀ = Fi/(1 − C) = ${fmt(P0/1000,2)} kN`],
 cap:'Gerilme (kuvvet–uzama) diyagramı: cıvata uzarken parçalar kısalır; ikisi Fi ön gerilmesinde buluşur. Dış yük P cıvata kuvvetini C·P kadar artırır, parçaların sıkışmasını (1 − C)·P kadar azaltır.',
@@ -656,12 +656,12 @@ const RULA1={'%90':1,'%95':.64,'%96':.55,'%97':.47,'%98':.37,'%99':.25};
 TOOLS.push({id:'rulman',slug:'rulman-omru-l10-hesabi',name:'Rulman ömrü',course:4,
 title:'Rulman Ömrü Hesabı (L10) ve Rulman Seçimi',
 desc:'Bilyalı ve makaralı rulmanlarda eşdeğer yük, L10 nominal ömür (milyon devir ve saat), güvenilirlik düzeltmesi ve hedef ömür için gereken dinamik yük sayısı.',
-intro:'Rulman tipini, katalogdaki dinamik yük sayısı C’yi, radyal ve eksenel yükleri ve devir sayısını girin. Nominal ömür, istenen güvenilirlikteki ömür ve hedef ömür için gereken C değeri hesaplanır.',
+intro:'Rulman tipini, katalogdaki dinamik yük sayısı C’yi, radyal ve eksenel yükleri ve devir sayısını gir. Nominal ömür, istenen güvenilirlikteki ömür ve hedef ömür için gereken C değeri hesaplanır.',
 icon:'<circle cx="26" cy="26" r="20" fill="none" stroke="var(--co)" stroke-width="3"/><circle cx="26" cy="26" r="9" fill="none" stroke="var(--co)" stroke-width="3"/><circle cx="26" cy="11" r="4" fill="var(--hot)"/><circle cx="41" cy="26" r="4" fill="var(--hot)"/><circle cx="26" cy="41" r="4" fill="var(--hot)"/><circle cx="11" cy="26" r="4" fill="var(--hot)"/>',
 groups:[['Rulman',[F('tip','Rulman tipi','','Bilyalı (p = 3)',['Bilyalı (p = 3)','Makaralı (p = 10/3)']),F('C','Dinamik yük sayısı, C','kN',61.8)]],['Yükler',[F('Fr','Radyal yük, Fr','kN',4),F('Fa','Eksenel yük, Fa','kN',0),F('X','Radyal yük faktörü, X','',1),F('Y','Eksenel yük faktörü, Y','',0),F('fd','İşletme (darbe) faktörü, f_d','',1.2)]],['Çalışma',[F('n','Devir sayısı, n','dev/dk',1450),F('gv','Güvenilirlik','','%90',Object.keys(RULA1)),F('Lh','Hedef ömür, L_h','saat',20000)]]],
 pos:['C','n','X','fd','Lh'],
 calc(v){const p=v.tip.startsWith('Bilyalı')?3:10/3,P=v.fd*(v.X*v.Fr+v.Y*v.Fa);if(P<=0)return {err:'Eşdeğer yük sıfırdan büyük olmalı.'};const L10=(v.C/P)**p,L10h=L10*1e6/(60*v.n),a1=RULA1[v.gv],Lna=a1*L10h,Creq=P*(v.Lh*60*v.n/1e6/a1)**(1/p);
-return {main:[`Ömür (${v.gv} güvenilirlik)`,Lna,'saat',0],tag:Lna>=v.Lh?`Hedef ömür sağlanıyor (${fmt(Lna/v.Lh,2)} kat)`:`Hedef ömür sağlanmıyor: C ≥ ${fmt(Creq,1)} kN olan rulman seçin`,
+return {main:[`Ömür (${v.gv} güvenilirlik)`,Lna,'saat',0],tag:Lna>=v.Lh?`Hedef ömür sağlanıyor (${fmt(Lna/v.Lh,2)} kat)`:`Hedef ömür sağlanmıyor: C ≥ ${fmt(Creq,1)} kN olan rulman seç`,
 kpis:[['Eşdeğer dinamik yük, P',P,'kN',3],['Nominal ömür, L10',L10,'milyon devir',2],['Nominal ömür, L10h',L10h,'saat',0],['Güvenilirlik faktörü, a₁',a1,'',2],['Gereken dinamik yük sayısı',Creq,'kN',2],['Yük oranı, C/P',v.C/P,'',2]],warn:'',
 steps:[`Eşdeğer yük: P = f_d·(X·Fr + Y·Fa) = ${sig(v.fd)}·(${sig(v.X)}·${sig(v.Fr)} + ${sig(v.Y)}·${sig(v.Fa)}) = ${fmt(P,3)} kN`,`Nominal ömür: L10 = (C/P)^p = (${sig(v.C)}/${fmt(P,3)})^${p===3?'3':'10/3'} = ${fmt(L10,2)} milyon devir`,`Saat olarak: L10h = L10·10⁶/(60·n) = ${fmt(L10,2)}·10⁶/(60·${sig(v.n)}) = ${fmt(L10h,0)} saat`,`Güvenilirlik düzeltmesi (${v.gv}): L = a₁·L10h = ${fmt(a1,2)}·${fmt(L10h,0)} = ${fmt(Lna,0)} saat`,`Hedef ${fmt(v.Lh,0)} saat için: C_gerekli = P·[L_h·60·n/(10⁶·a₁)]^(1/p) = ${fmt(Creq,2)} kN`],
 cap:'Ömür–yük eğrisi (log–log): yük iki katına çıkınca bilyalı rulmanın ömrü 8’de 1’ine iner. Turuncu nokta çalışma noktası, kesikli çizgi hedef ömür.',
@@ -676,13 +676,13 @@ function lewisY(z){if(z<=12)return LEWIS[0][1];if(z>=400)return .48;for(let i=1;
 TOOLS.push({id:'disli',slug:'duz-disli-kuvvet-hesabi',name:'Düz dişli',course:4,
 title:'Düz Dişli Hesabı: Kuvvetler, Diş Dibi Gerilmesi ve Yüzey Basıncı (Hertz)',
 desc:'Düz dişli çiftinde ölçüler, çevresel–radyal–normal kuvvetler, Lewis ile diş dibi gerilmesi ve Hertz bağıntısıyla yüzey basıncı (çukurcuklanma) kontrolü.',
-intro:'İletilen gücü, pinyon devrini, modülü, diş sayılarını ve diş genişliğini girin. Dişli ölçüleri, mile gelen kuvvetler ve pinyonun diş dibi gerilmesi hesaplanır; mil ve rulman hesabına bu kuvvetlerle devam edebilirsiniz.',
+intro:'İletilen gücü, pinyon devrini, modülü, diş sayılarını ve diş genişliğini gir. Dişli ölçüleri, mile gelen kuvvetler ve pinyonun diş dibi gerilmesi hesaplanır; mil ve rulman hesabına bu kuvvetlerle devam edebilirsin.',
 icon:'<circle cx="18" cy="26" r="12" fill="var(--l1)" stroke="var(--co)" stroke-width="2.5" stroke-dasharray="4 2"/><circle cx="38" cy="26" r="9" fill="var(--l1)" stroke="var(--co)" stroke-width="2.5" stroke-dasharray="4 2"/>',
 groups:[['Güç',[F('Pw','İletilen güç, P','kW',7.5),F('n1','Pinyon devri, n₁','dev/dk',1450)]],['Dişli',[F('m','Modül, m','mm',3),F('z1','Pinyon diş sayısı, z₁','',20),F('z2','Çark diş sayısı, z₂','',60),F('al','Kavrama açısı, α','°',20),F('b','Diş genişliği, b','mm',30)]],['Malzeme',[F('pr','Diş profili imalatı','','Frezelenmiş',['Frezelenmiş','Azdırılmış / planyalanmış','Taşlanmış']),F('sem','Emniyetli eğilme gerilmesi, σ_em','MPa',150),F('mc','Malzeme çifti','','Çelik – çelik',['Çelik – çelik','Çelik – dökme demir','Dökme demir – dökme demir']),F('pem','Emniyetli yüzey basıncı, p_em','MPa',600)]]],
 pos:['Pw','n1','m','z1','z2','b','sem','pem'],
 calc(v){if(v.z1<12||v.z2<12)return {err:'Diş sayıları en az 12 olmalı (Lewis tablosu ve alttan kesilme sınırı).'};if(v.al<=0||v.al>=45)return {err:'Kavrama açısı 0–45° arasında olmalı.'};
 const d1=v.m*v.z1,d2=v.m*v.z2,a=(d1+d2)/2,i=v.z2/v.z1,n2=v.n1/i,T1=v.Pw*1000/(2*Math.PI*v.n1/60),T2=T1*i,V=Math.PI*d1/1000*v.n1/60,Ft=2*T1/(d1/1000),ar=v.al*Math.PI/180,Fr=Ft*Math.tan(ar),Fn=Ft/Math.cos(ar),Y=lewisY(v.z1),Kv=v.pr==='Frezelenmiş'?(3.05+V)/3.05:v.pr==='Taşlanmış'?Math.sqrt((5.56+Math.sqrt(V))/5.56):(6.1+V)/6.1,sg=Kv*Ft/(v.b*v.m*Y),ns=v.sem/sg,ZE={'Çelik – çelik':189.8,'Çelik – dökme demir':165.4,'Dökme demir – dökme demir':146}[v.mc]||189.8,ZH=Math.sqrt(2/(Math.sin(ar)*Math.cos(ar))),pH=ZE*ZH*Math.sqrt(Kv*Ft*(i+1)/(v.b*d1*i)),np_=v.pem/pH;
-return {main:['Diş dibi gerilmesi (pinyon), σ',sg,'MPa',1],tag:ns>=1&&np_>=1?`Emniyetli (eğilme ${fmt(ns,2)}, yüzey ${fmt(np_,2)})`:ns<1?'Diş dibi emniyetsiz: modülü veya diş genişliğini artırın':'Yüzey basıncı emniyetsiz: çapı, genişliği veya malzeme sertliğini artırın',
+return {main:['Diş dibi gerilmesi (pinyon), σ',sg,'MPa',1],tag:ns>=1&&np_>=1?`Emniyetli (eğilme ${fmt(ns,2)}, yüzey ${fmt(np_,2)})`:ns<1?'Diş dibi emniyetsiz: modülü veya diş genişliğini artır':'Yüzey basıncı emniyetsiz: çapı, genişliği veya malzeme sertliğini artır',
 kpis:[['Yüzey basıncı (Hertz), p_H',pH,'MPa',1],['Yüzey güvenliği, p_em/p_H',np_,'',2],['Çevresel kuvvet, Ft',Ft,'N',0],['Radyal kuvvet, Fr',Fr,'N',0],['Normal kuvvet, Fn',Fn,'N',0],['Pinyon bölüm çapı, d₁',d1,'mm',1],['Çark bölüm çapı, d₂',d2,'mm',1],['Eksen aralığı, a',a,'mm',1],['Çevre hızı, V',V,'m/s',2],['Çevirme oranı, i',i,'',3],['Pinyon momenti, T₁',T1,'N·m',1],['Çark momenti, T₂',T2,'N·m',1],['Lewis form faktörü, Y',Y,'',3],['Dinamik faktör, K_v',Kv,'',3]],warn:v.b<8*v.m||v.b>16*v.m?'Diş genişliği genellikle b = (8…16)·m aralığında seçilir.':'',
 steps:[`Ölçüler: d₁ = m·z₁ = ${sig(v.m)}·${sig(v.z1)} = ${fmt(d1,1)} mm ; d₂ = m·z₂ = ${fmt(d2,1)} mm ; a = (d₁ + d₂)/2 = ${fmt(a,1)} mm`,`Çevirme oranı: i = z₂/z₁ = ${fmt(i,3)} → n₂ = n₁/i = ${fmt(n2,1)} dev/dk`,`Pinyon momenti: T₁ = P/ω₁ = ${sig(v.Pw)}·1000/(2π·${sig(v.n1)}/60) = ${fmt(T1,2)} N·m`,`Çevre hızı: V = π·d₁·n₁/60 = ${fmt(V,2)} m/s`,`Kuvvetler: Ft = 2T₁/d₁ = ${fmt(Ft,0)} N ; Fr = Ft·tan α = ${fmt(Fr,0)} N ; Fn = Ft/cos α = ${fmt(Fn,0)} N`,`Lewis form faktörü (z₁ = ${sig(v.z1)}, α = 20°): Y = ${fmt(Y,3)}`,`Dinamik faktör (${v.pr.toLocaleLowerCase('tr')}): K_v = ${v.pr==='Frezelenmiş'?'(3,05 + V)/3,05':v.pr==='Taşlanmış'?'√[(5,56 + √V)/5,56]':'(6,1 + V)/6,1'} = ${fmt(Kv,3)}`,`Diş dibi gerilmesi (Lewis): σ = K_v·Ft/(b·m·Y) = ${fmt(Kv,3)}·${fmt(Ft,0)}/(${sig(v.b)}·${sig(v.m)}·${fmt(Y,3)}) = ${fmt(sg,1)} MPa → σ_em/σ = ${fmt(ns,2)}`,`Bölge faktörü: Z_H = √(2/(sin α·cos α)) = ${fmt(ZH,3)} ; Elastisite faktörü (${v.mc.toLocaleLowerCase('tr')}): Z_E = ${fmt(ZE,1)} √MPa`,`Yüzey basıncı (Hertz): p_H = Z_E·Z_H·√(K_v·Ft·(i + 1)/(b·d₁·i)) = ${fmt(ZE,1)}·${fmt(ZH,3)}·√(${fmt(Kv,3)}·${fmt(Ft,0)}·${fmt(i+1,3)}/(${sig(v.b)}·${fmt(d1,1)}·${fmt(i,3)})) = ${fmt(pH,1)} MPa → p_em/p_H = ${fmt(np_,2)}`],
 cap:'Dişli çifti: bölüm daireleri, kavrama noktası ve pinyona etki eden kuvvetler (Ft çevresel, Fr radyal, Fn diş normali doğrultusunda).',
@@ -697,7 +697,7 @@ const YAYM={'Yay çeliği teli (piyano teli)':[2211,.145,.45],'Yağda sertleşti
 TOOLS.push({id:'yay',slug:'helisel-yay-hesabi',name:'Helisel yay',course:4,
 title:'Helisel Basma Yayı Hesabı',
 desc:'Helisel basma yaylarında yay indeksi, Wahl faktörü, kayma gerilmesi, yay katsayısı, çökme miktarı ve tel malzemesine göre güvenlik katsayısı.',
-intro:'Tel çapını, ortalama sarım çapını, aktif sarım sayısını, tel malzemesini ve yay kuvvetini girin. Gerilme, yay katsayısı, çökme ve akmaya karşı güvenlik hesaplanır.',
+intro:'Tel çapını, ortalama sarım çapını, aktif sarım sayısını, tel malzemesini ve yay kuvvetini gir. Gerilme, yay katsayısı, çökme ve akmaya karşı güvenlik hesaplanır.',
 icon:'<path d="M10 8h32M10 44h32M14 8l24 6-24 6 24 6-24 6 24 6-24 6" fill="none" stroke="var(--co)" stroke-width="2.5"/>',
 groups:[['Geometri',[F('dw','Tel çapı, d','mm',3),F('D','Ortalama sarım çapı, D','mm',24),F('na','Aktif sarım sayısı, nₐ','',8)]],['Malzeme ve yük',[F('mal','Tel malzemesi','','Yay çeliği teli (piyano teli)',Object.keys(YAYM)),F('G','Kayma modülü, G','GPa',79.3),F('F','Yay kuvveti, F','N',150)]]],
 pos:['dw','D','na','G','F'],
@@ -714,20 +714,20 @@ const ELEK={'E35 / E60 (Rm ≈ 420 MPa)':420,'E42 / E70 (Rm ≈ 490 MPa)':490,'E
 TOOLS.push({id:'kaynak',slug:'kaynak-baglantisi-hesabi',name:'Kaynak',course:4,
 title:'Kaynak Bağlantısı Hesabı: Alın ve Köşe Kaynağı (DIN / Türk usulü)',
 desc:'Statik yük altında alın kaynağında normal gerilme, köşe kaynağında boğaz kesitinde kayma gerilmesi, gereken kaynak boyu ve güvenlik katsayısı.',
-intro:'Kaynak türünü, yükü, kaynak ölçülerini ve elektrodu girin. Kaynak dikişindeki gerilme, emniyet gerilmesine göre güvenlik ve gereken en kısa dikiş boyu hesaplanır.',
+intro:'Kaynak türünü, yükü, kaynak ölçülerini ve elektrodu gir. Kaynak dikişindeki gerilme, emniyet gerilmesine göre güvenlik ve gereken en kısa dikiş boyu hesaplanır.',
 icon:'<rect x="4" y="30" width="44" height="8" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><rect x="20" y="8" width="8" height="22" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><path d="M28 30l6-6v6zM20 30l-6-6v6z" fill="var(--hot)"/>',
 groups:[['Yöntem',[F('yon','Hesap usulü','','Türk kaynakları (a, v₁·v₂·σ_em)',['Türk kaynakları (a, v₁·v₂·σ_em)','Amerikan kaynakları (0,707·h, elektrot)'])]],['Kaynak',[F('tur','Kaynak türü','','Köşe kaynağı (kesme)',['Köşe kaynağı (kesme)','Alın kaynağı (çekme)']),F('h','Kaynak ayağı h / sac kalınlığı t','mm',8),F('aa','Dikiş kalınlığı a (alında sac kalınlığı t)','mm',6),F('L','Toplam dikiş boyu, L','mm',400),F('nd','Dikiş sayısı (krater kaybı için)','',2),F('kal','Dikiş kalitesi','','Normal (v₂ = 0,8)',['Kontrollü / I. kalite (v₂ = 1)','Normal (v₂ = 0,8)'])]],['Yük ve malzeme',[F('F','Kuvvet, F','kN',120),F('el','Elektrot','','E35 / E60 (Rm ≈ 420 MPa)',Object.keys(ELEK)),F('Reb','Ana malzeme akma dayanımı, Re','MPa',235),F('S','Güvenlik katsayısı, S','',1.5)]]],
 show(v,k){const tr=!String(v.yon).startsWith('Amerikan');if(k==='h'||k==='el')return !tr;if(k==='aa'||k==='nd'||k==='kal'||k==='S')return tr;return true},
 pos:['h','aa','L','nd','F','Reb','S'],
 calc(v){const tr=!String(v.yon).startsWith('Amerikan'),kose=v.tur.startsWith('Köşe'),F=v.F*1000;
 if(tr){const a=v.aa,nd=Math.max(1,Math.round(v.nd)),Lh=v.L-2*a*nd;if(!(Lh>0))return {err:'Krater kaybı düşüldükten sonra dikiş boyu kalmıyor: L > 2·a·(dikiş sayısı) olmalı.'};const v1=kose?.65:.75,v2=v.kal.startsWith('Kontrollü')?1:.8,sem0=v.Reb/v.S,sem=v1*v2*sem0,A=a*Lh,s=F/A,n=sem/s,Lreq=F/(a*sem)+2*a*nd;
-return {main:[kose?'Dikişte kayma gerilmesi, τ_k':'Dikişte normal gerilme, σ_k',s,'MPa',1],tag:n>=1?`Emniyetli (σ_em,k/σ_k = ${fmt(n,2)})`:'Emniyetsiz: dikiş boyunu veya kalınlığını artırın',
+return {main:[kose?'Dikişte kayma gerilmesi, τ_k':'Dikişte normal gerilme, σ_k',s,'MPa',1],tag:n>=1?`Emniyetli (σ_em,k/σ_k = ${fmt(n,2)})`:'Emniyetsiz: dikiş boyunu veya kalınlığını artır',
 kpis:[['Hesap dikiş boyu, L_h = L − 2a·n',Lh,'mm',0],['Kaynak kesit alanı, A = a·L_h',A,'mm²',0],['Malzeme emniyet gerilmesi, σ_em = Re/S',sem0,'MPa',1],['Kaynak emniyet gerilmesi, v₁·v₂·σ_em',sem,'MPa',1],['Güvenlik oranı',n,'',2],['Gereken toplam dikiş boyu',Lreq,'mm',0],['Taşıyabileceği yük',sem*A/1000,'kN',1]],warn:kose&&(a<3||a>.7*20)?'Köşe dikişinde a genellikle 3 mm ≤ a ≤ 0,7·t_min aralığında seçilir.':'',
 steps:[kose?`Dikiş kalınlığı (boğaz): a = ${sig(a)} mm (Türk/DIN kaynaklarında doğrudan verilir; a ≈ 0,7·t_min)`:`Dikiş kalınlığı: a = t = ${sig(a)} mm (tam nüfuziyetli alın dikişi)`,`Krater kaybı: L_h = L − 2·a·n = ${sig(v.L)} − 2·${sig(a)}·${nd} = ${fmt(Lh,0)} mm`,`Kaynak alanı: A = a·L_h = ${sig(a)}·${fmt(Lh,0)} = ${fmt(A,0)} mm²`,`Gerilme: ${kose?'τ_k':'σ_k'} = F/A = ${fmt(F,0)}/${fmt(A,0)} = ${fmt(s,1)} MPa`,`Emniyetli gerilme: σ_em = Re/S = ${sig(v.Reb)}/${sig(v.S)} = ${fmt(sem0,1)} MPa`,`Kaynak emniyet gerilmesi: σ_em,k = v₁·v₂·σ_em = ${sig(v1)}·${sig(v2)}·${fmt(sem0,1)} = ${fmt(sem,1)} MPa (v₁: ${kose?'köşe dikişi':'alın dikişi, çekme'}; v₂: ${v.kal.startsWith('Kontrollü')?'kontrollü dikiş':'normal kalite'})`,`Kontrol: ${fmt(s,1)} ${s<=sem?'≤':'>'} ${fmt(sem,1)} MPa → oran ${fmt(n,2)}`,`Gereken boy: L_min = F/(a·σ_em,k) + 2a·n = ${fmt(Lreq,0)} mm`],
 cap:kose?'Köşe dikişi: hesap kalınlığı a, dikişin kökünden yüzeyine dik en kısa mesafedir. Dikiş uçlarındaki krater bölgeleri (her uçta ≈ a) taşıyıcı sayılmaz.':'Alın dikişi: dikiş kalınlığı sac kalınlığına eşittir; uçlardaki krater kayıpları düşülür.',
 draw(W,H){const cx=W*.4,cy=H*.6,sk=Math.min(9,60/Math.max(a,3));let o='';const hh=a*1.414*sk;if(kose){o+=`<rect x="${cx-180}" y="${cy}" width="360" height="22" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><rect x="${cx-12}" y="${cy-150}" width="24" height="150" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><path d="M${cx+12},${cy} L${cx+12+hh},${cy} L${cx+12},${cy-hh}Z" fill="var(--hot)" fill-opacity=".8" stroke="var(--ink)"/><path d="M${cx-12},${cy} L${cx-12-hh},${cy} L${cx-12},${cy-hh}Z" fill="var(--hot)" fill-opacity=".8" stroke="var(--ink)"/><line x1="${cx+12}" y1="${cy}" x2="${cx+12+hh/2}" y2="${cy-hh/2}" stroke="var(--ink)" stroke-width="2"/>`+lbl(cx+12+hh/2+6,cy-hh/2-4,`a = ${nn(a)} mm`,'start','var(--ink)')}else{o+=`<rect x="${cx-200}" y="${cy-30}" width="190" height="60" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><rect x="${cx+10}" y="${cy-30}" width="190" height="60" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><path d="M${cx-10},${cy-30} L${cx+10},${cy-30} L${cx+4},${cy+30} L${cx-4},${cy+30}Z" fill="var(--hot)" stroke="var(--ink)"/>`+lbl(cx,cy-40,`a = t = ${nn(a)} mm`,'middle','var(--ink)')}return o+lbl(W*.78,cy-60,`F = ${nn(v.F)} kN`,'start','var(--co)')+lbl(W*.78,cy-36,`L_h = ${fmt(Lh,0)} mm`,'start')+lbl(W*.78,cy-12,`${kose?'τ':'σ'} = ${fmt(s,1)} MPa`,'start','var(--ink)')}}}
 const Re_=ELEK[v.el],a=kose?.707*v.h:v.h,A=a*v.L,s=F/A,sem=kose?Math.min(.3*Re_,.4*v.Reb):.6*v.Reb,n=sem/s,Lreq=F/(a*sem);
-return {main:[kose?'Boğaz kesitinde kayma gerilmesi, τ':'Dikişte normal gerilme, σ',s,'MPa',1],tag:n>=1?`Emniyetli (n = ${fmt(n,2)})`:'Emniyetsiz: dikiş boyunu veya kalınlığını artırın',
+return {main:[kose?'Boğaz kesitinde kayma gerilmesi, τ':'Dikişte normal gerilme, σ',s,'MPa',1],tag:n>=1?`Emniyetli (n = ${fmt(n,2)})`:'Emniyetsiz: dikiş boyunu veya kalınlığını artır',
 kpis:[[kose?'Boğaz kalınlığı, a = 0,707·h':'Dikiş kalınlığı, a',a,'mm',2],['Kaynak kesit alanı, A = a·L',A,'mm²',0],['Emniyet gerilmesi',sem,'MPa',1],['Güvenlik, n',n,'',2],['Gereken dikiş boyu',Lreq,'mm',0],['Taşıyabileceği yük',sem*A/1000,'kN',1]],warn:kose&&v.h<3?'Köşe kaynağında ayak ölçüsü pratikte en az 3 mm alınır.':'',
 steps:[kose?`Boğaz kalınlığı: a = h·cos 45° = 0,707·${sig(v.h)} = ${fmt(a,2)} mm`:`Dikiş kalınlığı: a = t = ${sig(v.h)} mm (tam nüfuziyetli alın kaynağı)`,`Kaynak alanı: A = a·L = ${fmt(a,2)}·${sig(v.L)} = ${fmt(A,0)} mm²`,`Gerilme: ${kose?'τ':'σ'} = F/A = ${fmt(F,0)}/${fmt(A,0)} = ${fmt(s,1)} MPa`,kose?`Emniyet gerilmesi: τ_em = min(0,30·Rm,elektrot ; 0,40·Re,ana) = min(${fmt(.3*Re_,0)} ; ${fmt(.4*v.Reb,0)}) = ${fmt(sem,1)} MPa`:`Emniyet gerilmesi: σ_em = 0,60·Re = ${fmt(sem,1)} MPa`,`Güvenlik: n = ${fmt(sem,1)}/${fmt(s,1)} = ${fmt(n,2)}`,`Gereken boy: L_min = F/(a·${kose?'τ':'σ'}_em) = ${fmt(Lreq,0)} mm`],
 cap:kose?'Köşe kaynağı kesiti: ayak ölçüsü h, boğaz kalınlığı a = 0,707·h. Kesme gerilmesi en dar kesit olan boğazda hesaplanır.':'Alın kaynağı: dikiş, sac kalınlığı boyunca tam nüfuziyetle çekme kuvvetini taşır.',
@@ -743,7 +743,7 @@ const TETM={'S235 (St 37)':[310,1.14,105],'E295 / E335 (St 50, St 60)':[335,0.62
 TOOLS.push({id:'burkulma',slug:'burkulma-hesabi-euler-johnson',name:'Burkulma',course:3,
 title:'Burkulma Hesabı: Euler, Tetmajer ve Johnson',
 desc:'Basıya çalışan çubuklarda narinlik derecesi, kritik burkulma yükü (Euler, Tetmajer veya Johnson), mesnet durumuna göre burkulma boyu ve güvenlik katsayısı.',
-intro:'Mesnet durumunu, çubuk boyunu, kesiti ve malzemeyi girin. Narinliğe göre Euler veya (seçiminize göre) Tetmajer / Johnson bağıntısıyla kritik yük ve verilen bası kuvvetine karşı burkulma güvenliği hesaplanır.',
+intro:'Mesnet durumunu, çubuk boyunu, kesiti ve malzemeyi gir. Narinliğe göre Euler veya (seçimine göre) Tetmajer / Johnson bağıntısıyla kritik yük ve verilen bası kuvvetine karşı burkulma güvenliği hesaplanır.',
 icon:'<path d="M26 4C34 18 34 34 26 48" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M26 4V48" stroke="var(--mut)" stroke-dasharray="3 3"/>',
 groups:[['Yöntem',[F('yon','Elastik olmayan bölge','','Tetmajer (DIN, Türk kaynakları)',['Tetmajer (DIN, Türk kaynakları)','Johnson (Amerikan kaynakları)']),F('tm','Tetmajer malzemesi','','S235 (St 37)',Object.keys(TETM))]],['Çubuk',[F('mes','Mesnet durumu','','İki ucu mafsallı (K = 1)',Object.keys(BURK)),F('L','Çubuk boyu, L','m',2)]],['Kesit',[F('ks','Kesit','','Boru',['Dolu daire','Boru','Dikdörtgen']),F('dd','Dış çap, D','mm',60),F('tt','Et kalınlığı, t','mm',4),F('bb','Genişlik, b','mm',40),F('hh','Yükseklik, h','mm',60)]],['Malzeme ve yük',[F('E','Elastisite modülü, E','GPa',210),F('Re','Akma dayanımı, Re','MPa',235),F('F','Bası kuvveti, F','kN',60)]]],
 show(v,k){if(k==='tm')return !String(v.yon).startsWith('Johnson');if(k==='dd')return v.ks!=='Dikdörtgen';if(k==='tt')return v.ks==='Boru';if(k==='bb'||k==='hh')return v.ks==='Dikdörtgen';return true},
@@ -762,7 +762,7 @@ theory:''});
 TOOLS.push({id:'mohr',slug:'mohr-cemberi-asal-gerilmeler',name:'Mohr çemberi',course:3,
 title:'Mohr Çemberi: Asal Gerilmeler ve Gerilme Dönüşümü',
 desc:'Düzlem gerilme durumunda asal gerilmeler, asal doğrultular, en büyük kayma gerilmesi, istenen açıda dönüştürülmüş gerilmeler, von Mises ve Tresca eşdeğer gerilmeleri; Mohr çemberi çizimi.',
-intro:'σx, σy ve τxy gerilmelerini girin. Asal gerilmeler, asal açılar, en büyük kayma gerilmesi ve seçtiğiniz θ açısında döndürülmüş eleman gerilmeleri hesaplanır; hepsi Mohr çemberinde gösterilir.',
+intro:'σx, σy ve τxy gerilmelerini gir. Asal gerilmeler, asal açılar, en büyük kayma gerilmesi ve seçtiğin θ açısında döndürülmüş eleman gerilmeleri hesaplanır; hepsi Mohr çemberinde gösterilir.',
 icon:'<circle cx="26" cy="26" r="18" fill="none" stroke="var(--co)" stroke-width="3"/><line x1="4" y1="26" x2="48" y2="26" stroke="var(--mut)" stroke-width="2"/><line x1="14" y1="14" x2="38" y2="38" stroke="var(--hot)" stroke-width="2"/>',
 groups:[['Gerilmeler',[F('sx','Normal gerilme, σx','MPa',80),F('sy','Normal gerilme, σy','MPa',-20),F('txy','Kayma gerilmesi, τxy','MPa',40)]],['Dönüşüm ve malzeme',[F('th','Dönme açısı, θ (saat tersi)','°',30),F('Re','Akma dayanımı, Re (isteğe bağlı)','MPa',250)]]],
 pos:['Re'],
@@ -781,7 +781,7 @@ theory:''});
 TOOLS.push({id:'kap',slug:'basincli-kap-cidar-gerilmesi',name:'Basınçlı kap',course:3,
 title:'Basınçlı Kap Hesabı: İnce ve Kalın Cidarlı Silindir, Küre',
 desc:'İç basınçlı silindirik ve küresel kaplarda çevresel ve eksenel gerilmeler, ince cidar ile kalın cidar (Lamé) karşılaştırması, von Mises güvenliği ve gereken et kalınlığı.',
-intro:'Kap tipini, iç basıncı, iç çapı, et kalınlığını ve malzemenin akma dayanımını girin. İnce cidar ve Lamé çözümleriyle gerilmeler, güvenlik katsayısı ve istenen güvenlik için gereken et kalınlığı hesaplanır.',
+intro:'Kap tipini, iç basıncı, iç çapı, et kalınlığını ve malzemenin akma dayanımını gir. İnce cidar ve Lamé çözümleriyle gerilmeler, güvenlik katsayısı ve istenen güvenlik için gereken et kalınlığı hesaplanır.',
 icon:'<rect x="10" y="12" width="32" height="28" rx="14" fill="var(--l1)" stroke="var(--co)" stroke-width="3"/>',
 groups:[['Kap',[F('tip','Kap tipi','','Silindir (kapalı uçlu)',['Silindir (kapalı uçlu)','Küre']),F('p','İç basınç, p','MPa',2.5),F('Di','İç çap, Di','mm',800),F('t','Et kalınlığı, t','mm',10)]],['Malzeme',[F('Re','Akma dayanımı, Re','MPa',275),F('ez','Kaynak verimi, z','',1),F('n','İstenen güvenlik, n','',2)]]],
 pos:['p','Di','t','Re','ez','n'],
@@ -789,7 +789,7 @@ calc(v){if(v.ez>1)return {err:'Kaynak verimi en fazla 1 olabilir.'};const cyl=v.
 vm=cyl?Math.sqrt(sth**2-sth*sl+sl**2):sth,vmL=Math.sqrt(((Lth-Ll)**2+(Ll-Lr)**2+(Lr-Lth)**2)/2),n=v.Re/vm,nL=v.Re/vmL,treq=cyl?p*v.Di*v.n/(2*v.Re*v.ez)/(Math.sqrt(3)/2*2/2*1):p*v.Di*v.n/(4*v.Re*v.ez),thin=v.t/v.Di<=.05;
 const treqC=cyl?Math.sqrt(3)/2*p*v.Di*v.n/(2*v.Re*v.ez):treq;
 return {main:['Çevresel gerilme (ince cidar), σθ',sth,'MPa',1],tag:`von Mises güvenliği n = ${fmt(n,2)}${thin?'':' · kalın cidar: Lamé sonucunu esas alın'}`,
-kpis:[['Eksenel gerilme, σL',sl,'MPa',1],['von Mises gerilmesi (ince cidar)',vm,'MPa',1],['Güvenlik (ince cidar)',n,'',2],['Lamé: iç yüzeyde σθ,max',Lth,'MPa',1],['Lamé: von Mises (iç yüzey)',vmL,'MPa',1],['Güvenlik (Lamé)',nL,'',2],['Gereken et kalınlığı (n için)',treqC,'mm',2],['t/Di oranı',v.t/v.Di,'',4]],warn:thin?'':'t/Di > 0,05: ince cidar kabulü hata yapar, Lamé (kalın cidar) sonuçlarını kullanın.',
+kpis:[['Eksenel gerilme, σL',sl,'MPa',1],['von Mises gerilmesi (ince cidar)',vm,'MPa',1],['Güvenlik (ince cidar)',n,'',2],['Lamé: iç yüzeyde σθ,max',Lth,'MPa',1],['Lamé: von Mises (iç yüzey)',vmL,'MPa',1],['Güvenlik (Lamé)',nL,'',2],['Gereken et kalınlığı (n için)',treqC,'mm',2],['t/Di oranı',v.t/v.Di,'',4]],warn:thin?'':'t/Di > 0,05: ince cidar kabulü hata yapar, Lamé (kalın cidar) sonuçlarını kullan.',
 steps:cyl?[`Çevresel gerilme: σθ = p·Di/(2·t·z) = ${sig(v.p)}·${sig(v.Di)}/(2·${sig(v.t)}·${sig(v.ez)}) = ${fmt(sth,1)} MPa`,`Eksenel gerilme: σL = p·Di/(4·t·z) = ${fmt(sl,1)} MPa`,`von Mises (σr ≈ 0): σ_eş = √(σθ² − σθσL + σL²) = ${fmt(vm,1)} MPa → n = Re/σ_eş = ${fmt(n,2)}`,`Gereken et kalınlığı (von Mises ile): t = (√3/2)·p·Di·n/(2·Re·z) = ${fmt(treqC,2)} mm`,`Lamé (kalın cidar), iç yüzey: σθ = p(ro² + ri²)/(ro² − ri²) = ${fmt(Lth,1)} MPa ; σr = −p = ${fmt(Lr,2)} MPa ; σL = p·ri²/(ro² − ri²) = ${fmt(Ll,1)} MPa`,`Lamé von Mises: σ_eş = ${fmt(vmL,1)} MPa → n = ${fmt(nL,2)}`]
 :[`Küre zar gerilmesi: σθ = σL = p·Di/(4·t·z) = ${fmt(sth,1)} MPa`,`von Mises (eşit iki eksenli): σ_eş = σθ = ${fmt(vm,1)} MPa → n = ${fmt(n,2)}`,`Gereken et kalınlığı: t = p·Di·n/(4·Re·z) = ${fmt(treqC,2)} mm`,`Kalın cidarlı küre, iç yüzey: σθ = p(2ri³ + ro³)/[2(ro³ − ri³)] = ${fmt(Lth,1)} MPa ; σr = −p`,`Lamé von Mises: σ_eş = ${fmt(vmL,1)} MPa → n = ${fmt(nL,2)}`],
 cap:'Cidar kalınlığı boyunca gerilme dağılımı (Lamé): çevresel gerilme iç yüzeyde en büyüktür; radyal gerilme iç yüzeyde −p, dış yüzeyde 0’dır. Kesikli çizgi ince cidar ortalaması.',
@@ -801,7 +801,7 @@ theory:''});
 TOOLS.push({id:'kanatcik',slug:'kanatcik-fin-verimi-hesabi',name:'Kanatçık',course:1,
 title:'Kanatçık (Fin) Hesabı: Isı Transferi, Verim ve Etkinlik',
 desc:'Sabit kesitli dikdörtgen ve silindirik (iğne) kanatçıklarda m parametresi, ısı transferi, kanatçık verimi ve etkinliği, uç sıcaklığı ve sıcaklık dağılımı.',
-intro:'Kanatçık tipini, ölçülerini, malzemenin ısıl iletkenliğini, taşınım katsayısını ve sıcaklıkları girin. Kanatçığın ilettiği ısı, verimi, etkinliği ve boyunca sıcaklık dağılımı hesaplanır.',
+intro:'Kanatçık tipini, ölçülerini, malzemenin ısıl iletkenliğini, taşınım katsayısını ve sıcaklıkları gir. Kanatçığın ilettiği ısı, verimi, etkinliği ve boyunca sıcaklık dağılımı hesaplanır.',
 icon:'<rect x="4" y="36" width="44" height="10" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><rect x="10" y="8" width="6" height="28" fill="var(--hot)"/><rect x="23" y="8" width="6" height="28" fill="var(--hot)"/><rect x="36" y="8" width="6" height="28" fill="var(--hot)"/>',
 groups:[['Geometri',[F('tip','Kanatçık tipi','','Dikdörtgen (düz)',['Dikdörtgen (düz)','İğne (silindirik)']),F('L','Boy, L','mm',40),F('t','Kalınlık t / çap D','mm',2),F('w','Genişlik, w','mm',50)]],['Malzeme ve ortam',[F('k','Isıl iletkenlik, k','W/m·K',200),F('h','Taşınım katsayısı, h','W/m²·K',25),F('Tb','Taban sıcaklığı, T_b','°C',100),F('Ti','Ortam sıcaklığı, T∞','°C',25),F('uc','Uç koşulu','','Taşınımlı uç',['Taşınımlı uç','Yalıtılmış uç','Düzeltilmiş boy (Lc)'])]]],
 show(v,k){if(k==='w')return v.tip.startsWith('Dikdörtgen');return true},
@@ -821,7 +821,7 @@ theory:''});
 TOOLS.push({id:'rejen',slug:'rejeneratif-rankine-cevrimi',name:'Rejeneratif Rankine',course:2,
 title:'Rejeneratif Rankine Çevrimi: Açık Besleme Suyu Isıtıcısı',
 desc:'Bir açık besleme suyu ısıtıcılı (ara buhar almalı) Rankine çevriminde buhar alma oranı, türbin ve pompa işleri, ısıl verim ve basit çevrimle karşılaştırma; T-s diyagramı.',
-intro:'Kazan ve kondenser basınçlarını, türbin giriş sıcaklığını ve ısıtıcı basıncını girin. Türbinden alınan buhar oranı, net iş, verim ve ısıtıcısız çevrime göre verim artışı hesaplanır.',
+intro:'Kazan ve kondenser basınçlarını, türbin giriş sıcaklığını ve ısıtıcı basıncını gir. Türbinden alınan buhar oranı, net iş, verim ve ısıtıcısız çevrime göre verim artışı hesaplanır.',
 icon:'<path d="M8 40V12h12l8 10h16v18z" fill="var(--l1)" stroke="var(--co)" stroke-width="2.5"/><circle cx="36" cy="30" r="5" fill="var(--hot)"/>',
 groups:[['Basınçlar ve sıcaklık',[F('Ph','Kazan basıncı, P_k','kPa',10000),F('T5','Türbin giriş sıcaklığı, T₅','°C',550),F('Pf','Isıtıcı basıncı, P_ı','kPa',800),F('Pl','Kondenser basıncı, P_ko','kPa',10)]],['Verimler ve güç',[F('ett','Türbin izentropik verimi','',1),F('etp','Pompa izentropik verimi','',1),F('Wn','Net güç','MW',100)]]],
 pos:['Ph','T5','Pf','Pl','ett','etp','Wn'],
@@ -850,7 +850,7 @@ function psyWb(T,P,w){let lo=-30,hi=T;for(let i=0;i<80;i++){const Tw=(lo+hi)/2,w
 TOOLS.push({id:'psiko',slug:'psikrometri-nemli-hava-hesabi',name:'Psikrometri',course:2,
 title:'Psikrometri: Nemli Hava Özellikleri',
 desc:'Kuru termometre sıcaklığı ve bağıl nemden özgül nem, buhar kısmi basıncı, çiy noktası, yaş termometre sıcaklığı, entalpi ve özgül hacim; psikrometrik diyagram.',
-intro:'Hava sıcaklığını, bağıl nemi ve basıncı girin. Nemli havanın bütün özellikleri hesaplanır ve durum noktası psikrometrik diyagramda gösterilir.',
+intro:'Hava sıcaklığını, bağıl nemi ve basıncı gir. Nemli havanın bütün özellikleri hesaplanır ve durum noktası psikrometrik diyagramda gösterilir.',
 icon:'<path d="M26 6C18 18 14 26 14 32a12 12 0 0 0 24 0c0-6-4-14-12-26z" fill="var(--l1)" stroke="var(--co)" stroke-width="2.5"/>',
 groups:[['Hava',[F('T','Kuru termometre sıcaklığı, T','°C',25),F('phi','Bağıl nem, φ','%',60),F('P','Toplam basınç, P','kPa',101.325)]]],
 pos:['P'],
@@ -868,7 +868,7 @@ function gateFM(rho,h,H,b){const g=9.81,m=Math.min(h,H);if(m<=0)return {F:0,M:0}
 TOOLS.push({id:'kapak',slug:'hidrostatik-kapak-kuvveti',name:'Hidrostatik kapak',course:0,
 title:'Hidrostatik Kuvvet: Düşey Dikdörtgen Kapak',
 desc:'Düşey dikdörtgen kapağa etkiyen hidrostatik kuvvet, basınç merkezi, alt menteşeye göre moment; iki tarafında sıvı bulunan kapakta açılma seviyesi.',
-intro:'Kapağın boyutlarını ve her iki taraftaki sıvıların yoğunluk ve derinliklerini girin. Bileşke kuvvetler, basınç merkezleri ve alt menteşeye göre momentler hesaplanır; istenirse kapağın açılmaya başladığı sıvı seviyesi bulunur.',
+intro:'Kapağın boyutlarını ve her iki taraftaki sıvıların yoğunluk ve derinliklerini gir. Bileşke kuvvetler, basınç merkezleri ve alt menteşeye göre momentler hesaplanır; istenirse kapağın açılmaya başladığı sıvı seviyesi bulunur.',
 icon:'<rect x="22" y="10" width="8" height="34" fill="var(--co)"/><path d="M4 18h18v26H4z" fill="var(--l1)"/><path d="M30 26h18v18H30z" fill="var(--l2)"/><circle cx="26" cy="44" r="3" fill="var(--hot)"/>',
 groups:[['Kapak',[F('H','Kapak yüksekliği, H','m',4),F('b','Kapak genişliği, b','m',2)]],['Sol taraf',[F('r1','Yoğunluk, ρ₁','kg/m³',1000),F('h1','Sıvı derinliği (tabandan), h₁','m',3.5)]],['Sağ taraf',[F('r2','Yoğunluk, ρ₂','kg/m³',700),F('h2','Sıvı derinliği (tabandan), h₂','m',4)]],['İstenen',[F('mod','Hesap','','Kuvvet ve moment',['Kuvvet ve moment','Açılma derinliğini bul (sol sıvı)'])]]],
 show(v,k){if(k==='h1')return v.mod==='Kuvvet ve moment';return true},
@@ -889,7 +889,7 @@ theory:''});
 TOOLS.push({id:'dirsek',slug:'dirsek-momentum-kuvveti',name:'Dirsek kuvveti',course:0,
 title:'Momentum Denklemi: Dirseğe Etkiyen Kuvvet',
 desc:'Akış yönünü değiştiren dirsekte süreklilik, Bernoulli ile giriş basıncı ve lineer momentum denklemiyle dirseği sabitlemek için gereken kuvvet.',
-intro:'Kütlesel debiyi, giriş ve çıkış çaplarını, dönüş açısını, yükseklik farkını ve dirsek ağırlığını girin. Hızlar, giriş gösterge basıncı ve dirseği yerinde tutacak kuvvetin bileşenleri hesaplanır.',
+intro:'Kütlesel debiyi, giriş ve çıkış çaplarını, dönüş açısını, yükseklik farkını ve dirsek ağırlığını gir. Hızlar, giriş gösterge basıncı ve dirseği yerinde tutacak kuvvetin bileşenleri hesaplanır.',
 icon:'<path d="M6 34h22a10 10 0 0 0 10-10V6" fill="none" stroke="var(--co)" stroke-width="8"/><path d="M40 40l-8-8" stroke="var(--hot)" stroke-width="3"/>',
 groups:[['Akış',[F('md','Kütlesel debi, ṁ','kg/s',30),F('rho','Yoğunluk, ρ','kg/m³',1000)]],['Dirsek',[F('D1','Giriş çapı, D₁','cm',10),F('D2','Çıkış çapı, D₂','cm',10),F('th','Dönüş açısı, θ (yukarı)','°',90),F('dz','Yükseklik farkı, z₂ − z₁','m',.4),F('Wt','Dirsek + su ağırlığı, W','N',40)]],['Basınç',[F('P2','Çıkış gösterge basıncı, P₂','kPa',0),F('bt','Momentum düzeltme katsayısı, β','',1)]]],
 pos:['md','rho','D1','D2','bt'],
@@ -908,7 +908,7 @@ theory:''});
 TOOLS.push({id:'isiuretim',slug:'isi-uretimli-iletim',name:'Isı üretimli iletim',course:1,
 title:'Isı Üretimli Sürekli İletim: Düzlem Duvar, Silindir, Küre',
 desc:'Hacimsel ısı üretimi olan düzlem duvar, uzun silindir (tel) ve kürede yüzey ve merkez sıcaklıkları, istenen konumdaki sıcaklık ve yüzeyden ısı akısı.',
-intro:'Geometriyi, ısı üretim hızını, ısıl iletkenliği ve ya yüzey sıcaklığını ya da ortam sıcaklığı ile taşınım katsayısını girin. Sıcaklık dağılımı, en yüksek sıcaklık ve istenen konumdaki sıcaklık hesaplanır.',
+intro:'Geometriyi, ısı üretim hızını, ısıl iletkenliği ve ya yüzey sıcaklığını ya da ortam sıcaklığı ile taşınım katsayısını gir. Sıcaklık dağılımı, en yüksek sıcaklık ve istenen konumdaki sıcaklık hesaplanır.',
 icon:'<circle cx="26" cy="26" r="18" fill="var(--l2)" stroke="var(--hot)" stroke-width="3"/><path d="M26 14v24M14 26h24" stroke="var(--hot)" stroke-width="2"/>',
 groups:[['Geometri',[F('geo','Geometri','','Düzlem duvar (bir yüzü yalıtılmış)',['Düzlem duvar (bir yüzü yalıtılmış)','Düzlem duvar (iki yüzü aynı ortamda)','Silindir (tel)','Küre']),F('L','Kalınlık L / yarıçap r₀','mm',100),F('x','Sıcaklığı istenen konum (yalıtılmış yüzden / merkezden)','mm',50)]],['Isı üretimi ve malzeme',[F('g','Hacimsel ısı üretimi, ė','W/m³',3e5),F('k','Isıl iletkenlik, k','W/m·K',25)]],['Sınır koşulu',[F('bc','Sınır koşulu','','Ortam sıcaklığı ve h verili',['Ortam sıcaklığı ve h verili','Yüzey sıcaklığı verili']),F('Ti','Ortam sıcaklığı, T∞','°C',92),F('h','Taşınım katsayısı, h','W/m²·K',500),F('Ts','Yüzey sıcaklığı, T_s','°C',180)]]],
 show(v,k){if(k==='Ti'||k==='h')return v.bc==='Ortam sıcaklığı ve h verili';if(k==='Ts')return v.bc==='Yüzey sıcaklığı verili';return true},
@@ -925,7 +925,7 @@ theory:''});
 TOOLS.push({id:'bilesik',slug:'bilesik-yukleme-mil-kesiti',name:'Birleşik yükleme',course:3,
 title:'Birleşik Yükleme: Dairesel Kesitte Noktasal Gerilmeler',
 desc:'Normal kuvvet, eğilme momenti, burulma momenti ve kesme kuvveti etkisindeki dolu veya boru kesitli çubukta seçilen noktada gerilmeler, asal gerilmeler, von Mises ve Tresca ile akma kontrolü.',
-intro:'Kesit ölçülerini ve kesitteki iç kuvvetleri girin, incelenecek noktayı seçin. Noktadaki normal ve kayma gerilmeleri, asal gerilmeler, en büyük kayma gerilmesi ve iki kritere göre güvenlik katsayısı hesaplanır.',
+intro:'Kesit ölçülerini ve kesitteki iç kuvvetleri gir, incelenecek noktayı seç. Noktadaki normal ve kayma gerilmeleri, asal gerilmeler, en büyük kayma gerilmesi ve iki kritere göre güvenlik katsayısı hesaplanır.',
 icon:'<circle cx="26" cy="26" r="18" fill="var(--l1)" stroke="var(--co)" stroke-width="3"/><circle cx="26" cy="26" r="10" fill="var(--bg)" stroke="var(--co)" stroke-width="2"/><circle cx="26" cy="8" r="3" fill="var(--hot)"/>',
 groups:[['Kesit',[F('Do','Dış çap, D','mm',30),F('Di','İç çap, d (dolu için 0)','mm',24)]],['İç kuvvetler (kesitte)',[F('N','Normal kuvvet, N (çekme +)','N',0),F('M','Eğilme momenti, M','N·m',20),F('T','Burulma momenti, T','N·m',15),F('V','Kesme kuvveti, V','N',50)]],['Nokta ve malzeme',[F('pt','Nokta','','Eğilmenin en büyük olduğu nokta (çekme tarafı)',['Eğilmenin en büyük olduğu nokta (çekme tarafı)','Eğilmenin en büyük olduğu nokta (basma tarafı)','Tarafsız eksendeki nokta']),F('Sy','Akma gerilmesi, σ_ak','MPa',100)]]],
 pos:['Do','Sy'],
@@ -950,7 +950,7 @@ const q=r134Sup(P,k,val);return q?{...q,x:null,ph:'Kızgın buhar'}:{err:'Durum 
 TOOLS.push({id:'sogutma',slug:'sogutma-cevrimi-r134a',name:'Soğutma çevrimi',course:2,
 title:'Buhar Sıkıştırmalı Soğutma Çevrimi (R-134a): COP ve Ekserji',
 desc:'R-134a ile çalışan ideal ve gerçek buhar sıkıştırmalı soğutma çevriminde durum noktaları, soğutma yükü, kompresör gücü, COP, ısı pompası COP’u, her elemanda ekserji yıkımı ve ikinci yasa verimi; ln P–h ve T–s diyagramları.',
-intro:'Evaporatör ve kondenser sıcaklıklarını (veya basınçlarını), kızgınlık ve aşırı soğutma miktarını, kompresör verimini ve debiyi girin. Durum noktaları R-134a tablolarından bulunur; COP, güçler ve ekserji yıkımları hesaplanır.',
+intro:'Evaporatör ve kondenser sıcaklıklarını (veya basınçlarını), kızgınlık ve aşırı soğutma miktarını, kompresör verimini ve debiyi gir. Durum noktaları R-134a tablolarından bulunur; COP, güçler ve ekserji yıkımları hesaplanır.',
 icon:'<path d="M10 40V14h32v26" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M18 14l8-8 8 8" fill="none" stroke="var(--hot)" stroke-width="3"/><circle cx="26" cy="40" r="5" fill="var(--co)"/>',
 groups:[['Basınç seviyeleri',[F('gir','Giriş türü','','Sıcaklıklarla',['Sıcaklıklarla','Basınçlarla']),F('Te','Evaporatör (doyma) sıcaklığı, T_e','°C',-10),F('Tc','Kondenser (doyma) sıcaklığı, T_k','°C',40),F('Pe','Evaporatör basıncı, P_e','kPa',200),F('Pc','Kondenser basıncı, P_k','kPa',1000)]],['Çevrim',[F('sh','Kompresör girişinde kızgınlık, ΔT_kız','K',0),F('sc','Kondenser çıkışında aşırı soğutma, ΔT_aş','K',0),F('ek','Kompresör izentropik verimi, η_k','',1),F('dm','Debi tanımı','','Kütlesel debi',['Kütlesel debi','Soğutma yükü']),F('md','Kütlesel debi, ṁ','kg/s',.05),F('QL','Soğutma yükü, Q̇_L','kW',10)]],['Ekserji',[F('T0','Çevre (ölü hâl) sıcaklığı, T₀','°C',25),F('TL','Soğutulan ortam sıcaklığı, T_L','°C',-2)]]],
 show(v,k){if(k==='Te'||k==='Tc')return v.gir==='Sıcaklıklarla';if(k==='Pe'||k==='Pc')return v.gir==='Basınçlarla';if(k==='md')return v.dm==='Kütlesel debi';if(k==='QL')return v.dm==='Soğutma yükü';return true},
@@ -984,17 +984,17 @@ function mkExpr(s){s=String(s).trim();if(!s)return null;if(!EXPR_OK.test(s))retu
 TOOLS.push({id:'akim',slug:'akim-fonksiyonu-potansiyel-akis',name:'Akım fonksiyonu',course:0,
 title:'Akım Fonksiyonu, Süreklilik ve Dönümsüzlük Kontrolü',
 desc:'İki boyutlu sıkıştırılamaz akışta hız bileşenleri veya akım fonksiyonu verildiğinde süreklilik ve dönümsüzlük kontrolü, girdap, ivme, Euler denkleminden basınç gradyanı, akım çizgileri ve hız potansiyeli.',
-intro:'Hız bileşenlerini u(x, y), v(x, y) ya da akım fonksiyonunu ψ(x, y) formül olarak yazın (örnek: y^2 - x*(1+x)). Bir noktadaki türevler, süreklilik ve dönümsüzlük, ivme ve basınç gradyanı sayısal olarak hesaplanır; akım çizgileri çizilir.',
+intro:'Hız bileşenlerini u(x, y), v(x, y) ya da akım fonksiyonunu ψ(x, y) formül olarak yaz (örnek: y^2 - x*(1+x)). Bir noktadaki türevler, süreklilik ve dönümsüzlük, ivme ve basınç gradyanı sayısal olarak hesaplanır; akım çizgileri çizilir.',
 icon:'<path d="M4 16c12-8 32-8 44 0M4 28c12-6 32-6 44 0M4 40c12-4 32-4 44 0" fill="none" stroke="var(--co)" stroke-width="2.5"/>',
 groups:[['Akış alanı',[F('mod','Verilen','','Hız bileşenleri (u, v)',['Hız bileşenleri (u, v)','Akım fonksiyonu ψ']),F('ue','u(x, y) [m/s]','','y^2 - x*(1+x)',null),F('ve','v(x, y) [m/s]','','y*(2*x+1)',null),F('pe','ψ(x, y) [m²/s]','','-2*(x - y)',null)]],['Nokta ve akışkan',[F('x0','x','m',2),F('y0','y','m',2),F('rho','Yoğunluk, ρ','kg/m³',1000),F('Lp','Çizim aralığı (±)','m',3)]]],
 show(v,k){if(k==='ue'||k==='ve')return v.mod==='Hız bileşenleri (u, v)';if(k==='pe')return v.mod==='Akım fonksiyonu ψ';return true},
 txt:['ue','ve','pe'],pos:['rho','Lp'],
-calc(v){const h=1e-5;let U,Vf,P;if(v.mod==='Akım fonksiyonu ψ'){P=mkExpr(v.pe);if(!P)return {err:'ψ ifadesi okunamadı. Yalnızca x, y, sayılar, + − * / ^ ( ) ve sin, cos, exp, sqrt, ln gibi fonksiyonlar kullanın.'};U=(x,y)=>(P(x,y+h)-P(x,y-h))/(2*h);Vf=(x,y)=>-(P(x+h,y)-P(x-h,y))/(2*h)}else{U=mkExpr(v.ue);Vf=mkExpr(v.ve);if(!U||!Vf)return {err:'u veya v ifadesi okunamadı. Yalnızca x, y, sayılar, + − * / ^ ( ) ve sin, cos, exp, sqrt, ln gibi fonksiyonlar kullanın.'}}
+calc(v){const h=1e-5;let U,Vf,P;if(v.mod==='Akım fonksiyonu ψ'){P=mkExpr(v.pe);if(!P)return {err:'ψ ifadesi okunamadı. Yalnızca x, y, sayılar, + − * / ^ ( ) ve sin, cos, exp, sqrt, ln gibi fonksiyonlar kullan.'};U=(x,y)=>(P(x,y+h)-P(x,y-h))/(2*h);Vf=(x,y)=>-(P(x+h,y)-P(x-h,y))/(2*h)}else{U=mkExpr(v.ue);Vf=mkExpr(v.ve);if(!U||!Vf)return {err:'u veya v ifadesi okunamadı. Yalnızca x, y, sayılar, + − * / ^ ( ) ve sin, cos, exp, sqrt, ln gibi fonksiyonlar kullan.'}}
 const d=(f,x,y,dx,dy)=>(f(x+dx,y+dy)-f(x-dx,y-dy))/(2*(dx||dy)),H=1e-4,x=v.x0,y=v.y0,u=U(x,y),w=Vf(x,y);if(!isFinite(u)||!isFinite(w))return {err:'Bu noktada hız tanımsız (sıfıra bölme vb.).'};const ux=d(U,x,y,H,0),uy=d(U,x,y,0,H),vx=d(Vf,x,y,H,0),vy=d(Vf,x,y,0,H),div=ux+vy,om=vx-uy,axv=u*ux+w*uy,ayv=u*vx+w*vy,dpx=-v.rho*axv,dpy=-v.rho*ayv;
 let mdiv=0,mom=0,sc=0;const L=v.Lp;for(let i=0;i<=8;i++)for(let j=0;j<=8;j++){const xx=-L+2*L*i/8+.0137,yy=-L+2*L*j/8+.0213,a=U(xx,yy),b=Vf(xx,yy);if(!isFinite(a)||!isFinite(b))continue;sc=Math.max(sc,Math.hypot(a,b));mdiv=Math.max(mdiv,Math.abs(d(U,xx,yy,H,0)+d(Vf,xx,yy,0,H)));mom=Math.max(mom,Math.abs(d(Vf,xx,yy,H,0)-d(U,xx,yy,0,H)))}
 const tol=1e-5*Math.max(1,sc/L),cont=mdiv<tol,irr=mom<tol;let phi=NaN;if(irr){let s=0;const n=400;for(let i=0;i<n;i++){const t=(i+.5)/n;s+=U(x*t,0)*x/n}for(let i=0;i<n;i++){const t=(i+.5)/n;s+=Vf(x,y*t)*y/n}phi=s}
 return {main:['Hız büyüklüğü, |V|',Math.hypot(u,w),'m/s',4],tag:`${cont?'Süreklilik sağlanıyor':'Süreklilik SAĞLANMIYOR'} · ${irr?'dönümsüz':'dönümlü (ω ≠ 0)'}`,
-kpis:[['Hız bileşeni, u',u,'m/s',4],['Hız bileşeni, v',w,'m/s',4],['∂u/∂x',ux,'1/s',4],['∂u/∂y',uy,'1/s',4],['∂v/∂x',vx,'1/s',4],['∂v/∂y',vy,'1/s',4],['Süreklilik, ∂u/∂x + ∂v/∂y',div,'1/s',5],['Girdap, ω_z = ∂v/∂x − ∂u/∂y',om,'1/s',5],['İvme, a_x',axv,'m/s²',4],['İvme, a_y',ayv,'m/s²',4],['Basınç gradyanı, ∂P/∂x',dpx,'Pa/m',2],['Basınç gradyanı, ∂P/∂y',dpy,'Pa/m',2],['Hız potansiyeli, φ(x, y) − φ(0, 0)',irr?phi:'dönümlü akış: yok',irr?'m²/s':'',4]],warn:'Türevler sayısal (merkezi fark) olarak hesaplanır; sınavda bu türevleri analitik olarak alıp sonucu buradaki sayılarla kontrol edebilirsiniz.',
+kpis:[['Hız bileşeni, u',u,'m/s',4],['Hız bileşeni, v',w,'m/s',4],['∂u/∂x',ux,'1/s',4],['∂u/∂y',uy,'1/s',4],['∂v/∂x',vx,'1/s',4],['∂v/∂y',vy,'1/s',4],['Süreklilik, ∂u/∂x + ∂v/∂y',div,'1/s',5],['Girdap, ω_z = ∂v/∂x − ∂u/∂y',om,'1/s',5],['İvme, a_x',axv,'m/s²',4],['İvme, a_y',ayv,'m/s²',4],['Basınç gradyanı, ∂P/∂x',dpx,'Pa/m',2],['Basınç gradyanı, ∂P/∂y',dpy,'Pa/m',2],['Hız potansiyeli, φ(x, y) − φ(0, 0)',irr?phi:'dönümlü akış: yok',irr?'m²/s':'',4]],warn:'Türevler sayısal (merkezi fark) olarak hesaplanır; sınavda bu türevleri analitik olarak alıp sonucu buradaki sayılarla kontrol edebilirsin.',
 steps:[v.mod==='Akım fonksiyonu ψ'?`Hızlar: u = ∂ψ/∂y, v = −∂ψ/∂x → (${fmt(x,3)}, ${fmt(y,3)}) noktasında u = ${fmt(u,4)} m/s, v = ${fmt(w,4)} m/s`:`Hızlar (${fmt(x,3)}, ${fmt(y,3)}) noktasında: u = ${fmt(u,4)} m/s ; v = ${fmt(w,4)} m/s`,`Türevler: ∂u/∂x = ${fmt(ux,4)} ; ∂u/∂y = ${fmt(uy,4)} ; ∂v/∂x = ${fmt(vx,4)} ; ∂v/∂y = ${fmt(vy,4)} 1/s`,`Süreklilik: ∂u/∂x + ∂v/∂y = ${fmt(div,5)} → çizim bölgesinde en büyük |div| = ${sig(mdiv,3)} → ${cont?'her yerde sıfır, süreklilik sağlanıyor':'sıfır değil, süreklilik sağlanmıyor'}`,`Girdap: ω_z = ∂v/∂x − ∂u/∂y = ${fmt(om,5)} → bölgedeki en büyük |ω| = ${sig(mom,3)} → ${irr?'dönümsüz akış (hız potansiyeli vardır)':'dönümlü akış'}`,`İvme (sürekli akış): a_x = u·∂u/∂x + v·∂u/∂y = ${fmt(axv,4)} ; a_y = u·∂v/∂x + v·∂v/∂y = ${fmt(ayv,4)} m/s²`,`Euler (viskoz olmayan, yerçekimi ihmal): ∂P/∂x = −ρ·a_x = ${fmt(dpx,2)} Pa/m ; ∂P/∂y = −ρ·a_y = ${fmt(dpy,2)} Pa/m`,...(irr?[`Hız potansiyeli: φ(x, y) − φ(0, 0) = ∫u dx + ∫v dy (önce x, sonra y yönünde) = ${fmt(phi,4)} m²/s`]:[])],
 cap:'Akım çizgileri ve hız vektörleri. Turuncu nokta incelenen nokta.',
 draw(W,H){const m={l:44,r:16,t:16,b:34},x0=m.l,x1=W-m.r,y0=H-m.b,y1=m.t,L=v.Lp,ar=(x1-x0)/(y0-y1),Ly=L,Lx=L*ar,X=q=>ax(q,-Lx,Lx,x0,x1),Y=q=>ax(q,-Ly,Ly,y0,y1);let o=`<line x1="${X(0)}" x2="${X(0)}" y1="${y1}" y2="${y0}" stroke="var(--line)"/><line x1="${x0}" x2="${x1}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--line)"/>`+lbl(X(Lx)-4,Y(0)-6,'x','end','var(--ink)')+lbl(X(0)+6,y1+12,'y','start','var(--ink)');
@@ -1008,7 +1008,7 @@ theory:''});
 TOOLS.push({id:'kaynakek',slug:'eksantrik-kaynak-baglantisi',name:'Eksantrik kaynak',course:4,
 title:'Eksantrik Yüklü Kaynak Bağlantısı (Manivela Kolu)',
 desc:'Dikdörtgen kesitli bir kolun çevresine yapılan köşe kaynağında açılı kuvvetin normal ve enine bileşenleri, eğilme momenti, kaynak dikişinde normal ve kayma gerilmeleri, eşdeğer gerilme ve kaynak kalitesine göre mukavemet kontrolü.',
-intro:'Kuvveti ve açısını, kuvvetin kaynak dikişine uzaklığını, kol kesitini, kaynak kalınlığını, malzemeyi ve kaynak kalitesini girin. Dikişteki normal gerilme, kayma gerilmesi, eşdeğer gerilme ve emniyet kontrolü yapılır.',
+intro:'Kuvveti ve açısını, kuvvetin kaynak dikişine uzaklığını, kol kesitini, kaynak kalınlığını, malzemeyi ve kaynak kalitesini gir. Dikişteki normal gerilme, kayma gerilmesi, eşdeğer gerilme ve emniyet kontrolü yapılır.',
 icon:'<rect x="4" y="6" width="6" height="40" fill="var(--mut)"/><rect x="10" y="20" width="34" height="12" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><path d="M44 26l4 10" stroke="var(--hot)" stroke-width="3"/>',
 groups:[['Yük',[F('F','Kuvvet, F','N',50000),F('al','Kuvvetin kol ekseniyle açısı, α','°',45),F('L','Kuvvetin kaynak düzlemine uzaklığı, L','mm',200)]],['Kesit ve kaynak',[F('h','Kol yüksekliği, h','mm',180),F('b','Kol genişliği, b','mm',80),F('a','Kaynak kalınlığı, a','mm',10)]],['Malzeme',[F('Re','Malzeme akma dayanımı, Re','MPa',260),F('kal','Kaynak kalitesi','','II. kalite (v = 0,8)',['I. kalite (v = 1,0)','II. kalite (v = 0,8)','III. kalite (v = 0,5)']),F('S','Emniyet katsayısı, S','',2.5)]]],
 pos:['F','L','h','b','a','Re','S'],
@@ -1024,7 +1024,7 @@ theory:''});
 TOOLS.push({id:'birim',slug:'muhendislik-birim-donusturucu',name:'Birim dönüştürücü',course:5,
 title:'Mühendislik Birim Dönüştürücü',
 desc:'Basınç, enerji, güç, tork, viskozite ve 18 türde 90’dan fazla birim.',
-intro:'Değeri girip birimleri seçin; sonuç ve aynı türdeki tüm birimlerdeki karşılığı anında görünür.',
+intro:'Değeri girip birimleri seç; sonuç ve aynı türdeki tüm birimlerdeki karşılığı anında görünür.',
 icon:'<path d="M8 18h30l-6-6M44 34H14l6 6" fill="none" stroke="var(--co)" stroke-width="3"/>',
 groups:[['Dönüştür',[F('cat','Tür','','Basınç',Object.keys(UNITS)),F('val','Değer','',10),F('fr','Kaynak birim','','bar','units'),F('to','Hedef birim','','psi','units')]]],
 calc(v){const U=UNITS[v.cat],ks=Object.keys(U);const fr=ks.includes(v.fr)?v.fr:ks[0],to=ks.includes(v.to)?v.to:ks[1];let r,all;
@@ -1092,7 +1092,7 @@ const ISO_SHAFTS=['d9','e8','f6','f7','g5','g6','h5','h6','h7','h8','h9','h11','
 TOOLS.push({id:'tolerans',slug:'iso-286-gecme-tolerans-hesabi',name:'Geçme toleransı',course:6,
 title:'Geçme Toleransı Hesabı (ISO 286): H7/g6, H7/k6, H7/p6',
 desc:'Anma ölçü ve tolerans sınıfından delik ve mil sınırları, boşluk/sıkılık ve geçme türü.',
-intro:'Anma ölçüyü ve delik/mil tolerans sınıfını seçin. Sınır ölçüler, en büyük ve en küçük boşluk (veya sıkılık) ile geçme türü ISO 286 tablolarına göre hesaplanır.',
+intro:'Anma ölçüyü ve delik/mil tolerans sınıfını seç. Sınır ölçüler, en büyük ve en küçük boşluk (veya sıkılık) ile geçme türü ISO 286 tablolarına göre hesaplanır.',
 icon:'<rect x="8" y="12" width="14" height="24" fill="none" stroke="var(--co)" stroke-width="3"/><rect x="26" y="16" width="14" height="16" fill="var(--co)"/>',
 groups:[['Geçme',[F('D','Anma ölçü, D','mm',50),F('hc','Delik toleransı','','H7',ISO_HOLES),F('sc','Mil toleransı','','g6',ISO_SHAFTS)]]],
 calc(v){const D=v.D;if(!(D>0&&D<=500))return {main:['Anma ölçü',NaN,'mm',0],warn:'Bu araç 0–500 mm anma ölçüleri için ISO 286 tablolarını kullanır.',steps:[]};
@@ -1128,7 +1128,7 @@ const WSHFORM={'Yuvarlak dolu mil':'A = π·d²/4','Boru':'A = π·(D² − d_i�
 TOOLS.push({id:'agirlik',slug:'demir-celik-agirlik-hesaplama',name:'Malzeme ağırlığı',course:6,
 title:'Demir, Çelik ve Alüminyum Ağırlık Hesaplama (mil, boru, lama, sac, profil)',
 desc:'Mil, boru, lama, sac, altıgen ve profillerin metre ağırlığı ve toplam ağırlığı.',
-intro:'Şekli ve malzemeyi seçip ölçüleri girin. Kesit alanı, metre ağırlığı (kg/m) ve verilen boy ile adet için toplam ağırlık anında hesaplanır.',
+intro:'Şekli ve malzemeyi seçip ölçüleri gir. Kesit alanı, metre ağırlığı (kg/m) ve verilen boy ile adet için toplam ağırlık anında hesaplanır.',
 icon:'<rect x="6" y="18" width="36" height="12" rx="6" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M24 8v8" stroke="var(--acc)" stroke-width="3"/>',
 groups:[['Malzeme ve şekil',[F('mat','Malzeme','','Çelik (S235, C45…)',Object.keys(WDENS)),F('sh','Şekil','','Yuvarlak dolu mil',WSHAPES)]],['Ölçüler',[F('d','Çap (dış çap), D','mm',50),F('a','Kenar / genişlik / anahtar ağzı, a','mm',40),F('b','Yükseklik, b','mm',10),F('t','Et / sac kalınlığı, t','mm',3),F('L','Boy, L','mm',6000),F('n','Adet','',1)]]],
 show(v,k){const s=v.sh;if(k==='d')return s==='Yuvarlak dolu mil'||s==='Boru';if(k==='a')return !(s==='Yuvarlak dolu mil'||s==='Boru');if(k==='b')return s==='Lama / dikdörtgen';if(k==='t')return ['Boru','Sac / levha','Köşebent (L, eşit kollu)','Kutu profil (kare)'].includes(s);return true},
@@ -1169,13 +1169,13 @@ const stLab=s=>`${s[0]} (${s[2]} · ${s[3]})`;
 TOOLS.push({id:'celik',slug:'celik-muadilleri-tablosu',name:'Çelik muadilleri',course:6,
 title:'Çelik Muadilleri Tablosu: EN, DIN (St37, Ck45), AISI ve Malzeme No',
 desc:'S235–St37, C45E–Ck45–1045, 42CrMo4–4140 gibi karşılıklar, malzeme numarası ve dayanım değerleri.',
-intro:'Listeden çeliği seçin; yeni EN adı, malzeme numarası, eski DIN adı, AISI/SAE karşılığı ve tipik en küçük dayanım değerleri görünür. Tüm liste aşağıdaki tabloda.',
+intro:'Listeden çeliği seç; yeni EN adı, malzeme numarası, eski DIN adı, AISI/SAE karşılığı ve tipik en küçük dayanım değerleri görünür. Tüm liste aşağıdaki tabloda.',
 icon:'<path d="M8 36V12h10l6 10 6-10h10v24" fill="none" stroke="var(--co)" stroke-width="3"/>',
 groups:[['Malzeme',[F('st','Çelik','',stLab(STEELS[8]),STEELS.map(stLab))]]],
 calc(v){const s=STEELS.find(z=>stLab(z)===v.st)||STEELS[8];const kp=[['Akma dayanımı, Re (min.)',s[6]==null?NaN:s[6],'MPa',0],['Emniyetli statik gerilme (n = 2, Re/2)',s[6]==null?NaN:s[6]/2,'MPa',0]].filter(k=>!isNaN(k[1]));
 return {main:[s[5]==null?`${s[0]}: dayanım ısıl işleme bağlı`:`${s[0]} çekme dayanımı (min.)`,s[5]==null?NaN:s[5],'MPa',0],kpis:kp,
 steps:[`EN adı: ${s[0]} (malzeme no ${s[1]})`,`Eski DIN adı: ${s[2]}`,`AISI/SAE karşılığı: ${s[3]}`,`Grup: ${s[4]}`,`Değerlerin geçerli olduğu durum: ${s[7]}`],
-warn:'Muadiller yakın karşılıklardır; kimyasal bileşim ve garanti edilen değerler standartlar arasında birebir aynı değildir. Kritik parçada ilgili standarda ve malzeme sertifikasına bakın.',
+warn:'Muadiller yakın karşılıklardır; kimyasal bileşim ve garanti edilen değerler standartlar arasında birebir aynı değildir. Kritik parçada ilgili standarda ve malzeme sertifikasına bak.',
 table:{head:['EN adı','Malz. no','Eski DIN','AISI/SAE','Grup','Rm min [MPa]','Re min [MPa]'],rows:STEELS.map(z=>[z[0],z[1],z[2],z[3],z[4],z[5]==null?'—':z[5],z[6]==null?'—':z[6]])}}},
 theory:''});
 
@@ -1191,10 +1191,10 @@ function pipeDims(std,i){if(std.startsWith('TS')){if(i>=PIPE_EN.OD.length)return
 TOOLS.push({id:'boruolcu',slug:'boru-olculeri-dn-inch-schedule',name:'Boru ölçüleri',course:6,
 title:'Boru Ölçüleri Tablosu: DN, İnç, Schedule ve İç Çap',
 desc:'DN ve inç karşılığı, dış çap, et kalınlığı, iç çap, metre ağırlığı ve verilen debide akış hızı.',
-intro:'Boru standardını ve anma çapını seçin. Dış çap, et kalınlığı, iç çap, akış kesiti ve metre ağırlığı görünür; debiyi girerseniz borudaki ortalama hız da hesaplanır.',
+intro:'Boru standardını ve anma çapını seç. Dış çap, et kalınlığı, iç çap, akış kesiti ve metre ağırlığı görünür; debiyi girersen borudaki ortalama hız da hesaplanır.',
 icon:'<circle cx="24" cy="24" r="16" fill="none" stroke="var(--co)" stroke-width="5"/><circle cx="24" cy="24" r="10" fill="var(--l1)"/>',
 groups:[['Boru',[F('std','Standart','',PIPE_STD[0],PIPE_STD),F('dn','Anma çapı','',pipeLab(5),PIPE_DN.map((_,i)=>pipeLab(i)))]],['Akış (isteğe bağlı)',[F('Q','Debi, Q','m³/h',10)]]],
-calc(v){const i=PIPE_DN.findIndex((_,k)=>pipeLab(k)===v.dn),dm=pipeDims(v.std,Math.max(0,i));if(!dm)return {err:'TS EN 10255 orta seri DN 150’ye kadar tanımlıdır; daha büyük çaplar için ASME schedule seçin.'};
+calc(v){const i=PIPE_DN.findIndex((_,k)=>pipeLab(k)===v.dn),dm=pipeDims(v.std,Math.max(0,i));if(!dm)return {err:'TS EN 10255 orta seri DN 150’ye kadar tanımlıdır; daha büyük çaplar için ASME schedule seç.'};
 const di=dm.OD-2*dm.t,Af=Math.PI*di*di/4,Am=Math.PI/4*(dm.OD**2-di**2),q=Am*1e-6*7850,Vw=Af*1e-6*1000,V=v.Q/3600/(Af*1e-6);
 const rows=PIPE_DN.map((_,k)=>{const d=pipeDims(v.std,k);if(!d)return null;const ii=d.OD-2*d.t;return [pipeLab(k),fmt(d.OD,1),fmt(d.t,2),fmt(ii,1),fmt(Math.PI/4*(d.OD**2-ii**2)*1e-6*7850,2)]}).filter(Boolean);
 return {main:['İç çap, d_i',di,'mm',1],tag:`${v.dn} · ${v.std}`,kpis:[['Dış çap, D',dm.OD,'mm',1],['Et kalınlığı, t',dm.t,'mm',2],['Akış kesiti, A',Af,'mm²',0],['Metre ağırlığı (çelik)',q,'kg/m',2],['Su hacmi',Vw,'L/m',3],['Ortalama hız (Q için)',V,'m/s',2]],
@@ -1207,7 +1207,7 @@ theory:''});
 TOOLS.push({id:'pompayasa',slug:'pompa-fan-benzerlik-yasalari',name:'Pompa ve fan yasaları',course:6,
 title:'Pompa ve Fan Benzerlik Yasaları: Devir ve Çark Çapı Değişimi',
 desc:'Devir sayısı veya çark çapı değişince debi, basma yüksekliği (basınç) ve gücün yeni değerleri.',
-intro:'Mevcut çalışma noktasını (debi, basma yüksekliği veya basınç, güç) ve yeni devir ile çark çapını girin. Benzerlik yasalarıyla yeni değerler ve enerji tasarrufu hesaplanır.',
+intro:'Mevcut çalışma noktasını (debi, basma yüksekliği veya basınç, güç) ve yeni devir ile çark çapını gir. Benzerlik yasalarıyla yeni değerler ve enerji tasarrufu hesaplanır.',
 icon:'<circle cx="24" cy="24" r="14" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M24 10v14l10 8" stroke="var(--acc)" stroke-width="3" fill="none"/>',
 groups:[['Mevcut durum',[F('Q1','Debi, Q₁','m³/h',100),F('H1','Basma yüksekliği / basınç, H₁','m',30),F('P1','Mil gücü, P₁','kW',11),F('n1','Devir, n₁','dev/dk',2900),F('D1','Çark çapı, D₁','mm',200)]],['Yeni durum',[F('n2','Devir, n₂','dev/dk',2400),F('D2','Çark çapı, D₂','mm',200)]]],
 calc(v){const rn=v.n2/v.n1,rd=v.D2/v.D1,Q2=v.Q1*rn*rd**3,H2=v.H1*rn**2*rd**2,P2=v.P1*rn**3*rd**5,sav=(1-P2/v.P1)*100;
@@ -1222,13 +1222,13 @@ function boltTq(d,cl,mu,nu){const P=TQ_P[d],d2=d-.64952*P,d3=d-1.22687*P,ds=(d2+
 TOOLS.push({id:'sikma',slug:'civata-sikma-torku-tablosu',name:'Cıvata sıkma torku',course:6,
 title:'Cıvata Sıkma Torku Tablosu (8.8, 10.9, 12.9): VDI 2230',
 desc:'Metrik cıvatalarda mukavemet sınıfı ve sürtünmeye göre ön gerilme kuvveti ve tork anahtarı değeri.',
-intro:'Cıvata boyutunu, mukavemet sınıfını ve sürtünme katsayısını seçin. VDI 2230’a göre akma sınırının %90’ını kullanan montaj ön gerilmesi ve gereken sıkma torku hesaplanır.',
+intro:'Cıvata boyutunu, mukavemet sınıfını ve sürtünme katsayısını seç. VDI 2230’a göre akma sınırının %90’ını kullanan montaj ön gerilmesi ve gereken sıkma torku hesaplanır.',
 icon:'<path d="M10 38l14-14M24 24l8-8 6 6-8 8z" fill="none" stroke="var(--co)" stroke-width="3"/><circle cx="10" cy="38" r="4" fill="var(--acc)"/>',
 groups:[['Cıvata',[F('d','Boyut','','M10',Object.keys(TQ_P).map(d=>'M'+d)),F('cl','Mukavemet sınıfı','','8.8',['8.8','10.9','12.9']),F('mu','Sürtünme katsayısı, μ (diş = baş)','','0,12 (hafif yağlı, normal)',['0,08 (MoS₂ macun)','0,10 (yağlı)','0,12 (hafif yağlı, normal)','0,14 (kuru)','0,16 (kuru, galvaniz)']),F('nu','Akma sınırından kullanılan oran, ν','',0.9)]]],
 calc(v){const d=+v.d.slice(1),mu=parseFloat(v.mu.replace(',','.')),r=boltTq(d,v.cl,mu,v.nu);
 const rows=Object.keys(TQ_P).map(k=>{const z=boltTq(+k,v.cl,mu,v.nu);return ['M'+k,fmt(z.As,1),fmt(z.FM/1000,1),fmt(z.MA,1)]});
 return {main:['Sıkma torku, M_A',r.MA,'N·m',1],tag:`${v.d} · ${v.cl} · μ = ${fmt(mu,2)}`,kpis:[['Montaj ön gerilmesi, F_M',r.FM/1000,'kN',2],['Gerilme kesiti, A_s',r.As,'mm²',1],['Akma sınırı, R_p0,2',r.Rp,'MPa',0],['Anahtar ağzı, s',TQ_S[d],'mm',0]],
-warn:'Değerler yaklaşık ön seçim içindir; kritik bağlantıda üretici tablosunu ve VDI 2230 hesabını kullanın. Tork anahtarının saçılması (±%10–25) ön gerilmeyi de aynı oranda değiştirir.',
+warn:'Değerler yaklaşık ön seçim içindir; kritik bağlantıda üretici tablosunu ve VDI 2230 hesabını kullan. Tork anahtarının saçılması (±%10–25) ön gerilmeyi de aynı oranda değiştirir.',
 steps:[`Diş ölçüleri: P = ${r.P} mm, d₂ = d − 0,6495·P = ${fmt(r.d2,3)} mm, d₃ = d − 1,2269·P = ${fmt(r.d3,3)} mm`,`Gerilme kesiti: A_s = π/4·((d₂ + d₃)/2)² = ${fmt(r.As,1)} mm²`,`Akma sınırı (${v.cl}): R_p0,2 = ${r.Rp} MPa`,`Burulma katkısı: k = 1,5·(d₂/d_s)·(P/(π·d₂) + 1,155·μ) = ${fmt(r.k,4)}`,`Ön gerilme: F_M = A_s·ν·R_p0,2/√(1 + 3k²) = ${fmt(r.As,1)}·${sig(v.nu)}·${r.Rp}/√(1 + 3·${fmt(r.k,4)}²) = ${fmt(r.FM/1000,2)} kN`,`Baş altı ortalama çapı: D_Km = (s + d_h)/2 = (${TQ_S[d]} + ${TQ_DH[d]})/2 = ${fmt(r.Dkm,2)} mm`,`Sıkma torku: M_A = F_M·(0,16·P + 0,58·d₂·μ + D_Km/2·μ) = ${fmt(r.MA,1)} N·m`],
 table:{head:['Boyut','A_s [mm²]','F_M [kN]','M_A [N·m]'],rows}}},
 theory:''});
@@ -1248,7 +1248,7 @@ const EKTL=x=>fmt(x,2);
 TOOLS.push({id:'ekoran',slug:'faiz-orani-donusumu-reel-faiz',name:'Faiz oranı dönüşümü',course:7,
 title:'Faiz Oranı Dönüşümü: Dönemsel, Efektif Yıllık ve Reel Oran',
 desc:'“4 aylık %6,5, aylık bileşik vade” gibi oranları aylık, istenen dönemlik ve efektif yıllık orana çevirir; enflasyonla reel oranı bulur.',
-intro:'Verilen oranı, ait olduğu dönemi ve bileşik vadeyi girin. Bileşik vade başına oran, istediğiniz dönemin oranı, efektif yıllık oran ve enflasyona göre reel yıllık oran hesaplanır.',
+intro:'Verilen oranı, ait olduğu dönemi ve bileşik vadeyi gir. Bileşik vade başına oran, istediğin dönemin oranı, efektif yıllık oran ve enflasyona göre reel yıllık oran hesaplanır.',
 icon:'<text x="8" y="34" font-size="26" font-weight="700" fill="var(--co)">%</text><path d="M30 14l10 10-10 10" fill="none" stroke="var(--acc)" stroke-width="3"/>',
 groups:[['Verilen oran',[F('i0','Oran','%',6.5),F('p0','Oranın dönemi','ay',4),F('m','Bileşik vade (faiz işletme aralığı)','ay',1)]],['İstenen',[F('T','İstenen dönem','ay',3),F('f','Yıllık enflasyon','%',14.6)]]],
 calc(v){if(!(v.p0>0&&v.m>0&&v.T>0))return {err:'Dönemler sıfırdan büyük olmalı.'};const j=v.i0/100*v.m/v.p0,iT=(1+j)**(v.T/v.m)-1,iy=(1+j)**(12/v.m)-1,im=(1+j)**(1/v.m)-1,f=v.f/100,r=ekReal(iy,f);
@@ -1260,7 +1260,7 @@ const EKSER=['Tek ödeme (P ↔ F)','Eşit seri (A)','Aritmetik artan seri (G)',
 TOOLS.push({id:'ekfaktor',slug:'zaman-faktorleri-bugunku-deger-hesabi',name:'Zaman faktörleri',course:7,
 title:'Zaman Faktörleri: P/F, P/A, P/G ve Geometrik Seri Hesabı',
 desc:'Tek ödeme, eşit seri, aritmetik ve geometrik (artan/azalan) serilerin bugünkü, gelecek ve eşdeğer yıllık değeri; faktörlerle adım adım.',
-intro:'Seri tipini, faiz oranını, dönem sayısını ve değeri girin. Bugünkü değer P, gelecek değer F ve eşdeğer eşit seri A sınavlarda verilen formüllerle hesaplanır.',
+intro:'Seri tipini, faiz oranını, dönem sayısını ve değeri gir. Bugünkü değer P, gelecek değer F ve eşdeğer eşit seri A sınavlarda verilen formüllerle hesaplanır.',
 icon:'<path d="M6 38h40" stroke="var(--ink)" stroke-width="2"/><path d="M10 38V22M20 38V18M30 38V14M40 38V10" stroke="var(--co)" stroke-width="4"/>',
 groups:[['Seri',[F('tip','Seri tipi','',EKSER[3],EKSER),F('X','Değer (P, A, G veya A₁)','TL',1000),F('g','Artış / azalış oranı, g','%',10)]],['Faiz ve süre',[F('i','Dönem faiz oranı, i','%',20),F('n','Dönem sayısı, n','',6)]]],
 show(v,k){if(k==='g')return v.tip.startsWith('Geometrik');return true},
@@ -1276,11 +1276,11 @@ theory:''});
 TOOLS.push({id:'eknakit',slug:'nakit-akisi-bugunku-deger-geri-odeme',name:'Nakit akışı analizi',course:7,
 title:'Nakit Akışı Analizi: Bugünkü Değer, Geri Ödeme Süresi ve Geri Ödeme Oranı (İKO)',
 desc:'Yıllık net nakit akışlarından bugünkü değer (BDY), gelecek ve yıllık değer, basit ve dinamik geri ödeme süresi ile geri ödeme oranı (iç kârlılık oranı).',
-intro:'Net nakit akışlarını 0. yıldan başlayarak noktalı virgülle yazın (yatırım eksi işaretli). Tekrar eden değerler için 1500*4 yazabilirsiniz. Tüm değerlendirme yöntemleri ve nakit akış diyagramı birlikte hesaplanır.',
+intro:'Net nakit akışlarını 0. yıldan başlayarak noktalı virgülle yaz (yatırım eksi işaretli). Tekrar eden değerler için 1500*4 yazabilirsin. Tüm değerlendirme yöntemleri ve nakit akış diyagramı birlikte hesaplanır.',
 icon:'<path d="M6 26h40" stroke="var(--ink)" stroke-width="2"/><path d="M8 26v14M18 26V12M28 26V14M38 26V10" stroke="var(--co)" stroke-width="3"/><path d="M8 40l-3-4h6z" fill="var(--hot)"/>',
 groups:[['Nakit akışı',[F('nk','Net nakit akışları (0., 1., 2. yıl …)','','-3500; 1800; 1680; 560; 1450; 1340; 1230',null)]],['Oran',[F('i','İskonto (sermaye maliyeti) oranı, i','%',20)]]],
 txt:['nk'],
-calc(v){const cf=ekParse(v.nk),i=v.i/100,n=cf.length-1;if(cf.length<2||cf.some(isNaN))return {err:'Nakit akışlarını sayı olarak ve noktalı virgülle ayırarak yazın, örnek: -1000; 400; 400; 400'};
+calc(v){const cf=ekParse(v.nk),i=v.i/100,n=cf.length-1;if(cf.length<2||cf.some(isNaN))return {err:'Nakit akışlarını sayı olarak ve noktalı virgülle ayırarak yaz, örnek: -1000; 400; 400; 400'};
 const npv=ekNPV(cf,i),fw=npv*ekFP(i,n),aw=npv*ekAP(i,n),irr=ekIRR(cf),pbs=ekPayback(cf,null),pbd=ekPayback(cf,i);let cum=0,cumd=0;
 const rows=cf.map((c,t)=>{cum+=c;const d=c*(1+i)**-t;cumd+=d;return [t,EKTL(c),fmt((1+i)**-t,5),EKTL(d),EKTL(cum),EKTL(cumd)]});
 let interp='';if(isFinite(irr)){const r1=Math.floor(irr*100)/100,r2=r1+.01,n1=ekNPV(cf,r1),n2=ekNPV(cf,r2);interp=`Enterpolasyon: r₁ = %${pct(r1)} → BD = ${EKTL(n1)} ; r₂ = %${pct(r2)} → BD = ${EKTL(n2)} ; r ≈ r₁ + (r₂ − r₁)·BD₁/(BD₁ − BD₂) = %${pct(r1+(r2-r1)*n1/(n1-n2))}`}
@@ -1297,9 +1297,9 @@ theory:''});
 TOOLS.push({id:'ekkredi',slug:'kredi-taksit-hesaplama-odeme-plani',name:'Kredi ve taksit',course:7,
 title:'Kredi Taksit Hesabı ve Ödeme Planı (Eşit Taksitli)',
 desc:'Kredi tutarı, dönem faizi ve taksit sayısından eşit taksit, toplam faiz ve dönem dönem ödeme planı; ara dönemde kalan borç.',
-intro:'Kredi tutarını, taksit dönemine ait faiz oranını ve taksit sayısını girin. Taksit tutarı A = P·(A/P, i, n) ile bulunur; ödeme planında her taksitin faiz ve anapara payı ile kalan borç görünür.',
+intro:'Kredi tutarını, taksit dönemine ait faiz oranını ve taksit sayısını gir. Taksit tutarı A = P·(A/P, i, n) ile bulunur; ödeme planında her taksitin faiz ve anapara payı ile kalan borç görünür.',
 icon:'<rect x="6" y="12" width="36" height="24" rx="4" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M6 20h36" stroke="var(--co)" stroke-width="3"/>',
-groups:[['Kredi',[F('P','Kredi tutarı, P','TL',500000),F('i','Taksit dönemi faiz oranı, i','%',4.95),F('n','Taksit sayısı, n','',40),F('k','Kalan borcu görmek istediğiniz taksit no, k','',24)]]],
+groups:[['Kredi',[F('P','Kredi tutarı, P','TL',500000),F('i','Taksit dönemi faiz oranı, i','%',4.95),F('n','Taksit sayısı, n','',40),F('k','Kalan borcu görmek istediğin taksit no, k','',24)]]],
 calc(v){const i=v.i/100,n=Math.round(v.n),k=Math.max(0,Math.min(n,Math.round(v.k)));if(!(n>=1&&v.P>0))return {err:'Kredi tutarı ve taksit sayısı pozitif olmalı.'};const A=v.P*ekAP(i,n),rem=A*ekPA(i,n-k);let B=v.P;const rows=[];for(let t=1;t<=n;t++){const fz=B*i,ap=A-fz;B-=ap;if(t<=24||t>n-3||t===k){if(rows.length&&t-rows[rows.length-1][0]>1)rows.push(['…','','','',''] );rows.push([t,EKTL(A),EKTL(fz),EKTL(ap),EKTL(Math.max(0,B))])}}
 return {main:['Taksit tutarı, A',A,'TL',2],kpis:[['Toplam geri ödeme',A*n,'TL',2],['Toplam faiz',A*n-v.P,'TL',2],[`${k}. taksitten sonra kalan borç`,rem,'TL',2],['(A/P, i, n)',ekAP(i,n),'',6]],
 steps:[`Taksit: A = P·[i(1 + i)ⁿ]/[(1 + i)ⁿ − 1] = ${EKTL(v.P)}·${fmt(ekAP(i,n),6)} = ${EKTL(A)} TL`,`Toplam faiz: A·n − P = ${EKTL(A*n)} − ${EKTL(v.P)} = ${EKTL(A*n-v.P)} TL`,`Kalan borç (kalan taksitlerin bugünkü değeri): B_k = A·(P/A, i, n − k) = ${EKTL(A)}·${fmt(ekPA(i,n-k),5)} = ${EKTL(rem)} TL`],
@@ -1311,7 +1311,7 @@ const STDRPM=s=>String(s).split(/[;,\s]+/).map(Number).filter(x=>x>0).sort((a,b)
 TOOLS.push({id:'dokum',slug:'chvorinov-katilasma-suresi-besleyici',name:'Döküm katılaşma süresi',course:8,
 title:'Chvorinov Kuralı: Döküm Katılaşma Süresi ve Besleyici (Çıkıcı) Boyutu',
 desc:'Küre, silindir, küp, prizma veya hacmi ve yüzey alanı verilen parçanın toplam katılaşma süresi, döküm modülü ve silindirik besleyici çapı.',
-intro:'Parça şeklini ve ölçülerini, kalıp sabiti C ile üs n’yi girin. Toplam katılaşma süresi TST = C·(V/A)ⁿ hesaplanır; besleyici parçadan belirli oranda geç katılaşacak şekilde boyutlandırılır.',
+intro:'Parça şeklini ve ölçülerini, kalıp sabiti C ile üs n’yi gir. Toplam katılaşma süresi TST = C·(V/A)ⁿ hesaplanır; besleyici parçadan belirli oranda geç katılaşacak şekilde boyutlandırılır.',
 icon:'<path d="M10 12h32l-6 30H16z" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M14 26h24" stroke="var(--hot)" stroke-width="3"/>',
 groups:[['Parça',[F('sh','Şekil','','Silindir (L/D oranı)',['Küre','Silindir (L/D oranı)','Küp','Dikdörtgen prizma','Hacim ve alan biliniyor']),F('V','Hacim, V','cm³',1000),F('LD','Silindir L/D oranı','',1),F('a','Prizma a','cm',10),F('b','Prizma b','cm',8),F('c','Prizma c','cm',2),F('A','Yüzey alanı, A','cm²',600)]],['Kalıp ve besleyici',[F('C','Kalıp sabiti, C','dk/cm²',3.5),F('n','Üs, n','',2),F('kr','Besleyici süre oranı (TST_b / TST_p)','',1.25),F('rLD','Besleyici H/D oranı','',1.5)]]],
 show(v,k){const s=v.sh;if(k==='V')return s!=='Dikdörtgen prizma';if(k==='LD')return s.startsWith('Silindir');if('abc'.includes(k))return s==='Dikdörtgen prizma';if(k==='A')return s.startsWith('Hacim');return true},
@@ -1329,7 +1329,7 @@ theory:''});
 TOOLS.push({id:'talasli',slug:'talasli-imalat-devir-isleme-suresi',name:'Devir ve işleme süresi',course:8,
 title:'Talaşlı İmalat: Devir Sayısı, Standart Devir Seçimi ve İşleme Süresi',
 desc:'Tornalama ve delmede kesme hızından devir sayısı, tezgâhtaki standart devir seçimi, esas işleme süresi ve talaş kaldırma hızı.',
-intro:'Kesme hızını, çapı, ilerlemeyi ve işlenecek boyu girin. Devir sayısı n = 1000·V/(π·D) ile bulunur, tezgâhın standart devirlerinden uygun olan seçilir ve işleme süresi T = L·i/(f·n) hesaplanır.',
+intro:'Kesme hızını, çapı, ilerlemeyi ve işlenecek boyu gir. Devir sayısı n = 1000·V/(π·D) ile bulunur, tezgâhın standart devirlerinden uygun olan seçilir ve işleme süresi T = L·i/(f·n) hesaplanır.',
 icon:'<rect x="6" y="20" width="26" height="12" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M34 26h12M40 20l6 6-6 6" stroke="var(--hot)" stroke-width="3" fill="none"/>',
 groups:[['İşlem',[F('op','İşlem','','Delme',['Delme','Tornalama (dış çap)']),F('D','Çap, D (matkap ya da iş parçası)','mm',10),F('Vc','Kesme hızı, V','m/dk',20),F('f','İlerleme, f','mm/dev',0.1),F('ap','Talaş derinliği, a_p','mm',1.5)]],['Boy ve tezgâh',[F('L','İşlenecek boy (parça kalınlığı)','mm',15),F('lg','Giriş payı','mm',3),F('lc','Çıkış payı','mm',3),F('i','Paso sayısı, i','',1),F('rpm','Tezgâhın standart devirleri','dev/dk','500, 1200, 2000, 3000',null)]]],
 txt:['rpm'],show(v,k){if(k==='ap')return v.op!=='Delme';return true},
@@ -1343,7 +1343,7 @@ const ARC_TAB=[[0,2,1.5,2.5],[2,3,3.25,3.25],[3,5,3.25,4],[5,12,4,5],[12,99,5,6]
 TOOLS.push({id:'arkkaynak',slug:'ark-kaynagi-akim-isi-girdisi',name:'Ark kaynağı akımı',course:8,
 title:'Elektrik Ark Kaynağı: Elektrot Çapı, Kaynak Akımı ve Isı Girdisi',
 desc:'Parça kalınlığından elektrot çapı, I = K·d ampirik bağıntısıyla akım aralığı, kullanılan akımın değerlendirilmesi ve birim boy başına ısı girdisi.',
-intro:'Sac kalınlığını ve kaynak katsayısı K’yı (30–60) girin. Tablodan elektrot çapı, I = K·d ile akım bulunur; gerilim, verim ve kaynak hızıyla ısı girdisi Q = U·I·η·60/v hesaplanır.',
+intro:'Sac kalınlığını ve kaynak katsayısı K’yı (30–60) gir. Tablodan elektrot çapı, I = K·d ile akım bulunur; gerilim, verim ve kaynak hızıyla ısı girdisi Q = U·I·η·60/v hesaplanır.',
 icon:'<path d="M8 40h36" stroke="var(--ink)" stroke-width="3"/><path d="M26 6v26" stroke="var(--co)" stroke-width="4"/><path d="M22 34l4 6 4-6" fill="var(--hot)"/>',
 groups:[['Parça ve elektrot',[F('t','Sac kalınlığı, t','mm',6),F('K','Kaynak katsayısı, K','A/mm',45),F('Iu','Kullanılan akım (değerlendirme için)','A',0)]],['Isı girdisi',[F('U','Ark gerilimi, U','V',24),F('eta','Ark verimi, η','',0.8),F('vk','Kaynak hızı, v','mm/dk',150)]]],
 calc(v){const r=ARC_TAB.find(z=>v.t<=z[1])||ARC_TAB[4],Imin=v.K*r[2],Imax=v.K*r[3],Im=(Imin+Imax)/2,Q=v.U*Im*v.eta*60/v.vk,Qt=v.U*Im;let ev='';if(v.Iu>0){ev=v.Iu>Imax*1.05?`${v.Iu} A, önerilen aralığın üstünde: sac delinebilir, yanma oluğu (undercut), sıçrama ve aşırı geniş ısı tesiri bölgesi oluşur.`:v.Iu<Imin*0.95?`${v.Iu} A, önerilen aralığın altında: ark kararsızdır, yetersiz nüfuziyet, birleşme eksikliği ve cüruf kalıntısı oluşur.`:`${v.Iu} A önerilen aralıktadır; dikiş kalitesi uygundur.`}
@@ -1355,7 +1355,7 @@ theory:''});
 TOOLS.push({id:'yigma',slug:'soguk-yigma-civi-basi-dovme-kuvveti',name:'Yığma (başlık) kuvveti',course:8,
 title:'Soğuk Yığma (Başlık Dövme): Gerekli Çıkıntı Boyu ve Maksimum Kuvvet',
 desc:'Çivi veya cıvata başı yığmada hacim sabitliğinden kalıptan çıkması gereken tel boyu, gerçek birim şekil değişimi, akma gerilmesi ve sürtünmeli dövme kuvveti.',
-intro:'Tel çapını, baş çapını ve kalınlığını, malzemenin dayanım katsayısı K ile pekleşme üssü n’yi ve sürtünme katsayısını girin. Açık kalıpta yığma kuvveti F = K_f·Y_f·A ile hesaplanır.',
+intro:'Tel çapını, baş çapını ve kalınlığını, malzemenin dayanım katsayısı K ile pekleşme üssü n’yi ve sürtünme katsayısını gir. Açık kalıpta yığma kuvveti F = K_f·Y_f·A ile hesaplanır.',
 icon:'<rect x="20" y="18" width="10" height="26" fill="none" stroke="var(--co)" stroke-width="3"/><rect x="12" y="10" width="26" height="8" fill="var(--co)"/>',
 groups:[['Geometri',[F('d0','Tel çapı, d₀','mm',5),F('Dh','Baş çapı, D','mm',8),F('h','Baş kalınlığı, h','mm',2)]],['Malzeme',[F('K','Dayanım katsayısı, K','MPa',600),F('n','Pekleşme üssü, n','',0.22),F('mu','Sürtünme katsayısı, μ','',0.14)]]],
 calc(v){const V=Math.PI*v.Dh**2*v.h/4,A0=Math.PI*v.d0**2/4,h0=V/A0,e=Math.log(h0/v.h),Yf=v.K*e**v.n,Kf=1+0.4*v.mu*v.Dh/v.h,A=Math.PI*v.Dh**2/4,F_=Kf*Yf*A;if(!(h0>v.h))return {err:'Baş çapı tel çapından büyük olmalı.'};
@@ -1369,7 +1369,7 @@ const KGEO=['Düzlem duvar','Silindirik kabuk (boru)','Küresel kabuk'];
 TOOLS.push({id:'kfick',slug:'fick-yasasi-surekli-kutle-yayinimi',name:'Sürekli kütle yayınımı',course:9,
 title:'Fick Yasası: Düzlem, Silindirik ve Küresel Kabukta Sürekli Kütle Yayınımı',
 desc:'Duvar, boru veya küresel kaptan gaz sızıntısı: yüzey derişimleri ya da çözünürlük ve kısmi basınçla molar ve kütlesel yayınım hızı.',
-intro:'Geometriyi, yayınım katsayısını ve iki yüzeydeki derişimi girin. Derişim bilinmiyorsa çözünürlük S ve kısmi basınçlardan C = S·P ile hesaplanır. Sonuçlar mol ve kütle esaslı verilir.',
+intro:'Geometriyi, yayınım katsayısını ve iki yüzeydeki derişimi gir. Derişim bilinmiyorsa çözünürlük S ve kısmi basınçlardan C = S·P ile hesaplanır. Sonuçlar mol ve kütle esaslı verilir.',
 icon:'<rect x="20" y="6" width="10" height="40" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><path d="M6 26h40" stroke="var(--hot)" stroke-width="3"/><path d="M40 21l6 5-6 5" fill="var(--hot)"/>',
 groups:[['Geometri',[F('geo','Geometri','',KGEO[2],KGEO),F('L','Duvar kalınlığı, L','m',0.002),F('Ad','Duvar alanı, A','m²',1),F('r1','İç yarıçap, r₁','m',1.5),F('r2','Dış yarıçap, r₂','m',1.505),F('Lc','Boru boyu, L','m',100)]],['Derişim',[F('bc','Yüzey derişimleri','','Çözünürlük ve kısmi basınçtan',['Doğrudan (kmol/m³)','Çözünürlük ve kısmi basınçtan']),F('C1','İç yüzey derişimi, C₁','kmol/m³',0.0002),F('C2','Dış yüzey derişimi, C₂','kmol/m³',0),F('S','Çözünürlük, S','kmol/m³·bar',0.00045),F('P1','İç kısmi basınç, P₁','bar',5),F('P2','Dış kısmi basınç, P₂','bar',0)]],['Madde',[F('D','Yayınım katsayısı, D_AB','m²/s',4.5e-15),F('M','Mol kütlesi, M','kg/kmol',4)]]],
 show(v,k){const g=v.geo;if(k==='L'||k==='Ad')return g===KGEO[0];if(k==='r1'||k==='r2')return g!==KGEO[0];if(k==='Lc')return g===KGEO[1];const d=v.bc.startsWith('Doğ');if(k==='C1'||k==='C2')return d;if(['S','P1','P2'].includes(k))return !d;return true},
@@ -1382,7 +1382,7 @@ theory:''});
 TOOLS.push({id:'kgecici',slug:'zamana-bagli-kutle-yayinimi-sementasyon',name:'Zamana bağlı yayınım',course:9,
 title:'Zamana Bağlı Kütle Yayınımı: Yarı Sonsuz Ortam ve Sementasyon (erfc)',
 desc:'Yarı sonsuz ortamda yüzey derişimi aniden değiştiğinde belli derinlikte derişim, istenen derişime ulaşma süresi ve nüfuz derinliği (karbürleme, kurutma).',
-intro:'Başlangıç, yüzey derişimini ve yayınım katsayısını girin. Belli derinlik ve süre için derişim hesaplanır ya da hedef derişime ulaşmak için gereken süre bulunur.',
+intro:'Başlangıç, yüzey derişimini ve yayınım katsayısını gir. Belli derinlik ve süre için derişim hesaplanır ya da hedef derişime ulaşmak için gereken süre bulunur.',
 icon:'<path d="M6 10h8v34H6z" fill="var(--co)"/><path d="M14 12c8 2 14 18 32 30" fill="none" stroke="var(--hot)" stroke-width="3"/>',
 groups:[['Derişimler',[F('wi','Başlangıç derişimi, w_i','%',0.15),F('ws','Yüzey derişimi, w_s','%',1.2)]],['Yayınım',[F('D','Yayınım katsayısı, D_AB','m²/s',4.8e-10),F('x','Derinlik, x','mm',0.5),F('mod','Hesap','','Süre verilir, derişim bulunur',['Süre verilir, derişim bulunur','Hedef derişim verilir, süre bulunur']),F('t','Süre, t','saat',1),F('wh','Hedef derişim, w(x)','%',0.6)]]],
 show(v,k){if(k==='t')return v.mod.startsWith('Süre');if(k==='wh')return !v.mod.startsWith('Süre');return true},
@@ -1399,10 +1399,10 @@ theory:''});
 TOOLS.push({id:'kbuhar',slug:'duvarda-su-buhari-gocu-yogusma',name:'Su buharı göçü',course:9,
 title:'Binalarda Su Buharı Göçü: Duvardan Nem Geçişi ve Buhar Direnci',
 desc:'Çok katmanlı duvar veya çatıda iç ve dış hava şartlarından buhar kısmi basınçları, katman buhar dirençleri, yıllık nem geçişi ve buhar kesici etkisi.',
-intro:'İç ve dış sıcaklık ile bağıl nemi, duvar alanını ve en çok üç katmanın kalınlığı ile buhar geçirgenliğini girin. Katman buhar dirençleri seri toplanır ve ṁ = A·ΔP_v/R_v hesaplanır.',
+intro:'İç ve dış sıcaklık ile bağıl nemi, duvar alanını ve en çok üç katmanın kalınlığı ile buhar geçirgenliğini gir. Katman buhar dirençleri seri toplanır ve ṁ = A·ΔP_v/R_v hesaplanır.',
 icon:'<rect x="14" y="6" width="8" height="40" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><rect x="22" y="6" width="12" height="40" fill="var(--l2)" stroke="var(--co)" stroke-width="2"/><circle cx="8" cy="20" r="3" fill="var(--hot)"/><circle cx="42" cy="30" r="3" fill="var(--hot)"/>',
 groups:[['Hava şartları',[F('Ti','İç sıcaklık','°C',20),F('fi','İç bağıl nem','%',60),F('To','Dış sıcaklık','°C',0),F('fo','Dış bağıl nem','%',70),F('A','Duvar alanı, A','m²',20)]],['Katmanlar (kalınlık mm, geçirgenlik ng/s·m·Pa)',[F('L1','1. katman kalınlığı','mm',20),F('P1','1. katman geçirgenliği','ng/s·m·Pa',23),F('L2','2. katman kalınlığı','mm',100),F('P2','2. katman geçirgenliği','ng/s·m·Pa',115),F('L3','3. katman kalınlığı','mm',0),F('P3','3. katman geçirgenliği','ng/s·m·Pa',1)]],['Buhar kesici (isteğe bağlı)',[F('Mk','Birim geçirgenlik (permeans), 0 = yok','ng/s·m²·Pa',0)]]],
-calc(v){const pi=v.fi/100*psat(v.Ti+273.15)*1e6,po=v.fo/100*psat(v.To+273.15)*1e6,ly=[[v.L1,v.P1],[v.L2,v.P2],[v.L3,v.P3]].filter(z=>z[0]>0&&z[1]>0),Rs=ly.map(([L,P])=>L/1000/(P*1e-9)),Rk=v.Mk>0?1/(v.Mk*1e-9):0,R=Rs.reduce((a,b)=>a+b,0)+Rk;if(!(R>0))return {err:'En az bir katman girin.'};const m=v.A*(pi-po)/R;
+calc(v){const pi=v.fi/100*psat(v.Ti+273.15)*1e6,po=v.fo/100*psat(v.To+273.15)*1e6,ly=[[v.L1,v.P1],[v.L2,v.P2],[v.L3,v.P3]].filter(z=>z[0]>0&&z[1]>0),Rs=ly.map(([L,P])=>L/1000/(P*1e-9)),Rk=v.Mk>0?1/(v.Mk*1e-9):0,R=Rs.reduce((a,b)=>a+b,0)+Rk;if(!(R>0))return {err:'En az bir katman gir.'};const m=v.A*(pi-po)/R;
 return {main:['Nem geçişi, ṁ',m*3600*24,'kg/gün',4],kpis:[['İç buhar basıncı, P_v,i',pi,'Pa',1],['Dış buhar basıncı, P_v,o',po,'Pa',1],['Toplam buhar direnci, R_v',R,'Pa·m²·s/kg',-1],['Nem geçişi',m,'kg/s',-1],['Yıllık nem geçişi (sürekli şart)',m*3600*24*365,'kg/yıl',2]],
 steps:[`Buhar basınçları: P_v = φ·P_doyma → P_v,i = ${sig(v.fi/100)}·${fmt(psat(v.Ti+273.15)*1e6,1)} = ${fmt(pi,1)} Pa ; P_v,o = ${sig(v.fo/100)}·${fmt(psat(v.To+273.15)*1e6,1)} = ${fmt(po,1)} Pa`].concat(ly.map(([L,P],k)=>`${k+1}. katman: R_v = L/𝒫 = ${sig(L/1000)}/(${sig(P)}·10⁻⁹) = ${sig(Rs[k],4)} Pa·m²·s/kg`)).concat(Rk?[`Buhar kesici: R_v = 1/M = 1/(${sig(v.Mk)}·10⁻⁹) = ${sig(Rk,4)} Pa·m²·s/kg`]:[]).concat([`Seri dirençler: R_v,top = ${sig(R,4)} Pa·m²·s/kg (A = 1 m² için)`,`Nem geçişi: ṁ = A·(P_v,i − P_v,o)/R_v,top = ${sig(v.A)}·${fmt(pi-po,1)}/${sig(R,4)} = ${sig(m,4)} kg/s = ${fmt(m*86400,4)} kg/gün`])}},
 theory:''});
@@ -1410,7 +1410,7 @@ theory:''});
 TOOLS.push({id:'kbuharlasma',slug:'buharlasma-kutle-tasinimi-chilton-colburn',name:'Buharlaşma (kütle taşınımı)',course:9,
 title:'Kütle Taşınımı ile Buharlaşma: Chilton–Colburn Benzeşimi ve Buharlaşmayla Soğuma',
 desc:'Islak yüzeyden (havuz, ıslak kafa, kurutma) havaya buharlaşma hızı; ısı taşınım katsayısından kütle taşınım katsayısı, buharlaşma ısı kaybı ve Lewis sayısı.',
-intro:'Yüzey ve hava sıcaklığını, havanın bağıl nemini, yüzey alanını ve ısı taşınım katsayısını girin. Kütle taşınım katsayısı Chilton–Colburn benzeşiminden bulunur; buharlaşma hızı ve gizli ısı kaybı hesaplanır.',
+intro:'Yüzey ve hava sıcaklığını, havanın bağıl nemini, yüzey alanını ve ısı taşınım katsayısını gir. Kütle taşınım katsayısı Chilton–Colburn benzeşiminden bulunur; buharlaşma hızı ve gizli ısı kaybı hesaplanır.',
 icon:'<path d="M6 38h40" stroke="var(--co)" stroke-width="4"/><path d="M16 32c-4-6 4-8 0-14M28 32c-4-6 4-8 0-14M40 32c-4-6 4-8 0-14" fill="none" stroke="var(--hot)" stroke-width="2.5"/>',
 groups:[['Şartlar',[F('Ts','Yüzey sıcaklığı, T_s','°C',30),F('Ti','Hava sıcaklığı, T_∞','°C',25),F('phi','Havanın bağıl nemi, φ','%',50),F('P','Toplam basınç','kPa',101.325)]],['Yüzey',[F('A','Yüzey alanı, A','m²',0.283),F('h','Isı taşınım katsayısı, h','W/m²·K',35)]]],
 calc(v){const Ts=v.Ts+273.15,Ti=v.Ti+273.15,Tf=(Ts+Ti)/2,P=v.P*1000,rho=P/(287*Tf),cp=1007,k=0.02514*(Tf/298.15)**0.81,al=k/(rho*cp),Dab=1.87e-10*Tf**2.072/(P/101325),Le=al/Dab,hm=v.h/(rho*cp*Le**(2/3)),Rv=461.5,pvs=psat(Ts)*1e6,pvi=v.phi/100*psat(Ti)*1e6,rs=pvs/(Rv*Ts),ri=pvi/(Rv*Ti),m=hm*v.A*(rs-ri),hfg=(2501-2.361*v.Ts)*1000,Qe=m*hfg,Qc=v.h*v.A*(Ts-Ti);
@@ -1454,10 +1454,10 @@ const matTab=(M,d=4)=>({head:['']. concat(M[0].map((_,j)=>`${j+1}. sütun`)),row
 TOOLS.push({id:'linsis',slug:'lineer-denklem-sistemi-determinant-ters-matris',name:'Lineer denklem sistemi',course:10,
 title:'Lineer Denklem Sistemi, Determinant ve Ters Matris (Gauss Yok Etme)',
 desc:'Ax = b sisteminin Gauss yok etme yöntemiyle çözümü; determinant, rank, ters matris ve 3×3’e kadar Cramer kuralı.',
-intro:'Katsayı matrisini satırları noktalı virgülle, elemanları boşlukla ayırarak yazın. Sağ taraf vektörünü de noktalı virgülle girin. Örnek: 2 1 -1; -3 -1 2; -2 1 2',
+intro:'Katsayı matrisini satırları noktalı virgülle, elemanları boşlukla ayırarak yaz. Sağ taraf vektörünü de noktalı virgülle gir. Örnek: 2 1 -1; -3 -1 2; -2 1 2',
 icon:'<text x="4" y="32" font-size="22" font-weight="700" fill="var(--co)">[A]</text><text x="30" y="32" font-size="18" fill="var(--hot)">x</text>',
 groups:[['Sistem',[F('A','Katsayı matrisi A','','2 1 -1; -3 -1 2; -2 1 2',null),F('b','Sağ taraf b','','8; -11; -3',null)]]],txt:['A','b'],
-calc(v){const A=parseMat(v.A),b=parseList(v.b),n=A.length;if(!n||A.some(r=>r.length!==n)||A.flat().some(isNaN))return {err:'A kare matris olmalı: her satırda satır sayısı kadar eleman yazın.'};if(b.length!==n||b.some(isNaN))return {err:`b vektöründe ${n} eleman olmalı.`};if(n>8)return {err:'En fazla 8×8 matris girin.'};
+calc(v){const A=parseMat(v.A),b=parseList(v.b),n=A.length;if(!n||A.some(r=>r.length!==n)||A.flat().some(isNaN))return {err:'A kare matris olmalı: her satırda satır sayısı kadar eleman yaz.'};if(b.length!==n||b.some(isNaN))return {err:`b vektöründe ${n} eleman olmalı.`};if(n>8)return {err:'En fazla 8×8 matris gir.'};
 const det=detM(A),rk=rankM(A),rkAb=rankM(A.map((r,i)=>[...r,b[i]]));const st=[`Boyut: ${n}×${n}; rank(A) = ${rk}, rank([A|b]) = ${rkAb}`,`Determinant (kısmi pivotlamalı Gauss): det(A) = ${sig(det,6)}`];
 if(Math.abs(det)<1e-12){st.push(rk===rkAb?`det(A) = 0 ve rank(A) = rank([A|b]) < ${n} → sonsuz çözüm vardır`:'det(A) = 0 ve rank(A) ≠ rank([A|b]) → sistemin çözümü yoktur (tutarsız)');return {main:['Determinant, det(A)',det,'',6],tag:rk===rkAb?'Sonsuz çözüm':'Çözüm yok',kpis:[['rank(A)',rk,'',0],['rank([A|b])',rkAb,'',0]],steps:st}}
 const {x}=gauss(A,b),Ai=invM(A);if(n<=3){x.forEach((xi,j)=>{const Aj=A.map((r,i)=>r.map((a,k)=>k===j?b[i]:a));st.push(`Cramer: x${j+1} = det(A${j+1})/det(A) = ${sig(detM(Aj),6)}/${sig(det,6)} = ${sig(xi,6)}`)})}else st.push(`Geri yerine koyma ile çözüm: x = ${fmtV(x,6)}`);
@@ -1471,10 +1471,10 @@ function nullVec(A,l){const n=A.length,B=A.map((r,i)=>r.map((a,j)=>a-(i===j?l:0)
 TOOLS.push({id:'ozdeger',slug:'ozdeger-ozvektor-hesaplama',name:'Özdeğer ve özvektör',course:10,
 title:'Özdeğer ve Özvektör Hesabı (Karakteristik Denklem)',
 desc:'2×2’den 6×6’ya kadar matrisin karakteristik polinomu, gerçel ve karmaşık özdeğerleri, birim özvektörleri, iz ve determinant kontrolü.',
-intro:'Kare matrisi satırları noktalı virgülle ayırarak girin. Karakteristik denklem det(A − λI) = 0 çözülür; gerçel özdeğerler için normalize özvektör verilir.',
+intro:'Kare matrisi satırları noktalı virgülle ayırarak gir. Karakteristik denklem det(A − λI) = 0 çözülür; gerçel özdeğerler için normalize özvektör verilir.',
 icon:'<text x="6" y="34" font-size="26" font-weight="700" fill="var(--co)">λ</text><path d="M28 30l14-14" stroke="var(--hot)" stroke-width="3"/>',
 groups:[['Matris',[F('A','Kare matris A','','4 1 2; 1 3 0; 2 0 5',null)]]],txt:['A'],
-calc(v){const A=parseMat(v.A),n=A.length;if(!n||A.some(r=>r.length!==n)||A.flat().some(isNaN))return {err:'Kare matris girin, örnek: 2 1; 1 2'};if(n>6)return {err:'En fazla 6×6.'};const co=charPoly(A),L=polyRoots(co),tr=A.reduce((s,r,i)=>s+r[i],0),det=detM(A);
+calc(v){const A=parseMat(v.A),n=A.length;if(!n||A.some(r=>r.length!==n)||A.flat().some(isNaN))return {err:'Kare matris gir, örnek: 2 1; 1 2'};if(n>6)return {err:'En fazla 6×6.'};const co=charPoly(A),L=polyRoots(co),tr=A.reduce((s,r,i)=>s+r[i],0),det=detM(A);
 const poly=co.map((c,k)=>{const p=n-k;const cs=k?(c<0?' − ':' + ')+sig(Math.abs(c),5):'';return k===0?`λ${p>1?sup(p):''}`:`${cs}${p?'·λ'+(p>1?sup(p):''):''}`}).join('');const lt=l=>l[1]?`${nz(l[0],5)} ${l[1]<0?'−':'+'} ${nz(Math.abs(l[1]),5)}i`:nz(l[0],6);
 const rows=L.map((l,k)=>{const vv=l[1]?null:nullVec(A,l[0]);return [`λ${k+1}`,lt(l),vv?fmtV(vv,4):'karmaşık']});
 return {main:['Özdeğerler',L.map(lt).join(' ; '),''],kpis:[['İz (Σλ)',tr,'',-1],['Determinant (Πλ)',det,'',-1],['Simetrik mi?',A.every((r,i)=>r.every((a,j)=>Math.abs(a-A[j][i])<1e-12))?'Evet (özdeğerler gerçel)':'Hayır','']],
@@ -1486,7 +1486,7 @@ theory:''});
 TOOLS.push({id:'egikatis',slug:'egik-atis-hesaplama',name:'Eğik atış',course:11,
 title:'Eğik Atış: Uçuş Süresi, Menzil, Maksimum Yükseklik ve Yörünge',
 desc:'İlk hız, atış açısı ve atış yüksekliğinden uçuş süresi, menzil, tepe noktası ve çarpma hızı; hava direnci ihmal.',
-intro:'İlk hızı, yatayla açıyı ve atış noktasının zeminden yüksekliğini girin. Hava direnci ihmal edilir.',
+intro:'İlk hızı, yatayla açıyı ve atış noktasının zeminden yüksekliğini gir. Hava direnci ihmal edilir.',
 icon:'<path d="M6 42Q24 0 46 42" fill="none" stroke="var(--co)" stroke-width="3" stroke-dasharray="4 3"/><circle cx="6" cy="42" r="4" fill="var(--hot)"/>',
 groups:[['Atış',[F('v0','İlk hız, v₀','m/s',25),F('th','Atış açısı, θ','°',40),F('h0','Atış yüksekliği, h₀','m',2),F('g','Yerçekimi, g','m/s²',9.81)]]],
 calc(v){const t=v.th*Math.PI/180,vx=v.v0*Math.cos(t),vy=v.v0*Math.sin(t),g=v.g;if(!(g>0))return {err:'g pozitif olmalı.'};const disc=vy*vy+2*g*v.h0;if(disc<0)return {err:'Cisim zemine ulaşmıyor.'};const T=(vy+Math.sqrt(disc))/g,R=vx*T,tp=Math.max(0,vy/g),H=v.h0+vy*tp-g*tp*tp/2,vyf=vy-g*T,vf=Math.hypot(vx,vyf),af=Math.atan2(-vyf,vx)*180/Math.PI;
@@ -1498,7 +1498,7 @@ theory:''});
 TOOLS.push({id:'carpisma',slug:'carpisma-momentum-sekme-katsayisi',name:'Çarpışma (1B)',course:11,
 title:'Tek Boyutlu Çarpışma: Momentumun Korunumu ve Sekme Katsayısı',
 desc:'İki cismin merkezi çarpışmasında çarpışma sonrası hızlar, kinetik enerji kaybı ve impuls; esnek, esnek olmayan ve tam plastik durumlar.',
-intro:'Kütleleri, çarpışmadan önceki hızları (sağa pozitif) ve sekme katsayısını girin: e = 1 tam esnek, e = 0 tam plastik (birlikte hareket).',
+intro:'Kütleleri, çarpışmadan önceki hızları (sağa pozitif) ve sekme katsayısını gir: e = 1 tam esnek, e = 0 tam plastik (birlikte hareket).',
 icon:'<circle cx="16" cy="26" r="10" fill="var(--co)"/><circle cx="38" cy="26" r="8" fill="var(--hot)"/><path d="M2 26h4M48 26h4" stroke="var(--ink)" stroke-width="2"/>',
 groups:[['Cisimler',[F('m1','1. kütle, m₁','kg',2),F('v1','1. hız, v₁','m/s',6),F('m2','2. kütle, m₂','kg',3),F('v2','2. hız, v₂','m/s',-2),F('e','Sekme katsayısı, e','',0.6)]]],
 calc(v){const M=v.m1+v.m2;if(!(v.m1>0&&v.m2>0))return {err:'Kütleler pozitif olmalı.'};const u1=(v.m1*v.v1+v.m2*v.v2-v.m2*v.e*(v.v1-v.v2))/M,u2=(v.m1*v.v1+v.m2*v.v2+v.m1*v.e*(v.v1-v.v2))/M,K0=.5*v.m1*v.v1**2+.5*v.m2*v.v2**2,K1=.5*v.m1*u1**2+.5*v.m2*u2**2,J=v.m1*(u1-v.v1);if(v.v1-v.v2<=0)return {err:'Cisimler birbirine yaklaşmıyor (v₁ > v₂ olmalı); çarpışma olmaz.'};
@@ -1509,7 +1509,7 @@ theory:''});
 TOOLS.push({id:'rcdevre',slug:'rc-devresi-kondansator-sarj-desarj',name:'RC devresi',course:11,
 title:'RC Devresi: Kondansatörün Şarjı ve Deşarjı, Zaman Sabiti',
 desc:'Seri RC devresinde zaman sabiti, verilen andaki kondansatör gerilimi, akım ve depolanan enerji; şarj ve deşarj eğrileri.',
-intro:'Direnç, kapasite, kaynak gerilimi ve zamanı girin. Şarjda kondansatör başlangıçta boştur, deşarjda başlangıç gerilimi V₀’dır.',
+intro:'Direnç, kapasite, kaynak gerilimi ve zamanı gir. Şarjda kondansatör başlangıçta boştur, deşarjda başlangıç gerilimi V₀’dır.',
 icon:'<path d="M4 26h10l3-6 4 12 4-12 4 12 3-6h4M36 16v20M42 16v20M42 26h8" fill="none" stroke="var(--co)" stroke-width="2.5"/>',
 groups:[['Devre',[F('mod','Durum','','Şarj',['Şarj','Deşarj']),F('R','Direnç, R','kΩ',10),F('C','Kapasite, C','µF',100),F('V','Kaynak / başlangıç gerilimi','V',12),F('t','Zaman, t','s',1.5)]]],
 calc(v){const R=v.R*1e3,C=v.C*1e-6,tau=R*C,ch=v.mod==='Şarj';if(!(tau>0))return {err:'R ve C pozitif olmalı.'};const ex=Math.exp(-v.t/tau),Vc=ch?v.V*(1-ex):v.V*ex,I=v.V/R*ex,E=.5*C*Vc*Vc;
@@ -1521,8 +1521,8 @@ theory:''});
 /* ===================== GENEL KİMYA ===================== */
 TOOLS.push({id:'idealgaz',slug:'ideal-gaz-denklemi-hesaplama',name:'İdeal gaz denklemi',course:12,
 title:'İdeal Gaz Denklemi: PV = nRT ile Basınç, Hacim, Sıcaklık veya Mol Hesabı',
-desc:'Bilinmeyeni seçin; diğer üç değerden basınç, hacim, sıcaklık veya madde miktarını, kütle ve yoğunlukla birlikte hesaplayın.',
-intro:'Hangi büyüklüğü hesaplamak istediğinizi seçin ve diğerlerini girin. Gazın mol kütlesi verilirse kütle ve yoğunluk da hesaplanır.',
+desc:'Bilinmeyeni seç; diğer üç değerden basınç, hacim, sıcaklık veya madde miktarını, kütle ve yoğunlukla birlikte hesapla.',
+intro:'Hangi büyüklüğü hesaplamak istediğini seç ve diğerlerini gir. Gazın mol kütlesi verilirse kütle ve yoğunluk da hesaplanır.',
 icon:'<rect x="10" y="8" width="30" height="36" rx="6" fill="none" stroke="var(--co)" stroke-width="3"/><circle cx="20" cy="22" r="2.5" fill="var(--hot)"/><circle cx="30" cy="30" r="2.5" fill="var(--hot)"/><circle cx="22" cy="35" r="2.5" fill="var(--hot)"/>',
 groups:[['Bilinmeyen',[F('bil','Hesaplanacak','','Hacim, V',['Basınç, P','Hacim, V','Sıcaklık, T','Madde miktarı, n'])]],['Değerler',[F('P','Basınç, P','kPa',101.325),F('V','Hacim, V','L',10),F('T','Sıcaklık','°C',25),F('n','Madde miktarı, n','mol',0.5),F('M','Mol kütlesi, M (bilinmiyorsa 0)','g/mol',28.97)]]],
 show(v,k){return !v.bil.startsWith({P:'Basınç',V:'Hacim',T:'Sıcaklık',n:'Madde'}[k]||'#')},
@@ -1535,7 +1535,7 @@ theory:''});
 TOOLS.push({id:'yanma',slug:'yanma-stokiyometri-hava-yakit-orani',name:'Yanma ve hava-yakıt oranı',course:12,
 title:'Yanma Stokiyometrisi: Teorik Hava, Hava-Yakıt Oranı, Ürünler ve Çiğ Noktası',
 desc:'CₓHᵧOz yakıtının hava fazlalık katsayısıyla yanması: denkleştirilmiş denklem, kütlesel hava-yakıt oranı, ürünlerin mol kesirleri ve egzozun çiğ noktası.',
-intro:'Yakıtın formülündeki C, H ve O atom sayılarını ve hava fazlalığını (yüzde) girin. Kuru hava %21 O₂ ve %79 N₂ (3,76 mol N₂/mol O₂) alınır; tam yanma kabul edilir.',
+intro:'Yakıtın formülündeki C, H ve O atom sayılarını ve hava fazlalığını (yüzde) gir. Kuru hava %21 O₂ ve %79 N₂ (3,76 mol N₂/mol O₂) alınır; tam yanma kabul edilir.',
 icon:'<path d="M26 44c-10 0-14-8-10-16 2 4 4 4 5 2-2-8 4-14 8-18 0 6 6 8 8 16 1 8-3 16-11 16z" fill="var(--hot)"/>',
 groups:[['Yakıt',[F('yk','Hazır yakıt','','Oktan (C₈H₁₈)',['Metan (CH₄)','Propan (C₃H₈)','Bütan (C₄H₁₀)','Oktan (C₈H₁₈)','Dodekan (C₁₂H₂₆, dizel)','Metanol (CH₃OH)','Etanol (C₂H₅OH)','Elle gir']),F('x','C atomu, x','',8),F('y','H atomu, y','',18),F('z','O atomu, z','',0)]],['Yanma',[F('ex','Hava fazlalığı','%',20),F('P','Toplam basınç','kPa',101.325)]]],
 show(v,k){return 'xyz'.includes(k)?v.yk==='Elle gir':true},
@@ -1551,7 +1551,7 @@ loads.forEach(([i,fx,fy])=>{Fv[2*i]+=fx;Fv[2*i+1]+=fy});const fixed=new Set();su
 const Kf=free.map(a=>free.map(b=>K[a][b])),Ff=free.map(a=>Fv[a]);const r=gauss(Kf,Ff);if(!r.x)return {err:'Sistem kararsız (mekanizma): elemanlar veya mesnetler yetersiz.'};const U=Array(2*n).fill(0);free.forEach((d,k)=>U[d]=r.x[k]);
 const N0=geo.map(g=>g.kk*((U[2*g.j]-U[2*g.i])*g.c+(U[2*g.j+1]-U[2*g.i+1])*g.s));const nm=Math.max(...N0.map(Math.abs))||1,N=N0.map(x=>Math.abs(x)<nm*1e-9?0:x);const R=[...fixed].sort((a,b)=>a-b).map(d=>[d,K[d].reduce((s,k,b)=>s+k*U[b],0)-Fv[d]]);return {U,N,R,geo,K,free,fixed,dof:mem.length+fixed.size-2*n}}
 function trussParse(v){const nodes=String(v.nd).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>s.split(/[\s,]+/).map(nP));const mem=String(v.el).split(/[;\n,]+/).map(s=>s.trim()).filter(Boolean).map(s=>s.split(/[-\s]+/).map(x=>+x-1));const sup=String(v.ms).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>{const [a,b]=s.split(':');return [+a-1,(b||'').toLowerCase()]});const loads=String(v.yk).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>{const [a,b]=s.split(':');const [fx,fy]=(b||'').trim().split(/\s+/).map(nP);return [+a-1,fx||0,fy||0]});
-if(nodes.some(p=>p.length!==2||p.some(isNaN)))return {err:'Düğümleri “x y” çiftleri olarak, noktalı virgülle ayırarak yazın.'};const n=nodes.length;if(mem.some(m=>m.length!==2||m.some(i=>!(i>=0&&i<n))||m[0]===m[1]))return {err:'Elemanları “1-2; 2-3” şeklinde, var olan düğüm numaralarıyla yazın.'};if(sup.some(s=>!(s[0]>=0&&s[0]<n)||!/^[xy]+$/.test(s[1])))return {err:'Mesnetleri “1:xy; 4:y” şeklinde yazın (xy = sabit mafsal, y = kayıcı).'};if(loads.some(l=>!(l[0]>=0&&l[0]<n)))return {err:'Yükleri “3: 0 -10” şeklinde yazın (Fx Fy).'};return {nodes,mem,sup,loads}}
+if(nodes.some(p=>p.length!==2||p.some(isNaN)))return {err:'Düğümleri “x y” çiftleri olarak, noktalı virgülle ayırarak yaz.'};const n=nodes.length;if(mem.some(m=>m.length!==2||m.some(i=>!(i>=0&&i<n))||m[0]===m[1]))return {err:'Elemanları “1-2; 2-3” şeklinde, var olan düğüm numaralarıyla yaz.'};if(sup.some(s=>!(s[0]>=0&&s[0]<n)||!/^[xy]+$/.test(s[1])))return {err:'Mesnetleri “1:xy; 4:y” şeklinde yaz (xy = sabit mafsal, y = kayıcı).'};if(loads.some(l=>!(l[0]>=0&&l[0]<n)))return {err:'Yükleri “3: 0 -10” şeklinde yaz (Fx Fy).'};return {nodes,mem,sup,loads}}
 function trussDraw(W,H,nodes,mem,N,sup,loads,U,sc){const xs=nodes.map(p=>p[0]),ys=nodes.map(p=>p[1]),xa=Math.min(...xs),xb=Math.max(...xs),ya=Math.min(...ys),yb=Math.max(...ys),s=Math.min((W-120)/Math.max(xb-xa,1e-9),(H-90)/Math.max(yb-ya,1e-9)),X=x=>60+(x-xa)*s+((W-120)-(xb-xa)*s)/2,Y=y=>H-45-(y-ya)*s-((H-90)-(yb-ya)*s)/2;let o='';const mx=Math.max(...N.map(Math.abs))||1;
 mem.forEach(([i,j],k)=>{const t=N[k],col=Math.abs(t)<mx*1e-6?'var(--mut)':t>0?'var(--co)':'var(--hot)';o+=`<line x1="${X(nodes[i][0])}" y1="${Y(nodes[i][1])}" x2="${X(nodes[j][0])}" y2="${Y(nodes[j][1])}" stroke="${col}" stroke-width="${2+4*Math.abs(t)/mx}"/>`+lbl((X(nodes[i][0])+X(nodes[j][0]))/2,(Y(nodes[i][1])+Y(nodes[j][1]))/2-5,sig(t,3),'middle')});
 if(U&&sc){mem.forEach(([i,j])=>{o+=`<line x1="${X(nodes[i][0]+U[2*i]*sc)}" y1="${Y(nodes[i][1]+U[2*i+1]*sc)}" x2="${X(nodes[j][0]+U[2*j]*sc)}" y2="${Y(nodes[j][1]+U[2*j+1]*sc)}" stroke="var(--ink)" stroke-dasharray="5 4" stroke-width="1.5"/>`})}
@@ -1560,7 +1560,7 @@ const fm=Math.max(...loads.map(l=>Math.hypot(l[1],l[2])))||1;loads.forEach(([i,f
 TOOLS.push({id:'kafes',slug:'kafes-sistem-cubuk-kuvvetleri',name:'Kafes sistem çözümü',course:13,
 title:'Düzlem Kafes Sistem: Çubuk Kuvvetleri ve Mesnet Tepkileri',
 desc:'Düğüm koordinatları, çubuklar, mesnetler ve yüklerden tüm çubuk kuvvetleri (çekme/basma) ve mesnet tepkileri; izostatik kontrol ve çizim.',
-intro:'Düğümleri “x y” çiftleri halinde, çubukları “1-2”, mesnetleri “1:xy” (sabit mafsal) veya “4:y” (kayıcı), yükleri “düğüm: Fx Fy” şeklinde yazın. Birimler tutarlı olmalıdır (örneğin m ve kN).',
+intro:'Düğümleri “x y” çiftleri halinde, çubukları “1-2”, mesnetleri “1:xy” (sabit mafsal) veya “4:y” (kayıcı), yükleri “düğüm: Fx Fy” şeklinde yaz. Birimler tutarlı olmalıdır (örneğin m ve kN).',
 icon:'<path d="M6 40h40L26 12z M16 40l10-28 10 28" fill="none" stroke="var(--co)" stroke-width="3"/>',
 groups:[['Geometri',[F('nd','Düğümler (x y)','','0 0; 3 0; 6 0; 1.5 2.5; 4.5 2.5',null),F('el','Çubuklar','','1-2; 2-3; 1-4; 2-4; 2-5; 3-5; 4-5',null)]],['Mesnet ve yük',[F('ms','Mesnetler','','1:xy; 3:y',null),F('yk','Yükler (düğüm: Fx Fy)','','4: 0 -10; 5: 0 -10',null)]]],txt:['nd','el','ms','yk'],
 calc(v){const p=trussParse(v);if(p.err)return p;const r=trussSolve(p.nodes,p.mem,p.sup,p.loads);if(r.err)return r;const {N,R}=r,dof=r.dof;
@@ -1574,10 +1574,10 @@ theory:''});
 TOOLS.push({id:'bileske',slug:'kuvvet-bileskesi-moment-hesabi',name:'Kuvvet bileşkesi ve moment',course:13,
 title:'Düzlem Kuvvet Sisteminin Bileşkesi, Momenti ve Bileşke Doğrusu',
 desc:'Şiddet, açı ve uygulama noktasıyla verilen kuvvetlerin bileşkesi, yönü, bir noktaya göre toplam moment ve bileşkenin etki doğrusunun x eksenini kestiği nokta.',
-intro:'Her kuvveti “F açı x y” olarak yazın (açı +x ekseninden saat yönünün tersine, derece). Kuvvetleri noktalı virgülle ayırın. Ek kuvvet çifti (moment) varsa ayrıca girin.',
+intro:'Her kuvveti “F açı x y” olarak yaz (açı +x ekseninden saat yönünün tersine, derece). Kuvvetleri noktalı virgülle ayır. Ek kuvvet çifti (moment) varsa ayrıca gir.',
 icon:'<path d="M8 40L30 18M8 40L44 34" stroke="var(--co)" stroke-width="3"/><path d="M8 40L40 10" stroke="var(--hot)" stroke-width="3.5"/>',
 groups:[['Kuvvetler',[F('fs','Kuvvetler (F açı x y)','','500 30 0 0; 300 120 2 1; 400 270 4 0',null),F('M0','Ek kuvvet çifti (saat yönü tersine +)','N·m',0),F('xo','Moment noktası x','m',0),F('yo','Moment noktası y','m',0)]]],txt:['fs'],
-calc(v){const L=String(v.fs).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>s.split(/\s+/).map(nP));if(!L.length||L.some(f=>f.length<2||f.some(isNaN)))return {err:'Her kuvveti “F açı x y” şeklinde yazın.'};const fx=L.map(([F,a])=>F*Math.cos(a*Math.PI/180)),fy=L.map(([F,a])=>F*Math.sin(a*Math.PI/180)),Rx=fx.reduce((a,b)=>a+b,0),Ry=fy.reduce((a,b)=>a+b,0),R=Math.hypot(Rx,Ry),th=Math.atan2(Ry,Rx)*180/Math.PI,Mo=L.reduce((s,[F,a,x=0,y=0],k)=>s+(x-v.xo)*fy[k]-(y-v.yo)*fx[k],0)+v.M0,xi=Math.abs(Ry)>1e-12?v.xo+Mo/Ry:NaN;
+calc(v){const L=String(v.fs).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>s.split(/\s+/).map(nP));if(!L.length||L.some(f=>f.length<2||f.some(isNaN)))return {err:'Her kuvveti “F açı x y” şeklinde yaz.'};const fx=L.map(([F,a])=>F*Math.cos(a*Math.PI/180)),fy=L.map(([F,a])=>F*Math.sin(a*Math.PI/180)),Rx=fx.reduce((a,b)=>a+b,0),Ry=fy.reduce((a,b)=>a+b,0),R=Math.hypot(Rx,Ry),th=Math.atan2(Ry,Rx)*180/Math.PI,Mo=L.reduce((s,[F,a,x=0,y=0],k)=>s+(x-v.xo)*fy[k]-(y-v.yo)*fx[k],0)+v.M0,xi=Math.abs(Ry)>1e-12?v.xo+Mo/Ry:NaN;
 return {main:['Bileşke kuvvet, R',R,'N',3],kpis:[['R_x',Rx,'N',3],['R_y',Ry,'N',3],['Yön (+x’ten)',th,'°',2],['Noktaya göre moment, M_O',Mo,'N·m',3],['Etki doğrusunun y = y_O doğrusunu kestiği x',xi,'m',4]],
 steps:L.map(([F,a,x=0,y=0],k)=>`F${k+1}: F_x = ${sig(F)}·cos ${sig(a)}° = ${fmt(fx[k],3)} ; F_y = ${fmt(fy[k],3)} ; moment kolu (${sig(x-v.xo)}, ${sig(y-v.yo)})`).concat([`R_x = ΣF_x = ${fmt(Rx,3)} N ; R_y = ΣF_y = ${fmt(Ry,3)} N`,`R = √(R_x² + R_y²) = ${fmt(R,3)} N ; θ = atan2(R_y, R_x) = ${fmt(th,2)}°`,`M_O = Σ(x·F_y − y·F_x)${v.M0?' + M':''} = ${fmt(Mo,3)} N·m (saat yönü tersine +)`,`Bileşke doğrusu: M_O = x·R_y → x = ${isFinite(xi)?fmt(xi-v.xo,4):'—'} m (O noktasından)`]),
 cap:'Kuvvetler (mavi) ve bileşke (kırmızı).',draw(W,H){const pts=L.map(([F,a,x=0,y=0])=>[x,y]).concat([[v.xo,v.yo]]);const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),xa=Math.min(...xs)-1,xb=Math.max(...xs)+1,ya=Math.min(...ys)-1,yb=Math.max(...ys)+1,s=Math.min((W-80)/(xb-xa),(H-60)/(yb-ya)),X=x=>40+(x-xa)*s,Y=y=>H-30-(y-ya)*s,fm=Math.max(...L.map(f=>f[0]),R);let o=`<circle cx="${X(v.xo)}" cy="${Y(v.yo)}" r="5" fill="var(--ink)"/>`+lbl(X(v.xo)+6,Y(v.yo)+16,'O');L.forEach(([F,a,x=0,y=0],k)=>{const l=60*F/fm,ar=a*Math.PI/180;o+=`<line x1="${X(x)}" y1="${Y(y)}" x2="${X(x)+l*Math.cos(ar)}" y2="${Y(y)-l*Math.sin(ar)}" stroke="var(--co)" stroke-width="3"/><circle cx="${X(x)+l*Math.cos(ar)}" cy="${Y(y)-l*Math.sin(ar)}" r="3.5" fill="var(--co)"/>`+lbl(X(x)+l*Math.cos(ar)+4,Y(y)-l*Math.sin(ar),'F'+(k+1))});if(isFinite(xi)){const l=60*R/fm,ar=th*Math.PI/180;o+=`<line x1="${X(xi)}" y1="${Y(v.yo)}" x2="${X(xi)+l*Math.cos(ar)}" y2="${Y(v.yo)-l*Math.sin(ar)}" stroke="var(--hot)" stroke-width="4"/>`+lbl(X(xi)+l*Math.cos(ar)+4,Y(v.yo)-l*Math.sin(ar),'R','start','var(--hot)')}return o}}},
@@ -1586,7 +1586,7 @@ theory:''});
 TOOLS.push({id:'surtunme',slug:'egik-duzlem-surtunme-hesabi',name:'Eğik düzlemde sürtünme',course:13,
 title:'Eğik Düzlemde Sürtünme: Kayma Kontrolü, Gerekli Kuvvet ve İvme',
 desc:'Eğik düzlemdeki bloğun kendiliğinden kayıp kaymadığı, yukarı itmek ve kaymasını önlemek için gereken kuvvet ile uygulanan kuvvet altındaki ivme.',
-intro:'Bloğun kütlesini, düzlem açısını, statik ve kinetik sürtünme katsayılarını, uygulanan kuvveti ve kuvvetin düzlemle yaptığı açıyı girin (kuvvet düzleme paralel ve yukarı yönde iken açı 0).',
+intro:'Bloğun kütlesini, düzlem açısını, statik ve kinetik sürtünme katsayılarını, uygulanan kuvveti ve kuvvetin düzlemle yaptığı açıyı gir (kuvvet düzleme paralel ve yukarı yönde iken açı 0).',
 icon:'<path d="M4 44h44L4 14z" fill="none" stroke="var(--ink)" stroke-width="2"/><rect x="14" y="20" width="12" height="10" transform="rotate(34 20 25)" fill="var(--co)"/>',
 groups:[['Blok ve düzlem',[F('m','Kütle, m','kg',20),F('th','Düzlem açısı, θ','°',25),F('ms','Statik sürtünme, μ_s','',0.35),F('mk','Kinetik sürtünme, μ_k','',0.28)]],['Kuvvet',[F('P','Uygulanan kuvvet, P','N',150),F('al','Kuvvetin düzlemle açısı, α','°',0)]]],
 calc(v){const g=9.81,t=v.th*Math.PI/180,a=v.al*Math.PI/180,W=v.m*g,Wp=W*Math.sin(t),Wn=W*Math.cos(t),self=Math.tan(t)>v.ms,Pup=W*(Math.sin(t)+v.ms*Math.cos(t))/(Math.cos(a)+v.ms*Math.sin(a)),Phold=W*(Math.sin(t)-v.ms*Math.cos(t))/(Math.cos(a)-v.ms*Math.sin(a));const N=Wn-v.P*Math.sin(a),Pp=v.P*Math.cos(a);if(N<0)return {err:'Kuvvetin dik bileşeni bloğu düzlemden kaldırıyor (N < 0).'};let st,acc=0,Ff;const need=Pp-Wp;if(Math.abs(need)<=v.ms*N){st='Blok dengede (statik sürtünme yeterli)';Ff=-need}else{const dir=Math.sign(need);Ff=-dir*v.mk*N;acc=(need+Ff)/v.m;st=dir>0?'Blok yukarı doğru hızlanır':'Blok aşağı doğru kayar'}
@@ -1599,7 +1599,7 @@ const PAPER=[['A4',297,210],['A3',420,297],['A2',594,420],['A1',841,594],['A0',1
 TOOLS.push({id:'olcek',slug:'teknik-resim-olcek-kagit-boyutu',name:'Ölçek ve kâğıt boyutu',course:14,
 title:'Teknik Resim: Ölçek Seçimi ve Kâğıt Boyutu (ISO 5455, ISO 5457)',
 desc:'Parçanın gerçek boyutlarından görünüş sayısına göre uygun standart ölçek ve A serisi kâğıt; gerçek ve resim ölçüsü dönüşümü.',
-intro:'Parçanın en büyük boyutlarını ve çizilecek görünüş düzenini girin. Çerçeve ve antet payı düşülerek her standart ölçekte sığan en küçük kâğıt bulunur.',
+intro:'Parçanın en büyük boyutlarını ve çizilecek görünüş düzenini gir. Çerçeve ve antet payı düşülerek her standart ölçekte sığan en küçük kâğıt bulunur.',
 icon:'<rect x="6" y="8" width="40" height="32" fill="none" stroke="var(--co)" stroke-width="3"/><rect x="30" y="30" width="16" height="10" fill="var(--hot)" opacity=".6"/>',
 groups:[['Parça',[F('L','Uzunluk','mm',380),F('B','Genişlik','mm',120),F('Hh','Yükseklik','mm',90),F('gv','Görünüş düzeni','','Ön + üst + yan (3 görünüş)',['Tek görünüş','Ön + üst (2 görünüş)','Ön + üst + yan (3 görünüş)'])]],['Dönüşüm',[F('sc','Ölçek','','1:2',SCALES.map(s=>s.join(':'))),F('Lg','Gerçek ölçü (resim ölçüsüne çevrilecek)','mm',250)]]],
 calc(v){const gv=v.gv[0]==='T'?1:v.gv[0]==='Ö'&&v.gv.includes('yan')?3:2;const w=gv===1?v.L:gv===2?v.L:v.L+v.B,h=gv===1?v.Hh:v.Hh+v.B,gap=gv===1?0:30*(gv-1);const fit=SCALES.map(([a,b])=>{const k=a/b,W_=w*k+gap+40,H_=h*k+gap*(gv>1?1:0)/(gv-1||1)+40+55;const p=PAPER.find(([n,pw,ph])=>W_<=pw-30&&H_<=ph-20);return [`${a}:${b}`,k,W_,H_,p?p[0]:'sığmıyor']});const best=fit.filter(f=>f[4]!=='sığmıyor').sort((a,b)=>PAPER.findIndex(p=>p[0]===a[4])-PAPER.findIndex(p=>p[0]===b[4])||b[1]-a[1])[0];const [a,b]=v.sc.split(':').map(Number),k=a/b;
@@ -1613,7 +1613,7 @@ const RA_PROC=[['Kum döküm, oksijenle kesme',12.5,50],['Dövme',3.2,12.5],['Ka
 TOOLS.push({id:'puruz',slug:'yuzey-puruzlulugu-ra-n-sinifi',name:'Yüzey pürüzlülüğü',course:14,
 title:'Yüzey Pürüzlülüğü: Ra, Rz ve N Sınıfı Dönüşümü, İmalat Yöntemi Seçimi',
 desc:'Ra değerinin ISO 1302 N sınıfı karşılığı, yaklaşık Rz, tornalamada ilerleme ve uç yarıçapından teorik pürüzlülük ve bu kaliteyi veren imalat yöntemleri.',
-intro:'İstenen Ra değerini girin. Tornalama için ilerleme ve kesici uç yarıçapı verilirse teorik pürüzlülük de hesaplanır.',
+intro:'İstenen Ra değerini gir. Tornalama için ilerleme ve kesici uç yarıçapı verilirse teorik pürüzlülük de hesaplanır.',
 icon:'<path d="M4 30l4-6 4 8 4-10 4 8 4-6 4 10 4-8 4 6 4-4 4 6" fill="none" stroke="var(--co)" stroke-width="2.5"/>',
 groups:[['Pürüzlülük',[F('Ra','Ortalama pürüzlülük, Ra','µm',1.6)]],['Tornalama (isteğe bağlı)',[F('f','İlerleme, f','mm/dev',0.15),F('r','Uç yarıçapı, r','mm',0.8)]]],
 calc(v){const c=RA_N.reduce((a,b)=>Math.abs(Math.log(b[0]/v.Ra))<Math.abs(Math.log(a[0]/v.Ra))?b:a),Rt=v.f>0&&v.r>0?v.f**2/(8*v.r)*1000:NaN,Rat=v.f>0&&v.r>0?v.f**2/(32*v.r)*1000:NaN,pr=RA_PROC.filter(p=>v.Ra>=p[1]&&v.Ra<=p[2]).map(p=>p[0]);
@@ -1627,7 +1627,7 @@ const FK_O=[[0.2,'Hemen hemen imkânsız'],[0.5,'Beklenmez fakat mümkün'],[1,'
 TOOLS.push({id:'finekinney',slug:'fine-kinney-risk-degerlendirme',name:'Fine-Kinney risk analizi',course:15,
 title:'Fine-Kinney Risk Değerlendirmesi: Risk Skoru ve Eylem Önceliği',
 desc:'Olasılık, frekans ve şiddet seçimlerinden risk skoru R = O × F × Ş, risk sınıfı ve yapılması gereken eylem; Türkiye’de iş güvenliği uzmanlarının en yaygın yöntemi.',
-intro:'Tehlike için olasılık, maruz kalma sıklığı ve sonucun şiddetini seçin. Kontrol önleminden sonraki durumu da girerseniz riskteki azalma hesaplanır.',
+intro:'Tehlike için olasılık, maruz kalma sıklığı ve sonucun şiddetini seç. Kontrol önleminden sonraki durumu da girersen riskteki azalma hesaplanır.',
 icon:'<path d="M26 6L48 44H4z" fill="none" stroke="var(--hot)" stroke-width="3"/><path d="M26 20v12" stroke="var(--hot)" stroke-width="4"/><circle cx="26" cy="38" r="2.5" fill="var(--hot)"/>',
 groups:[['Mevcut durum',[F('o','Olasılık','',FK_O[3].join(' – '),FK_O.map(z=>z.join(' – '))),F('f','Frekans','',FK_F[4].join(' – '),FK_F.map(z=>z.join(' – '))),F('s','Şiddet','',FK_S[2].join(' – '),FK_S.map(z=>z.join(' – ')))]],['Önlem sonrası',[F('o2','Olasılık','',FK_O[1].join(' – '),FK_O.map(z=>z.join(' – '))),F('f2','Frekans','',FK_F[4].join(' – '),FK_F.map(z=>z.join(' – '))),F('s2','Şiddet','',FK_S[2].join(' – '),FK_S.map(z=>z.join(' – ')))]]],
 calc(v){const n=s=>nP(s.split(' – ')[0]),cls=R=>R>400?['Tolerans gösterilemez risk','İşe hemen son verilmeli, risk azaltılmadan çalışılmamalı']:R>200?['Esaslı risk','Acil önlem alınmalı, iş derhal düzeltilmeli']:R>70?['Önemli risk','Kısa dönemde (yaklaşık bir yıl içinde) iyileştirme yapılmalı']:R>20?['Olası risk','Gözetim altında uygulanmalı']:['Önemsiz risk','Önlem öncelikli değildir'];const R1=n(v.o)*n(v.f)*n(v.s),R2=n(v.o2)*n(v.f2)*n(v.s2),c1=cls(R1),c2=cls(R2);
@@ -1639,10 +1639,10 @@ theory:''});
 TOOLS.push({id:'gurultu',slug:'gurultu-maruziyeti-db-toplama',name:'Gürültü maruziyeti',course:15,
 title:'Gürültü: Desibel Toplama ve Günlük Maruziyet Düzeyi (L_EX,8h)',
 desc:'Birden fazla kaynağın toplam ses basınç düzeyi ve farklı sürelerde maruz kalınan düzeylerden 8 saatlik günlük maruziyet; Gürültü Yönetmeliği eylem değerleriyle karşılaştırma.',
-intro:'Gün içinde maruz kalınan düzeyleri “dB(A) süre(saat)” çiftleri olarak, noktalı virgülle ayırarak girin. Aynı anda çalışan kaynakları toplamak için kaynak düzeylerini ayrıca girin.',
+intro:'Gün içinde maruz kalınan düzeyleri “dB(A) süre(saat)” çiftleri olarak, noktalı virgülle ayırarak gir. Aynı anda çalışan kaynakları toplamak için kaynak düzeylerini ayrıca gir.',
 icon:'<path d="M6 20h8l10-10v32L14 32H6z" fill="var(--co)"/><path d="M32 16c4 4 4 16 0 20M38 10c8 8 8 24 0 32" fill="none" stroke="var(--hot)" stroke-width="3"/>',
 groups:[['Günlük maruziyet',[F('ex','Düzey ve süre (dB(A) saat)','','92 2; 85 4; 70 2',null)]],['Aynı anda çalışan kaynaklar',[F('ks','Kaynak düzeyleri (dB)','','85; 88; 82',null)]]],txt:['ex','ks'],
-calc(v){const E=String(v.ex).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>s.split(/\s+/).map(nP)),K=parseList(v.ks);if(E.some(e=>e.length!==2||e.some(isNaN)))return {err:'Maruziyetleri “dB süre” çiftleri olarak yazın, örnek: 92 2; 85 4'};const Ts=E.reduce((s,e)=>s+e[1],0),Lex=10*Math.log10(E.reduce((s,[L,t])=>s+t*10**(L/10),0)/8),Lt=K.length?10*Math.log10(K.reduce((s,L)=>s+10**(L/10),0)):NaN;const cl=Lex>=87?'Maruziyet sınır değeri (87 dB(A)) aşılıyor: KKD ile bile bu değer aşılmamalı':Lex>=85?'Üst eylem değeri (85 dB(A)) aşılıyor: KKD kullanımı zorunlu, gürültü azaltma programı gerekli':Lex>=80?'Alt eylem değeri (80 dB(A)) aşılıyor: KKD sağlanmalı, eğitim ve odyometrik test önerilir':'Eylem değerlerinin altında';
+calc(v){const E=String(v.ex).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>s.split(/\s+/).map(nP)),K=parseList(v.ks);if(E.some(e=>e.length!==2||e.some(isNaN)))return {err:'Maruziyetleri “dB süre” çiftleri olarak yaz, örnek: 92 2; 85 4'};const Ts=E.reduce((s,e)=>s+e[1],0),Lex=10*Math.log10(E.reduce((s,[L,t])=>s+t*10**(L/10),0)/8),Lt=K.length?10*Math.log10(K.reduce((s,L)=>s+10**(L/10),0)):NaN;const cl=Lex>=87?'Maruziyet sınır değeri (87 dB(A)) aşılıyor: KKD ile bile bu değer aşılmamalı':Lex>=85?'Üst eylem değeri (85 dB(A)) aşılıyor: KKD kullanımı zorunlu, gürültü azaltma programı gerekli':Lex>=80?'Alt eylem değeri (80 dB(A)) aşılıyor: KKD sağlanmalı, eğitim ve odyometrik test önerilir':'Eylem değerlerinin altında';
 return {main:['Günlük maruziyet, L_EX,8h',Lex,'dB(A)',1],tag:cl,kpis:[['Toplam maruziyet süresi',Ts,'saat',2],['Kaynakların toplam düzeyi',Lt,'dB',1],['İzin verilen süre (85 dB(A) için, 3 dB kuralı)',8/2**((Lex-85)/3),'saat',2]],
 steps:[`Günlük maruziyet: L_EX,8h = 10·log[(1/8)·Σ t_i·10^(L_i/10)]`].concat(E.map(([L,t])=>`${sig(L)} dB(A), ${sig(t)} saat → t·10^(L/10) = ${sig(t*10**(L/10),4)}`)).concat([`L_EX,8h = ${fmt(Lex,2)} dB(A)`,K.length?`Kaynak toplamı: L = 10·log(Σ10^(L_i/10)) = ${fmt(Lt,2)} dB (desibeller aritmetik toplanmaz; iki eşit kaynak +3 dB verir)`:'']).filter(Boolean)}},
 theory:''});
@@ -1661,7 +1661,7 @@ const meanSd=a=>{const n=a.length,m=a.reduce((s,x)=>s+x,0)/n,s=Math.sqrt(a.reduc
 TOOLS.push({id:'ode2',slug:'ikinci-mertebe-diferansiyel-denklem-cozumu',name:'2. mertebe sabit katsayılı DD',course:16,
 title:'İkinci Mertebe Sabit Katsayılı Diferansiyel Denklem: a·y″ + b·y′ + c·y = f(t)',
 desc:'Karakteristik denklem kökleri, sönüm durumu, homojen ve özel çözüm, başlangıç koşullarıyla kesin çözüm ve grafiği; sabit veya sinüs biçimli zorlama.',
-intro:'Katsayıları, sağ tarafı ve başlangıç koşullarını girin. Kütle-yay-sönümleyici (m·x″ + c·x′ + k·x = F) ve RLC devresi aynı denklemdir.',
+intro:'Katsayıları, sağ tarafı ve başlangıç koşullarını gir. Kütle-yay-sönümleyici (m·x″ + c·x′ + k·x = F) ve RLC devresi aynı denklemdir.',
 icon:'<path d="M4 26c4-20 8-20 12 0s8 16 12 0 8-10 12 0 6 6 8 0" fill="none" stroke="var(--co)" stroke-width="3"/>',
 groups:[['Denklem',[F('a','a (y″ katsayısı)','',1),F('b','b (y′ katsayısı)','',2),F('c','c (y katsayısı)','',10),F('ft','Sağ taraf f(t)','','F₀·cos(ωt)',['0 (homojen)','F₀ (sabit)','F₀·cos(ωt)','F₀·sin(ωt)']),F('F0','F₀','',10),F('w','ω','rad/s',2)]],['Başlangıç',[F('y0','y(0)','',1),F('v0','y′(0)','',0),F('tm','Grafik süresi','s',8)]]],
 show(v,k){if(k==='F0')return !v.ft.startsWith('0');if(k==='w')return v.ft.includes('ω');return true},
@@ -1677,7 +1677,7 @@ theory:''});
 TOOLS.push({id:'ode1',slug:'birinci-mertebe-lineer-diferansiyel-denklem',name:'1. mertebe lineer DD',course:16,
 title:'Birinci Mertebe Lineer Diferansiyel Denklem: y′ + p·y = q (Newton Soğuma, Tank, RC)',
 desc:'Sabit katsayılı birinci mertebe denklemin integral çarpanıyla çözümü, zaman sabiti, istenen değere ulaşma süresi ve grafik; Newton soğuma yasası uygulaması.',
-intro:'p ve q katsayılarını ve başlangıç değerini girin. Newton soğuma yasası için p = hA/(mc), q = p·T∞ olur; araç bunları da hesaplayabilir.',
+intro:'p ve q katsayılarını ve başlangıç değerini gir. Newton soğuma yasası için p = hA/(mc), q = p·T∞ olur; araç bunları da hesaplayabilir.',
 icon:'<path d="M4 10c10 0 14 30 42 30" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M4 40h44" stroke="var(--ink)" stroke-width="1.5"/>',
 groups:[['Denklem',[F('md','Giriş biçimi','','Newton soğuma (h, A, m, c, T∞)',['Doğrudan (p, q)','Newton soğuma (h, A, m, c, T∞)']),F('p','p','1/s',0.05),F('q','q','',1),F('h','h','W/m²·K',25),F('A','Yüzey alanı, A','m²',0.05),F('m','Kütle, m','kg',1.2),F('cc','Özgül ısı, c','J/kg·K',450),F('Ti','Ortam sıcaklığı, T∞','°C',20)]],['Başlangıç ve hedef',[F('y0','y(0)','',200),F('yh','Hedef değer','',50),F('tm','Grafik süresi','s',0)]]],
 show(v,k){const n=v.md.startsWith('New');if(k==='p'||k==='q')return !n;if(['h','A','m','cc','Ti'].includes(k))return n;return true},
@@ -1692,14 +1692,14 @@ const nder=(f,x)=>{const h=1e-6*Math.max(1,Math.abs(x));return (f(x+h)-f(x-h))/(
 TOOLS.push({id:'kok',slug:'kok-bulma-newton-raphson-ikiye-bolme',name:'Kök bulma',course:17,
 title:'Kök Bulma: İkiye Bölme, Regula Falsi, Newton-Raphson ve Kiriş Yöntemleri',
 desc:'f(x) = 0 denkleminin kökünü seçilen yöntemle adım adım bulur; iterasyon tablosu, yaklaşık bağıl hata ve yakınsama grafiği.',
-intro:'Fonksiyonu x değişkeniyle yazın (örnek: x^3 - 2*x - 5 veya cos(x) - x). Aralık yöntemleri için a ve b, açık yöntemler için başlangıç değeri x₀ = a kullanılır.',
+intro:'Fonksiyonu x değişkeniyle yaz (örnek: x^3 - 2*x - 5 veya cos(x) - x). Aralık yöntemleri için a ve b, açık yöntemler için başlangıç değeri x₀ = a kullanılır.',
 icon:'<path d="M4 40C16 40 20 4 48 8" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M4 26h44" stroke="var(--ink)" stroke-width="1.5"/><circle cx="22" cy="26" r="4" fill="var(--hot)"/>',
 groups:[['Fonksiyon',[F('fx','f(x)','','x^3 - 2*x - 5',null),F('yon','Yöntem','','Newton-Raphson',['İkiye bölme','Regula falsi','Newton-Raphson','Kiriş (sekant)'])]],['Başlangıç',[F('a','a (veya x₀)','',2),F('b','b (veya x₁)','',3),F('tol','Durdurma ölçütü (bağıl hata)','%',0.0001),F('nmax','En çok iterasyon','',50)]]],txt:['fx'],
 calc(v){const f0=tryX(v.fx);if(f0.bad)return {err:f0.bad};const f=x=>f0({x});let a=v.a,b=v.b;const rows=[],tol=v.tol/100,yon=v.yon;let x=NaN,ea=1,k=0,xo;try{f(a)}catch(e){return {err:e.message}}
 if(yon==='İkiye bölme'||yon==='Regula falsi'){if(f(a)*f(b)>0)return {err:`f(a) = ${nz(f(a),5)} ve f(b) = ${nz(f(b),5)} aynı işaretli; aralıkta kök garantisi yok.`};for(k=1;k<=v.nmax;k++){xo=x;x=yon==='İkiye bölme'?(a+b)/2:b-f(b)*(a-b)/(f(a)-f(b));ea=k>1?Math.abs((x-xo)/x):1;rows.push([k,nz(a,8),nz(b,8),nz(x,10),nz(f(x),4),k>1?nz(ea*100,4):'—']);if(f(a)*f(x)<0)b=x;else a=x;if(k>1&&ea<tol||f(x)===0)break}}
 else if(yon==='Newton-Raphson'){x=a;for(k=1;k<=v.nmax;k++){const d=nder(f,x);if(!d)return {err:`f′(${nz(x)}) = 0, Newton adımı tanımsız.`};xo=x;x=xo-f(xo)/d;ea=Math.abs((x-xo)/x);rows.push([k,nz(xo,10),nz(f(xo),5),nz(d,5),nz(x,10),nz(ea*100,4)]);if(ea<tol)break}}
 else{let x0=a,x1=b;for(k=1;k<=v.nmax;k++){const d=f(x1)-f(x0);if(!d)break;x=x1-f(x1)*(x1-x0)/d;ea=Math.abs((x-x1)/x);rows.push([k,nz(x0,8),nz(x1,8),nz(x,10),nz(f(x),4),nz(ea*100,4)]);x0=x1;x1=x;if(ea<tol)break}}
-if(!isFinite(x))return {err:'Yöntem ıraksadı; başlangıç değerini değiştirin.'};const head=yon==='Newton-Raphson'?['i','xᵢ','f(xᵢ)','f′(xᵢ)','xᵢ₊₁','ε_a [%]']:yon==='Kiriş (sekant)'?['i','xᵢ₋₁','xᵢ','xᵢ₊₁','f(xᵢ₊₁)','ε_a [%]']:['i','a','b','x_r','f(x_r)','ε_a [%]'];
+if(!isFinite(x))return {err:'Yöntem ıraksadı; başlangıç değerini değiştir.'};const head=yon==='Newton-Raphson'?['i','xᵢ','f(xᵢ)','f′(xᵢ)','xᵢ₊₁','ε_a [%]']:yon==='Kiriş (sekant)'?['i','xᵢ₋₁','xᵢ','xᵢ₊₁','f(xᵢ₊₁)','ε_a [%]']:['i','a','b','x_r','f(x_r)','ε_a [%]'];
 return {main:['Kök, x',x,'',-1],kpis:[['f(kök)',f(x),'',-1],['İterasyon sayısı',rows.length,'',0],['Son bağıl hata',ea*100,'%',-1]],warn:ea>=tol?'İzin verilen iterasyon sayısında istenen hassasiyete ulaşılamadı.':'',
 steps:[yon==='İkiye bölme'?'İkiye bölme: x_r = (a + b)/2; f(a)·f(x_r) < 0 ise b = x_r, değilse a = x_r':yon==='Regula falsi'?'Regula falsi: x_r = b − f(b)(a − b)/[f(a) − f(b)] (kiriş doğrusunun x eksenini kestiği nokta)':yon==='Newton-Raphson'?'Newton-Raphson: xᵢ₊₁ = xᵢ − f(xᵢ)/f′(xᵢ) (türev merkezi farkla sayısal alınır)':'Kiriş: xᵢ₊₁ = xᵢ − f(xᵢ)(xᵢ₋₁ − xᵢ)/[f(xᵢ₋₁) − f(xᵢ)]',`Durdurma: ε_a = |(x_yeni − x_eski)/x_yeni| < %${nz(v.tol)}`,`${rows.length} iterasyonda kök x = ${nz(x,10)}`],
 table:{head,rows},cap:'f(x) grafiği ve bulunan kök.',draw(W,H){const lo=Math.min(v.a,v.b,x)-Math.abs(v.b-v.a)*.3-0.5,hi=Math.max(v.a,v.b,x)+Math.abs(v.b-v.a)*.3+0.5,P=[];for(let i=0;i<=200;i++){const xx=lo+(hi-lo)*i/200;let yy;try{yy=f(xx)}catch(e){yy=NaN}P.push([xx,yy])}const ys=P.map(p=>p[1]).filter(isFinite).sort((p,q)=>p-q),yr=[ys[Math.floor(ys.length*.03)],ys[Math.floor(ys.length*.97)]];return gplot(W,H,[{pts:P}],{xl:'x',yl:'f(x)',mark:[[x,0]],yr:[Math.min(yr[0],0),Math.max(yr[1],0)]})}}},
@@ -1708,7 +1708,7 @@ theory:''});
 TOOLS.push({id:'integral',slug:'sayisal-integral-simpson-yamuk',name:'Sayısal integral',course:17,
 title:'Sayısal İntegral: Yamuk, Simpson 1/3, Simpson 3/8 ve Gauss Kuadratürü',
 desc:'f(x) fonksiyonunun belirli integrali için yamuk, Simpson 1/3, Simpson 3/8 ve 2-3 noktalı Gauss-Legendre sonuçları; karşılaştırma ve hata tahmini.',
-intro:'Fonksiyonu x ile yazın ve integral sınırları ile aralık sayısını (n) girin. Simpson 1/3 için n çift, Simpson 3/8 için n 3’ün katı olmalıdır.',
+intro:'Fonksiyonu x ile yaz ve integral sınırları ile aralık sayısını (n) gir. Simpson 1/3 için n çift, Simpson 3/8 için n 3’ün katı olmalıdır.',
 icon:'<path d="M6 40V20Q20 6 30 16T46 12V40z" fill="var(--co)" opacity=".3"/><path d="M6 20Q20 6 30 16T46 12" fill="none" stroke="var(--co)" stroke-width="3"/>',
 groups:[['İntegral',[F('fx','f(x)','','exp(-x^2)',null),F('a','Alt sınır, a','',0),F('b','Üst sınır, b','',2),F('n','Aralık sayısı, n','',6)]]],txt:['fx'],
 calc(v){const f0=tryX(v.fx);if(f0.bad)return {err:f0.bad};const f=x=>f0({x}),a=v.a,b=v.b,n=Math.round(v.n);if(n<1)return {err:'n en az 1 olmalı.'};const h=(b-a)/n,xs=Array.from({length:n+1},(_,i)=>a+i*h);let ys;try{ys=xs.map(f)}catch(e){return {err:e.message}}
@@ -1723,7 +1723,7 @@ theory:''});
 TOOLS.push({id:'regresyon',slug:'egri-uydurma-en-kucuk-kareler-regresyon',name:'Eğri uydurma (regresyon)',course:17,
 title:'En Küçük Kareler ile Eğri Uydurma: Doğrusal, Polinom, Üstel ve Kuvvet Modelleri',
 desc:'Deney verisine doğrusal, 2. ve 3. derece polinom, üstel ve kuvvet modelleri uydurur; katsayılar, belirlilik katsayısı R², standart hata ve grafik.',
-intro:'x ve y değerlerini aynı sırayla, noktalı virgül veya boşlukla ayırarak girin.',
+intro:'x ve y değerlerini aynı sırayla, noktalı virgül veya boşlukla ayırarak gir.',
 icon:'<circle cx="10" cy="36" r="3" fill="var(--hot)"/><circle cx="20" cy="28" r="3" fill="var(--hot)"/><circle cx="32" cy="22" r="3" fill="var(--hot)"/><circle cx="42" cy="12" r="3" fill="var(--hot)"/><path d="M4 40L48 8" stroke="var(--co)" stroke-width="2.5"/>',
 groups:[['Veri',[F('xs','x değerleri','','1 2 3 4 5 6 7',null),F('ys','y değerleri','','2.4 3.1 4.9 6.8 9.9 13.6 18.2',null),F('md','Model','','2. derece polinom',['Doğrusal','2. derece polinom','3. derece polinom','Üstel (y = a·e^(bx))','Kuvvet (y = a·x^b)']),F('xp','Tahmin için x','',8)]]],txt:['xs','ys'],
 calc(v){const X=parseList(v.xs),Y=parseList(v.ys);if(X.length!==Y.length||X.length<3||X.concat(Y).some(isNaN))return {err:'x ve y aynı sayıda (en az 3) sayı olmalı.'};const md=v.md;let deg=md.startsWith('Doğ')?1:md.startsWith('2')?2:md.startsWith('3')?3:1;const lin=md.startsWith('Ü')?'exp':md.startsWith('K')?'pow':'';if(lin==='exp'&&Y.some(y=>y<=0))return {err:'Üstel modelde tüm y değerleri pozitif olmalı.'};if(lin==='pow'&&X.concat(Y).some(z=>z<=0))return {err:'Kuvvet modelinde x ve y pozitif olmalı.'};
@@ -1739,7 +1739,7 @@ theory:''});
 TOOLS.push({id:'odesay',slug:'euler-runge-kutta-diferansiyel-denklem-sayisal',name:'Euler ve Runge-Kutta',course:17,
 title:'Diferansiyel Denklemin Sayısal Çözümü: Euler, Heun ve 4. Mertebe Runge-Kutta',
 desc:'y′ = f(x, y) başlangıç değer probleminin Euler, Heun (düzeltilmiş Euler) ve RK4 ile adım adım çözümü; yöntemlerin karşılaştırma tablosu ve grafiği.',
-intro:'Sağ tarafı x ve y ile yazın (örnek: -2*x*y veya x - y). Başlangıç değeri, adım boyu ve adım sayısını girin. Kesin çözüm biliniyorsa yazarak hatayı görebilirsiniz.',
+intro:'Sağ tarafı x ve y ile yaz (örnek: -2*x*y veya x - y). Başlangıç değeri, adım boyu ve adım sayısını gir. Kesin çözüm biliniyorsa yazarak hatayı görebilirsin.',
 icon:'<path d="M4 40l10-8 10-10 10-6 10-2" fill="none" stroke="var(--hot)" stroke-width="2.5" stroke-dasharray="4 3"/><path d="M4 40C20 20 30 14 46 12" fill="none" stroke="var(--co)" stroke-width="3"/>',
 groups:[['Problem',[F('fx','y′ = f(x, y)','','x - y',null),F('x0','x₀','',0),F('y0','y₀ = y(x₀)','',1),F('h','Adım boyu, h','',0.2),F('n','Adım sayısı','',10),F('ex','Kesin çözüm (isteğe bağlı, x ile)','','x - 1 + 2*exp(-x)',null)]]],txt:['fx','ex'],
 calc(v){const f0=tryX(v.fx);if(f0.bad)return {err:f0.bad};const f=(x,y)=>f0({x,y});let fe=null;if(String(v.ex).trim()){const e0=tryX(v.ex);if(e0.bad)return {err:'Kesin çözüm: '+e0.bad};fe=x=>e0({x})}const n=Math.min(2000,Math.round(v.n)),h=v.h;if(!(n>=1&&h))return {err:'Adım sayısı ≥ 1 ve h ≠ 0 olmalı.'};
@@ -1756,7 +1756,7 @@ const ROLL=[['Dolu silindir / disk',0.5],['İnce cidarlı halka / boru',1],['Dol
 TOOLS.push({id:'yuvarlanma',slug:'egik-duzlemde-yuvarlanma-rijit-cisim',name:'Eğik düzlemde yuvarlanma',course:18,
 title:'Rijit Cisim: Eğik Düzlemde Kaymadan Yuvarlanma, İvme ve Gerekli Sürtünme',
 desc:'Disk, halka, küre gibi cisimlerin eğik düzlemde yuvarlanma ivmesi, düzlem sonundaki hız, süre, açısal hız ve kaymama için gereken en küçük sürtünme katsayısı.',
-intro:'Cismin şeklini, kütlesini, yarıçapını, düzlem açısını, yol uzunluğunu ve statik sürtünme katsayısını girin. Sürtünme yetersizse cismin kayarak yuvarlandığı durum çözülür.',
+intro:'Cismin şeklini, kütlesini, yarıçapını, düzlem açısını, yol uzunluğunu ve statik sürtünme katsayısını gir. Sürtünme yetersizse cismin kayarak yuvarlandığı durum çözülür.',
 icon:'<path d="M4 44h44L4 14z" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="20" cy="22" r="8" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M20 22l5-5" stroke="var(--hot)" stroke-width="2"/>',
 groups:[['Cisim',[F('sk','Şekil','',ROLL[0][0],ROLL.map(r=>r[0])),F('kk','k²/r² (atalet oranı)','',0.5),F('m','Kütle, m','kg',5),F('r','Yarıçap, r','m',0.15)]],['Düzlem',[F('th','Açı, θ','°',30),F('L','Yol uzunluğu, L','m',3),F('mu','Statik sürtünme, μ_s','',0.25),F('mk','Kinetik sürtünme, μ_k','',0.2)]]],
 show(v,k){return k==='kk'?v.sk.startsWith('Elle'):true},
@@ -1769,7 +1769,7 @@ theory:''});
 TOOLS.push({id:'darbe2d',slug:'egik-merkezi-darbe-carpisma',name:'Eğik merkezi darbe',course:18,
 title:'Eğik Merkezi Darbe: İki Küresel Cismin Düzlemde Çarpışması',
 desc:'Çarpışma doğrultusu (n) ve teğet doğrultu (t) bileşenleriyle eğik merkezi darbede çarpışma sonrası hız büyüklükleri, yönleri ve enerji kaybı.',
-intro:'Her cismin hız büyüklüğünü ve yönünü, çarpışma doğrultusuna (merkezleri birleştiren doğru, +n) göre derece cinsinden girin. Yüzeyler sürtünmesiz kabul edilir.',
+intro:'Her cismin hız büyüklüğünü ve yönünü, çarpışma doğrultusuna (merkezleri birleştiren doğru, +n) göre derece cinsinden gir. Yüzeyler sürtünmesiz kabul edilir.',
 icon:'<circle cx="18" cy="20" r="10" fill="var(--co)"/><circle cx="36" cy="32" r="9" fill="var(--hot)"/><path d="M4 6l10 10M50 46l-10-10" stroke="var(--ink)" stroke-width="2"/>',
 groups:[['1. cisim',[F('m1','Kütle, m₁','kg',1),F('v1','Hız, v₁','m/s',9),F('a1','Yön (n ekseninden)','°',30)]],['2. cisim',[F('m2','Kütle, m₂','kg',2),F('v2','Hız, v₂','m/s',12),F('a2','Yön (n ekseninden)','°',220)]],['Darbe',[F('e','Sekme katsayısı, e','',0.9)]]],
 calc(v){const r=Math.PI/180,n1=v.v1*Math.cos(v.a1*r),t1=v.v1*Math.sin(v.a1*r),n2=v.v2*Math.cos(v.a2*r),t2=v.v2*Math.sin(v.a2*r);if(n1-n2<=0)return {err:'Cisimler n doğrultusunda birbirine yaklaşmıyor (v₁ₙ > v₂ₙ olmalı).'};const M=v.m1+v.m2,u1=(v.m1*n1+v.m2*n2-v.m2*v.e*(n1-n2))/M,u2=u1+v.e*(n1-n2),V1=Math.hypot(u1,t1),V2=Math.hypot(u2,t2),K0=.5*v.m1*v.v1**2+.5*v.m2*v.v2**2,K1=.5*v.m1*V1**2+.5*v.m2*V2**2;
@@ -1781,7 +1781,7 @@ theory:''});
 TOOLS.push({id:'cekme',slug:'cekme-deneyi-akma-cekme-dayanimi-uzama',name:'Çekme deneyi değerlendirme',course:19,
 title:'Çekme Deneyi Değerlendirmesi: Akma ve Çekme Dayanımı, Kopma Uzaması, Kesit Daralması',
 desc:'Deney numunesi ölçüleri ve deney cihazından okunan kuvvetler ile boylardan Re, Rm, elastisite modülü, % kopma uzaması, % kesit daralması ve gerçek gerilme.',
-intro:'Silindirik numunenin ilk çapını ve ölçü boyunu, akma ve en büyük kuvveti, kopma sonrası boyu ve kopma bölgesindeki çapı girin. Elastik bölgedeki bir okuma (kuvvet ve uzama) elastisite modülünü verir.',
+intro:'Silindirik numunenin ilk çapını ve ölçü boyunu, akma ve en büyük kuvveti, kopma sonrası boyu ve kopma bölgesindeki çapı gir. Elastik bölgedeki bir okuma (kuvvet ve uzama) elastisite modülünü verir.',
 icon:'<path d="M18 6h16v8l-5 6v12l5 6v8H18v-8l5-6V20l-5-6z" fill="none" stroke="var(--co)" stroke-width="2.5"/><path d="M26 2v4M26 46v4" stroke="var(--hot)" stroke-width="3"/>',
 groups:[['Numune',[F('d0','İlk çap, d₀','mm',10),F('L0','Ölçü boyu, L₀','mm',50)]],['Deney okumaları',[F('Fe','Akma kuvveti, F_e','kN',22.5),F('Fm','En büyük kuvvet, F_m','kN',34.2),F('Lu','Kopma sonrası boy, L_u','mm',62.5),F('du','Kopma yerindeki çap, d_u','mm',6.2),F('Fel','Elastik bölgede kuvvet','kN',15),F('dLel','Bu kuvvetteki uzama','mm',0.0455)]]],
 calc(v){const A0=Math.PI*v.d0**2/4,Au=Math.PI*v.du**2/4,Re=v.Fe*1000/A0,Rm=v.Fm*1000/A0,A=(v.Lu-v.L0)/v.L0*100,Z=(A0-Au)/A0*100,E=v.Fel*1000/A0/(v.dLel/v.L0)/1000,ef=Math.log(A0/Au),sf=v.Fm*1000/Au;
@@ -1793,7 +1793,7 @@ theory:''});
 TOOLS.push({id:'fec',slug:'demir-karbon-diyagrami-kaldirac-kurali',name:'Fe-C diyagramı ve kaldıraç kuralı',course:19,
 title:'Demir-Karbon Diyagramı: Kaldıraç Kuralı ile Ferrit, Perlit ve Sementit Oranları',
 desc:'Karbon oranı verilen yavaş soğutulmuş çeliğin oda sıcaklığındaki faz ve mikroyapı oranları; ötektoid altı, ötektoid ve ötektoid üstü çelikler ile dökme demir bölgesi.',
-intro:'Karbon oranını (ağırlıkça %) girin. Hesap, Fe-Fe₃C dengesinde 727 °C’nin hemen altı içindir (ötektoid 0,76 %C, ferritte en çok 0,022 %C, sementit 6,70 %C).',
+intro:'Karbon oranını (ağırlıkça %) gir. Hesap, Fe-Fe₃C dengesinde 727 °C’nin hemen altı içindir (ötektoid 0,76 %C, ferritte en çok 0,022 %C, sementit 6,70 %C).',
 icon:'<path d="M6 44V8M6 44h40" stroke="var(--ink)" stroke-width="2"/><path d="M6 14L22 30 30 30M22 30L46 10" fill="none" stroke="var(--co)" stroke-width="2.5"/><circle cx="22" cy="30" r="3" fill="var(--hot)"/>',
 groups:[['Alaşım',[F('C','Karbon oranı','%',0.45)]]],
 calc(v){const C=v.C,ca=.022,ce=.76,cc=6.7;if(!(C>=0&&C<=6.7))return {err:'Karbon oranı 0 ile 6,70 arasında olmalı.'};const fa=(cc-C)/(cc-ca),fc=1-fa;let pro,prf,pf,txt;if(C<=ca){txt='Ferritik (saf demire yakın)';pro=1;pf=0;prf='ferrit'}else if(C<ce){txt='Ötektoid altı çelik';pro=(ce-C)/(ce-ca);pf=1-pro;prf='ötektoid öncesi ferrit'}else if(C===ce){txt='Ötektoid çelik';pro=0;pf=1;prf='—'}else if(C<=2.14){txt='Ötektoid üstü çelik';pro=(C-ce)/(cc-ce);pf=1-pro;prf='ötektoid öncesi sementit'}else{txt='Dökme demir bölgesi (beyaz dökme demir, Fe-Fe₃C)';pro=NaN;pf=NaN;prf='—'}
@@ -1806,10 +1806,10 @@ theory:''});
 TOOLS.push({id:'olcumseri',slug:'olcum-serisi-ortalama-standart-sapma-belirsizlik',name:'Ölçüm serisi analizi',course:20,
 title:'Ölçüm Serisi: Ortalama, Standart Sapma, Belirsizlik, Güven Aralığı ve Chauvenet Ölçütü',
 desc:'Tekrarlı ölçümlerden ortalama, standart sapma, ortalamanın standart belirsizliği, t dağılımıyla güven aralığı ve Chauvenet ölçütüyle şüpheli ölçümlerin ayıklanması.',
-intro:'Aynı büyüklüğün tekrarlı ölçümlerini noktalı virgül veya boşlukla ayırarak girin. Cihaz çözünürlüğü ve kalibrasyon belirsizliği varsa ekleyin.',
+intro:'Aynı büyüklüğün tekrarlı ölçümlerini noktalı virgül veya boşlukla ayırarak gir. Cihaz çözünürlüğü ve kalibrasyon belirsizliği varsa ekle.',
 icon:'<path d="M6 40h40" stroke="var(--ink)" stroke-width="2"/><rect x="10" y="28" width="6" height="12" fill="var(--co)"/><rect x="18" y="16" width="6" height="24" fill="var(--co)"/><rect x="26" y="10" width="6" height="30" fill="var(--co)"/><rect x="34" y="22" width="6" height="18" fill="var(--co)"/>',
 groups:[['Ölçümler',[F('xs','Ölçülen değerler','','12.42 12.45 12.39 12.47 12.44 12.41 12.62 12.43 12.40 12.46',null),F('gv','Güven düzeyi','','%95',['%90','%95','%99'])]],['Cihaz',[F('res','Çözünürlük','',0.01),F('uc','Kalibrasyon belirsizliği (standart)','',0.005)]]],txt:['xs'],
-calc(v){let X=parseList(v.xs);if(X.length<3||X.some(isNaN))return {err:'En az 3 sayısal ölçüm girin.'};const P=+v.gv.slice(1)/100;const all=meanSd(X);const crit=n=>invPhi(1-1/(4*n));const out=X.filter(x=>Math.abs(x-all.m)/all.s>crit(all.n));const Y=X.filter(x=>!out.includes(x)),s=meanSd(Y),uA=s.s/Math.sqrt(s.n),ures=v.res/(2*Math.sqrt(3)),uc=Math.sqrt(uA**2+ures**2+v.uc**2),nu=s.n-1,t=tInv(1-(1-P)/2,nu),k=uc>uA?invPhi(1-(1-P)/2):t,U=k*uc;
+calc(v){let X=parseList(v.xs);if(X.length<3||X.some(isNaN))return {err:'En az 3 sayısal ölçüm gir.'};const P=+v.gv.slice(1)/100;const all=meanSd(X);const crit=n=>invPhi(1-1/(4*n));const out=X.filter(x=>Math.abs(x-all.m)/all.s>crit(all.n));const Y=X.filter(x=>!out.includes(x)),s=meanSd(Y),uA=s.s/Math.sqrt(s.n),ures=v.res/(2*Math.sqrt(3)),uc=Math.sqrt(uA**2+ures**2+v.uc**2),nu=s.n-1,t=tInv(1-(1-P)/2,nu),k=uc>uA?invPhi(1-(1-P)/2):t,U=k*uc;
 return {main:['Sonuç',`${nz(s.m,6)} ± ${nz(U,3)}`,''],tag:out.length?`Chauvenet ölçütüyle atılan değer(ler): ${out.map(x=>nz(x)).join(', ')}`:'Atılacak şüpheli ölçüm yok',kpis:[['Ortalama',s.m,'',-1],['Standart sapma, s',s.s,'',-1],['Ortalamanın standart belirsizliği, s/√n (A tipi)',uA,'',-1],['Çözünürlük belirsizliği, d/(2√3) (B tipi)',ures,'',-1],['Birleşik standart belirsizlik, u_c',uc,'',-1],[`Genişletilmiş belirsizlik (${v.gv})`,U,'',-1]],
 steps:[`n = ${all.n}, ortalama = ${nz(all.m,6)}, s = ${nz(all.s,4)}`,`Chauvenet: |xᵢ − x̄|/s > ${nz(crit(all.n),3)} olan ölçümler şüphelidir (beklenen sayı < 0,5) → ${out.length?out.map(x=>nz(x)).join(', ')+' atıldı':'yok'}`,`Kalan ${s.n} ölçüm: x̄ = ${nz(s.m,6)}, s = ${nz(s.s,4)}`,`A tipi belirsizlik: u_A = s/√n = ${nz(uA,4)}`,`B tipi: çözünürlük u_r = ${nz(v.res)}/(2√3) = ${nz(ures,4)} ; kalibrasyon u_k = ${nz(v.uc)}`,`Birleşik: u_c = √(u_A² + u_r² + u_k²) = ${nz(uc,4)}`,`Genişletilmiş: U = k·u_c, k = ${nz(k,4)} (${uc>uA?'normal':'t, ν = '+nu}) → U = ${nz(U,4)}`],
 cap:'Ölçümler, ortalama ve genişletilmiş belirsizlik sınırları.',draw(W,H){const xs=X.map((x,i)=>[i+1,x]);return gplot(W,H,[{pts:xs,dots:1},{pts:[[1,s.m],[X.length,s.m]],col:'var(--co)'},{pts:[[1,s.m+U],[X.length,s.m+U]],col:'var(--mut)',dash:1,w:1.5},{pts:[[1,s.m-U],[X.length,s.m-U]],col:'var(--mut)',dash:1,w:1.5}],{xl:'ölçüm no',yl:'değer'})}}},
@@ -1818,10 +1818,10 @@ theory:''});
 TOOLS.push({id:'belirsizlik',slug:'belirsizlik-yayilimi-hata-hesabi',name:'Belirsizlik yayılımı',course:20,
 title:'Belirsizlik Yayılımı: Dolaylı Ölçümde Toplam Belirsizlik (Kısmi Türev Yöntemi)',
 desc:'Ölçülen büyüklüklerden hesaplanan bir sonucun birleşik belirsizliği; her değişkenin duyarlılık katsayısı ve toplam belirsizliğe katkı yüzdesi.',
-intro:'Sonucu veren formülü değişken adlarıyla yazın (örnek: P = V^2/R için V^2/R). Değişkenleri “ad değer belirsizlik” olarak noktalı virgülle ayırarak girin.',
+intro:'Sonucu veren formülü değişken adlarıyla yaz (örnek: P = V^2/R için V^2/R). Değişkenleri “ad değer belirsizlik” olarak noktalı virgülle ayırarak gir.',
 icon:'<text x="4" y="32" font-size="20" font-weight="700" fill="var(--co)">±</text><path d="M24 26h22" stroke="var(--hot)" stroke-width="3"/><path d="M40 20l6 6-6 6" fill="none" stroke="var(--hot)" stroke-width="3"/>',
 groups:[['Formül',[F('fx','Sonuç formülü','','V^2/R',null),F('vs','Değişkenler (ad değer belirsizlik)','','V 12 0.1; R 4.7 0.05',null)]]],txt:['fx','vs'],
-calc(v){const f0=tryX(v.fx);if(f0.bad)return {err:f0.bad};const L=String(v.vs).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>s.split(/\s+/));if(L.some(z=>z.length<3||isNaN(nP(z[1]))||isNaN(nP(z[2]))))return {err:'Her değişkeni “ad değer belirsizlik” biçiminde yazın.'};const V=Object.fromEntries(L.map(z=>[z[0],nP(z[1])]));const miss=f0.vars.filter(x=>V[x]==null);if(miss.length)return {err:'Değeri verilmeyen değişken: '+miss.join(', ')};let y;try{y=f0(V)}catch(e){return {err:e.message}}
+calc(v){const f0=tryX(v.fx);if(f0.bad)return {err:f0.bad};const L=String(v.vs).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>s.split(/\s+/));if(L.some(z=>z.length<3||isNaN(nP(z[1]))||isNaN(nP(z[2]))))return {err:'Her değişkeni “ad değer belirsizlik” biçiminde yaz.'};const V=Object.fromEntries(L.map(z=>[z[0],nP(z[1])]));const miss=f0.vars.filter(x=>V[x]==null);if(miss.length)return {err:'Değeri verilmeyen değişken: '+miss.join(', ')};let y;try{y=f0(V)}catch(e){return {err:e.message}}
 const parts=L.map(([n,x,u])=>{const xv=nP(x),uv=nP(u),h=1e-6*Math.max(1,Math.abs(xv)),c=(f0({...V,[n]:xv+h})-f0({...V,[n]:xv-h}))/(2*h);return {n,xv,uv,c,cu:c*uv}});const uc=Math.sqrt(parts.reduce((s,p)=>s+p.cu**2,0)),wc=parts.reduce((s,p)=>s+Math.abs(p.cu),0);
 return {main:['Sonuç',`${nz(y,6)} ± ${nz(uc,3)}`,''],kpis:[['Sonuç, y',y,'',-1],['Birleşik standart belirsizlik, u_c',uc,'',-1],['Bağıl belirsizlik',Math.abs(uc/y)*100,'%',3],['En kötü durum (doğrusal toplam)',wc,'',-1],['Genişletilmiş (k = 2)',2*uc,'',-1]],
 steps:[`y = ${v.fx} = ${nz(y,6)}`,`Duyarlılık katsayıları (sayısal kısmi türev): cᵢ = ∂y/∂xᵢ`].concat(parts.map(p=>`∂y/∂${p.n} = ${nz(p.c,5)} → katkı cᵢ·uᵢ = ${nz(p.c,5)}·${nz(p.uv)} = ${nz(p.cu,4)}`)).concat([`u_c = √Σ(cᵢuᵢ)² = ${nz(uc,4)} (bağımsız değişkenler)`]),
@@ -1831,7 +1831,7 @@ theory:''});
 TOOLS.push({id:'kopru',slug:'wheatstone-koprusu-gerinim-olcer',name:'Gerinim ölçer köprüsü',course:20,
 title:'Wheatstone Köprüsü ile Gerinim Ölçümü: Çeyrek, Yarım ve Tam Köprü',
 desc:'Gerinim ölçer faktörü, uyarma gerilimi ve köprü tipine göre şekil değişiminden çıkış gerilimi veya ölçülen gerilimden şekil değişimi ve gerilme.',
-intro:'Köprü düzenini ve hesap yönünü seçin. Yarım köprüde ikinci ölçer zıt işaretli (eğilme) veya Poisson düzeninde, tam köprüde dört aktif kol (eğilme) kabul edilir.',
+intro:'Köprü düzenini ve hesap yönünü seç. Yarım köprüde ikinci ölçer zıt işaretli (eğilme) veya Poisson düzeninde, tam köprüde dört aktif kol (eğilme) kabul edilir.',
 icon:'<path d="M26 6L46 26 26 46 6 26z" fill="none" stroke="var(--co)" stroke-width="2.5"/><path d="M6 26h40" stroke="var(--hot)" stroke-width="2" stroke-dasharray="3 3"/>',
 groups:[['Köprü',[F('tp','Köprü düzeni','','Çeyrek köprü (1 aktif)',['Çeyrek köprü (1 aktif)','Yarım köprü (eğilme, ±ε)','Yarım köprü (Poisson, ε ve −νε)','Tam köprü (eğilme, 4 aktif)']),F('GF','Ölçer faktörü, k','',2.1),F('Vx','Uyarma gerilimi','V',5),F('nu','Poisson oranı, ν','',0.3)]],['Ölçüm',[F('yon','Hesap','','Gerilimden şekil değişimi',['Şekil değişiminden gerilim','Gerilimden şekil değişimi']),F('eps','Şekil değişimi','µm/m',500),F('Vo','Ölçülen çıkış gerilimi','mV',2.6),F('E','Elastisite modülü','GPa',210)]]],
 show(v,k){if(k==='nu')return v.tp.includes('Poisson');if(k==='eps')return v.yon.startsWith('Şekil');if(k==='Vo')return v.yon.startsWith('Ger');return true},
@@ -1844,7 +1844,7 @@ theory:''});
 TOOLS.push({id:'normal',slug:'normal-dagilim-olasilik-z-tablosu',name:'Normal dağılım',course:21,
 title:'Normal Dağılım: Olasılık Hesabı, Z Değeri ve Yüzdelik (Ters Hesap)',
 desc:'Ortalama ve standart sapması verilen normal dağılımda iki değer arasında, altında veya üstünde kalma olasılığı; istenen olasılığa karşılık gelen değer ve tolerans dışı oranı.',
-intro:'Ortalamayı ve standart sapmayı girin. Aralık sınırlarından olasılık hesaplanır; istenen olasılık (yüzdelik) girilirse karşılık gelen değer bulunur.',
+intro:'Ortalamayı ve standart sapmayı gir. Aralık sınırlarından olasılık hesaplanır; istenen olasılık (yüzdelik) girilirse karşılık gelen değer bulunur.',
 icon:'<path d="M4 42C14 42 18 8 26 8s12 34 22 34" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M20 42V22c2-8 10-8 12 0v20z" fill="var(--co)" opacity=".25"/>',
 groups:[['Dağılım',[F('mu','Ortalama, μ','',50),F('s','Standart sapma, σ','',2)]],['Aralık',[F('a','Alt sınır, a','',47),F('b','Üst sınır, b','',53),F('p','Yüzdelik (ters hesap)','%',95)]]],pos:['s'],
 calc(v){const za=(v.a-v.mu)/v.s,zb=(v.b-v.mu)/v.s,Pa=Phi(za),Pb=Phi(zb),Pin=Pb-Pa,xp=v.mu+v.s*invPhi(v.p/100);
@@ -1856,7 +1856,7 @@ theory:''});
 TOOLS.push({id:'binom',slug:'binom-poisson-dagilimi-olasilik',name:'Binom ve Poisson dağılımı',course:21,
 title:'Binom ve Poisson Dağılımı: Kusurlu Parça ve Arıza Sayısı Olasılıkları',
 desc:'n denemede k başarı (kusurlu parça) olasılığı, en çok ve en az k olasılığı, ortalama ve varyans; Poisson yaklaşımı ile karşılaştırma.',
-intro:'Binomda deneme sayısını ve tek denemedeki olasılığı girin. Poisson için ortalama λ = n·p kullanılır veya doğrudan λ girebilirsiniz.',
+intro:'Binomda deneme sayısını ve tek denemedeki olasılığı gir. Poisson için ortalama λ = n·p kullanılır veya doğrudan λ girebilirsin.',
 icon:'<rect x="6" y="30" width="6" height="12" fill="var(--co)"/><rect x="14" y="14" width="6" height="28" fill="var(--co)"/><rect x="22" y="8" width="6" height="34" fill="var(--co)"/><rect x="30" y="20" width="6" height="22" fill="var(--co)"/><rect x="38" y="34" width="6" height="8" fill="var(--co)"/>',
 groups:[['Dağılım',[F('tp','Dağılım','','Binom',['Binom','Poisson']),F('n','Deneme sayısı, n','',20),F('p','Tek deneme olasılığı, p','',0.05),F('lam','Ortalama, λ (Poisson)','',1),F('k','k (olay sayısı)','',2)]]],
 show(v,k){if(k==='lam')return v.tp==='Poisson';if(k==='n'||k==='p')return v.tp==='Binom';return true},
@@ -1869,7 +1869,7 @@ theory:''});
 TOOLS.push({id:'ttest',slug:'hipotez-testi-t-testi-guven-araligi',name:'Hipotez testi (t testi)',course:21,
 title:'Tek Örneklem t Testi ve Ortalama için Güven Aralığı',
 desc:'Örneklem ortalaması, standart sapması ve boyutundan güven aralığı, test istatistiği t, p değeri ve H₀ hipotezinin reddedilip reddedilmediği.',
-intro:'Ham veriyi girin veya veri alanını boş bırakıp ortalama, standart sapma ve örneklem boyutunu yazın. Karşılaştırılacak μ₀ değerini ve hipotez yönünü seçin.',
+intro:'Ham veriyi gir veya veri alanını boş bırakıp ortalama, standart sapma ve örneklem boyutunu yaz. Karşılaştırılacak μ₀ değerini ve hipotez yönünü seç.',
 icon:'<text x="6" y="34" font-size="24" font-weight="700" fill="var(--co)">H₀</text>',
 groups:[['Veri',[F('xs','Ham veri (isteğe bağlı)','','',null),F('xm','Örneklem ortalaması, x̄','',10.12),F('s','Standart sapma, s','',0.25),F('n','Örneklem boyutu, n','',16)]],['Test',[F('mu0','Hipotez değeri, μ₀','',10),F('al','Anlamlılık düzeyi, α','',0.05),F('h1','Karşıt hipotez H₁','','μ ≠ μ₀ (çift yönlü)',['μ ≠ μ₀ (çift yönlü)','μ > μ₀ (sağ yönlü)','μ < μ₀ (sol yönlü)'])]]],txt:['xs'],
 calc(v){let m=v.xm,s=v.s,n=Math.round(v.n);const X=String(v.xs).trim()?parseList(v.xs):[];if(X.length){if(X.length<2||X.some(isNaN))return {err:'Ham veride en az 2 sayı olmalı.'};({m,s,n}=meanSd(X))}if(!(n>=2&&s>0))return {err:'n ≥ 2 ve s > 0 olmalı.'};const nu=n-1,se=s/Math.sqrt(n),t=(m-v.mu0)/se,two=v.h1.startsWith('μ ≠'),right=v.h1.includes('>');const p=two?2*(1-tCDF(Math.abs(t),nu)):right?1-tCDF(t,nu):tCDF(t,nu);const tc=two?tInv(1-v.al/2,nu):tInv(1-v.al,nu),lo=m-tInv(1-v.al/2,nu)*se,hi=m+tInv(1-v.al/2,nu)*se;const rej=p<v.al;
@@ -1881,10 +1881,10 @@ theory:''});
 TOOLS.push({id:'fem1d',slug:'sonlu-elemanlar-1b-cubuk-rijitlik-matrisi',name:'1B çubuk elemanları',course:22,
 title:'Sonlu Elemanlar: 1 Boyutlu Çubuk (Yay) Elemanları ile Eksenel Yük Analizi',
 desc:'Seri bağlı çubuk elemanlarından global rijitlik matrisinin kurulması, sınır koşulları, düğüm yer değiştirmeleri, eleman gerilmeleri ve mesnet tepkileri.',
-intro:'Her elemanı “E[GPa] A[mm²] L[mm]” olarak, noktalı virgülle ayırarak yazın; elemanlar 1, 2, 3… düğümleri arasında sırayla dizilir. Sabit düğümleri ve düğüm yüklerini girin.',
+intro:'Her elemanı “E[GPa] A[mm²] L[mm]” olarak, noktalı virgülle ayırarak yaz; elemanlar 1, 2, 3… düğümleri arasında sırayla dizilir. Sabit düğümleri ve düğüm yüklerini gir.',
 icon:'<rect x="4" y="20" width="14" height="12" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><rect x="18" y="22" width="14" height="8" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><rect x="32" y="23" width="14" height="6" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><path d="M46 26h6" stroke="var(--hot)" stroke-width="3"/>',
 groups:[['Elemanlar',[F('el','Elemanlar (E A L)','','200 600 300; 200 400 300; 70 300 400',null)]],['Sınır koşulları',[F('fx','Sabit düğümler','','1',null),F('ld','Düğüm yükleri (düğüm: F[kN])','','3: 60; 4: -30',null)]]],txt:['el','fx','ld'],
-calc(v){const E=String(v.el).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>s.split(/\s+/).map(nP));if(!E.length||E.some(e=>e.length!==3||e.some(x=>!(x>0))))return {err:'Her elemanı pozitif “E A L” üçlüsü olarak yazın.'};const n=E.length+1,fx=parseList(v.fx).map(x=>x-1),ld=String(v.ld).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>s.split(':').map(nP));if(fx.some(i=>!(i>=0&&i<n)))return {err:`Sabit düğüm 1…${n} arasında olmalı.`};if(!fx.length)return {err:'En az bir sabit düğüm gerekli.'};
+calc(v){const E=String(v.el).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>s.split(/\s+/).map(nP));if(!E.length||E.some(e=>e.length!==3||e.some(x=>!(x>0))))return {err:'Her elemanı pozitif “E A L” üçlüsü olarak yaz.'};const n=E.length+1,fx=parseList(v.fx).map(x=>x-1),ld=String(v.ld).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>s.split(':').map(nP));if(fx.some(i=>!(i>=0&&i<n)))return {err:`Sabit düğüm 1…${n} arasında olmalı.`};if(!fx.length)return {err:'En az bir sabit düğüm gerekli.'};
 const k=E.map(([e,a,l])=>e*1000*a/l),K=Array.from({length:n},()=>Array(n).fill(0)),Fv=Array(n).fill(0);k.forEach((ki,i)=>{K[i][i]+=ki;K[i+1][i+1]+=ki;K[i][i+1]-=ki;K[i+1][i]-=ki});ld.forEach(([i,f])=>{if(i>=1&&i<=n)Fv[i-1]+=f*1000});const free=[...Array(n).keys()].filter(i=>!fx.includes(i));const r=gauss(free.map(a=>free.map(b=>K[a][b])),free.map(a=>Fv[a]));if(!r.x)return {err:'Sistem tekil.'};const U=Array(n).fill(0);free.forEach((d,j)=>U[d]=r.x[j]);const S=E.map(([e,a,l],i)=>e*1000*(U[i+1]-U[i])/l),Nf=S.map((s,i)=>s*E[i][1]),R=fx.map(i=>[i,K[i].reduce((s,kk,j)=>s+kk*U[j],0)-Fv[i]]);
 return {main:['En büyük yer değiştirme',Math.max(...U.map(Math.abs)),'mm',5],kpis:R.map(([i,f])=>[`Düğüm ${i+1} tepkisi`,f/1000,'kN',3]).concat([['En büyük gerilme',Math.max(...S.map(Math.abs)),'MPa',2]]),
 steps:[`Eleman rijitlikleri: kᵢ = EᵢAᵢ/Lᵢ → ${k.map((x,i)=>`k${i+1} = ${nz(x,5)} N/mm`).join(' ; ')}`,`Eleman matrisi: kᵢ·[1 −1; −1 1]; global K (${n}×${n}) bileşenler toplanarak kurulur`,`Sınır koşulları: ${fx.map(i=>'u'+(i+1)).join(', ')} = 0 → ilgili satır ve sütunlar silinir`,`Çözüm K·u = F: ${U.map((u,i)=>`u${i+1} = ${nz(u,5)}`).join(' ; ')} mm`,`Gerilmeler: σᵢ = Eᵢ(u_{i+1} − uᵢ)/Lᵢ → ${S.map((s,i)=>`σ${i+1} = ${fmt(s,2)}`).join(' ; ')} MPa`,`Tepkiler: R = K·u − F → ${R.map(([i,f])=>`R${i+1} = ${fmt(f/1000,3)} kN`).join(' ; ')}`],
@@ -1894,7 +1894,7 @@ theory:''});
 TOOLS.push({id:'fem2d',slug:'sonlu-elemanlar-duzlem-kafes-yer-degistirme',name:'Düzlem kafes (SEY)',course:22,
 title:'Sonlu Elemanlar: Düzlem Kafes Elemanı ile Yer Değiştirme ve Gerilme Analizi',
 desc:'Düzlem kafes elemanlarının dönüşüm matrisiyle global rijitlik matrisi, düğüm yer değiştirmeleri, eleman gerilmeleri ve şekil değiştirmiş biçim çizimi.',
-intro:'Düğümleri “x y” [mm], elemanları “1-2”, mesnetleri “1:xy” veya “3:y”, yükleri “düğüm: Fx Fy” [N] olarak girin. Tüm elemanlar aynı E ve A’ya sahip kabul edilir.',
+intro:'Düğümleri “x y” [mm], elemanları “1-2”, mesnetleri “1:xy” veya “3:y”, yükleri “düğüm: Fx Fy” [N] olarak gir. Tüm elemanlar aynı E ve A’ya sahip kabul edilir.',
 icon:'<path d="M6 40h40L26 12z" fill="none" stroke="var(--co)" stroke-width="2.5"/><path d="M6 40h40L30 16z" fill="none" stroke="var(--hot)" stroke-width="1.5" stroke-dasharray="3 3"/>',
 groups:[['Geometri',[F('nd','Düğümler (x y) [mm]','','0 0; 1000 0; 1000 800',null),F('el','Elemanlar','','1-2; 2-3; 1-3',null)]],['Malzeme, mesnet, yük',[F('E','Elastisite modülü, E','GPa',200),F('A','Kesit alanı, A','mm²',300),F('ms','Mesnetler','','1:xy; 2:y',null),F('yk','Yükler (düğüm: Fx Fy) [N]','','3: 20000 -30000',null)]]],txt:['nd','el','ms','yk'],
 calc(v){const p=trussParse(v);if(p.err)return p;const EA=p.mem.map(()=>v.E*1000*v.A),r=trussSolve(p.nodes,p.mem,p.sup,p.loads,EA);if(r.err)return r;const {U,N,R}=r,S=N.map(x=>x/v.A),um=Math.max(...U.map(Math.abs));
@@ -1908,7 +1908,7 @@ theory:''});
 TOOLS.push({id:'rlc',slug:'rlc-devresi-empedans-guc-faktoru',name:'AC RLC devresi',course:23,
 title:'Alternatif Akım RLC Devresi: Empedans, Akım, Güç Faktörü, Aktif-Reaktif Güç ve Rezonans',
 desc:'Seri veya paralel RLC devresinde empedans, faz açısı, akım, aktif, reaktif ve görünür güç, güç faktörü, rezonans frekansı ve kalite faktörü.',
-intro:'Devre bağlantısını, gerilimin etkin değerini, frekansı ve eleman değerlerini girin. Olmayan eleman için L = 0 veya C = 0 yazın.',
+intro:'Devre bağlantısını, gerilimin etkin değerini, frekansı ve eleman değerlerini gir. Olmayan eleman için L = 0 veya C = 0 yaz.',
 icon:'<path d="M4 26h8l3-6 4 12 4-12 3 6h4c0-6 8-6 8 0s8 6 8 0M44 18v16M48 18v16" fill="none" stroke="var(--co)" stroke-width="2.5"/>',
 groups:[['Devre',[F('bg','Bağlantı','','Seri',['Seri','Paralel']),F('V','Gerilim (etkin), V','V',230),F('f','Frekans, f','Hz',50)]],['Elemanlar',[F('R','Direnç, R','Ω',40),F('L','Endüktans, L','mH',150),F('C','Kapasite, C','µF',80)]]],
 calc(v){const w=2*Math.PI*v.f,L=v.L/1000,C=v.C*1e-6,XL=w*L,XC=C>0?1/(w*C):(v.bg==='Seri'?0:Infinity);let Zr,Zi;if(v.bg==='Seri'){Zr=v.R;Zi=XL-XC}else{const g=v.R>0?1/v.R:0,b=(C>0?w*C:0)-(L>0?1/(w*L):0),d=g*g+b*b;if(!d)return {err:'Admitans sıfır.'};Zr=g/d;Zi=-b/d}const Z=Math.hypot(Zr,Zi),ph=Math.atan2(Zi,Zr),I=v.V/Z,S=v.V*I,P=S*Math.cos(ph),Q=S*Math.sin(ph),f0=L>0&&C>0?1/(2*Math.PI*Math.sqrt(L*C)):NaN,Qf=v.bg==='Seri'?Math.sqrt(L/C)/v.R:v.R*Math.sqrt(C/L);
@@ -1919,7 +1919,7 @@ theory:''});
 TOOLS.push({id:'ucfaz',slug:'uc-fazli-guc-kompanzasyon-kondansator',name:'Üç fazlı güç ve kompanzasyon',course:23,
 title:'Üç Fazlı Sistem: Hat Akımı, Güçler ve Güç Faktörü Kompanzasyonu (Kondansatör Seçimi)',
 desc:'Üç fazlı yükün hat akımı, reaktif gücü, hedef güç faktörü için gerekli kondansatör gücü, yıldız ve üçgen bağlı kondansatör kapasitesi ve akımdaki azalma.',
-intro:'Yükün aktif gücünü, mevcut ve hedef güç faktörünü, hat gerilimini ve frekansı girin.',
+intro:'Yükün aktif gücünü, mevcut ve hedef güç faktörünü, hat gerilimini ve frekansı gir.',
 icon:'<path d="M4 14h44M4 26h44M4 38h44" stroke="var(--co)" stroke-width="2.5"/><circle cx="26" cy="14" r="3" fill="var(--hot)"/><circle cx="26" cy="26" r="3" fill="var(--hot)"/><circle cx="26" cy="38" r="3" fill="var(--hot)"/>',
 groups:[['Yük',[F('P','Aktif güç, P','kW',75),F('pf1','Mevcut güç faktörü, cos φ₁','',0.72),F('pf2','Hedef güç faktörü, cos φ₂','',0.95)]],['Şebeke',[F('V','Hat gerilimi','V',400),F('f','Frekans','Hz',50)]]],
 calc(v){if(!(v.pf1>0&&v.pf1<=1&&v.pf2>0&&v.pf2<=1))return {err:'Güç faktörleri 0 ile 1 arasında olmalı.'};const t1=Math.tan(Math.acos(v.pf1)),t2=Math.tan(Math.acos(v.pf2)),Q1=v.P*t1,Q2=v.P*t2,Qc=v.P*(t1-t2),I1=v.P*1000/(Math.sqrt(3)*v.V*v.pf1),I2=v.P*1000/(Math.sqrt(3)*v.V*v.pf2),w=2*Math.PI*v.f,CD=Qc*1000/(3*w*v.V**2),CY=Qc*1000/(w*v.V**2);
@@ -1930,10 +1930,10 @@ theory:''});
 TOOLS.push({id:'asenkron',slug:'asenkron-motor-kayma-tork-akim',name:'Asenkron motor',course:23,
 title:'Üç Fazlı Asenkron Motor: Senkron Hız, Kayma, Tork, Akım ve Kayıplar',
 desc:'Kutup sayısı, frekans ve plaka değerlerinden senkron hız, kayma, mil momenti, şebekeden çekilen güç ve akım, hava aralığı gücü ve rotor bakır kaybı.',
-intro:'Motor plakasındaki değerleri girin: çıkış gücü, devir, verim, güç faktörü, gerilim ve kutup sayısı.',
+intro:'Motor plakasındaki değerleri gir: çıkış gücü, devir, verim, güç faktörü, gerilim ve kutup sayısı.',
 icon:'<circle cx="26" cy="26" r="18" fill="none" stroke="var(--co)" stroke-width="3"/><circle cx="26" cy="26" r="8" fill="var(--co)" opacity=".4"/><path d="M44 26h6" stroke="var(--ink)" stroke-width="4"/>',
 groups:[['Plaka',[F('P','Çıkış (mil) gücü','kW',15),F('n','Anma devri','d/dk',1460),F('eta','Verim','%',91),F('pf','Güç faktörü, cos φ','',0.86)]],['Şebeke',[F('V','Hat gerilimi','V',400),F('f','Frekans','Hz',50),F('p','Kutup sayısı, 2p','',4)]]],
-calc(v){const ns=120*v.f/v.p,s=(ns-v.n)/ns;if(!(s>0&&s<1))return {err:'Anma devri senkron devirden küçük olmalı (kutup sayısını kontrol edin).'};const T=v.P*1000/(2*Math.PI*v.n/60),Pin=v.P/(v.eta/100),I=Pin*1000/(Math.sqrt(3)*v.V*v.pf),Pag=v.P/(1-s),Pcu2=s*Pag;
+calc(v){const ns=120*v.f/v.p,s=(ns-v.n)/ns;if(!(s>0&&s<1))return {err:'Anma devri senkron devirden küçük olmalı (kutup sayısını kontrol et).'};const T=v.P*1000/(2*Math.PI*v.n/60),Pin=v.P/(v.eta/100),I=Pin*1000/(Math.sqrt(3)*v.V*v.pf),Pag=v.P/(1-s),Pcu2=s*Pag;
 return {main:['Mil momenti, T',T,'N·m',2],kpis:[['Senkron devir, n_s',ns,'d/dk',0],['Kayma, s',s*100,'%',2],['Şebekeden çekilen güç',Pin,'kW',2],['Hat akımı',I,'A',2],['Toplam kayıp',Pin-v.P,'kW',2],['Hava aralığı gücü (yaklaşık)',Pag,'kW',2],['Rotor bakır kaybı (yaklaşık)',Pcu2,'kW',3]],
 steps:[`Senkron devir: n_s = 120f/(2p) = 120·${sig(v.f)}/${sig(v.p)} = ${fmt(ns,0)} d/dk`,`Kayma: s = (n_s − n)/n_s = (${fmt(ns,0)} − ${sig(v.n)})/${fmt(ns,0)} = ${fmt(s*100,2)} %`,`Moment: T = P/ω = ${sig(v.P*1000)}/(2π·${sig(v.n)}/60) = ${fmt(T,2)} N·m`,`Giriş gücü: P₁ = P₂/η = ${fmt(Pin,2)} kW ; akım I = P₁/(√3·V·cos φ) = ${fmt(I,2)} A`,`Hava aralığı gücü (sürtünme ihmal): P_hg = P_mek/(1 − s) = ${fmt(Pag,2)} kW ; rotor bakır kaybı s·P_hg = ${fmt(Pcu2,3)} kW`]}},
 theory:''});
@@ -1942,7 +1942,7 @@ theory:''});
 TOOLS.push({id:'motorperf',slug:'motor-performansi-ortalama-efektif-basinc-ozgul-yakit',name:'Motor performans hesabı',course:24,
 title:'İçten Yanmalı Motor Performansı: Silindir Hacmi, Güç, Ortalama Efektif Basınç, Özgül Yakıt Tüketimi ve Verimler',
 desc:'Çap, strok, silindir sayısı ve dinamometre ölçümlerinden strok hacmi, efektif güç, ortalama efektif basınç, özgül yakıt tüketimi, efektif ve hacimsel verim, hava fazlalık katsayısı.',
-intro:'Motor geometrisini ve test standı okumalarını girin: devir, mil momenti, yakıt ve hava debisi.',
+intro:'Motor geometrisini ve test standı okumalarını gir: devir, mil momenti, yakıt ve hava debisi.',
 icon:'<rect x="16" y="14" width="20" height="28" fill="none" stroke="var(--co)" stroke-width="3"/><rect x="18" y="24" width="16" height="8" fill="var(--co)"/><path d="M26 32v12" stroke="var(--ink)" stroke-width="3"/>',
 groups:[['Geometri',[F('D','Silindir çapı, D','mm',82),F('s','Strok, s','mm',90),F('z','Silindir sayısı, z','',4),F('eps','Sıkıştırma oranı, ε','',10),F('tz','Çevrim','','4 zamanlı',['4 zamanlı','2 zamanlı'])]],['Test okumaları',[F('n','Devir, n','d/dk',4000),F('T','Mil momenti, T','N·m',165),F('B','Yakıt tüketimi, B','kg/h',18.5),F('Hu','Yakıt alt ısıl değeri','MJ/kg',43),F('ma','Hava debisi','kg/h',260),F('AF','Stokiyometrik hava-yakıt oranı','',14.7),F('rho','Emme havası yoğunluğu','kg/m³',1.184)]]],
 calc(v){const i=v.tz.startsWith('4')?2:1,Vh1=Math.PI*(v.D/1000)**2/4*(v.s/1000),Vh=Vh1*v.z,Vc=Vh1/(v.eps-1),Pe=2*Math.PI*v.n/60*v.T/1000,pme=Pe*1000*i/(Vh*v.n/60)/1e5,be=v.B/Pe*1000,ne=Pe/(v.B/3600*v.Hu*1000),nv=v.ma/3600/(v.rho*Vh*v.n/60/i),lam=v.ma/v.B/v.AF,cm=2*v.s/1000*v.n/60,nt=1-1/v.eps**0.4;
@@ -1977,7 +1977,7 @@ theory:''});
 TOOLS.push({id:'calisma',slug:'pompa-sistem-calisma-noktasi-seri-paralel',name:'Pompa-sistem çalışma noktası',course:25,
 title:'Pompa ve Sistem Eğrisi: Çalışma Noktası, Seri ve Paralel Bağlı Pompalar',
 desc:'Pompa karakteristiği H = H₀ − a·Q² ile sistem eğrisi H = H_st + k·Q² kesişiminden çalışma noktası; aynı pompaların seri veya paralel bağlanmasının etkisi ve grafik.',
-intro:'Pompa eğrisini iki noktayla (kapalı vana basma yüksekliği ve bir işletme noktası) ve sistemi statik yükseklik ile bir debideki kayıpla tanımlayın.',
+intro:'Pompa eğrisini iki noktayla (kapalı vana basma yüksekliği ve bir işletme noktası) ve sistemi statik yükseklik ile bir debideki kayıpla tanımla.',
 icon:'<path d="M6 10Q30 14 46 40" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M6 34Q30 30 46 12" fill="none" stroke="var(--hot)" stroke-width="3"/><circle cx="30" cy="24" r="4" fill="var(--ink)"/>',
 groups:[['Pompa eğrisi',[F('H0','Kapalı vana basma yüksekliği, H₀','m',45),F('Qp','Eğri üzerindeki bir debi','m³/h',100),F('Hp','Bu debideki basma yüksekliği','m',35)]],['Sistem',[F('Hst','Statik yükseklik, H_st','m',15),F('Qs','Referans debi','m³/h',100),F('hs','Bu debideki kayıp','m',12)]],['Bağlantı',[F('N','Pompa sayısı','',2),F('bg','Bağlantı','','Paralel',['Tek pompa','Paralel','Seri'])]]],
 calc(v){const a=(v.H0-v.Hp)/v.Qp**2,k=v.hs/v.Qs**2,N=v.bg==='Tek pompa'?1:Math.max(1,Math.round(v.N));if(!(a>0))return {err:'Pompa eğrisi düşen olmalı (H₀ > H).'};const pump=(Q,n=N)=>v.bg==='Seri'?n*(v.H0-a*Q*Q):v.H0-a*(Q/n)**2,a_eff=v.bg==='Seri'?N*a:a/N**2,H0e=v.bg==='Seri'?N*v.H0:v.H0;if(H0e<=v.Hst)return {err:'Pompa statik yüksekliği yenemiyor.'};const Q=Math.sqrt((H0e-v.Hst)/(a_eff+k)),H=v.Hst+k*Q*Q,Q1=Math.sqrt((v.H0-v.Hst)/(a+k));
@@ -1990,7 +1990,7 @@ theory:''});
 TOOLS.push({id:'krankbiyel',slug:'krank-biyel-mekanizmasi-piston-hizi-ivmesi',name:'Krank-biyel mekanizması',course:26,
 title:'Krank-Biyel Mekanizması: Piston Konumu, Hızı ve İvmesi',
 desc:'Krank yarıçapı, biyel boyu ve devirden krank açısına göre piston yolu, hızı ve ivmesi; en büyük değerler, ortalama piston hızı ve atalet kuvveti.',
-intro:'Krank yarıçapı (strokun yarısı), biyel boyu, devir ve incelemek istediğiniz krank açısını girin. Açı üst ölü noktadan ölçülür.',
+intro:'Krank yarıçapı (strokun yarısı), biyel boyu, devir ve incelemek istediğin krank açısını gir. Açı üst ölü noktadan ölçülür.',
 icon:'<circle cx="14" cy="36" r="10" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M14 36l6-8L40 12" stroke="var(--co)" stroke-width="3"/><rect x="34" y="4" width="12" height="12" fill="var(--hot)"/>',
 groups:[['Mekanizma',[F('r','Krank yarıçapı, r','mm',45),F('l','Biyel boyu, l','mm',145),F('n','Devir, n','d/dk',3000),F('th','Krank açısı, θ','°',60),F('m','Öteleme yapan kütle (piston + biyel payı)','kg',0.8)]]],
 calc(v){const r=v.r/1000,l=v.l/1000,w=2*Math.PI*v.n/60,lam=r/l;if(lam>=1)return {err:'Biyel krank yarıçapından uzun olmalı.'};const x=t=>r*(1-Math.cos(t))+l*(1-Math.sqrt(1-lam*lam*Math.sin(t)**2)),vel=t=>{const h=1e-5;return (x(t+h)-x(t-h))/(2*h)*w},acc=t=>{const h=1e-4;return (x(t+h)-2*x(t)+x(t-h))/(h*h)*w*w};const t=v.th*Math.PI/180;let vm=0,tvm=0,am=0;for(let k=0;k<=3600;k++){const tt=k*Math.PI/1800;const a_=Math.abs(vel(tt));if(a_>vm){vm=a_;tvm=tt}}const aT=acc(0),aB=acc(Math.PI),cm=2*(2*r)*v.n/60;
@@ -2002,7 +2002,7 @@ theory:''});
 TOOLS.push({id:'volan',slug:'volan-boyutlandirma-duzgunsuzluk-derecesi',name:'Volan boyutlandırma',course:26,
 title:'Volan Boyutlandırma: Enerji Dalgalanması ve Düzgünsüzlük Derecesi',
 desc:'Bir çevrimdeki en büyük enerji dalgalanması, ortalama devir ve izin verilen hız düzgünsüzlüğünden gerekli atalet momenti; dolu disk veya çember volanın boyutları ve çevresel gerilme.',
-intro:'Bir devirdeki kinetik enerji dalgalanmasını (moment diyagramının en büyük alanı), ortalama devri ve düzgünsüzlük derecesini girin. Volan şeklini ve malzemeyi seçin.',
+intro:'Bir devirdeki kinetik enerji dalgalanmasını (moment diyagramının en büyük alanı), ortalama devri ve düzgünsüzlük derecesini gir. Volan şeklini ve malzemeyi seç.',
 icon:'<circle cx="26" cy="26" r="20" fill="none" stroke="var(--co)" stroke-width="6"/><circle cx="26" cy="26" r="4" fill="var(--ink)"/><path d="M26 6v40M6 26h40" stroke="var(--co)" stroke-width="2"/>',
 groups:[['Enerji',[F('dE','Enerji dalgalanması, ΔE','J',2500),F('n','Ortalama devir','d/dk',600),F('dl','Düzgünsüzlük derecesi, δ','',0.02)]],['Volan',[F('tp','Şekil','','Dolu disk',['Dolu disk','İnce çember (jant)']),F('D','Dış çap, D','mm',600),F('rho','Malzeme yoğunluğu','kg/m³',7200)]]],
 calc(v){const w=2*Math.PI*v.n/60,I=v.dE/(v.dl*w*w),R=v.D/2000,disk=v.tp.startsWith('Dolu'),m=disk?2*I/R**2:I/R**2,b=disk?m/(v.rho*Math.PI*R*R):NaN,vt=w*R,sg=disk?(3.3/8)*v.rho*vt*vt/1e6:v.rho*vt*vt/1e6,wmax=w*(1+v.dl/2),wmin=w*(1-v.dl/2);
@@ -2013,10 +2013,10 @@ theory:''});
 TOOLS.push({id:'balans',slug:'donen-kutlelerin-balansi-iki-duzlem',name:'Dönen kütlelerin balansı',course:26,
 title:'Dönen Kütlelerin Balansı: Statik (Tek Düzlem) ve Dinamik (İki Düzlem) Dengeleme',
 desc:'Bir mil üzerindeki dengesiz kütlelerin bileşke dengesizliği; tek düzlemde veya seçilen iki düzlemde dengeleme kütlelerinin büyüklüğü ve açısal konumu.',
-intro:'Her kütleyi “m[kg] r[mm] açı[°] konum[mm]” olarak noktalı virgülle ayırın. Konum, mil ekseni boyunca bir referanstan ölçülür. Dengeleme düzlemlerinin konumunu ve dengeleme yarıçapını girin.',
+intro:'Her kütleyi “m[kg] r[mm] açı[°] konum[mm]” olarak noktalı virgülle ayır. Konum, mil ekseni boyunca bir referanstan ölçülür. Dengeleme düzlemlerinin konumunu ve dengeleme yarıçapını gir.',
 icon:'<path d="M4 26h44" stroke="var(--ink)" stroke-width="3"/><circle cx="16" cy="14" r="5" fill="var(--hot)"/><circle cx="34" cy="38" r="5" fill="var(--co)"/><path d="M16 26v-7M34 26v7" stroke="var(--ink)" stroke-width="2"/>',
 groups:[['Dengesiz kütleler',[F('ms','Kütleler (m r açı konum)','','2 100 0 100; 3 80 90 250; 1.5 120 200 400',null)]],['Dengeleme',[F('aL','1. düzlem (L) konumu','mm',0),F('aR','2. düzlem (R) konumu','mm',500),F('rc','Dengeleme yarıçapı','mm',150),F('n','Devir (kuvvet için)','d/dk',1500)]]],txt:['ms'],
-calc(v){const M=String(v.ms).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>s.split(/\s+/).map(nP));if(!M.length||M.some(z=>z.length<3||z.some(isNaN)))return {err:'Her kütleyi “m r açı konum” biçiminde yazın.'};const d=Math.PI/180,U=M.map(([m,r,a,z=0])=>({x:m*r*Math.cos(a*d),y:m*r*Math.sin(a*d),z}));const Sx=U.reduce((s,u)=>s+u.x,0),Sy=U.reduce((s,u)=>s+u.y,0),L=v.aR-v.aL;if(!L)return {err:'İki dengeleme düzlemi farklı konumda olmalı.'};const Mx=U.reduce((s,u)=>s+u.x*(u.z-v.aL),0),My=U.reduce((s,u)=>s+u.y*(u.z-v.aL),0),Rx=-Mx/L,Ry=-My/L,Lx=-Sx-Rx,Ly=-Sy-Ry,mag=(x,y)=>Math.hypot(x,y),ang=(x,y)=>((Math.atan2(y,x)/d)+360)%360,w=2*Math.PI*v.n/60;
+calc(v){const M=String(v.ms).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>s.split(/\s+/).map(nP));if(!M.length||M.some(z=>z.length<3||z.some(isNaN)))return {err:'Her kütleyi “m r açı konum” biçiminde yaz.'};const d=Math.PI/180,U=M.map(([m,r,a,z=0])=>({x:m*r*Math.cos(a*d),y:m*r*Math.sin(a*d),z}));const Sx=U.reduce((s,u)=>s+u.x,0),Sy=U.reduce((s,u)=>s+u.y,0),L=v.aR-v.aL;if(!L)return {err:'İki dengeleme düzlemi farklı konumda olmalı.'};const Mx=U.reduce((s,u)=>s+u.x*(u.z-v.aL),0),My=U.reduce((s,u)=>s+u.y*(u.z-v.aL),0),Rx=-Mx/L,Ry=-My/L,Lx=-Sx-Rx,Ly=-Sy-Ry,mag=(x,y)=>Math.hypot(x,y),ang=(x,y)=>((Math.atan2(y,x)/d)+360)%360,w=2*Math.PI*v.n/60;
 return {main:['İki düzlem dengeleme kütleleri',`L: ${fmt(mag(Lx,Ly)/v.rc,3)} kg @ ${fmt(ang(Lx,Ly),1)}° ; R: ${fmt(mag(Rx,Ry)/v.rc,3)} kg @ ${fmt(ang(Rx,Ry),1)}°`,''],kpis:[['Statik dengesizlik, |Σm·r|',mag(Sx,Sy),'kg·mm',1],['Tek düzlem dengeleme kütlesi',mag(Sx,Sy)/v.rc,'kg',3],['Tek düzlem dengeleme açısı',ang(-Sx,-Sy),'°',1],['Dengesiz merkezkaç kuvveti',mag(Sx,Sy)/1000*w*w,'N',1],['Bileşke moment dengesizliği (L’ye göre)',mag(Mx,My)/1000,'kg·mm·m',2]],
 steps:[`Her kütle için dengesizlik vektörü: Uᵢ = mᵢ·rᵢ∠θᵢ`].concat(U.map((u,i)=>`U${i+1} = (${fmt(u.x,1)}, ${fmt(u.y,1)}) kg·mm, konum ${sig(u.z)} mm`)).concat([`Statik: ΣU = (${fmt(Sx,1)}, ${fmt(Sy,1)}) → tek düzlemde ${fmt(mag(Sx,Sy),1)} kg·mm zıt yönde eklenir`,`Dinamik: L düzlemine göre moment ΣUᵢ(zᵢ − z_L) + U_R(z_R − z_L) = 0 → U_R = (${fmt(Rx,1)}, ${fmt(Ry,1)})`,`Kuvvet dengesi: U_L = −ΣU − U_R = (${fmt(Lx,1)}, ${fmt(Ly,1)})`,`Kütleler: m = |U|/r_c → L: ${fmt(mag(Lx,Ly)/v.rc,3)} kg, R: ${fmt(mag(Rx,Ry)/v.rc,3)} kg`])}},
 theory:''});
@@ -2025,7 +2025,7 @@ theory:''});
 TOOLS.push({id:'serbest',slug:'sonumlu-serbest-titresim-tek-serbestlik',name:'Sönümlü serbest titreşim',course:27,
 title:'Tek Serbestlik Dereceli Sönümlü Serbest Titreşim',
 desc:'Kütle, yay ve sönüm katsayısından doğal frekans, sönüm oranı, sönümlü frekans, logaritmik azalma, başlangıç koşullarıyla zaman cevabı ve grafiği.',
-intro:'Kütle, yay katsayısı ve sönüm katsayısını (veya sönüm oranını) girin. Başlangıç yer değiştirmesi ve hızı verilerek serbest titreşim cevabı çizilir.',
+intro:'Kütle, yay katsayısı ve sönüm katsayısını (veya sönüm oranını) gir. Başlangıç yer değiştirmesi ve hızı verilerek serbest titreşim cevabı çizilir.',
 icon:'<path d="M26 4v6l-6 3 12 4-12 4 12 4-6 3v4" fill="none" stroke="var(--co)" stroke-width="2.5"/><rect x="16" y="32" width="20" height="14" fill="var(--hot)"/>',
 groups:[['Sistem',[F('m','Kütle, m','kg',10),F('k','Yay katsayısı, k','N/m',4000),F('gs','Sönüm girişi','','Sönüm katsayısı c',['Sönüm katsayısı c','Sönüm oranı ζ']),F('c','Sönüm katsayısı, c','N·s/m',40),F('z','Sönüm oranı, ζ','',0.05)]],['Başlangıç',[F('x0','x(0)','mm',10),F('v0','ẋ(0)','mm/s',0)]]],
 show(v,k){if(k==='c')return v.gs.startsWith('Sönüm k');if(k==='z')return v.gs.endsWith('ζ');return true},pos:['m','k'],
@@ -2038,7 +2038,7 @@ theory:''});
 TOOLS.push({id:'zorlanmis',slug:'zorlanmis-titresim-buyutme-faktoru-iletkenlik',name:'Zorlanmış titreşim ve izolasyon',course:27,
 title:'Zorlanmış Titreşim: Büyütme Faktörü, Faz Açısı, Kuvvet İletkenliği ve Titreşim İzolasyonu',
 desc:'Harmonik kuvvetle zorlanan sistemde kararlı durum genliği, faz açısı, büyütme faktörü, zemine iletilen kuvvet, iletkenlik oranı ve izolasyon verimi; frekans cevabı grafiği.',
-intro:'Kütle, yay, sönüm oranı ve zorlama kuvvetinin genliği ile frekansını girin. Dengesiz döner kütle varsa kuvvet genliği m·e·ω² ile hesaplanır.',
+intro:'Kütle, yay, sönüm oranı ve zorlama kuvvetinin genliği ile frekansını gir. Dengesiz döner kütle varsa kuvvet genliği m·e·ω² ile hesaplanır.',
 icon:'<rect x="14" y="10" width="24" height="14" fill="var(--co)"/><path d="M20 24v4l-4 2 8 3-8 3 8 3-4 2v3M32 24v20" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M8 46h36" stroke="var(--ink)" stroke-width="3"/>',
 groups:[['Sistem',[F('m','Kütle, m','kg',120),F('k','Toplam yay katsayısı, k','kN/m',500),F('z','Sönüm oranı, ζ','',0.08)]],['Zorlama',[F('tp','Kuvvet kaynağı','','Dengesiz kütle (m·e·ω²)',['Sabit genlikli kuvvet F₀','Dengesiz kütle (m·e·ω²)']),F('F0','Kuvvet genliği, F₀','N',500),F('me','Dengesizlik, m·e','kg·mm',30),F('n','Zorlama devri','d/dk',1500)]]],
 show(v,k){if(k==='F0')return v.tp.startsWith('Sabit');if(k==='me')return v.tp.startsWith('Deng');return true},pos:['m','k'],
@@ -2051,7 +2051,7 @@ theory:''});
 TOOLS.push({id:'ikisd',slug:'iki-serbestlik-dereceli-sistem-dogal-frekanslar',name:'İki serbestlik dereceli sistem',course:27,
 title:'İki Serbestlik Dereceli Sistem: Doğal Frekanslar ve Mod Şekilleri',
 desc:'İki kütle ve üç yaydan oluşan zincir sistemin frekans denklemi, iki doğal frekansı, mod şekilleri (genlik oranları) ve mod çizimi.',
-intro:'Sol duvar – k₁ – m₁ – k₂ – m₂ – k₃ – sağ duvar düzenini girin. Sağ ucu serbest sistem için k₃ = 0 yazın.',
+intro:'Sol duvar – k₁ – m₁ – k₂ – m₂ – k₃ – sağ duvar düzenini gir. Sağ ucu serbest sistem için k₃ = 0 yaz.',
 icon:'<path d="M4 10v32" stroke="var(--ink)" stroke-width="3"/><rect x="16" y="18" width="10" height="16" fill="var(--co)"/><rect x="34" y="18" width="10" height="16" fill="var(--hot)"/><path d="M4 26h12M26 26h8M44 26h6" stroke="var(--ink)" stroke-width="2" stroke-dasharray="2 2"/>',
 groups:[['Kütleler',[F('m1','m₁','kg',20),F('m2','m₂','kg',10)]],['Yaylar',[F('k1','k₁','kN/m',30),F('k2','k₂','kN/m',20),F('k3','k₃ (0 = serbest uç)','kN/m',0)]]],pos:['m1','m2'],
 calc(v){const k1=v.k1*1000,k2=v.k2*1000,k3=v.k3*1000,a=v.m1*v.m2,b=-(v.m1*(k2+k3)+v.m2*(k1+k2)),c=(k1+k2)*(k2+k3)-k2*k2,D=b*b-4*a*c;if(D<0)return {err:'Frekans denklemi gerçel kök vermedi.'};const w1s=(-b-Math.sqrt(D))/(2*a),w2s=(-b+Math.sqrt(D))/(2*a);if(w1s<-1e-9)return {err:'Sistem kararsız.'};const w1=Math.sqrt(Math.max(0,w1s)),w2=Math.sqrt(w2s),r=ws=>(k1+k2-v.m1*ws)/k2;
@@ -2064,7 +2064,7 @@ theory:''});
 TOOLS.push({id:'ikinciderece',slug:'ikinci-derece-sistem-basamak-cevabi-asim-yerlesme',name:'2. derece sistem cevabı',course:28,
 title:'İkinci Derece Sistemin Birim Basamak Cevabı: Aşım, Yükselme, Tepe ve Yerleşme Süresi',
 desc:'ωₙ ve ζ ya da birim geri beslemeli K/[s(τs+1)] açık çevriminden kapalı çevrim kutupları, maksimum aşım, tepe zamanı, yükselme ve yerleşme süreleri ile basamak cevabı grafiği.',
-intro:'Sistemi doğrudan ωₙ ve ζ ile veya birim geri beslemeli G(s) = K/[s(τs + 1)] açık çevrim transfer fonksiyonuyla tanımlayın.',
+intro:'Sistemi doğrudan ωₙ ve ζ ile veya birim geri beslemeli G(s) = K/[s(τs + 1)] açık çevrim transfer fonksiyonuyla tanımla.',
 icon:'<path d="M4 40h8C18 40 18 8 26 8s8 20 14 16 6-4 8-4" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M4 18h44" stroke="var(--hot)" stroke-width="1.5" stroke-dasharray="3 3"/>',
 groups:[['Sistem',[F('md','Tanım','','K/[s(τs+1)] birim geri besleme',['ωₙ ve ζ','K/[s(τs+1)] birim geri besleme']),F('wn','ωₙ','rad/s',4),F('z','ζ','',0.4),F('K','Kazanç, K','',8),F('tau','Zaman sabiti, τ','s',0.5)]]],
 show(v,k){if(k==='wn'||k==='z')return v.md.startsWith('ω');if(k==='K'||k==='tau')return !v.md.startsWith('ω');return true},
@@ -2078,10 +2078,10 @@ theory:''});
 TOOLS.push({id:'routh',slug:'routh-hurwitz-kararlilik-kriteri',name:'Routh-Hurwitz kararlılık',course:28,
 title:'Routh-Hurwitz Kararlılık Ölçütü: Routh Tablosu ve Sağ Yarı Düzlemdeki Kökler',
 desc:'Karakteristik polinomun katsayılarından Routh tablosu, birinci sütundaki işaret değişimi sayısı (sağ yarı düzlem kökleri), kararlılık kararı ve kontrol için kökler.',
-intro:'Karakteristik denklemin katsayılarını en yüksek dereceden başlayarak boşlukla girin. Örnek: s⁴ + 2s³ + 3s² + 4s + 5 için “1 2 3 4 5”.',
+intro:'Karakteristik denklemin katsayılarını en yüksek dereceden başlayarak boşlukla gir. Örnek: s⁴ + 2s³ + 3s² + 4s + 5 için “1 2 3 4 5”.',
 icon:'<path d="M26 4v44M4 26h44" stroke="var(--ink)" stroke-width="1.5"/><circle cx="16" cy="16" r="3" fill="var(--co)"/><circle cx="16" cy="36" r="3" fill="var(--co)"/><circle cx="36" cy="22" r="3" fill="var(--hot)"/>',
 groups:[['Polinom',[F('co','Katsayılar (yüksek dereceden)','','1 2 3 4 5',null)]]],txt:['co'],
-calc(v){const a=parseList(v.co);while(a.length&&a[0]===0)a.shift();const n=a.length-1;if(n<1||a.some(isNaN))return {err:'En az iki sayısal katsayı girin.'};const eps=1e-6,R=[];R.push(a.filter((_,i)=>i%2===0));R.push(a.filter((_,i)=>i%2===1));const w=R[0].length;R.forEach(r=>{while(r.length<w)r.push(0)});const notes=[];for(let i=2;i<=n;i++){const p=R[i-1],q=R[i-2];if(p.every(x=>Math.abs(x)<1e-12)){const ord=n-i+2;const aux=R[i-2].map((x,j)=>x*(ord-2*j));R[i-1]=aux.map(x=>x);notes.push(`s^${n-i+1} satırı tümüyle sıfır: yardımcı polinomun türevi kullanıldı (simetrik kökler var)`)}if(Math.abs(R[i-1][0])<1e-12){R[i-1][0]=eps;notes.push(`s^${n-i+1} satırında ilk eleman sıfır: ε ile değiştirildi`)}const r=[];for(let j=0;j<w;j++){const b=R[i-1][0],c=(q[j+1]||0)*R[i-1][0]-q[0]*(R[i-1][j+1]||0);r.push(c/b)}R.push(r)}
+calc(v){const a=parseList(v.co);while(a.length&&a[0]===0)a.shift();const n=a.length-1;if(n<1||a.some(isNaN))return {err:'En az iki sayısal katsayı gir.'};const eps=1e-6,R=[];R.push(a.filter((_,i)=>i%2===0));R.push(a.filter((_,i)=>i%2===1));const w=R[0].length;R.forEach(r=>{while(r.length<w)r.push(0)});const notes=[];for(let i=2;i<=n;i++){const p=R[i-1],q=R[i-2];if(p.every(x=>Math.abs(x)<1e-12)){const ord=n-i+2;const aux=R[i-2].map((x,j)=>x*(ord-2*j));R[i-1]=aux.map(x=>x);notes.push(`s^${n-i+1} satırı tümüyle sıfır: yardımcı polinomun türevi kullanıldı (simetrik kökler var)`)}if(Math.abs(R[i-1][0])<1e-12){R[i-1][0]=eps;notes.push(`s^${n-i+1} satırında ilk eleman sıfır: ε ile değiştirildi`)}const r=[];for(let j=0;j<w;j++){const b=R[i-1][0],c=(q[j+1]||0)*R[i-1][0]-q[0]*(R[i-1][j+1]||0);r.push(c/b)}R.push(r)}
 const first=R.slice(0,n+1).map(r=>r[0]);let ch=0;for(let i=1;i<first.length;i++)if(Math.sign(first[i])!==Math.sign(first[i-1])&&first[i]!==0)ch++;const co=a.map(x=>x/a[0]),roots=polyRoots(co),rhp=roots.filter(r=>r[0]>1e-9).length;
 return {main:['Kararlılık',ch===0&&!notes.some(x=>x.includes('simetrik'))?'Kararlı':ch===0?'Sınırda kararlı (sanal eksende kök)':'Kararsız',''],tag:`Birinci sütunda ${ch} işaret değişimi → sağ yarı düzlemde ${ch} kök`,kpis:[['İşaret değişimi',ch,'',0],['Sağ yarı düzlem kökleri (doğrudan)',rhp,'',0],['Kökler',roots.map(r=>r[1]?`${nz(r[0],4)}${r[1]<0?'−':'+'}${nz(Math.abs(r[1]),4)}j`:nz(r[0],5)).join(' ; '),'']],
 steps:[`Gerekli koşul: tüm katsayılar aynı işaretli ve sıfırdan farklı → ${a.every(x=>Math.sign(x)===Math.sign(a[0])&&x!==0)?'sağlanıyor':'SAĞLANMIYOR (sistem kararsız veya sınırda)'}`,`Routh tablosu: ilk iki satır katsayılardan; sonraki elemanlar b = (a₁·a₂ − a₀·a₃)/a₁ kuralıyla`].concat(notes).concat([`Birinci sütun: ${first.map(x=>nz(x,5)).join(' , ')} → ${ch} işaret değişimi`]),
@@ -2092,7 +2092,7 @@ theory:''});
 TOOLS.push({id:'sogukoda',slug:'soguk-oda-sogutma-yuku-hesabi',name:'Soğuk oda yükü',course:29,
 title:'Soğuk Oda Soğutma Yükü: İletim, Hava Değişimi, Ürün, İç Kazançlar ve Kompresör Kapasitesi',
 desc:'Oda boyutları, yalıtım, iç ve dış sıcaklık, günlük ürün girişi ve iç kazançlardan günlük soğutma yükü ve günlük çalışma süresine göre gerekli evaporatör kapasitesi.',
-intro:'Oda iç ölçülerini, panel yalıtım kalınlığı ve ısıl iletkenliğini, sıcaklıkları ve ürün bilgilerini girin. Ürün donma noktasının üstünde soğutulursa yalnızca duyulur ısı, altına inilirse gizli ısı da hesaba katılır.',
+intro:'Oda iç ölçülerini, panel yalıtım kalınlığı ve ısıl iletkenliğini, sıcaklıkları ve ürün bilgilerini gir. Ürün donma noktasının üstünde soğutulursa yalnızca duyulur ısı, altına inilirse gizli ısı da hesaba katılır.',
 icon:'<rect x="6" y="10" width="40" height="32" rx="3" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M26 16v20M17 21l18 10M35 21L17 31" stroke="var(--acc)" stroke-width="2.5"/>',
 groups:[['Oda',[F('L','İç uzunluk','m',6),F('W','İç genişlik','m',4),F('H','İç yükseklik','m',3),F('ti','Oda sıcaklığı','°C',2),F('to','Dış ortam sıcaklığı','°C',35),F('dk','Panel yalıtım kalınlığı','mm',100),F('kk','Yalıtım ısıl iletkenliği','W/m·K',0.022)]],['Ürün',[F('mu','Günlük ürün girişi','kg/gün',3000),F('tg','Giriş sıcaklığı','°C',25),F('cp1','Özgül ısı (donma üstü)','kJ/kg·K',3.6),F('tf','Donma noktası','°C',-1),F('hf','Donma gizli ısısı','kJ/kg',250),F('cp2','Özgül ısı (donma altı)','kJ/kg·K',1.9),F('sl','Soğutma süresi','h',20)]],['Diğer',[F('ach','Hava değişimi','1/gün',8),F('ic','İç kazançlar (aydınlatma, insan, fan)','W',800),F('cs','Kompresör günlük çalışma','h',18),F('sf','Emniyet payı','%',10)]]],
 calc(v){const A=2*(v.L*v.W+v.L*v.H+v.W*v.H),U=1/(1/8+v.dk/1000/v.kk+1/23),Vr=v.L*v.W*v.H,dT=v.to-v.ti,Qw=U*A*dT*24*3.6,rho=1.2,Qa=v.ach*Vr*rho*(1.006*dT+0.0)*1.0+v.ach*Vr*rho*2501*0.006,Qp=v.ti>=v.tf?v.mu*v.cp1*(v.tg-v.ti):v.mu*(v.cp1*(v.tg-v.tf)+v.hf+v.cp2*(v.tf-v.ti)),Qi=v.ic*24*3.6,Qt=(Qw+Qa+Qp+Qi)*(1+v.sf/100),Qe=Qt/(v.cs*3600);
@@ -2104,7 +2104,7 @@ theory:''});
 TOOLS.push({id:'pv',slug:'gunes-paneli-uretim-hesabi',name:'Güneş paneli (PV) üretimi',course:30,
 title:'Fotovoltaik Sistem: Hücre Sıcaklığı, Anlık Güç, Yıllık Üretim ve Geri Ödeme',
 desc:'Panel gücü, adedi, ışınım ve sıcaklıktan hücre sıcaklığı ve anlık güç; yıllık güneşlenme ve performans oranıyla yıllık enerji üretimi, kapasite faktörü ve basit geri ödeme süresi.',
-intro:'Panel etiket gücünü (STC), sıcaklık katsayısını ve NOCT değerini, kurulum yerinin yıllık eğik yüzey ışınımını girin. Türkiye’de güney yönlü eğik yüzeyde yıllık ışınım yaklaşık 1500–2000 kWh/m²’dir.',
+intro:'Panel etiket gücünü (STC), sıcaklık katsayısını ve NOCT değerini, kurulum yerinin yıllık eğik yüzey ışınımını gir. Türkiye’de güney yönlü eğik yüzeyde yıllık ışınım yaklaşık 1500–2000 kWh/m²’dir.',
 icon:'<path d="M6 40l8-18h32l-8 18z" fill="var(--co)" opacity=".8"/><path d="M14 31h28M10 36h30M22 22l-4 18M32 22l-4 18" stroke="var(--bg)" stroke-width="1.2"/><circle cx="40" cy="10" r="5" fill="var(--acc)"/>',
 groups:[['Panel',[F('Pp','Panel gücü (STC)','Wp',550),F('N','Panel adedi','',20),F('gam','Güç sıcaklık katsayısı','%/°C',-0.34),F('noct','NOCT','°C',44)]],['Anlık şartlar',[F('G','Işınım, G','W/m²',850),F('Ta','Hava sıcaklığı','°C',30)]],['Yıllık',[F('Hy','Yıllık eğik yüzey ışınımı','kWh/m²',1750),F('PR','Performans oranı','%',80),F('fy','Elektrik birim fiyatı','TL/kWh',3.5),F('cst','Sistem maliyeti','TL/kWp',22000)]]],
 calc(v){const Pk=v.Pp*v.N/1000,Tc=v.Ta+(v.noct-20)/800*v.G,P=Pk*v.G/1000*(1+v.gam/100*(Tc-25)),E=Pk*v.Hy*v.PR/100,cf=E/(Pk*8760),inv=Pk*v.cst,gain=E*v.fy;
@@ -2115,7 +2115,7 @@ theory:''});
 TOOLS.push({id:'ruzgar',slug:'ruzgar-turbini-guc-hesabi-betz',name:'Rüzgâr türbini gücü',course:30,
 title:'Rüzgâr Türbini: Rüzgâr Gücü, Betz Sınırı, Göbek Yüksekliğine Hız Taşıma ve Yıllık Üretim',
 desc:'Ölçüm yüksekliğindeki rüzgâr hızını göbek yüksekliğine taşıyarak rotor süpürme alanından geçen rüzgâr gücü, Betz sınırı, güç katsayısıyla türbin gücü ve kapasite faktörüne göre yıllık enerji.',
-intro:'Rotor çapını, ölçülen rüzgâr hızını ve ölçüm yüksekliğini, göbek yüksekliğini ve arazi pürüzlülük üssünü girin.',
+intro:'Rotor çapını, ölçülen rüzgâr hızını ve ölçüm yüksekliğini, göbek yüksekliğini ve arazi pürüzlülük üssünü gir.',
 icon:'<path d="M26 26V48" stroke="var(--ink)" stroke-width="3"/><path d="M26 26L24 4l4 0zM26 26l20 10-2 3zM26 26L6 36l-2-3z" fill="var(--co)"/><circle cx="26" cy="26" r="3" fill="var(--ink)"/>',
 groups:[['Türbin',[F('D','Rotor çapı','m',90),F('hh','Göbek yüksekliği','m',80),F('Cp','Güç katsayısı, C_p','',0.42),F('Pr','Anma gücü','kW',2500)]],['Rüzgâr',[F('v1','Ölçülen ortalama hız','m/s',6.5),F('h1','Ölçüm yüksekliği','m',10),F('al','Pürüzlülük üssü, α','',0.14),F('T','Hava sıcaklığı','°C',15),F('cf','Kapasite faktörü','%',35)]]],
 calc(v){const vh=v.v1*(v.hh/v.h1)**v.al,rho=101325/(287*(v.T+273.15)),A=Math.PI*v.D**2/4,Pw=.5*rho*A*vh**3,Pb=Pw*16/27,Pt=Math.min(Pw*v.Cp,v.Pr*1000),E=v.Pr*8760*v.cf/100;
@@ -2126,7 +2126,7 @@ theory:''});
 TOOLS.push({id:'kolektor',slug:'gunes-kolektoru-verim-hottel-whillier',name:'Güneş kolektörü verimi',course:30,
 title:'Düzlemsel Güneş Kolektörü: Verim (Hottel-Whillier-Bliss), Faydalı Isı ve Çıkış Sıcaklığı',
 desc:'Kolektör verim eğrisi parametreleri, ışınım ve sıcaklıklardan anlık verim, faydalı ısı, akışkan çıkış sıcaklığı ve durgunluk (stagnasyon) sıcaklığı.',
-intro:'Kolektörün test raporundaki optik verim F_R(τα) ve ısı kaybı katsayısı F_R·U_L değerlerini, alanı, ışınımı, giriş ve hava sıcaklıklarını ve debiyi girin.',
+intro:'Kolektörün test raporundaki optik verim F_R(τα) ve ısı kaybı katsayısı F_R·U_L değerlerini, alanı, ışınımı, giriş ve hava sıcaklıklarını ve debiyi gir.',
 icon:'<rect x="6" y="14" width="40" height="26" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M12 18v18M20 18v18M28 18v18M36 18v18" stroke="var(--hot)" stroke-width="2"/><circle cx="44" cy="6" r="4" fill="var(--acc)"/>',
 groups:[['Kolektör',[F('eo','Optik verim, F_R(τα)','',0.75),F('ul','Isı kaybı katsayısı, F_R·U_L','W/m²·K',4.5),F('A','Kolektör alanı','m²',4)]],['Şartlar',[F('G','Işınım, G','W/m²',800),F('Ti','Giriş sıcaklığı','°C',40),F('Ta','Hava sıcaklığı','°C',22),F('m','Debi','kg/h',200),F('cp','Akışkan özgül ısısı','kJ/kg·K',4.18)]]],
 calc(v){const eta=v.eo-v.ul*(v.Ti-v.Ta)/v.G,Qu=Math.max(0,eta)*v.A*v.G,To=v.Ti+Qu/(v.m/3600*v.cp*1000),Ts=v.Ta+v.eo*v.G/v.ul;
@@ -2144,7 +2144,7 @@ function fprop(fl,T){const tb=fl==='Su'?WATT:AIRT;const t=Math.max(tb[0][0],Math
 TOOLS.push({id:'manometre',slug:'u-borulu-manometre-basinc-farki',name:'Manometre',course:0,
 title:'Manometre: U Borulu, Diferansiyel ve Eğik Manometre ile Basınç Ölçümü',
 desc:'U borulu manometrede ölçülen sıvı yüksekliğinden basınç farkı; diferansiyel bağlantıda boru akışkanının etkisi, eğik manometrede eğim etkisi ve mutlak basınç.',
-intro:'Manometre tipini, manometre sıvısını ve ölçülen akışkanı seçin; okunan yüksekliği (veya eğik manometrede eğik boy ile açıyı) girin.',
+intro:'Manometre tipini, manometre sıvısını ve ölçülen akışkanı seç; okunan yüksekliği (veya eğik manometrede eğik boy ile açıyı) gir.',
 icon:'<path d="M14 6v30a12 12 0 0024 0V6" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M14 30v6a12 12 0 0024 0V22" fill="none" stroke="var(--hot)" stroke-width="5"/>',
 groups:[['Manometre',[F('tp','Tip','','Diferansiyel U boru (iki boru arası)',['Açık U boru (gösterge basınç)','Diferansiyel U boru (iki boru arası)','Eğik manometre']),F('rm','Manometre sıvısı yoğunluğu','kg/m³',13600),F('rf','Ölçülen akışkan yoğunluğu','kg/m³',1000),F('h','Okunan yükseklik farkı, h','mm',120),F('Le','Eğik boy, L','mm',150),F('th','Eğim açısı, θ','°',20),F('dz','Bağlantı noktaları kot farkı (B, A’dan yüksekse +)','m',0),F('pat','Atmosfer basıncı','kPa',101.325)]]],
 show(v,k){if(k==='Le'||k==='th')return v.tp.startsWith('Eğik');if(k==='h')return !v.tp.startsWith('Eğik');if(k==='dz')return v.tp.startsWith('Dif');return true},
@@ -2155,7 +2155,7 @@ theory:''});
 TOOLS.push({id:'venturi',slug:'venturi-orifis-debi-olcumu',name:'Venturi ve orifis debimetre',course:0,
 title:'Basınç Farkıyla Debi Ölçümü: Venturi, Lüle ve Orifis (Bernoulli + Süreklilik)',
 desc:'Boru ve boğaz çapı, boşalma katsayısı ve ölçülen basınç farkından debi ve hızlar; manometre okumasından basınç farkı ve kalıcı basınç kaybı tahmini.',
-intro:'Ölçer tipini, boru ve boğaz/delik çapını girin. Basınç farkı doğrudan ya da diferansiyel manometre okumasıyla verilebilir.',
+intro:'Ölçer tipini, boru ve boğaz/delik çapını gir. Basınç farkı doğrudan ya da diferansiyel manometre okumasıyla verilebilir.',
 icon:'<path d="M4 14h12l10 8 10-8h12M4 38h12l10-8 10 8h12" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M10 26h32" stroke="var(--hot)" stroke-width="2"/>',
 groups:[['Ölçer',[F('tp','Tip','','Venturi (C_d ≈ 0,98)',['Venturi (C_d ≈ 0,98)','Lüle (C_d ≈ 0,96)','Orifis (C_d ≈ 0,61)','Elle C_d']),F('Cd','Boşalma katsayısı, C_d','',0.98),F('D','Boru çapı, D','mm',100),F('d','Boğaz/delik çapı, d','mm',50)]],['Ölçüm',[F('gs','Basınç farkı girişi','','Manometre okuması',['Doğrudan Δp','Manometre okuması']),F('dp','Basınç farkı, Δp','kPa',12),F('h','Manometre okuması','mm',95),F('rm','Manometre sıvısı yoğunluğu','kg/m³',13600),F('rho','Akışkan yoğunluğu','kg/m³',998)]]],
 show(v,k){if(k==='Cd')return v.tp.startsWith('Elle');if(k==='dp')return v.gs.startsWith('Doğ');if(k==='h'||k==='rm')return !v.gs.startsWith('Doğ');return true},
@@ -2168,7 +2168,7 @@ const CDF=(sh,Re)=>sh==='Küre'?24/Re+6/(1+Math.sqrt(Re))+0.4:sh.startsWith('Sil
 TOOLS.push({id:'surukleme',slug:'suruklenme-kuvveti-limit-hiz',name:'Sürüklenme kuvveti',course:0,
 title:'Dış Akış: Sürüklenme Kuvveti, Sürüklenme Katsayısı ve Küre için Limit (Çökelme) Hızı',
 desc:'Küre, silindir veya akışa dik levha etrafındaki akışta Reynolds sayısı, sürüklenme katsayısı ve kuvveti, gereken güç; düşen kürenin limit hızı.',
-intro:'Cisim şeklini, akışkanı ve sıcaklığını, akış hızını ve boyutları girin. Sürüklenme katsayısı Reynolds sayısına bağlı korelasyondan (Re < 2·10⁵) veya elle verilir.',
+intro:'Cisim şeklini, akışkanı ve sıcaklığını, akış hızını ve boyutları gir. Sürüklenme katsayısı Reynolds sayısına bağlı korelasyondan (Re < 2·10⁵) veya elle verilir.',
 icon:'<circle cx="30" cy="26" r="10" fill="var(--co)"/><path d="M4 18h14M4 26h14M4 34h14" stroke="var(--hot)" stroke-width="2"/><path d="M40 22c6 0 8 4 8 4s-2 4-8 4" fill="none" stroke="var(--mut)" stroke-dasharray="3 2"/>',
 groups:[['Cisim',[F('sh','Şekil','','Küre',['Küre','Silindir (eksen akışa dik)','Dik levha (kare)','Elle C_d']),F('D','Çap / kenar, D','mm',50),F('L','Silindir boyu','m',1),F('Cdm','Sürüklenme katsayısı, C_d','',1.0)]],['Akış',[F('fl','Akışkan','','Hava',['Hava','Su']),F('T','Sıcaklık','°C',20),F('V','Akış hızı','m/s',15),F('rs','Küre yoğunluğu (limit hız için)','kg/m³',2500)]]],
 show(v,k){if(k==='L')return v.sh.startsWith('Silindir');if(k==='Cdm')return v.sh.startsWith('Elle');if(k==='rs')return v.sh==='Küre';return true},
@@ -2180,7 +2180,7 @@ theory:''});
 TOOLS.push({id:'sikistirilabilir',slug:'sikistirilabilir-akis-izentropik-normal-sok',name:'Sıkıştırılabilir akış',course:0,
 title:'Sıkıştırılabilir Akış: İzentropik Bağıntılar, Lüle Alan Oranı ve Normal Şok',
 desc:'Mach sayısından durma özelliklerine göre sıcaklık, basınç, yoğunluk ve alan oranı; alan oranından ses altı ve ses üstü Mach sayıları; normal şok öncesi ve sonrası özellikler.',
-intro:'Mach sayısını veya A/A* alan oranını girin. Durma sıcaklığı ve basıncı verilirse statik değerler ve hız da hesaplanır. Normal şok bağıntıları M > 1 için verilir.',
+intro:'Mach sayısını veya A/A* alan oranını gir. Durma sıcaklığı ve basıncı verilirse statik değerler ve hız da hesaplanır. Normal şok bağıntıları M > 1 için verilir.',
 icon:'<path d="M4 14h14l8 6 8-6h14M4 38h14l8-6 8 6h14" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M38 14v24" stroke="var(--hot)" stroke-width="3"/>',
 groups:[['Giriş',[F('md','Bilinen','','Mach sayısı',['Mach sayısı','Alan oranı A/A* (ses üstü)','Alan oranı A/A* (ses altı)']),F('M','Mach sayısı, M','',2),F('AA','Alan oranı, A/A*','',1.6875),F('k','Özgül ısılar oranı, k','',1.4),F('R','Gaz sabiti, R','J/kg·K',287)]],['Durma şartları',[F('T0','Durma sıcaklığı, T₀','K',600),F('P0','Durma basıncı, P₀','kPa',1000)]]],
 show(v,k){if(k==='M')return v.md.startsWith('Mach');if(k==='AA')return !v.md.startsWith('Mach');return true},
@@ -2193,7 +2193,7 @@ theory:''});
 TOOLS.push({id:'toplu',slug:'toplu-kapasite-yontemi-biot-sayisi',name:'Toplu kapasite (geçici iletim)',course:1,
 title:'Geçici Isı İletimi: Toplu Kapasite Yöntemi ve Biot Sayısı Kontrolü',
 desc:'Küre, silindir veya levhanın soğuma/ısınmasında Biot sayısı kontrolü, zaman sabiti, verilen andaki sıcaklık, hedef sıcaklığa ulaşma süresi ve aktarılan ısı.',
-intro:'Cismin şeklini, boyutunu, malzeme özelliklerini, taşınım katsayısını ve sıcaklıkları girin. Biot sayısı 0,1’den küçükse cisim içinde sıcaklık düzgün kabul edilebilir.',
+intro:'Cismin şeklini, boyutunu, malzeme özelliklerini, taşınım katsayısını ve sıcaklıkları gir. Biot sayısı 0,1’den küçükse cisim içinde sıcaklık düzgün kabul edilebilir.',
 icon:'<circle cx="22" cy="28" r="14" fill="var(--hot)" opacity=".75"/><path d="M40 10c4 4 4 8 0 12M46 6c6 6 6 14 0 20" fill="none" stroke="var(--co)" stroke-width="2.5"/>',
 groups:[['Cisim',[F('sh','Şekil','','Küre',['Küre','Uzun silindir','Düzlem levha (iki yüz)']),F('D','Çap veya kalınlık','mm',20),F('rho','Yoğunluk','kg/m³',7850),F('cp','Özgül ısı','J/kg·K',460),F('k','Isıl iletkenlik','W/m·K',45)]],['Şartlar',[F('h','Taşınım katsayısı, h','W/m²·K',60),F('Ti','Başlangıç sıcaklığı','°C',300),F('Tinf','Ortam sıcaklığı','°C',25),F('t','Süre','s',300),F('Th','Hedef sıcaklık','°C',100)]]],
 calc(v){const D=v.D/1000,Lc=v.sh==='Küre'?D/6:v.sh.startsWith('Uzun')?D/4:D/2,Bi=v.h*Lc/v.k,b=v.h/(v.rho*v.cp*Lc),T=v.Tinf+(v.Ti-v.Tinf)*Math.exp(-b*v.t),r=(v.Th-v.Tinf)/(v.Ti-v.Tinf),th=r>0&&r<1?-Math.log(r)/b:NaN,V=v.sh==='Küre'?Math.PI*D**3/6:v.sh.startsWith('Uzun')?Math.PI*D*D/4:D,Qmax=v.rho*V*v.cp*(v.Ti-v.Tinf),Q=Qmax*(1-Math.exp(-b*v.t));
@@ -2204,7 +2204,7 @@ theory:''});
 TOOLS.push({id:'isinim',slug:'iki-yuzey-arasi-isinim-radyasyon-kalkani',name:'Işınımla ısı transferi',course:1,
 title:'İki Yüzey Arasında Işınımla Isı Transferi ve Işınım Kalkanı',
 desc:'Paralel levhalar, eş merkezli silindirler ve küreler ile büyük ortam içindeki küçük cisim için net ışınım ısı akışı; araya konan ışınım kalkanlarının etkisi.',
-intro:'Geometriyi, yüzey sıcaklıklarını ve yayıcılıkları girin. Kalkan sayısı ve kalkan yayıcılığı verilirse kalkanlı ısı akışı da hesaplanır.',
+intro:'Geometriyi, yüzey sıcaklıklarını ve yayıcılıkları gir. Kalkan sayısı ve kalkan yayıcılığı verilirse kalkanlı ısı akışı da hesaplanır.',
 icon:'<path d="M10 6v40M42 6v40" stroke="var(--co)" stroke-width="4"/><path d="M14 16l24 6M14 30l24-6M14 40l24-4" stroke="var(--hot)" stroke-width="2" stroke-dasharray="4 3"/>',
 groups:[['Geometri',[F('g','Düzen','','Sonsuz paralel levhalar',['Sonsuz paralel levhalar','Eş merkezli uzun silindirler','Eş merkezli küreler','Büyük ortamda küçük cisim']),F('A1','İç / küçük yüzey alanı, A₁','m²',1),F('r','Yarıçap oranı r₁/r₂','',0.5)]],['Yüzeyler',[F('T1','T₁','°C',500),F('T2','T₂','°C',50),F('e1','ε₁','',0.8),F('e2','ε₂','',0.6)]],['Kalkan',[F('N','Kalkan sayısı','',1),F('e3','Kalkan yayıcılığı (iki yüz)','',0.1)]]],
 show(v,k){if(k==='r')return v.g.startsWith('Eş');if(k==='e2')return !v.g.startsWith('Büyük');return true},
@@ -2216,7 +2216,7 @@ theory:''});
 TOOLS.push({id:'tasinim',slug:'zorlanmis-tasinim-nusselt-korelasyonlari',name:'Zorlanmış taşınım',course:1,
 title:'Zorlanmış Taşınım: Düz Levha, Silindir, Küre ve Boru İçi Akışta Nusselt Korelasyonları',
 desc:'Hava veya su için film sıcaklığında özelliklerle Reynolds ve Nusselt sayıları, ortalama taşınım katsayısı ve ısı transferi; Çengel’deki standart korelasyonlar.',
-intro:'Geometriyi, akışkanı, akış hızını, boyutu ve yüzey ile akışkan sıcaklıklarını girin. Dış akışta özellikler film sıcaklığında, boru içinde ortalama akışkan sıcaklığında alınır.',
+intro:'Geometriyi, akışkanı, akış hızını, boyutu ve yüzey ile akışkan sıcaklıklarını gir. Dış akışta özellikler film sıcaklığında, boru içinde ortalama akışkan sıcaklığında alınır.',
 icon:'<path d="M4 14h30M4 22h30M4 30h30" stroke="var(--co)" stroke-width="2.5"/><circle cx="40" cy="22" r="8" fill="var(--hot)"/>',
 groups:[['Geometri',[F('g','Düzen','','Silindir (çapraz akış)',['Düz levha (paralel akış)','Silindir (çapraz akış)','Küre','Boru içi (tam gelişmiş)']),F('L','Levha boyu L / çap D','m',0.05),F('W','Genişlik / boru boyu','m',1)]],['Akış',[F('fl','Akışkan','','Hava',['Hava','Su']),F('V','Hız','m/s',10),F('Ts','Yüzey sıcaklığı','°C',80),F('Tf','Akışkan sıcaklığı','°C',20)]]],
 calc(v){const ext=!v.g.startsWith('Boru'),Tp=ext?(v.Ts+v.Tf)/2:v.Tf,p=fprop(v.fl,Tp),Re=v.V*v.L/p.nu,Pr=p.Pr;let Nu,cor,A;const D=v.L;if(v.g.startsWith('Düz')){A=v.L*v.W;if(Re<5e5){Nu=.664*Re**.5*Pr**(1/3);cor='Laminer: Nu = 0,664·Re^0,5·Pr^(1/3)'}else{Nu=(.037*Re**.8-871)*Pr**(1/3);cor='Karışık (Re_kr = 5·10⁵): Nu = (0,037·Re^0,8 − 871)·Pr^(1/3)'}}else if(v.g.startsWith('Silindir')){A=Math.PI*D*v.W;Nu=.3+.62*Re**.5*Pr**(1/3)/(1+(.4/Pr)**(2/3))**.25*(1+(Re/282000)**(5/8))**.8;cor='Churchill–Bernstein: Nu = 0,3 + 0,62Re^½Pr^⅓/[1 + (0,4/Pr)^⅔]^¼·[1 + (Re/282 000)^⅝]^⅘'}else if(v.g==='Küre'){A=Math.PI*D*D;const ps=fprop(v.fl,v.Ts),pi=fprop(v.fl,v.Tf),pp=fprop(v.fl,v.Tf),Re2=v.V*D/pi.nu;Nu=2+(.4*Re2**.5+.06*Re2**(2/3))*pi.Pr**.4*(pi.mu/ps.mu)**.25;p.k=pi.k;cor='Whitaker (özellikler T∞’da): Nu = 2 + [0,4Re^½ + 0,06Re^⅔]Pr^0,4(μ∞/μ_s)^¼'}else{A=Math.PI*D*v.W;if(Re<2300){Nu=v.Ts!==v.Tf?3.66:3.66;cor='Laminer, sabit yüzey sıcaklığı: Nu = 3,66 (sabit ısı akısında 4,36)'}else{const n=v.Ts>v.Tf?0.4:0.3;Nu=.023*Re**.8*Pr**n;cor=`Dittus–Boelter: Nu = 0,023·Re^0,8·Pr^${n} (${n===0.4?'ısıtma':'soğutma'})`}}
@@ -2230,7 +2230,7 @@ const GASES=[['Hava',287,1005,718],['Azot (N₂)',296.8,1039,743],['Oksijen (O�
 TOOLS.push({id:'politropik',slug:'ideal-gaz-politropik-hal-degisimi-is-isi',name:'İdeal gaz hal değişimleri',course:2,
 title:'İdeal Gazın Hal Değişimleri: Sabit Basınç, Sabit Hacim, İzotermal, İzentropik ve Politropik',
 desc:'Kapalı sistemde ideal gazın hal değişiminde son hal, sınır işi, ısı, iç enerji ve entalpi değişimi ile entropi değişimi; P-v diyagramı.',
-intro:'Gazı, hal değişimini, başlangıç halini ve son basıncı (sabit hacimde son sıcaklığı) girin. Özgül ısılar sabit (oda sıcaklığı) kabul edilir.',
+intro:'Gazı, hal değişimini, başlangıç halini ve son basıncı (sabit hacimde son sıcaklığı) gir. Özgül ısılar sabit (oda sıcaklığı) kabul edilir.',
 icon:'<path d="M8 8v36h38" stroke="var(--ink)" stroke-width="2"/><path d="M12 12C18 30 30 36 44 38" fill="none" stroke="var(--co)" stroke-width="3"/>',
 groups:[['Gaz ve süreç',[F('gz','Gaz','','Hava',GASES.map(g=>g[0])),F('pr','Hal değişimi','','Politropik (n)',['Sabit basınç','Sabit hacim','İzotermal','İzentropik','Politropik (n)']),F('n','Politropik üs, n','',1.3),F('m','Kütle','kg',1)]],['Haller',[F('P1','P₁','kPa',100),F('T1','T₁','°C',27),F('P2','P₂','kPa',800),F('T2','T₂ (sabit basınç / sabit hacim)','°C',327)]]],
 show(v,k){if(k==='n')return v.pr.startsWith('Poli');if(k==='T2')return v.pr.startsWith('Sabit');if(k==='P2')return !v.pr.startsWith('Sabit');return true},
@@ -2243,7 +2243,7 @@ theory:''});
 TOOLS.push({id:'akisli',slug:'turbin-kompresor-lule-izentropik-verim',name:'Türbin, kompresör ve lüle',course:2,
 title:'Sürekli Akışlı Cihazlar: Türbin, Kompresör, Lüle ve Difüzör (İzentropik Verim, İdeal Gaz)',
 desc:'İdeal gaz için giriş hali ve çıkış basıncından izentropik ve gerçek çıkış sıcaklığı, özgül iş ve güç; lüle ve difüzörde çıkış hızı.',
-intro:'Cihazı ve gazı seçin; giriş basıncı, sıcaklığı, çıkış basıncı, izentropik verim ve kütlesel debiyi girin. Lüle ve difüzör için giriş hızı da verilir.',
+intro:'Cihazı ve gazı seç; giriş basıncı, sıcaklığı, çıkış basıncı, izentropik verim ve kütlesel debiyi gir. Lüle ve difüzör için giriş hızı da verilir.',
 icon:'<path d="M6 16l40-8v36L6 36z" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M14 26h24" stroke="var(--hot)" stroke-width="3"/>',
 groups:[['Cihaz',[F('dv','Cihaz','','Kompresör',['Türbin','Kompresör','Lüle','Difüzör']),F('gz','Gaz','','Hava',GASES.map(g=>g[0])),F('eta','İzentropik verim','%',85),F('m','Kütlesel debi','kg/s',2)]],['Haller',[F('P1','Giriş basıncı','kPa',100),F('T1','Giriş sıcaklığı','°C',20),F('P2','Çıkış basıncı','kPa',600),F('V1','Giriş hızı (lüle/difüzör)','m/s',30)]]],
 show(v,k){if(k==='V1')return v.dv==='Lüle'||v.dv==='Difüzör';return true},
@@ -2256,7 +2256,7 @@ theory:''});
 TOOLS.push({id:'burulma',slug:'burulma-mil-kayma-gerilmesi-burulma-acisi',name:'Burulma',course:3,
 title:'Dairesel Millerde Burulma: Kayma Gerilmesi, Burulma Açısı ve Güç İletimi',
 desc:'Dolu veya içi boş milde burulma momenti (veya güç ve devir) altında en büyük kayma gerilmesi, birim ve toplam burulma açısı ile verilen emniyet gerilmesi için gerekli çap.',
-intro:'Mil kesitini ve yükü girin. Moment doğrudan verilebilir ya da iletilen güç ve devirden hesaplanır.',
+intro:'Mil kesitini ve yükü gir. Moment doğrudan verilebilir ya da iletilen güç ve devirden hesaplanır.',
 icon:'<rect x="6" y="18" width="40" height="16" rx="8" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M10 12c-4 4-4 8 0 12M42 40c4-4 4-8 0-12" fill="none" stroke="var(--hot)" stroke-width="2.5"/>',
 groups:[['Mil',[F('D','Dış çap, D','mm',50),F('d','İç çap, d (dolu mil için 0)','mm',0),F('L','Boy, L','mm',1200),F('G','Kayma modülü, G','GPa',80)]],['Yük',[F('gs','Yük girişi','','Güç ve devir',['Burulma momenti','Güç ve devir']),F('T','Burulma momenti, T','N·m',1500),F('P','Güç, P','kW',40),F('n','Devir, n','d/dk',300),F('ta','Emniyet kayma gerilmesi, τ_em','MPa',60)]]],
 show(v,k){if(k==='T')return v.gs.startsWith('Bur');if(k==='P'||k==='n')return v.gs.startsWith('Güç');return true},
@@ -2268,7 +2268,7 @@ theory:''});
 TOOLS.push({id:'isilgerilme',slug:'isil-gerilme-hesabi',name:'Isıl gerilme',course:3,
 title:'Isıl Gerilmeler: Uçları Tutulu Çubuk, Boşluklu Montaj ve Bileşik Çubuk',
 desc:'Sıcaklık değişimiyle uzayamayan çubukta ısıl gerilme ve kuvvet; montaj boşluğu varsa boşluk kapandıktan sonra oluşan gerilme ve boşluğun kapanma sıcaklığı.',
-intro:'Malzemeyi ve çubuk ölçülerini, sıcaklık değişimini ve uçlar arasındaki boşluğu (tam tutulu için 0) girin.',
+intro:'Malzemeyi ve çubuk ölçülerini, sıcaklık değişimini ve uçlar arasındaki boşluğu (tam tutulu için 0) gir.',
 icon:'<path d="M4 8v36M48 8v36" stroke="var(--ink)" stroke-width="4"/><rect x="8" y="22" width="36" height="8" fill="var(--hot)" opacity=".8"/><path d="M14 16l-4 4 4 4M38 16l4 4-4 4" fill="none" stroke="var(--co)" stroke-width="2"/>',
 groups:[['Çubuk',[F('mt','Malzeme','','Çelik',['Çelik','Alüminyum','Bakır','Pirinç','Elle']),F('E','Elastisite modülü','GPa',200),F('al','Isıl genleşme katsayısı','10⁻⁶/K',12),F('L','Boy','mm',2000),F('A','Kesit alanı','mm²',500)]],['Sıcaklık',[F('dT','Sıcaklık artışı, ΔT','K',60),F('gap','Montaj boşluğu, δ','mm',0.5),F('Sy','Akma dayanımı','MPa',235)]]],
 show(v,k){if(k==='E'||k==='al')return v.mt==='Elle';return true},
@@ -2281,7 +2281,7 @@ theory:''});
 TOOLS.push({id:'kayis',slug:'kayis-kasnak-hesabi-euler-eytelwein',name:'Kayış-kasnak',course:4,
 title:'Kayış-Kasnak Hesabı: Sarılma Açısı, Kayış Boyu, Kuvvetler (Euler–Eytelwein) ve Kayış Sayısı',
 desc:'Düz veya V kayışlı açık kayış tahrikinde çevrim oranı, sarılma açıları, kayış boyu, kayış hızı, merkezkaç kuvveti, gergin ve gevşek kol kuvvetleri, ön gerilme ve gereken kayış sayısı.',
-intro:'İletilen gücü, küçük kasnak devrini ve çaplarını, eksenler arası mesafeyi girin. V kayışta kanal açısı eşdeğer sürtünmeyi artırır.',
+intro:'İletilen gücü, küçük kasnak devrini ve çaplarını, eksenler arası mesafeyi gir. V kayışta kanal açısı eşdeğer sürtünmeyi artırır.',
 icon:'<circle cx="12" cy="26" r="8" fill="none" stroke="var(--co)" stroke-width="3"/><circle cx="38" cy="26" r="12" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M12 18L38 14M12 34L38 38" stroke="var(--hot)" stroke-width="2.5"/>',
 groups:[['Tahrik',[F('P','İletilen güç','kW',7.5),F('n1','Küçük kasnak devri','d/dk',1450),F('d1','Küçük kasnak çapı','mm',140),F('d2','Büyük kasnak çapı','mm',400),F('C','Eksenler arası mesafe','mm',600),F('cs','İşletme faktörü','',1.2)]],['Kayış',[F('tp','Kayış tipi','','V kayış',['Düz kayış','V kayış']),F('mu','Sürtünme katsayısı','',0.3),F('be','Kanal açısı','°',38),F('q','Birim boy kütlesi','kg/m',0.19),F('Tm','Bir kayışın izin verilen kuvveti','N',650)]]],
 show(v,k){if(k==='be')return v.tp==='V kayış';return true},
@@ -2302,10 +2302,10 @@ const dsafe=(f,x)=>{const h=1e-6*Math.max(1,Math.abs(x));let d=(f(x+h)-f(x-h))/(
 TOOLS.push({id:'vektor',slug:'vektor-islemleri-skaler-vektorel-carpim',name:'Vektör işlemleri',course:11,
 title:'Vektör İşlemleri: Skaler ve Vektörel Çarpım, Açı, İzdüşüm, Karışık Çarpım',
 desc:'İki (veya üç) vektörün toplamı, farkı, boyları, skaler ve vektörel çarpımı, aradaki açı, izdüşüm, birim vektörler, paralelkenar alanı ve karışık çarpım.',
-intro:'Vektörleri bileşenleriyle boşlukla ayırarak yazın (örnek: 3 -1 1). İki bileşen girerseniz z = 0 alınır. Üçüncü vektör isteğe bağlıdır; girilirse karışık çarpım ve paralelyüz hacmi de hesaplanır.',
+intro:'Vektörleri bileşenleriyle boşlukla ayırarak yaz (örnek: 3 -1 1). İki bileşen girersen z = 0 alınır. Üçüncü vektör isteğe bağlıdır; girilirse karışık çarpım ve paralelyüz hacmi de hesaplanır.',
 icon:'<path d="M8 42L40 30M8 42L22 10" stroke="var(--co)" stroke-width="3"/><path d="M22 10L54 -2" stroke="var(--hot)" stroke-width="2" stroke-dasharray="4 3"/>',
 groups:[['Vektörler',[F('A','A vektörü (Ax Ay Az)','','3 -1 1',null),F('B','B vektörü (Bx By Bz)','','-1 2 1',null),F('C','C vektörü (isteğe bağlı)','','',null)]]],txt:['A','B','C'],
-calc(v){const A=V3(v.A),B=V3(v.B);if(!A||!B)return {err:'A ve B için 2 veya 3 bileşen girin.'};const C=String(v.C).trim()?V3(v.C):null;if(String(v.C).trim()&&!C)return {err:'C için 2 veya 3 bileşen girin.'};
+calc(v){const A=V3(v.A),B=V3(v.B);if(!A||!B)return {err:'A ve B için 2 veya 3 bileşen gir.'};const C=String(v.C).trim()?V3(v.C):null;if(String(v.C).trim()&&!C)return {err:'C için 2 veya 3 bileşen gir.'};
 const a=vlen(A),b=vlen(B);if(!(a>0&&b>0))return {err:'Sıfır vektörle açı tanımsız.'};const d=vdot(A,B),X=vcr(A,B),th=Math.acos(Math.max(-1,Math.min(1,d/(a*b))))*180/Math.PI,pr=d/b,S=vsc(A,1),k=[];
 const kp=[['|A|',a,'',-1],['|B|',b,'',-1],['A·B',d,'',-1],['|A×B| (paralelkenar alanı)',vlen(X),'',-1],['A’nın B üzerindeki izdüşümü',pr,'',-1],['Üçgen alanı |A×B|/2',vlen(X)/2,'',-1]];let st=[`A + B = ${vstr(vadd(A,B))} ; A − B = ${vstr(vsub(A,B))}`,`|A| = √(${A.map(x=>nz(x)).join('² + ')}²) = ${nz(a,5)} ; |B| = ${nz(b,5)}`,`A·B = AxBx + AyBy + AzBz = ${nz(A[0])}·${nz(B[0])} + ${nz(A[1])}·${nz(B[1])} + ${nz(A[2])}·${nz(B[2])} = ${nz(d,5)}`,`cos θ = A·B/(|A||B|) = ${nz(d,5)}/(${nz(a,5)}·${nz(b,5)}) = ${nz(d/(a*b),5)} → θ = ${fmt(th,3)}°`,`A×B = (AyBz − AzBy)î + (AzBx − AxBz)ĵ + (AxBy − AyBx)k̂ = ${vstr(X)}`,`İzdüşüm: A_B = A·B/|B| = ${nz(pr,5)} ; vektörel izdüşüm = (A·B/|B|²)B = ${vstr(vsc(B,d/(b*b)))}`,`Birim vektörler: â = ${vstr(vsc(A,1/a))} ; b̂ = ${vstr(vsc(B,1/b))}`];
 if(C){const tr=vdot(A,vcr(B,C));kp.push(['Karışık çarpım A·(B×C)',tr,'',-1]);st.push(`Karışık çarpım: A·(B×C) = det[A; B; C] = ${nz(tr,5)} → paralelyüz hacmi = ${nz(Math.abs(tr),5)}${Math.abs(tr)<1e-12?' (vektörler aynı düzlemde)':''}`)}
@@ -2316,7 +2316,7 @@ theory:''});
 TOOLS.push({id:'bhh',slug:'basit-harmonik-hareket-yay-sarkac',name:'Basit harmonik hareket',course:11,
 title:'Basit Harmonik Hareket: Yay-Kütle, Basit Sarkaç ve Fiziksel Sarkaç',
 desc:'Yay-kütle sistemi, basit sarkaç ve fiziksel sarkaç için açısal frekans, periyot, maksimum hız ve ivme, toplam enerji; konum-zaman grafiği.',
-intro:'Sistem tipini seçin. Genlik yay-kütlede metre, sarkaçlarda derece olarak girilir (küçük açı yaklaşımı). Fiziksel sarkaçta dönme noktasına göre eylemsizlik momenti ve kütle merkezine uzaklık gerekir.',
+intro:'Sistem tipini seç. Genlik yay-kütlede metre, sarkaçlarda derece olarak girilir (küçük açı yaklaşımı). Fiziksel sarkaçta dönme noktasına göre eylemsizlik momenti ve kütle merkezine uzaklık gerekir.',
 icon:'<path d="M26 4v6M26 10l-8 4 16 4-16 4 16 4-8 4v6" fill="none" stroke="var(--co)" stroke-width="2.5"/><rect x="16" y="40" width="20" height="10" fill="var(--hot)"/>',
 groups:[['Sistem',[F('tip','Sistem','','Yay-kütle',['Yay-kütle','Basit sarkaç','Fiziksel sarkaç (uçtan asılı çubuk)','Fiziksel sarkaç (genel)']),F('m','Kütle, m','kg',0.5),F('k','Yay sabiti, k','N/m',200),F('L','Boy (ip veya çubuk), L','m',1),F('I','Dönme noktasına göre I','kg·m²',0.2),F('d','Dönme noktası – kütle merkezi, d','m',0.4),F('A','Genlik (m veya °)','',0.05),F('g','Yerçekimi, g','m/s²',9.81)]]],
 show(v,k){const t=v.tip;if(k==='k')return t==='Yay-kütle';if(k==='L')return t==='Basit sarkaç'||t.includes('çubuk');if(k==='I'||k==='d')return t.includes('genel');if(k==='g')return t!=='Yay-kütle';return true},
@@ -2346,10 +2346,10 @@ theory:''});
 TOOLS.push({id:'coulomb',slug:'noktasal-yukler-elektrik-alan-potansiyel',name:'Noktasal yükler: E ve V',course:11,
 title:'Noktasal Yükler: Coulomb Kuvveti, Elektrik Alanı ve Potansiyel',
 desc:'Düzlemdeki noktasal yüklerin bir P noktasında oluşturduğu elektrik alan vektörü, büyüklüğü, potansiyel ve P’ye konan deneme yüküne etkiyen kuvvet; yükler arası potansiyel enerji.',
-intro:'Her yükü “q x y” olarak yazın (q mikrocoulomb, x ve y metre); yükleri noktalı virgülle ayırın. P noktasının koordinatlarını ve isteğe bağlı olarak P’ye konacak q₀ yükünü girin.',
+intro:'Her yükü “q x y” olarak yaz (q mikrocoulomb, x ve y metre); yükleri noktalı virgülle ayır. P noktasının koordinatlarını ve isteğe bağlı olarak P’ye konacak q₀ yükünü gir.',
 icon:'<circle cx="14" cy="26" r="7" fill="var(--hot)"/><circle cx="40" cy="26" r="7" fill="var(--co)"/><path d="M21 26h12" stroke="var(--ink)" stroke-width="2"/>',
 groups:[['Yükler',[F('Q','Yükler (q[µC] x y; …)','','2 0 0; -3 0,4 0',null),F('px','P noktası, x','m',0.2),F('py','P noktası, y','m',0.3),F('q0','P’deki yük, q₀','µC',1)]]],txt:['Q'],
-calc(v){const k=8.9875e9,Q=String(v.Q).split(';').map(s=>parseList(s)).filter(a=>a.length);if(!Q.length||Q.some(a=>a.length!==3||a.some(x=>!isFinite(x))))return {err:'Her yük için “q x y” üç sayı girin.'};let Ex=0,Ey=0,V=0;const rows=[],st=[];
+calc(v){const k=8.9875e9,Q=String(v.Q).split(';').map(s=>parseList(s)).filter(a=>a.length);if(!Q.length||Q.some(a=>a.length!==3||a.some(x=>!isFinite(x))))return {err:'Her yük için “q x y” üç sayı gir.'};let Ex=0,Ey=0,V=0;const rows=[],st=[];
 for(const [q,x,y] of Q){const dx=v.px-x,dy=v.py-y,r=Math.hypot(dx,dy);if(r<1e-12)return {err:'P noktası bir yükün üzerinde; alan tanımsız.'};const E=k*q*1e-6/(r*r),ex=E*dx/r,ey=E*dy/r;Ex+=ex;Ey+=ey;V+=k*q*1e-6/r;rows.push([nz(q),`(${nz(x)}, ${nz(y)})`,nz(r,4),sig(Math.abs(E),4),sig(ex,4),sig(ey,4),sig(k*q*1e-6/r,4)])}
 const E=Math.hypot(Ex,Ey),ang=Math.atan2(Ey,Ex)*180/Math.PI,Fq=E*v.q0*1e-6;let U=0;for(let i=0;i<Q.length;i++)for(let j=i+1;j<Q.length;j++)U+=k*Q[i][0]*Q[j][0]*1e-12/Math.hypot(Q[i][1]-Q[j][1],Q[i][2]-Q[j][2]);
 return {main:['Elektrik alan büyüklüğü, |E|',E,'N/C',-1],kpis:[['E_x',Ex,'N/C',-1],['E_y',Ey,'N/C',-1],['E’nin yönü (+x’ten)',ang,'°',2],['P’deki potansiyel, V',V,'V',-1],['q₀’a etkiyen kuvvet',Math.abs(Fq),'N',-1],['q₀’ın potansiyel enerjisi',V*v.q0*1e-6,'J',-1],['Yük sisteminin potansiyel enerjisi',U,'J',-1]],
@@ -2361,29 +2361,29 @@ theory:''});
 TOOLS.push({id:'kondansator',slug:'kondansator-seri-paralel-baglama-enerji',name:'Kondansatör bağlama',course:11,
 title:'Kondansatörler: Seri ve Paralel Bağlama, Paralel Levha, Yük ve Enerji',
 desc:'Seri veya paralel bağlı kondansatörlerde eşdeğer kapasite, her kondansatörün yükü, gerilimi ve enerjisi; dielektrikli paralel levha kondansatör.',
-intro:'Bağlama türünü seçin. Seri/paralel için kapasiteleri µF olarak boşlukla ayırarak girin. Paralel levhada levha alanı, aralık ve dielektrik sabiti κ gerekir.',
+intro:'Bağlama türünü seç. Seri/paralel için kapasiteleri µF olarak boşlukla ayırarak gir. Paralel levhada levha alanı, aralık ve dielektrik sabiti κ gerekir.',
 icon:'<path d="M4 26h16M32 26h16M20 14v24M32 14v24" stroke="var(--co)" stroke-width="3"/>',
 groups:[['Devre',[F('mod','Tür','','Seri bağlı',['Seri bağlı','Paralel bağlı','Paralel levha']),F('C','Kapasiteler, C (µF)','','4 6 12',null),F('A','Levha alanı, A','cm²',100),F('dd','Levha aralığı, d','mm',1),F('ka','Dielektrik sabiti, κ','',1),F('V','Uygulanan gerilim, V','V',12)]]],txt:['C'],
 show(v,k){if(k==='C')return v.mod!=='Paralel levha';if(k==='A'||k==='dd'||k==='ka')return v.mod==='Paralel levha';return true},
 calc(v){const e0=8.854e-12;if(v.mod==='Paralel levha'){const A=v.A*1e-4,d=v.dd*1e-3;if(!(A>0&&d>0&&v.ka>0))return {err:'A, d ve κ pozitif olmalı.'};const C=v.ka*e0*A/d,Q=C*v.V,E=v.V/d,U=.5*C*v.V*v.V;
 return {main:['Kapasite, C',C*1e12,'pF',4],kpis:[['Yük, Q',Q*1e9,'nC',4],['Levhalar arası alan, E',E,'V/m',-1],['Depolanan enerji',U*1e9,'nJ',4],['Yüzey yük yoğunluğu, σ',Q/A,'C/m²',-1],['Dielektriksiz kapasite',C/v.ka*1e12,'pF',4]],steps:[`C = κε₀A/d = ${sig(v.ka)}·8,854·10⁻¹²·${sig(A)}/${sig(d)} = ${sig(C*1e12,4)} pF`,`Q = CV = ${sig(Q*1e9,4)} nC ; E = V/d = ${sig(E,4)} V/m`,`U = CV²/2 = ${sig(U*1e9,4)} nJ`,`Dielektrik kapasiteyi κ kat artırır; batarya bağlıyken Q κ kat artar, bağlı değilken V κ kat azalır.`]}}
-const Cs=parseList(v.C);if(!Cs.length||Cs.some(c=>!(c>0)))return {err:'Kapasiteleri pozitif sayılar olarak girin.'};const ser=v.mod==='Seri bağlı',Ce=ser?1/Cs.reduce((s,c)=>s+1/c,0):Cs.reduce((s,c)=>s+c,0),Qt=Ce*v.V,rows=Cs.map((c,i)=>{const q=ser?Qt:c*v.V,vv=ser?Qt/c:v.V;return [`C${sub(i+1)}`,nz(c),nz(q,5),nz(vv,5),nz(.5*c*vv*vv,5)]});
+const Cs=parseList(v.C);if(!Cs.length||Cs.some(c=>!(c>0)))return {err:'Kapasiteleri pozitif sayılar olarak gir.'};const ser=v.mod==='Seri bağlı',Ce=ser?1/Cs.reduce((s,c)=>s+1/c,0):Cs.reduce((s,c)=>s+c,0),Qt=Ce*v.V,rows=Cs.map((c,i)=>{const q=ser?Qt:c*v.V,vv=ser?Qt/c:v.V;return [`C${sub(i+1)}`,nz(c),nz(q,5),nz(vv,5),nz(.5*c*vv*vv,5)]});
 return {main:['Eşdeğer kapasite, C_eş',Ce,'µF',4],kpis:[['Toplam yük, Q',Qt,'µC',4],['Toplam enerji',.5*Ce*v.V*v.V,'µJ',4]],steps:[ser?`Seri: 1/C_eş = Σ1/Cᵢ = ${Cs.map(c=>'1/'+nz(c)).join(' + ')} → C_eş = ${nz(Ce,5)} µF`:`Paralel: C_eş = ΣCᵢ = ${Cs.map(nz).join(' + ')} = ${nz(Ce,5)} µF`,`Toplam yük: Q = C_eş·V = ${nz(Ce,5)}·${sig(v.V)} = ${nz(Qt,5)} µC`,ser?'Seride her kondansatörün yükü aynıdır (Q); gerilimler Vᵢ = Q/Cᵢ ve toplamları V’yi verir — küçük kapasiteye büyük gerilim düşer.':'Paralelde her kondansatörün gerilimi aynıdır (V); yükler Qᵢ = CᵢV ve toplamları Q’yu verir.',`Enerji: Uᵢ = CᵢVᵢ²/2 ; toplam U = C_eş·V²/2 = ${nz(.5*Ce*v.V*v.V,5)} µJ`],table:{head:['','C [µF]','Q [µC]','V [V]','U [µJ]'],rows}}},
 theory:''});
 
 TOOLS.push({id:'manyetik',slug:'manyetik-kuvvet-tork-dipol-moment',name:'Manyetik kuvvet ve tork',course:11,
 title:'Manyetik Kuvvet ve Tork: Lorentz Kuvveti, Akım Taşıyan Tel, Akım İlmeği',
 desc:'Hareketli yüke etkiyen Lorentz kuvveti, manyetik alandaki akım taşıyan tele etkiyen kuvvet, akım ilmeğinin manyetik dipol momenti, torku ve potansiyel enerjisi; vektörel hesap.',
-intro:'Durumu seçin ve vektörleri bileşenleriyle (x y z) girin. Akım ilmeğinde alan vektörü ilmek düzleminin normaline göre sağ el kuralıyla seçilir (parmaklar akım yönünde kıvrılınca başparmak normal yönünü gösterir).',
+intro:'Durumu seç ve vektörleri bileşenleriyle (x y z) gir. Akım ilmeğinde alan vektörü ilmek düzleminin normaline göre sağ el kuralıyla seçilir (parmaklar akım yönünde kıvrılınca başparmak normal yönünü gösterir).',
 icon:'<rect x="10" y="10" width="32" height="32" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M26 4v44" stroke="var(--hot)" stroke-width="2" stroke-dasharray="4 3"/>',
 groups:[['Durum',[F('mod','Durum','','Akım ilmeği (dipol)',['Akım ilmeği (dipol)','Hareketli yük (Lorentz)','Akım taşıyan düz tel']),F('B','Manyetik alan, B (T)','','2 -3 0',null)]],['Girdiler',[F('N','Sarım sayısı, N','',1),F('I','Akım, I','A',2),F('A','İlmek alanı, A','m²',4),F('n','İlmek normali (yön)','','0 0 -1',null),F('q','Yük, q','µC',5),F('vv','Hız, v (m/s)','','3e5 0 0',null),F('E','Elektrik alan, E (V/m)','','0 0 0',null),F('L','Tel vektörü, L (m)','','0 0,5 0',null)]]],txt:['B','n','vv','E','L'],
 show(v,k){const m=v.mod;if(['N','A','n'].includes(k))return m.startsWith('Akım ilm');if(k==='I')return !m.startsWith('Hareketli');if(['q','vv','E'].includes(k))return m.startsWith('Hareketli');if(k==='L')return m.includes('tel');return true},
-calc(v){const B=V3(v.B);if(!B)return {err:'B için 2 veya 3 bileşen girin.'};const m=v.mod;
-if(m.startsWith('Akım ilm')){const n=V3(v.n);if(!n||!(vlen(n)>0))return {err:'Normal yön vektörü girin.'};const nh=vsc(n,1/vlen(n)),mu=vsc(nh,v.N*v.I*v.A),tq=vcr(mu,B),U=-vdot(mu,B),th=Math.acos(Math.max(-1,Math.min(1,vdot(nh,B)/(vlen(B)||1))))*180/Math.PI;
+calc(v){const B=V3(v.B);if(!B)return {err:'B için 2 veya 3 bileşen gir.'};const m=v.mod;
+if(m.startsWith('Akım ilm')){const n=V3(v.n);if(!n||!(vlen(n)>0))return {err:'Normal yön vektörü gir.'};const nh=vsc(n,1/vlen(n)),mu=vsc(nh,v.N*v.I*v.A),tq=vcr(mu,B),U=-vdot(mu,B),th=Math.acos(Math.max(-1,Math.min(1,vdot(nh,B)/(vlen(B)||1))))*180/Math.PI;
 return {main:['Tork büyüklüğü, |τ|',vlen(tq),'N·m',-1],kpis:[['|μ|',vlen(mu),'A·m²',-1],['Potansiyel enerji, U',U,'J',-1],['μ ile B arasındaki açı',th,'°',2],['U_min (μ ∥ B)',-vlen(mu)*vlen(B),'J',-1],['U_max (μ ters B)',vlen(mu)*vlen(B),'J',-1]],steps:[`Dipol moment: μ = N·I·A·n̂ = ${sig(v.N)}·${sig(v.I)}·${sig(v.A)}·(${vstr(nh)}) = ${vstr(mu,'A·m²')}`,`Tork: τ = μ × B = ${vstr(tq,'N·m')} ; |τ| = ${nz(vlen(tq),5)} N·m`,`Potansiyel enerji: U = −μ·B = ${nz(U,5)} J`,`Tork ilmeği μ’yü B ile aynı yöne çevirmeye çalışır; kararlı denge μ ∥ B (U en küçük).`]}}
-if(m.startsWith('Hareketli')){const u=V3(v.vv),E=V3(v.E)||[0,0,0];if(!u)return {err:'Hız vektörü girin.'};const q=v.q*1e-6,FB=vsc(vcr(u,B),q),FE=vsc(E,q),Ft=vadd(FB,FE),r=vlen(B)>0?Math.abs(vlen(vcr(u,B))/vlen(B)):0;
+if(m.startsWith('Hareketli')){const u=V3(v.vv),E=V3(v.E)||[0,0,0];if(!u)return {err:'Hız vektörü gir.'};const q=v.q*1e-6,FB=vsc(vcr(u,B),q),FE=vsc(E,q),Ft=vadd(FB,FE),r=vlen(B)>0?Math.abs(vlen(vcr(u,B))/vlen(B)):0;
 return {main:['Toplam kuvvet, |F|',vlen(Ft),'N',-1],kpis:[['Manyetik kuvvet |qv×B|',vlen(FB),'N',-1],['Elektrik kuvveti |qE|',vlen(FE),'N',-1],['Seçici hız E/B (dik alanlar)',vlen(B)>0?vlen(E)/vlen(B):0,'m/s',-1]],steps:[`v × B = ${vstr(vcr(u,B))}`,`F_B = q(v × B) = ${vstr(FB,'N')}`,`F_E = qE = ${vstr(FE,'N')}`,`Lorentz: F = q(E + v × B) = ${vstr(Ft,'N')}`,`Manyetik kuvvet hıza diktir, iş yapmaz; yalnızca yönü değiştirir. B’ye dik düzlemde yarıçap r = m·v⊥/(|q|B).`]}}
-const L=V3(v.L);if(!L)return {err:'Tel vektörü girin.'};const Fw=vsc(vcr(L,B),v.I);return {main:['Tele etkiyen kuvvet, |F|',vlen(Fw),'N',-1],kpis:[['F_x',Fw[0],'N',-1],['F_y',Fw[1],'N',-1],['F_z',Fw[2],'N',-1]],steps:[`L × B = ${vstr(vcr(L,B))}`,`F = I·(L × B) = ${sig(v.I)}·(${vstr(vcr(L,B))}) = ${vstr(Fw,'N')}`,`L akım yönündeki tel vektörüdür; tel B’ye paralelse kuvvet sıfırdır.`]}},
+const L=V3(v.L);if(!L)return {err:'Tel vektörü gir.'};const Fw=vsc(vcr(L,B),v.I);return {main:['Tele etkiyen kuvvet, |F|',vlen(Fw),'N',-1],kpis:[['F_x',Fw[0],'N',-1],['F_y',Fw[1],'N',-1],['F_z',Fw[2],'N',-1]],steps:[`L × B = ${vstr(vcr(L,B))}`,`F = I·(L × B) = ${sig(v.I)}·(${vstr(vcr(L,B))}) = ${vstr(Fw,'N')}`,`L akım yönündeki tel vektörüdür; tel B’ye paralelse kuvvet sıfırdır.`]}},
 theory:''});
 
 const ATM={H:1.008,He:4.003,Li:6.94,Be:9.012,B:10.81,C:12.011,N:14.007,O:15.999,F:18.998,Ne:20.18,Na:22.99,Mg:24.305,Al:26.982,Si:28.086,P:30.974,S:32.06,Cl:35.45,Ar:39.95,K:39.098,Ca:40.078,Ti:47.867,Cr:51.996,Mn:54.938,Fe:55.845,Co:58.933,Ni:58.693,Cu:63.546,Zn:65.38,Br:79.904,Ag:107.868,Sn:118.71,I:126.904,Ba:137.327,Pt:195.08,Au:196.967,Hg:200.59,Pb:207.2,U:238.03};
@@ -2392,7 +2392,7 @@ function chemParse(s){s=String(s).replace(/\s+/g,'').replace(/[·•*.]/g,'.');c
 TOOLS.push({id:'molkutle',slug:'mol-kutlesi-gaz-yogunlugu-izotop',name:'Mol kütlesi ve gaz yoğunluğu',course:12,
 title:'Mol Kütlesi, Kütlece Yüzde, Mol Sayısı ve Gaz Yoğunluğu; İzotop Bolluğu',
 desc:'Kimyasal formülden mol kütlesi ve elementlerin kütlece yüzdesi, verilen kütledeki mol ve tanecik sayısı, ideal gaz yoğunluğu ve hacmi; iki izotoplu elementte bolluk hesabı.',
-intro:'Formülü büyük/küçük harfe dikkat ederek yazın: CO2, Ca(OH)2, Al2(SO4)3, CuSO4·5H2O. İzotop modunda iki izotopun kütlesini ve elementin ortalama atom kütlesini girin.',
+intro:'Formülü büyük/küçük harfe dikkat ederek yaz: CO2, Ca(OH)2, Al2(SO4)3, CuSO4·5H2O. İzotop modunda iki izotopun kütlesini ve elementin ortalama atom kütlesini gir.',
 icon:'<circle cx="18" cy="26" r="9" fill="none" stroke="var(--co)" stroke-width="3"/><circle cx="36" cy="18" r="6" fill="var(--hot)"/><circle cx="36" cy="36" r="6" fill="var(--hot)"/>',
 groups:[['Mod',[F('mod','Hesap','','Mol kütlesi ve gaz',['Mol kütlesi ve gaz','İzotop bolluğu'])]],['Madde',[F('f','Formül','','CO2',null),F('m','Kütle, m','g',11),F('T','Sıcaklık, T','°C',-15),F('P','Basınç','',728),F('Pu','Basınç birimi','','mmHg (Torr)',['atm','mmHg (Torr)','kPa'])]],['İzotoplar',[F('i1','1. izotop kütlesi','akb',106.905),F('i2','2. izotop kütlesi','akb',108.905),F('ort','Ortalama atom kütlesi','akb',107.868)]]],txt:['f'],
 show(v,k){const iz=v.mod==='İzotop bolluğu';if(['i1','i2','ort'].includes(k))return iz;if(['f','m','T','P','Pu'].includes(k))return !iz;return true},
@@ -2407,7 +2407,7 @@ theory:''});
 TOOLS.push({id:'cozelti',slug:'cozelti-molarite-seyreltme-ph',name:'Çözelti ve pH',course:12,
 title:'Çözeltiler: Molarite, Seyreltme ve pH (Kuvvetli ve Zayıf Asit-Baz)',
 desc:'Çözünen kütlesinden molarite, seyreltme (M₁V₁ = M₂V₂), kuvvetli asit/baz ve Ka değeri verilen zayıf asidin pH’ı ile iyonlaşma yüzdesi.',
-intro:'Hesap türünü seçin. Molaritede çözünenin formülü, kütlesi ve çözelti hacmi; seyreltmede ilk derişim, alınan hacim ve son hacim; pH’ta derişim (ve zayıf asitte Ka) girilir.',
+intro:'Hesap türünü seç. Molaritede çözünenin formülü, kütlesi ve çözelti hacmi; seyreltmede ilk derişim, alınan hacim ve son hacim; pH’ta derişim (ve zayıf asitte Ka) girilir.',
 icon:'<path d="M18 6v14L8 44h36L34 20V6" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M12 36h28" stroke="var(--hot)" stroke-width="3"/>',
 groups:[['Hesap',[F('mod','Tür','','Molarite',['Molarite','Seyreltme','pH: kuvvetli asit','pH: kuvvetli baz','pH: zayıf asit'])]],['Girdiler',[F('f','Çözünen formülü','','NaOH',null),F('m','Çözünen kütlesi','g',4),F('V','Çözelti hacmi','mL',250),F('M1','İlk derişim, M₁','M',2),F('V1','Alınan hacim, V₁','mL',25),F('V2','Son hacim, V₂','mL',500),F('c','Derişim, C','M',0.1),F('nH','Verdiği H⁺/OH⁻ sayısı','',1),F('Ka','Asitlik sabiti, Ka','',1.8e-5)]]],txt:['f'],
 show(v,k){const m=v.mod;if(['f','m','V'].includes(k))return m==='Molarite';if(['M1','V1','V2'].includes(k))return m==='Seyreltme';if(k==='c')return m.startsWith('pH');if(k==='nH')return m.includes('kuvvetli');if(k==='Ka')return m.includes('zayıf');return true},
@@ -2420,7 +2420,7 @@ theory:''});
 TOOLS.push({id:'fonk',slug:'turev-teget-ekstremum-fonksiyon-analizi',name:'Türev ve ekstremum',course:10,
 title:'Fonksiyon Analizi: Türev, Teğet ve Normal Doğru, Ekstremum ve Büküm Noktaları',
 desc:'f(x) fonksiyonunun bir noktadaki türevleri, teğet ve normal doğru denklemleri; verilen aralıktaki kritik noktalar, yerel ve mutlak ekstremumlar, büküm noktaları; grafik.',
-intro:'Fonksiyonu x değişkeniyle yazın (örnek: x^3 - 3*x^2 - 9*x + 1, x*exp(-x), sin(x)/x). Türevler sayısal olarak alınır; kritik noktalar [a, b] aralığında aranır.',
+intro:'Fonksiyonu x değişkeniyle yaz (örnek: x^3 - 3*x^2 - 9*x + 1, x*exp(-x), sin(x)/x). Türevler sayısal olarak alınır; kritik noktalar [a, b] aralığında aranır.',
 icon:'<path d="M4 40C14 0 26 0 30 24S44 48 48 10" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M2 14L30 6" stroke="var(--hot)" stroke-width="2"/>',
 groups:[['Fonksiyon',[F('fx','f(x)','','x^3 - 3*x^2 - 9*x + 1',null),F('x0','Teğet noktası, x₀','',2),F('a','Aralık başı, a','',-3),F('b','Aralık sonu, b','',5)]]],txt:['fx'],
 calc(v){const f0=tryX(v.fx);if(f0.bad)return {err:f0.bad};const f=x=>f0({x});try{f(v.x0)}catch(e){return {err:e.message}}if(!(v.b>v.a))return {err:'b > a olmalı.'};const d1=x=>{const h=1e-5*Math.max(1,Math.abs(x));return (f(x+h)-f(x-h))/(2*h)},d2=x=>{const h=1e-4*Math.max(1,Math.abs(x));return (f(x+h)-2*f(x)+f(x-h))/(h*h)};
@@ -2436,23 +2436,23 @@ theory:''});
 TOOLS.push({id:'intuyg',slug:'integral-uygulamalari-alan-donel-hacim-yay-uzunlugu',name:'İntegral uygulamaları',course:10,
 title:'Belirli İntegralin Uygulamaları: Alan, Dönel Cisim Hacmi, Yay Uzunluğu, Dönel Yüzey Alanı',
 desc:'İki eğri arasındaki alan; x veya y ekseni etrafında döndürmeyle oluşan hacim (disk/pul ve silindirik kabuk); eğrinin yay uzunluğu ve dönel yüzey alanı.',
-intro:'Üst eğri f(x) ve alt eğri g(x) ile [a, b] aralığını girin (tek eğri için g(x) = 0). Hacim x ekseni etrafında disk/pul, y ekseni etrafında silindirik kabuk yöntemiyle hesaplanır. Yay uzunluğu ve yüzey alanı f(x) için verilir.',
+intro:'Üst eğri f(x) ve alt eğri g(x) ile [a, b] aralığını gir (tek eğri için g(x) = 0). Hacim x ekseni etrafında disk/pul, y ekseni etrafında silindirik kabuk yöntemiyle hesaplanır. Yay uzunluğu ve yüzey alanı f(x) için verilir.',
 icon:'<path d="M6 42C16 10 34 10 46 42Z" fill="var(--co)" opacity=".3" stroke="var(--co)" stroke-width="2.5"/><ellipse cx="46" cy="30" rx="4" ry="12" fill="none" stroke="var(--hot)" stroke-width="2"/>',
 groups:[['Eğriler',[F('fx','Üst eğri, f(x)','','sqrt(x)',null),F('gx','Alt eğri, g(x)','','0',null),F('a','a','',0),F('b','b','',4),F('ek','Dönme ekseni','','x ekseni',['x ekseni','y ekseni'])]]],txt:['fx','gx'],
 calc(v){const F0=tryX(v.fx),G0=tryX(v.gx||'0');if(F0.bad)return {err:'f: '+F0.bad};if(G0.bad)return {err:'g: '+G0.bad};const f=x=>F0({x}),g=x=>G0({x});if(!(v.b>v.a))return {err:'b > a olmalı.'};try{f(v.a);g(v.a)}catch(e){return {err:e.message}}const a=v.a,b=v.b,eps=1e-9*(b-a);
 const A=tsq(x=>Math.abs(f(x)-g(x)),a,b),df=x=>dsafe(f,x),[L,Sx]=(()=>{const N=40000,c=(a+b)/2,d=(b-a)/2,T=3.2;let L=0,S=0,px=a,py=f(a);if(!isFinite(py)){py=f(a+1e-12*(b-a))}for(let i=1;i<=N;i++){const t=-T+2*T*i/N,x=i===N?b:c+d*Math.tanh(Math.PI/2*Math.sinh(t)),y=f(x);if(!isFinite(y))continue;const ds=Math.hypot(x-px,y-py);L+=ds;S+=2*Math.PI*(Math.abs(y)+Math.abs(py))/2*ds;px=x;py=y}return [L,S]})(),Vx=tsq(x=>Math.PI*Math.abs(f(x)**2-g(x)**2),a,b),Vy=tsq(x=>2*Math.PI*Math.abs(x)*Math.abs(f(x)-g(x)),a,b);if(![A,L,Vx,Vy].every(isFinite))return {err:'Aralıkta fonksiyon tanımsız veya sonsuz değer var.'};const xe=v.ek==='x ekseni',Vv=xe?Vx:Vy;
 return {main:['Dönel cisim hacmi, V',Vv,'birim³',-1],kpis:[['Eğriler arası alan, A',A,'birim²',-1],['Hacim (diğer eksen)',xe?Vy:Vx,'birim³',-1],['f(x)’in yay uzunluğu, L',L,'birim',-1],['f’in x ekseni etrafında dönel yüzey alanı',Sx,'birim²',-1]],
-steps:[`Alan: A = ∫ₐᵇ |f(x) − g(x)| dx = ${nz(A,6)}`,xe?`x ekseni etrafında (disk/pul): V = π∫ₐᵇ [f(x)² − g(x)²] dx = ${nz(Vx,6)} (= ${nz(Vx/Math.PI,6)}π)`:`y ekseni etrafında (silindirik kabuk): V = 2π∫ₐᵇ x·[f(x) − g(x)] dx = ${nz(Vy,6)} (= ${nz(Vy/Math.PI,6)}π)`,`Yay uzunluğu: L = ∫ₐᵇ √(1 + f′(x)²) dx = ${nz(L,6)} (uçlara sıklaştırılmış 40 000 parçalı çokgenle)`,`Dönel yüzey alanı: S = 2π∫ₐᵇ |f(x)|·√(1 + f′(x)²) dx = ${nz(Sx,6)}`,`İntegraller tanh-sinh kuadratürüyle sayısal alınmıştır (uçlardaki tekilliklere dayanıklı); π katsayılı sonucu kâğıt üzerindeki analitik çözümle karşılaştırabilirsiniz.`],
+steps:[`Alan: A = ∫ₐᵇ |f(x) − g(x)| dx = ${nz(A,6)}`,xe?`x ekseni etrafında (disk/pul): V = π∫ₐᵇ [f(x)² − g(x)²] dx = ${nz(Vx,6)} (= ${nz(Vx/Math.PI,6)}π)`:`y ekseni etrafında (silindirik kabuk): V = 2π∫ₐᵇ x·[f(x) − g(x)] dx = ${nz(Vy,6)} (= ${nz(Vy/Math.PI,6)}π)`,`Yay uzunluğu: L = ∫ₐᵇ √(1 + f′(x)²) dx = ${nz(L,6)} (uçlara sıklaştırılmış 40 000 parçalı çokgenle)`,`Dönel yüzey alanı: S = 2π∫ₐᵇ |f(x)|·√(1 + f′(x)²) dx = ${nz(Sx,6)}`,`İntegraller tanh-sinh kuadratürüyle sayısal alınmıştır (uçlardaki tekilliklere dayanıklı); π katsayılı sonucu kâğıt üzerindeki analitik çözümle karşılaştırabilirsin.`],
 cap:'Eğriler ve aradaki bölge.',draw(W,H){const P=[],Q=[];for(let i=0;i<=200;i++){const x=a+(b-a)*i/200;let y,z;try{y=f(x);z=g(x)}catch(e){y=z=NaN}P.push([x,y]);Q.push([x,z])}return gplot(W,H,[{pts:P,fill:[a,b]},{pts:Q,col:'var(--hot)'}],{xl:'x',yl:'y',y0:1})}}},
 theory:''});
 
 TOOLS.push({id:'cokdeg',slug:'kismi-turev-gradyent-yonlu-turev-teget-duzlem',name:'Kısmi türev ve gradyent',course:10,
 title:'Çok Değişkenli Fonksiyonlar: Kısmi Türev, Gradyent, Yönlü Türev, Teğet Düzlem ve Ekstremum',
 desc:'f(x, y) veya f(x, y, z) için bir noktada kısmi türevler, gradyent vektörü, verilen yöndeki yönlü türev, teğet düzlem ve normal doğru; ikinci türev testiyle kritik nokta türü.',
-intro:'Fonksiyonu x, y (ve isteğe bağlı z) ile yazın. Noktayı ve yön vektörünü boşlukla ayırarak girin; yön vektörü birim olmasa da otomatik normalize edilir. Türevler sayısal alınır.',
+intro:'Fonksiyonu x, y (ve isteğe bağlı z) ile yaz. Noktayı ve yön vektörünü boşlukla ayırarak gir; yön vektörü birim olmasa da otomatik normalize edilir. Türevler sayısal alınır.',
 icon:'<path d="M6 40L24 30L46 36M24 30V6" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M10 26Q24 8 42 22" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M24 18L36 10" stroke="var(--hot)" stroke-width="3"/>',
 groups:[['Fonksiyon',[F('fx','f(x, y [, z])','','x^2*y + 3*x*y^2 - y^3',null),F('p','Nokta (x₀ y₀ [z₀])','','1 2',null),F('u','Yön vektörü, u','','3 4',null)]]],txt:['fx','p','u'],
-calc(v){const f0=tryX(v.fx);if(f0.bad)return {err:f0.bad};const vars=f0.vars.filter(s=>['x','y','z'].includes(s)),bad=f0.vars.filter(s=>!['x','y','z'].includes(s));if(bad.length)return {err:'Yalnızca x, y, z değişkenleri kullanılabilir: '+bad.join(', ')};const p=parseList(v.p),n=vars.includes('z')||p.length===3?3:2;if(p.length!==n)return {err:`Nokta için ${n} koordinat girin.`};
+calc(v){const f0=tryX(v.fx);if(f0.bad)return {err:f0.bad};const vars=f0.vars.filter(s=>['x','y','z'].includes(s)),bad=f0.vars.filter(s=>!['x','y','z'].includes(s));if(bad.length)return {err:'Yalnızca x, y, z değişkenleri kullanılabilir: '+bad.join(', ')};const p=parseList(v.p),n=vars.includes('z')||p.length===3?3:2;if(p.length!==n)return {err:`Nokta için ${n} koordinat gir.`};
 const K=['x','y','z'].slice(0,n),f=a=>f0(Object.fromEntries(K.map((k,i)=>[k,a[i]])));let f00;try{f00=f(p)}catch(e){return {err:e.message}}const h=1e-5,hh=1e-3,e=i=>K.map((_,j)=>j===i?1:0),gr=K.map((_,i)=>(f(vadd(p,vsc(e(i),h)))-f(vsub(p,vsc(e(i),h))))/(2*h)),Hs=K.map((_,i)=>K.map((_,j)=>{const ei=vsc(e(i),hh),ej=vsc(e(j),hh);return (f(vadd(vadd(p,ei),ej))-f(vsub(vadd(p,ei),ej))-f(vadd(vsub(p,ei),ej))+f(vsub(vsub(p,ei),ej)))/(4*hh*hh)}));
 let u=parseList(v.u);if(u.length!==n)u=gr.slice();const ul=vlen(u),uh=ul>0?vsc(u,1/ul):u,Du=vdot(gr,uh),G=vlen(gr);const st=[`f(${p.map(x=>nz(x)).join(', ')}) = ${nz(f00,6)}`,`Kısmi türevler: ${K.map((k,i)=>`f_${k} = ${nz(gr[i],6)}`).join(' ; ')}`,`Gradyent: ∇f = ${vstr(n===2?[...gr,0]:gr)} ; |∇f| = ${nz(G,6)} (en hızlı artış yönü ve hızı)`,`Yönlü türev: û = u/|u| = (${uh.map(x=>nz(x,4)).join(', ')}) → D_u f = ∇f·û = ${nz(Du,6)}`];
 let kp=[['f(P)',f00,'',-1],...K.map((k,i)=>[`∂f/∂${k}`,gr[i],'',-1]),['|∇f| (en büyük yönlü türev)',G,'',-1]];
@@ -2464,10 +2464,10 @@ theory:''});
 TOOLS.push({id:'kuvvet3b',slug:'uzay-kuvvet-sistemi-indirgeme-kuvvet-cifti',name:'Uzay kuvvet sistemi',course:13,
 title:'Uzay Kuvvet Sistemini Bir Noktaya İndirgeme: Bileşke Kuvvet ve Kuvvet Çifti',
 desc:'Uzaydaki kuvvetler ve kuvvet çiftlerinden oluşan sistemi seçilen bir noktada tek bir kuvvet ve kuvvet çiftine (moment) indirger; R ile M arasındaki açı ve burgu (wrench) bileşenleri.',
-intro:'Her kuvveti “Fx Fy Fz x y z” (N ve m) olarak yazın: ilk üç sayı kuvvet bileşenleri, son üçü uygulama noktası. Kuvvet çiftlerini “Mx My Mz” (N·m) olarak girin. İndirgeme noktasını belirtin.',
+intro:'Her kuvveti “Fx Fy Fz x y z” (N ve m) olarak yaz: ilk üç sayı kuvvet bileşenleri, son üçü uygulama noktası. Kuvvet çiftlerini “Mx My Mz” (N·m) olarak gir. İndirgeme noktasını belirt.',
 icon:'<path d="M8 40L26 28L46 40M26 28V6" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M26 28L44 14" stroke="var(--co)" stroke-width="3"/><path d="M14 18a12 6 0 1 0 6-6" fill="none" stroke="var(--hot)" stroke-width="2.5"/>',
 groups:[['Sistem',[F('Fs','Kuvvetler (Fx Fy Fz x y z; …)','','0 -320 0 0,3 0 0; 400 0 0 0 0,2 0,15; 0 0 400 0,3 0,2 0',null),F('Ms','Kuvvet çiftleri (Mx My Mz; …)','','0 0 -250',null),F('O','İndirgeme noktası (x y z)','','0 0 0',null)]]],txt:['Fs','Ms','O'],
-calc(v){const Fs=String(v.Fs).split(';').map(parseList).filter(a=>a.length),Ms=String(v.Ms).split(';').map(parseList).filter(a=>a.length),O=V3(v.O);if(!O)return {err:'İndirgeme noktası için 3 koordinat girin.'};if(!Fs.length||Fs.some(a=>a.length!==6||a.some(x=>!isFinite(x))))return {err:'Her kuvvet için 6 sayı girin: Fx Fy Fz x y z.'};if(Ms.some(a=>a.length!==3))return {err:'Her kuvvet çifti için 3 sayı girin.'};
+calc(v){const Fs=String(v.Fs).split(';').map(parseList).filter(a=>a.length),Ms=String(v.Ms).split(';').map(parseList).filter(a=>a.length),O=V3(v.O);if(!O)return {err:'İndirgeme noktası için 3 koordinat gir.'};if(!Fs.length||Fs.some(a=>a.length!==6||a.some(x=>!isFinite(x))))return {err:'Her kuvvet için 6 sayı gir: Fx Fy Fz x y z.'};if(Ms.some(a=>a.length!==3))return {err:'Her kuvvet çifti için 3 sayı gir.'};
 let R=[0,0,0],M=[0,0,0];const rows=[];Fs.forEach((a,i)=>{const F_=a.slice(0,3),r=vsub(a.slice(3),O),m=vcr(r,F_);R=vadd(R,F_);M=vadd(M,m);rows.push([`F${sub(i+1)}`,vstr(F_),vstr(r),vstr(m)])});Ms.forEach((c,i)=>{M=vadd(M,c);rows.push([`C${sub(i+1)}`,'—','—',vstr(c)])});
 const r_=vlen(R),m_=vlen(M),th=r_>0&&m_>0?Math.acos(Math.max(-1,Math.min(1,vdot(R,M)/(r_*m_))))*180/Math.PI:NaN,Mp=r_>0?vdot(R,M)/r_:0;
 return {main:['Bileşke kuvvet, |R|',r_,'N',-1],kpis:[['Bileşke moment, |M_O|',m_,'N·m',-1],['R ile M_O arasındaki açı, θ',th,'°',2],['M’nin R doğrultusundaki bileşeni (burgu momenti)',Mp,'N·m',-1],['R’ye dik moment bileşeni',Math.sqrt(Math.max(0,m_*m_-Mp*Mp)),'N·m',-1]],
@@ -2478,7 +2478,7 @@ theory:''});
 TOOLS.push({id:'halat',slug:'halat-kayis-surtunmesi-euler-capstan',name:'Halat ve kayış sürtünmesi',course:13,
 title:'Halat ve Kayış Sürtünmesi (Euler–Eytelwein): T₂ = T₁·e^(μβ)',
 desc:'Silindir veya kasnak üzerinden geçen halat/düz kayışta kaymanın başlamak üzere olduğu durumda büyük ve küçük taraf kuvvetleri, sarılma açısı ve kasnağa gelen moment.',
-intro:'Bilinen kuvveti ve bunun büyük (çeken) taraf mı küçük (tutan) taraf mı olduğunu seçin. Sarılma açısı derece olarak girilir; tam tur 360°’dir. Kasnak yarıçapı verilirse sürtünme momenti de hesaplanır.',
+intro:'Bilinen kuvveti ve bunun büyük (çeken) taraf mı küçük (tutan) taraf mı olduğunu seç. Sarılma açısı derece olarak girilir; tam tur 360°’dir. Kasnak yarıçapı verilirse sürtünme momenti de hesaplanır.',
 icon:'<circle cx="26" cy="22" r="12" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M14 22v24M38 22v24" stroke="var(--hot)" stroke-width="3"/>',
 groups:[['Halat',[F('T','Bilinen kuvvet','N',800),F('yer','Bilinen kuvvet hangi tarafta?','','Büyük taraf (T₂)',['Büyük taraf (T₂)','Küçük taraf (T₁)']),F('mu','Sürtünme katsayısı, μ','',0.3),F('be','Sarılma açısı, β','°',180),F('r','Kasnak yarıçapı, r','mm',100)]]],
 calc(v){const b=v.be*Math.PI/180,k=Math.exp(v.mu*b);if(!(v.T>0&&v.mu>=0&&b>0))return {err:'T, μ ve β pozitif olmalı.'};const big=v.yer.startsWith('Büyük'),T2=big?v.T:v.T*k,T1=big?v.T/k:v.T,Mm=(T2-T1)*v.r/1000;
@@ -2497,7 +2497,7 @@ const proots=p=>{let q=p.slice();while(q.length&&Math.abs(q[0])<1e-14)q.shift();
 TOOLS.push({id:'acikkanal',slug:'acik-kanal-akisi-manning-kritik-derinlik-hidrolik-sicrama',name:'Açık kanal akışı',course:0,
 title:'Açık Kanal Akışı: Manning Denklemi, Normal ve Kritik Derinlik, Froude Sayısı, Hidrolik Sıçrama',
 desc:'Dikdörtgen ve yamuk kesitli kanallarda Manning denklemiyle debi veya normal derinlik, Froude sayısı ve akış rejimi, kritik derinlik, özgül enerji ve hidrolik sıçrama sonrası derinlik ile enerji kaybı.',
-intro:'Kesiti, taban genişliğini, şev eğimini (yamuk için yatay/düşey), Manning pürüzlülük katsayısını ve kanal taban eğimini girin. Hesap türü “Debi” ise derinlik verilir; “Normal derinlik” ise debi verilir. Değerler SI birimindedir.',
+intro:'Kesiti, taban genişliğini, şev eğimini (yamuk için yatay/düşey), Manning pürüzlülük katsayısını ve kanal taban eğimini gir. Hesap türü “Debi” ise derinlik verilir; “Normal derinlik” ise debi verilir. Değerler SI birimindedir.',
 icon:'<path d="M4 14L14 42H38L48 14" fill="none" stroke="var(--ink)" stroke-width="3"/><path d="M9 28H43" stroke="var(--co)" stroke-width="3"/>',
 groups:[['Kanal',[F('ks','Kesit','','Dikdörtgen',['Dikdörtgen','Yamuk']),F('b','Taban genişliği, b','m',2),F('z','Şev eğimi, z (yatay/düşey)','',1.5),F('n','Manning katsayısı, n','',0.015),F('S0','Taban eğimi, S₀','',0.001)]],['Akış',[F('hes','Hesap','','Debi',['Debi','Normal derinlik']),F('y','Akış derinliği, y','m',1),F('Q','Debi, Q','m³/s',5)]]],
 show(v,k){if(k==='z')return v.ks==='Yamuk';if(k==='y')return v.hes==='Debi';if(k==='Q')return v.hes!=='Debi';return true},
@@ -2515,7 +2515,7 @@ theory:''});
 TOOLS.push({id:'sinirtabaka',slug:'sinir-tabaka-duz-levha-surtunme-direnci',name:'Sınır tabaka (düz levha)',course:0,
 title:'Düz Levha Üzerinde Sınır Tabaka: Kalınlık, Yerel ve Ortalama Sürtünme Katsayısı, Sürüklenme Kuvveti',
 desc:'Paralel akıştaki düz levhada laminer ve türbülanslı sınır tabaka kalınlığı, yerel duvar kayma gerilmesi, ortalama sürtünme katsayısı (karışık sınır tabaka dahil) ve sürtünme direnci.',
-intro:'Akışkanı, sıcaklığını, serbest akış hızını ve levha boyutlarını girin. Geçiş Re_kr = 5·10⁵ alınır. Yerel değerler ön kenardan x uzaklığında hesaplanır. Özellikler 1 atm hava veya doymuş sıvı sudan alınır.',
+intro:'Akışkanı, sıcaklığını, serbest akış hızını ve levha boyutlarını gir. Geçiş Re_kr = 5·10⁵ alınır. Yerel değerler ön kenardan x uzaklığında hesaplanır. Özellikler 1 atm hava veya doymuş sıvı sudan alınır.',
 icon:'<path d="M4 40H48" stroke="var(--ink)" stroke-width="3"/><path d="M4 40Q20 36 48 22" fill="none" stroke="var(--co)" stroke-width="2.5"/><path d="M8 14h10M8 22h10M8 30h10" stroke="var(--hot)" stroke-width="2"/>',
 groups:[['Akış',[F('fl','Akışkan','','Hava',['Hava','Su']),F('T','Sıcaklık','°C',20),F('U','Serbest akış hızı, V','m/s',10)]],['Levha',[F('L','Levha boyu (akış yönünde), L','m',2),F('w','Levha genişliği, b','m',1),F('x','Yerel hesap konumu, x','m',0.5),F('ys','Yüzey sayısı','',1)]]],
 calc(v){const p=fprop(v.fl,v.T),ReL=v.U*v.L/p.nu,Rex=v.U*v.x/p.nu,Rk=5e5;if(!(v.U>0&&v.L>0&&v.x>0))return {err:'V, L ve x pozitif olmalı.'};const lamx=Rex<Rk,d=lamx?4.91*v.x/Math.sqrt(Rex):0.38*v.x/Rex**0.2,cfx=lamx?0.664/Math.sqrt(Rex):0.059/Rex**0.2,tw=cfx*.5*p.rho*v.U**2;
@@ -2529,13 +2529,13 @@ theory:''});
 TOOLS.push({id:'borutasinim',slug:'boru-ici-zorlanmis-tasinim-cikis-sicakligi',name:'Boru içi taşınım',course:1,
 title:'Boru İçinde Zorlanmış Taşınım: Nusselt Sayısı, Isı Taşınım Katsayısı ve Çıkış Sıcaklığı',
 desc:'Sabit yüzey sıcaklıklı veya sabit ısı akılı dairesel boruda laminer (Nu = 3,66 / 4,36) ve türbülanslı (Dittus-Boelter, Gnielinski) akış için h, çıkış sıcaklığı, ısı transferi ve logaritmik ortalama sıcaklık farkı.',
-intro:'Akışkanı, boru çapını ve boyunu, kütle debisini ve giriş sıcaklığını girin. Sınır şartını seçin: sabit yüzey sıcaklığında T_s, sabit ısı akısında q̇_s gerekir. Özellikler giriş ve çıkış ortalamasına göre bir kez yinelenerek alınır; tam gelişmiş akış kabul edilir.',
+intro:'Akışkanı, boru çapını ve boyunu, kütle debisini ve giriş sıcaklığını gir. Sınır şartını seç: sabit yüzey sıcaklığında T_s, sabit ısı akısında q̇_s gerekir. Özellikler giriş ve çıkış ortalamasına göre bir kez yinelenerek alınır; tam gelişmiş akış kabul edilir.',
 icon:'<rect x="4" y="16" width="44" height="20" rx="3" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M8 26h30" stroke="var(--hot)" stroke-width="2.5"/><path d="M34 22l6 4-6 4" fill="var(--hot)"/>',
 groups:[['Akış',[F('fl','Akışkan','','Su',['Su','Hava']),F('D','İç çap, D','mm',25),F('L','Boru boyu, L','m',6),F('m','Kütle debisi, ṁ','kg/s',0.1),F('Ti','Giriş sıcaklığı, T_g','°C',15)]],['Sınır şartı',[F('bs','Sınır şartı','','Sabit yüzey sıcaklığı',['Sabit yüzey sıcaklığı','Sabit ısı akısı']),F('Ts','Yüzey sıcaklığı, T_s','°C',80),F('qs','Isı akısı, q̇_s','W/m²',5000),F('kor','Türbülanslı korelasyon','','Gnielinski',['Gnielinski','Dittus-Boelter'])]]],
 show(v,k){if(k==='Ts')return v.bs.startsWith('Sabit yüzey');if(k==='qs')return v.bs.includes('akısı');return true},
 calc(v){const D=v.D/1000,As=Math.PI*D*v.L,Ac=Math.PI*D*D/4;if(!(D>0&&v.L>0&&v.m>0))return {err:'D, L ve ṁ pozitif olmalı.'};let Tm=v.bs.startsWith('Sabit yüzey')?(v.Ti+v.Ts)/2:v.Ti+5,r;
 const run=Tm=>{const p=fprop(v.fl,Tm),V=v.m/(p.rho*Ac),Re=V*D/p.nu,heat=v.bs.startsWith('Sabit yüzey')?v.Ts>v.Ti:true;let Nu,ad;if(Re<2300){Nu=v.bs.startsWith('Sabit yüzey')?3.66:4.36;ad='Laminer tam gelişmiş: Nu = '+(v.bs.startsWith('Sabit yüzey')?'3,66 (T_s sabit)':'4,36 (q̇_s sabit)')}else if(v.kor==='Gnielinski'||Re<1e4){const f=(0.790*Math.log(Re)-1.64)**-2;Nu=(f/8)*(Re-1000)*p.Pr/(1+12.7*Math.sqrt(f/8)*(p.Pr**(2/3)-1));ad=`Gnielinski: f = (0,790 ln Re − 1,64)⁻² = ${fmt(f,5)} ; Nu = (f/8)(Re − 1000)Pr/[1 + 12,7(f/8)^½(Pr^⅔ − 1)]`}else{const n=heat?0.4:0.3;Nu=0.023*Re**0.8*p.Pr**n;ad=`Dittus-Boelter: Nu = 0,023·Re^0,8·Pr^${n} (${heat?'ısıtma':'soğutma'})`}const h=Nu*p.k/D;let Te,Q,dTln;if(v.bs.startsWith('Sabit yüzey')){Te=v.Ts-(v.Ts-v.Ti)*Math.exp(-h*As/(v.m*p.cp));Q=v.m*p.cp*(Te-v.Ti);dTln=(Te-v.Ti)/Math.log((v.Ts-v.Ti)/(v.Ts-Te))}else{Q=v.qs*As;Te=v.Ti+Q/(v.m*p.cp);dTln=v.qs/h}return {p,V,Re,Nu,h,Te,Q,dTln,ad}};
-r=run(Tm);Tm=(v.Ti+r.Te)/2;r=run(Tm);if(!isFinite(r.Te))return {err:'Hesap tanımsız; girdileri kontrol edin.'};const Lh=r.Re<2300?0.05*r.Re*r.p.Pr*D:10*D,Tsc=v.bs.includes('akısı')?r.Te+v.qs/r.h:null;
+r=run(Tm);Tm=(v.Ti+r.Te)/2;r=run(Tm);if(!isFinite(r.Te))return {err:'Hesap tanımsız; girdileri kontrol et.'};const Lh=r.Re<2300?0.05*r.Re*r.p.Pr*D:10*D,Tsc=v.bs.includes('akısı')?r.Te+v.qs/r.h:null;
 return {main:['Çıkış sıcaklığı, T_ç',r.Te,'°C',3],tag:r.Re<2300?'Laminer':'Türbülanslı',kpis:[['Isı transferi, Q̇',r.Q,'W',-1],['Isı taşınım katsayısı, h',r.h,'W/m²·K',3],['Nusselt sayısı, Nu',r.Nu,'',3],['Reynolds sayısı, Re',r.Re,'',-1],['Ortalama hız, V',r.V,'m/s',4],[v.bs.includes('akısı')?'Çıkışta yüzey sıcaklığı':'ΔT_lm',v.bs.includes('akısı')?Tsc:r.dTln,v.bs.includes('akısı')?'°C':'K',3],['Isıl giriş uzunluğu (yaklaşık)',Lh,'m',3]],
 steps:[`Özellikler (T_ort = ${fmt(Tm,1)} °C): ρ = ${fmt(r.p.rho,4)}, c_p = ${fmt(r.p.cp,0)} J/kg·K, k = ${fmt(r.p.k,4)} W/m·K, ν = ${sig(r.p.nu,4)} m²/s, Pr = ${fmt(r.p.Pr,3)}`,`V = ṁ/(ρA_c) = ${fmt(r.V,4)} m/s ; Re = VD/ν = ${sig(r.Re,5)} → ${r.Re<2300?'laminer':'türbülanslı'}`,r.ad+` = ${fmt(r.Nu,3)}`,`h = Nu·k/D = ${fmt(r.h,3)} W/m²·K ; A_s = πDL = ${fmt(As,4)} m²`,v.bs.startsWith('Sabit yüzey')?`T_ç = T_s − (T_s − T_g)·exp(−hA_s/(ṁc_p)) = ${fmt(r.Te,3)} °C`:`Q̇ = q̇_s·A_s = ${fmt(r.Q,1)} W → T_ç = T_g + Q̇/(ṁc_p) = ${fmt(r.Te,3)} °C`,v.bs.startsWith('Sabit yüzey')?`Q̇ = ṁc_p(T_ç − T_g) = ${fmt(r.Q,1)} W ; ΔT_lm = ${fmt(r.dTln,3)} K (Q̇ = hA_sΔT_lm kontrolü: ${fmt(r.h*As*r.dTln,1)} W)`:`Çıkışta yüzey sıcaklığı: T_s = T_ç + q̇_s/h = ${fmt(Tsc,3)} °C`,`Isıl giriş uzunluğu: ${r.Re<2300?'L_t ≈ 0,05·Re·Pr·D':'L_t ≈ 10D'} = ${fmt(Lh,3)} m ${Lh>v.L*0.2?'(borunun önemli kısmı gelişmekte olan bölge; gerçek h biraz daha büyüktür)':'(tam gelişmiş kabulü uygun)'}`],
 cap:'Akışkan sıcaklığının boru boyunca değişimi.',draw(W,H){const P_=[];for(let i=0;i<=100;i++){const x=v.L*i/100;P_.push([x,v.bs.startsWith('Sabit yüzey')?v.Ts-(v.Ts-v.Ti)*Math.exp(-r.h*Math.PI*D*x/(v.m*r.p.cp)):v.Ti+v.qs*Math.PI*D*x/(v.m*r.p.cp)])}return gplot(W,H,[{pts:P_},...(v.bs.startsWith('Sabit yüzey')?[{pts:[[0,v.Ts],[v.L,v.Ts]],col:'var(--hot)',dash:1}]:[])],{xl:'x [m]',yl:'T_m [°C]'})}}},
@@ -2544,7 +2544,7 @@ theory:''});
 TOOLS.push({id:'dogaltasinim',slug:'dogal-tasinim-rayleigh-churchill-chu',name:'Doğal taşınım',course:1,
 title:'Doğal Taşınım: Rayleigh Sayısı, Churchill–Chu Korelasyonları ve Isı Kaybı',
 desc:'Havada düşey levha, yatay silindir ve küre için Grashof ve Rayleigh sayısı, Nusselt sayısı (Churchill–Chu), ısı taşınım katsayısı ve doğal taşınımla ısı kaybı; isteğe bağlı ışınım ekiyle toplam kayıp.',
-intro:'Geometriyi, karakteristik boyutu (düşey levhada yükseklik, silindir ve kürede dış çap), yüzey ve ortam sıcaklıklarını girin. Hava özellikleri film sıcaklığında, β = 1/T_f ideal gaz kabulüyle alınır. Işınım için yayıcılık 0 girilirse ihmal edilir.',
+intro:'Geometriyi, karakteristik boyutu (düşey levhada yükseklik, silindir ve kürede dış çap), yüzey ve ortam sıcaklıklarını gir. Hava özellikleri film sıcaklığında, β = 1/T_f ideal gaz kabulüyle alınır. Işınım için yayıcılık 0 girilirse ihmal edilir.',
 icon:'<rect x="20" y="6" width="8" height="40" fill="var(--hot)"/><path d="M34 44C40 30 34 18 40 6M12 44C6 30 12 18 6 6" fill="none" stroke="var(--co)" stroke-width="2.5"/>',
 groups:[['Geometri',[F('geo','Geometri','','Düşey levha',['Düşey levha','Yatay silindir','Küre']),F('L','Karakteristik boyut (yükseklik / çap)','m',0.5),F('w','Levha genişliği / silindir boyu','m',1)]],['Sıcaklıklar',[F('Ts','Yüzey sıcaklığı, T_s','°C',70),F('Tinf','Ortam sıcaklığı, T_∞','°C',20),F('eps','Yayıcılık, ε (0 = ihmal)','',0)]]],
 show(v,k){if(k==='w')return v.geo!=='Küre';return true},
@@ -2561,7 +2561,7 @@ theory:''});
 TOOLS.push({id:'kaymali',slug:'kaymali-yatak-petroff-sommerfeld-surtunme-kaybi',name:'Kaymalı yatak',course:4,
 title:'Kaymalı Yatak: Ortalama Basınç, Petroff Sürtünmesi, Sommerfeld Sayısı ve Güç Kaybı',
 desc:'Radyal hidrodinamik kaymalı yatakta yüzey basıncı, çevresel hız, p·v değeri, Petroff bağıntısıyla sürtünme momenti, sürtünme katsayısı ve güç kaybı; Sommerfeld sayısı.',
-intro:'Mil çapını, yatak genişliğini, radyal boşluğu, devir sayısını, radyal yükü ve yağın dinamik viskozitesini girin. Petroff bağıntısı mil ile yatağın eş merkezli (hafif yüklü) olduğunu kabul eder.',
+intro:'Mil çapını, yatak genişliğini, radyal boşluğu, devir sayısını, radyal yükü ve yağın dinamik viskozitesini gir. Petroff bağıntısı mil ile yatağın eş merkezli (hafif yüklü) olduğunu kabul eder.',
 icon:'<circle cx="26" cy="26" r="20" fill="none" stroke="var(--co)" stroke-width="3"/><circle cx="27" cy="28" r="15" fill="var(--l1)" stroke="var(--ink)" stroke-width="2"/>',
 groups:[['Yatak',[F('d','Mil çapı, d','mm',50),F('b','Yatak genişliği, b','mm',50),F('c','Radyal boşluk, c','mm',0.04),F('n','Devir sayısı, n','d/dk',1500),F('F','Radyal yük, F','N',4000),F('mu','Dinamik viskozite, μ','mPa·s',30),F('pem','İzin verilen p','MPa',5)]]],
 calc(v){const r=v.d/2000,L=v.b/1000,c=v.c/1000,N=v.n/60,mu=v.mu/1000;if(!(r>0&&L>0&&c>0&&N>0&&v.F>0))return {err:'Girdiler pozitif olmalı.'};const p=v.F/(2*r*L),U=2*Math.PI*r*N,Tf=4*Math.PI**2*mu*N*L*r**3/c,f=Tf/(v.F*r),P=Tf*2*Math.PI*N,S=(r/c)**2*mu*N/p;
@@ -2572,7 +2572,7 @@ theory:''});
 TOOLS.push({id:'helisel',slug:'helisel-disli-kuvvetleri-capi-esdeger-dis-sayisi',name:'Helisel dişli',course:4,
 title:'Helisel Dişli: Geometri ve Diş Kuvvetleri (Teğetsel, Radyal, Eksenel)',
 desc:'Normal modül, diş sayısı, helis açısı ve normal kavrama açısından alın modülü, bölüm dairesi çapı, eşdeğer diş sayısı, alın kavrama açısı; iletilen güç ve devirden teğetsel, radyal ve eksenel diş kuvvetleri.',
-intro:'Normal düzlemdeki modül ve kavrama açısını (genellikle 20°), helis açısını ve pinyonun diş sayısını girin. Güç ve devir pinyona aittir. İkinci dişlinin diş sayısı verilirse eksenler arası mesafe ve çevrim oranı da hesaplanır.',
+intro:'Normal düzlemdeki modül ve kavrama açısını (genellikle 20°), helis açısını ve pinyonun diş sayısını gir. Güç ve devir pinyona aittir. İkinci dişlinin diş sayısı verilirse eksenler arası mesafe ve çevrim oranı da hesaplanır.',
 icon:'<rect x="8" y="10" width="36" height="32" rx="4" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M14 40L24 12M24 40L34 12M34 40L42 18" stroke="var(--hot)" stroke-width="2"/>',
 groups:[['Dişli',[F('mn','Normal modül, m_n','mm',3),F('z1','Pinyon diş sayısı, z₁','',20),F('z2','Çark diş sayısı, z₂','',60),F('be','Helis açısı, β','°',20),F('an','Normal kavrama açısı, α_n','°',20)]],['Yük',[F('P','Güç, P','kW',10),F('n','Pinyon devri, n₁','d/dk',1450)]]],
 calc(v){const b=v.be*Math.PI/180,an=v.an*Math.PI/180;if(!(v.mn>0&&v.z1>0&&v.n>0))return {err:'Modül, diş sayısı ve devir pozitif olmalı.'};const mt=v.mn/Math.cos(b),d1=mt*v.z1,d2=mt*v.z2,at=Math.atan(Math.tan(an)/Math.cos(b)),zv=v.z1/Math.cos(b)**3,T=v.P*1000/(2*Math.PI*v.n/60),Ft=2*T/(d1/1000),Fr=Ft*Math.tan(at),Fa=Ft*Math.tan(b),Fn=Ft/(Math.cos(an)*Math.cos(b)),vv=Math.PI*d1/1000*v.n/60,a=(d1+d2)/2;
@@ -2583,7 +2583,7 @@ theory:''});
 TOOLS.push({id:'zincir',slug:'zincir-disli-mekanizmasi-bakla-sayisi-zincir-kuvveti',name:'Zincir mekanizması',course:4,
 title:'Zincir–Zincir Dişlisi Mekanizması: Zincir Hızı, Bakla Sayısı, Zincir Kuvveti ve Poligon Etkisi',
 desc:'Adım, diş sayıları, eksenler arası mesafe, güç ve devirden bölüm çapları, zincir hızı, bakla sayısı (çift sayıya yuvarlanmış), gerçek eksen mesafesi, zincir çekme kuvveti, poligon etkisinden hız dalgalanması ve kopma emniyeti.',
-intro:'Zincir adımını (ör. 12,7 mm = 1/2″), küçük ve büyük zincir dişlisi diş sayılarını, yaklaşık eksen mesafesini, gücü ve küçük dişlinin devrini girin. Kopma yükü zincir kataloğundan alınır.',
+intro:'Zincir adımını (ör. 12,7 mm = 1/2″), küçük ve büyük zincir dişlisi diş sayılarını, yaklaşık eksen mesafesini, gücü ve küçük dişlinin devrini gir. Kopma yükü zincir kataloğundan alınır.',
 icon:'<circle cx="14" cy="26" r="9" fill="none" stroke="var(--co)" stroke-width="3"/><circle cx="38" cy="26" r="12" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M14 17L38 14M14 35L38 38" stroke="var(--hot)" stroke-width="2.5" stroke-dasharray="3 2"/>',
 groups:[['Zincir',[F('p','Adım, p','mm',15.875),F('z1','Küçük dişli, z₁','',19),F('z2','Büyük dişli, z₂','',57),F('C','Yaklaşık eksen mesafesi, C','mm',640)]],['Yük',[F('P','Güç, P','kW',5),F('n','Küçük dişli devri, n₁','d/dk',700),F('Fk','Zincir kopma yükü, F_B','kN',22.2),F('ks','İşletme faktörü, K_s','',1.3)]]],
 calc(v){if(!(v.p>0&&v.z1>2&&v.z2>2&&v.n>0&&v.C>0))return {err:'Girdiler pozitif olmalı (z ≥ 3).'};const d1=v.p/Math.sin(Math.PI/v.z1),d2=v.p/Math.sin(Math.PI/v.z2),vz=v.z1*v.p*v.n/60000,Lp0=2*v.C/v.p+(v.z1+v.z2)/2+(v.z2-v.z1)**2*v.p/(4*Math.PI**2*v.C);let Lp=Math.ceil(Lp0);if(Lp%2)Lp++;
@@ -2595,7 +2595,7 @@ theory:''});
 TOOLS.push({id:'kavrama',slug:'surtunmeli-disk-kavrama-moment-kapasitesi',name:'Sürtünmeli kavrama',course:4,
 title:'Sürtünmeli Disk Kavrama: Düzgün Aşınma ve Düzgün Basınç Kabulleriyle Moment Kapasitesi',
 desc:'Tek veya çok diskli sürtünmeli kavramada eksenel baskı kuvvetinden iletilebilecek moment (veya gereken kuvvet), en büyük basınç, ortalama sürtünme yarıçapı ve iletilen güç.',
-intro:'Sürtünme yüzeyinin dış ve iç çaplarını, sürtünme katsayısını, sürtünen yüzey sayısını (tek diskli kavramada 2) ve hesap türünü girin. Kullanılmış kavramalarda düzgün aşınma kabulü daha gerçekçi ve emniyetlidir.',
+intro:'Sürtünme yüzeyinin dış ve iç çaplarını, sürtünme katsayısını, sürtünen yüzey sayısını (tek diskli kavramada 2) ve hesap türünü gir. Kullanılmış kavramalarda düzgün aşınma kabulü daha gerçekçi ve emniyetlidir.',
 icon:'<rect x="14" y="6" width="8" height="40" fill="var(--co)"/><rect x="30" y="6" width="8" height="40" fill="var(--hot)"/><path d="M2 26h12M38 26h12" stroke="var(--ink)" stroke-width="3"/>',
 groups:[['Kavrama',[F('Do','Dış çap, D','mm',250),F('Di','İç çap, d','mm',150),F('mu','Sürtünme katsayısı, μ','',0.3),F('z','Sürtünen yüzey sayısı','',2),F('kab','Kabul','','Düzgün aşınma',['Düzgün aşınma','Düzgün basınç'])]],['Yük',[F('hes','Hesap','','Moment kapasitesi',['Moment kapasitesi','Gereken baskı kuvveti']),F('Fa','Eksenel kuvvet, F','N',4000),F('T','İletilecek moment, T','N·m',250),F('n','Devir sayısı, n','d/dk',1500)]]],
 show(v,k){if(k==='Fa')return v.hes==='Moment kapasitesi';if(k==='T')return v.hes!=='Moment kapasitesi';return true},
@@ -2609,7 +2609,7 @@ theory:''});
 TOOLS.push({id:'laplace',slug:'laplace-donusumu-ile-diferansiyel-denklem-cozumu',name:'Laplace ile DD çözümü',course:16,
 title:'Laplace Dönüşümü ile Başlangıç Değer Problemi: a·y″ + b·y′ + c·y = f(t)',
 desc:'Sabit katsayılı ikinci (veya birinci) mertebe denklemi Laplace dönüşümüyle çözer: Y(s) ifadesi, kutuplar, kısmi kesirler (basit kutuplarda), y(t) ifadesi ve grafiği; son değer teoremi.',
-intro:'Katsayıları ve başlangıç şartlarını girin; a = 0 girilirse birinci mertebe denklem çözülür. Zorlama fonksiyonu: basamak K·u(t), impuls K·δ(t), üstel K·e^(−kt) veya K·sin(ωt).',
+intro:'Katsayıları ve başlangıç şartlarını gir; a = 0 girilirse birinci mertebe denklem çözülür. Zorlama fonksiyonu: basamak K·u(t), impuls K·δ(t), üstel K·e^(−kt) veya K·sin(ωt).',
 icon:'<path d="M6 40C14 40 16 10 24 10S34 30 46 26" fill="none" stroke="var(--co)" stroke-width="3"/><text x="8" y="20" font-size="14" fill="var(--hot)">ℒ</text>',
 groups:[['Denklem',[F('a','a (y″ katsayısı)','',1),F('b','b (y′ katsayısı)','',3),F('c','c (y katsayısı)','',2),F('y0','y(0)','',0),F('y1','y′(0)','',1)]],['Zorlama',[F('ft','f(t)','','Basamak K·u(t)',['Basamak K·u(t)','İmpuls K·δ(t)','Üstel K·e^(−kt)','Sinüs K·sin(ωt)']),F('K','K','',4),F('k','k veya ω','',1),F('t','Değer istenen an, t','',2)]]],
 show(v,k){if(k==='k')return v.ft.startsWith('Üstel')||v.ft.startsWith('Sinüs');return true},
@@ -2632,10 +2632,10 @@ theory:''});
 TOOLS.push({id:'kalicihata',slug:'kalici-durum-hatasi-sistem-tipi-hata-sabitleri',name:'Kalıcı durum hatası',course:28,
 title:'Kalıcı Durum Hatası: Sistem Tipi, Konum, Hız ve İvme Hata Sabitleri',
 desc:'Birim geri beslemeli kapalı çevrimde açık çevrim transfer fonksiyonu G(s) = K·N(s)/D(s) için sistem tipi, K_p, K_v, K_a ve basamak, rampa, parabol girişlerine kalıcı durum hataları; kapalı çevrim kararlılık kontrolü.',
-intro:'Pay ve payda polinom katsayılarını en yüksek dereceden başlayarak boşlukla girin (örnek: payda s(s + 2)(s + 5) için “1 7 10 0”). K kazancı ayrıca girilir. Girişlerin genliği A ile ölçeklenir.',
+intro:'Pay ve payda polinom katsayılarını en yüksek dereceden başlayarak boşlukla gir (örnek: payda s(s + 2)(s + 5) için “1 7 10 0”). K kazancı ayrıca girilir. Girişlerin genliği A ile ölçeklenir.',
 icon:'<path d="M4 26h10M38 26h10" stroke="var(--ink)" stroke-width="2"/><rect x="14" y="16" width="24" height="20" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M44 26v16H8V30" fill="none" stroke="var(--hot)" stroke-width="2"/>',
 groups:[['Açık çevrim G(s)',[F('K','Kazanç, K','',20),F('N','Pay N(s) katsayıları','','1 3',null),F('D','Payda D(s) katsayıları','','1 7 10 0',null),F('A','Giriş genliği, A','',1)]]],txt:['N','D'],
-calc(v){const N=parseList(v.N),D=parseList(v.D);if(!N.length||!D.length||[...N,...D].some(x=>!isFinite(x)))return {err:'Katsayıları sayı olarak girin.'};let typ=0;const d=D.slice();while(d.length>1&&Math.abs(d[d.length-1])<1e-12){d.pop();typ++}let nn=N.slice();while(nn.length>1&&Math.abs(nn[nn.length-1])<1e-12){nn.pop();typ--}
+calc(v){const N=parseList(v.N),D=parseList(v.D);if(!N.length||!D.length||[...N,...D].some(x=>!isFinite(x)))return {err:'Katsayıları sayı olarak gir.'};let typ=0;const d=D.slice();while(d.length>1&&Math.abs(d[d.length-1])<1e-12){d.pop();typ++}let nn=N.slice();while(nn.length>1&&Math.abs(nn[nn.length-1])<1e-12){nn.pop();typ--}
 const G0=v.K*nn[nn.length-1]/d[d.length-1],Kp=typ>0?Infinity:typ===0?G0:0,Kv=typ>1?Infinity:typ===1?G0:0,Ka=typ>2?Infinity:typ===2?G0:0,ch=padd(D,N.map(x=>x*v.K)),rt=proots(ch),stab=rt.every(p=>p[0]<-1e-9);
 const e=(Kx,form)=>Kx===Infinity?0:Kx===0?Infinity:v.A/(form==='p'?1+Kx:Kx),eS=e(Kp,'p'),eR=e(Kv,'v'),eP=e(Ka,'a'),f=x=>x===Infinity?'∞':nz(x,5);
 return {main:['Sistem tipi',Math.max(0,typ),'',0],tag:stab?'Kapalı çevrim kararlı':'Kapalı çevrim KARARSIZ — kalıcı hata anlamsız',kpis:[['K_p (konum)',f(Kp),''],['K_v (hız)',f(Kv),''],['K_a (ivme)',f(Ka),''],['Basamak girişi hatası',f(eS),''],['Rampa girişi hatası',f(eR),''],['Parabol girişi hatası',f(eP),'']],warn:stab?'':'Karakteristik denklemin sağ yarı düzlemde kökü var; önce kararlılık sağlanmalı.',
@@ -2646,14 +2646,14 @@ theory:''});
 TOOLS.push({id:'pid',slug:'pid-kontrol-kutle-yay-sonumleyici-basamak-cevabi',name:'PID kontrol',course:28,
 title:'PID Kontrol: Kütle-Yay-Sönümleyici Sistemin Kapalı Çevrim Basamak Cevabı',
 desc:'G_p(s) = 1/(ms² + cs + k) sistemine P, PI, PD veya PID denetleyici eklendiğinde kapalı çevrim transfer fonksiyonu, karakteristik denklem, kararlılık, kalıcı hata ve basamak cevabının aşma, yerleşme ve yükselme süreleri.',
-intro:'Sistem parametrelerini ve denetleyici kazançlarını girin (kullanılmayan kazancı 0 yapın). Birim geri besleme ve birim basamak referans kabul edilir.',
+intro:'Sistem parametrelerini ve denetleyici kazançlarını gir (kullanılmayan kazancı 0 yap). Birim geri besleme ve birim basamak referans kabul edilir.',
 icon:'<path d="M4 40h8V14h36" fill="none" stroke="var(--mut)" stroke-width="2"/><path d="M12 40C16 6 22 8 26 18S34 16 48 14" fill="none" stroke="var(--co)" stroke-width="3"/>',
 groups:[['Sistem',[F('m','Kütle, m','kg',1),F('c','Sönüm, c','N·s/m',10),F('k','Yay, k','N/m',20)]],['Denetleyici',[F('Kp','K_P','',300),F('Ki','K_I','',300),F('Kd','K_D','',10)]]],
 calc(v){const Nc=[v.Kd,v.Kp,v.Ki],ch=[v.m,v.c+v.Kd,v.k+v.Kp,v.Ki];while(ch.length>1&&Math.abs(ch[0])<1e-14)ch.shift();const rt=proots(ch[ch.length-1]===0?ch.slice(0,-1):ch),stab=rt.every(p=>p[0]<-1e-9)&&v.m>0;
 const tip=(v.Kp?'P':'')+(v.Ki?'I':'')+(v.Kd?'D':'')||'yok';const ess=v.Ki?0:1-v.Kp/(v.k+v.Kp);
 /* simülasyon */const dt=1e-4,Tend=Math.max(2,Math.min(30,8/Math.max(0.05,...rt.map(p=>Math.abs(p[0])).filter(x=>x>1e-6).map(x=>x)))),n=Math.round(Tend/dt);let x=0,xd=0,ie=0,pe=1;const P_=[];let ymax=0,tr=NaN,ts=0,t10=NaN,t90=NaN;for(let i=0;i<=n;i++){const t=i*dt,e=1-x,de=(e-pe)/dt;pe=e;ie+=e*dt;const u=v.Kp*e+v.Ki*ie+v.Kd*(i?de:0),xdd=(u-v.c*xd-v.k*x)/v.m;xd+=xdd*dt;x+=xd*dt;if(i%Math.max(1,Math.round(n/300))===0)P_.push([t,x]);if(x>ymax)ymax=x;}
 const yss=v.Ki?1:v.Kp/(v.k+v.Kp);for(const [t,y] of P_){if(isNaN(t10)&&y>=0.1*yss)t10=t;if(isNaN(t90)&&y>=0.9*yss)t90=t}for(let i=P_.length-1;i>=0;i--){if(Math.abs(P_[i][1]-yss)>0.02*Math.abs(yss)){ts=P_[Math.min(i+1,P_.length-1)][0];break}}const Mp=yss?Math.max(0,(ymax-yss)/yss*100):0;
-return {main:['Kalıcı durum hatası, e_ss',stab?ess:NaN,'',4],tag:`${tip} denetleyici — ${stab?'kararlı':'KARARSIZ'}`,kpis:[['Yüzde aşma, M_p',stab?Mp:NaN,'%',2],['Yerleşme süresi (%2)',stab?ts:NaN,'s',3],['Yükselme süresi (%10–90)',stab?t90-t10:NaN,'s',4],['Kalıcı değer, y(∞)',stab?yss:NaN,'',4],['Kapalı çevrim kutupları',rt.map(p=>Math.abs(p[1])<1e-9?nz(p[0],4):`${nz(p[0],4)}±${nz(Math.abs(p[1]),4)}i`).filter((x,i,a)=>a.indexOf(x)===i).join(' ; '),'']],warn:stab?'':'Kapalı çevrimin sağ yarı düzlemde kutbu var; kazançları değiştirin.',
+return {main:['Kalıcı durum hatası, e_ss',stab?ess:NaN,'',4],tag:`${tip} denetleyici — ${stab?'kararlı':'KARARSIZ'}`,kpis:[['Yüzde aşma, M_p',stab?Mp:NaN,'%',2],['Yerleşme süresi (%2)',stab?ts:NaN,'s',3],['Yükselme süresi (%10–90)',stab?t90-t10:NaN,'s',4],['Kalıcı değer, y(∞)',stab?yss:NaN,'',4],['Kapalı çevrim kutupları',rt.map(p=>Math.abs(p[1])<1e-9?nz(p[0],4):`${nz(p[0],4)}±${nz(Math.abs(p[1]),4)}i`).filter((x,i,a)=>a.indexOf(x)===i).join(' ; '),'']],warn:stab?'':'Kapalı çevrimin sağ yarı düzlemde kutbu var; kazançları değiştir.',
 steps:[`G_c(s) = K_D·s + K_P + K_I/s = (${pstr(Nc)})/s ; G_p(s) = 1/(${pstr([v.m,v.c,v.k])})`,`Kapalı çevrim: T(s) = G_cG_p/(1 + G_cG_p) = (${pstr(Nc)}) / (${pstr([v.m,v.c+v.Kd,v.k+v.Kp,v.Ki])})`,`Karakteristik denklem: ${pstr(ch)} = 0 → kökler ${rt.map(p=>Math.abs(p[1])<1e-9?nz(p[0],4):`${nz(p[0],4)}±${nz(Math.abs(p[1]),4)}i`).filter((x,i,a)=>a.indexOf(x)===i).join(' ; ')}`,v.Ki?'İntegral etki tipi 1’e yükseltir: birim basamakta e_ss = 0':`İntegral etki yok: e_ss = 1 − K_P/(k + K_P) = k/(k + K_P) = ${nz(ess,5)}`,`Basamak cevabı (sayısal benzetim): M_p = %${fmt(Mp,2)}, t_s ≈ ${fmt(ts,3)} s, t_r ≈ ${fmt(t90-t10,4)} s`,'Etkiler: K_P yükselme süresini kısaltır ve hatayı azaltır; K_I kalıcı hatayı sıfırlar ama aşmayı artırır; K_D aşmayı azaltır ve kararlılığı iyileştirir.'],
 cap:'Birim basamak cevabı.',draw(W,H){return gplot(W,H,[{pts:P_},{pts:[[0,1],[P_[P_.length-1][0],1]],col:'var(--mut)',w:1,dash:1}],{xl:'t [s]',yl:'x(t)',y0:1})}}},
 theory:''});
@@ -2662,7 +2662,7 @@ theory:''});
 TOOLS.push({id:'interp',slug:'lagrange-newton-interpolasyon-bolunmus-farklar',name:'İnterpolasyon',course:17,
 title:'İnterpolasyon: Lagrange Polinomu ve Newton Bölünmüş Farklar Tablosu',
 desc:'Verilen (x, y) noktalarından geçen interpolasyon polinomunu Lagrange ve Newton bölünmüş farklar yöntemleriyle kurar, istenen noktada değer, polinom katsayıları ve bölünmüş farklar tablosu.',
-intro:'x ve y değerlerini aynı sırayla boşlukla ayırarak girin. Polinomun derecesi nokta sayısının bir eksiğidir. İstenirse daha az nokta kullanmak için yalnızca hesap noktasına en yakın noktaları seçebilirsiniz.',
+intro:'x ve y değerlerini aynı sırayla boşlukla ayırarak gir. Polinomun derecesi nokta sayısının bir eksiğidir. İstenirse daha az nokta kullanmak için yalnızca hesap noktasına en yakın noktaları seçebilirsin.',
 icon:'<path d="M4 40C14 10 26 44 48 12" fill="none" stroke="var(--co)" stroke-width="3"/><circle cx="8" cy="31" r="3.5" fill="var(--hot)"/><circle cx="22" cy="28" r="3.5" fill="var(--hot)"/><circle cx="36" cy="30" r="3.5" fill="var(--hot)"/><circle cx="46" cy="16" r="3.5" fill="var(--hot)"/>',
 groups:[['Veri',[F('X','x değerleri','','1 2 4 5',null),F('Y','y değerleri','','0 3 15 24',null),F('xp','Hesap noktası, x','',3),F('np','Kullanılacak nokta sayısı (0 = hepsi)','',0)]]],txt:['X','Y'],
 calc(v){let X=parseList(v.X),Y=parseList(v.Y);if(X.length!==Y.length||X.length<2)return {err:'x ve y aynı sayıda (en az 2) değer içermeli.'};if(new Set(X).size!==X.length)return {err:'x değerleri birbirinden farklı olmalı.'};if(v.np>=2&&v.np<X.length){const idx=X.map((x,i)=>[Math.abs(x-v.xp),i]).sort((a,b)=>a[0]-b[0]).slice(0,v.np).map(p=>p[1]).sort((a,b)=>X[a]-X[b]);X=idx.map(i=>X[i]);Y=idx.map(i=>Y[i])}const n=X.length,x=v.xp;
@@ -2677,7 +2677,7 @@ theory:''});
 TOOLS.push({id:'sayturev',slug:'sayisal-turev-ileri-geri-merkezi-fark',name:'Sayısal türev',course:17,
 title:'Sayısal Türev: İleri, Geri ve Merkezi Sonlu Farklar, Hata Mertebesi ve Richardson',
 desc:'f(x) fonksiyonunun birinci ve ikinci türevini ileri, geri ve merkezi farklarla O(h) ve O(h²) mertebesinde hesaplar; gerçek değere (analitik türeve yakın sayısal) göre bağıl hata ve Richardson ekstrapolasyonu.',
-intro:'Fonksiyonu x ile yazın, türevin istendiği noktayı ve adım uzunluğu h’yi girin. Tablodaki gerçek değer çok küçük adımla merkezi farkla elde edilmiştir.',
+intro:'Fonksiyonu x ile yaz, türevin istendiği noktayı ve adım uzunluğu h’yi gir. Tablodaki gerçek değer çok küçük adımla merkezi farkla elde edilmiştir.',
 icon:'<path d="M4 42C18 40 30 28 48 6" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M14 40L40 14" stroke="var(--hot)" stroke-width="2" stroke-dasharray="4 3"/>',
 groups:[['Fonksiyon',[F('fx','f(x)','','exp(x)*sin(x)',null),F('x0','Nokta, x₀','',1),F('h','Adım, h','',0.1)]]],txt:['fx'],
 calc(v){const f0=tryX(v.fx);if(f0.bad)return {err:f0.bad};const f=x=>f0({x});const x=v.x0,h=v.h;if(!(h>0))return {err:'h pozitif olmalı.'};try{f(x)}catch(e){return {err:e.message}}const H=1e-4*Math.max(1,Math.abs(x)),tr1=(-f(x+2*H)+8*f(x+H)-8*f(x-H)+f(x-2*H))/(12*H),tr2=(-f(x+2*H)+16*f(x+H)-30*f(x)+16*f(x-H)-f(x-2*H))/(12*H*H);
@@ -2692,7 +2692,7 @@ theory:''});
 TOOLS.push({id:'pelton',slug:'pelton-turbini-jet-hizi-guc-verim',name:'Pelton türbini',course:25,
 title:'Pelton Türbini: Jet Hızı, Kova Hızı, Güç, Hidrolik Verim ve Devir',
 desc:'Net düşü ve debiden jet hızı ve çapı, kova hız oranına göre hidrolik verim, kovaya aktarılan güç, optimum çark çapı ve devir; kova sapma açısı ve hız katsayısı etkisi.',
-intro:'Net düşüyü, debiyi, jet sayısını, kova çıkış (sapma) açısını, hız oranını u/V (optimum ≈ 0,46–0,48) ve nozul hız katsayısını girin. Devir verilirse çark çapı, aksi hâlde çark çapından devir hesaplanır.',
+intro:'Net düşüyü, debiyi, jet sayısını, kova çıkış (sapma) açısını, hız oranını u/V (optimum ≈ 0,46–0,48) ve nozul hız katsayısını gir. Devir verilirse çark çapı, aksi hâlde çark çapından devir hesaplanır.',
 icon:'<circle cx="28" cy="28" r="16" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M2 12h22" stroke="var(--hot)" stroke-width="4"/><path d="M28 12a6 6 0 0 1 10 2" fill="none" stroke="var(--co)" stroke-width="3"/>',
 groups:[['Akış',[F('H','Net düşü, H','m',400),F('Q','Debi, Q','m³/s',1.2),F('nj','Jet sayısı','',2),F('Cv','Nozul hız katsayısı, C_v','',0.98)]],['Çark',[F('be','Kova sapma açısı, β','°',165),F('k','Kova sürtünme katsayısı (W₂/W₁)','',0.95),F('phi','Hız oranı, u/V₁','',0.46),F('n','Devir, n','d/dk',750)]]],
 calc(v){const g=9.81,rho=1000;if(!(v.H>0&&v.Q>0&&v.nj>0))return {err:'H, Q ve jet sayısı pozitif olmalı.'};const V1=v.Cv*Math.sqrt(2*g*v.H),u=v.phi*V1,dj=Math.sqrt(4*v.Q/v.nj/(Math.PI*V1)),b=v.be*Math.PI/180,Pw=rho*v.Q*u*(V1-u)*(1-v.k*Math.cos(b)),Pin=rho*g*v.Q*v.H,eta=Pw/Pin,D=60*u/(Math.PI*v.n),ns=v.n*Math.sqrt(Pw/1000)/v.H**1.25;
@@ -2705,7 +2705,7 @@ theory:''});
 TOOLS.push({id:'burultit',slug:'burulma-titresimi-iki-diskli-mil-dogal-frekans',name:'Burulma titreşimi',course:27,
 title:'Burulma Titreşimi: İki Diskli Mil Sisteminin Doğal Frekansı ve Düğüm Noktası',
 desc:'Kademeli olabilen bir mil üzerindeki iki disk (rotor) için milin burulma rijitliği, tek disk ve iki disk sistemlerinin doğal frekansı, kritik devir ve düğüm noktasının konumu.',
-intro:'Disklerin kütle eylemsizlik momentlerini (veya kütle ve çaplarını), mil kademelerinin çap ve boylarını girin. Kademeli mil, eşdeğer çaplı tek bir mile indirgenir. Kayma modülü çelik için 80 GPa’dır.',
+intro:'Disklerin kütle eylemsizlik momentlerini (veya kütle ve çaplarını), mil kademelerinin çap ve boylarını gir. Kademeli mil, eşdeğer çaplı tek bir mile indirgenir. Kayma modülü çelik için 80 GPa’dır.',
 icon:'<path d="M4 26h44" stroke="var(--ink)" stroke-width="3"/><rect x="6" y="10" width="8" height="32" fill="var(--co)"/><rect x="38" y="6" width="8" height="40" fill="var(--hot)"/>',
 groups:[['Diskler',[F('gir','Disk girişi','','Kütle ve çap',['Kütle ve çap','Eylemsizlik momenti']),F('m1','1. disk kütlesi','kg',50),F('D1','1. disk çapı','mm',400),F('m2','2. disk kütlesi','kg',120),F('D2','2. disk çapı','mm',600),F('J1','J₁','kg·m²',1),F('J2','J₂','kg·m²',5.4)]],['Mil',[F('d','Kademe çapları','','60 80',null),F('l','Kademe boyları','mm','400 600',null),F('G','Kayma modülü, G','GPa',80)]]],txt:['d','l'],
 show(v,k){if(['m1','D1','m2','D2'].includes(k))return v.gir==='Kütle ve çap';if(['J1','J2'].includes(k))return v.gir!=='Kütle ve çap';return true},
@@ -2719,11 +2719,11 @@ theory:''});
 TOOLS.push({id:'ikiorneklem',slug:'iki-orneklem-t-testi-ortalamalar-farki',name:'İki örneklem t testi',course:21,
 title:'İki Örneklem Hipotez Testi: Ortalamalar Farkı (Havuzlanmış ve Welch t Testi)',
 desc:'İki bağımsız örneklemin ortalamaları arasındaki farkın anlamlılığı: havuzlanmış varyanslı t testi veya Welch testi, test istatistiği, serbestlik derecesi, p-değeri, kritik değer ve fark için güven aralığı.',
-intro:'Ham verileri boşlukla ayırarak girebilir veya özet istatistikleri (ortalama, standart sapma, örneklem büyüklüğü) kullanabilirsiniz. Alternatif hipotezi ve anlamlılık düzeyini seçin.',
+intro:'Ham verileri boşlukla ayırarak girebilir veya özet istatistikleri (ortalama, standart sapma, örneklem büyüklüğü) kullanabilirsin. Alternatif hipotezi ve anlamlılık düzeyini seç.',
 icon:'<path d="M4 42C10 42 12 12 18 12S26 42 32 42" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M20 42C26 42 28 16 34 16S42 42 48 42" fill="none" stroke="var(--hot)" stroke-width="3"/>',
 groups:[['Veri',[F('gir','Veri girişi','','Özet istatistik',['Özet istatistik','Ham veri']),F('x1','1. örneklem verisi','','',null),F('x2','2. örneklem verisi','','',null),F('m1','x̄₁','',52.3),F('s1','s₁','',4.1),F('n1','n₁','',12),F('m2','x̄₂','',48.9),F('s2','s₂','',3.6),F('n2','n₂','',15)]],['Test',[F('yon','Alternatif hipotez, H₁','','μ₁ ≠ μ₂',['μ₁ ≠ μ₂','μ₁ > μ₂','μ₁ < μ₂']),F('var','Varyans kabulü','','Eşit (havuzlanmış)',['Eşit (havuzlanmış)','Eşit değil (Welch)']),F('al','Anlamlılık düzeyi, α','',0.05),F('d0','H₀ farkı, Δ₀','',0)]]],txt:['x1','x2'],
 show(v,k){if(['x1','x2'].includes(k))return v.gir==='Ham veri';if(['m1','s1','n1','m2','s2','n2'].includes(k))return v.gir!=='Ham veri';return true},
-calc(v){let m1,s1,n1,m2,s2,n2;if(v.gir==='Ham veri'){const a=parseList(v.x1),b=parseList(v.x2);if(a.length<2||b.length<2)return {err:'Her örneklemde en az 2 değer girin.'};const A=meanSd(a),B=meanSd(b);[m1,s1,n1,m2,s2,n2]=[A.m,A.s,a.length,B.m,B.s,b.length]}else[m1,s1,n1,m2,s2,n2]=[v.m1,v.s1,v.n1,v.m2,v.s2,v.n2];if(!(n1>=2&&n2>=2&&s1>=0&&s2>=0))return {err:'n ≥ 2 ve s ≥ 0 olmalı.'};
+calc(v){let m1,s1,n1,m2,s2,n2;if(v.gir==='Ham veri'){const a=parseList(v.x1),b=parseList(v.x2);if(a.length<2||b.length<2)return {err:'Her örneklemde en az 2 değer gir.'};const A=meanSd(a),B=meanSd(b);[m1,s1,n1,m2,s2,n2]=[A.m,A.s,a.length,B.m,B.s,b.length]}else[m1,s1,n1,m2,s2,n2]=[v.m1,v.s1,v.n1,v.m2,v.s2,v.n2];if(!(n1>=2&&n2>=2&&s1>=0&&s2>=0))return {err:'n ≥ 2 ve s ≥ 0 olmalı.'};
 const pool=v.var.startsWith('Eşit ('),sp=Math.sqrt(((n1-1)*s1*s1+(n2-1)*s2*s2)/(n1+n2-2)),se=pool?sp*Math.sqrt(1/n1+1/n2):Math.sqrt(s1*s1/n1+s2*s2/n2),df=pool?n1+n2-2:(s1*s1/n1+s2*s2/n2)**2/((s1*s1/n1)**2/(n1-1)+(s2*s2/n2)**2/(n2-1)),t=(m1-m2-v.d0)/se;
 const two=v.yon==='μ₁ ≠ μ₂',p=two?2*(1-tCDF(Math.abs(t),df)):v.yon==='μ₁ > μ₂'?1-tCDF(t,df):tCDF(t,df),tc=two?tInv(1-v.al/2,df):tInv(1-v.al,df),rej=p<v.al,tci=tInv(1-v.al/2,df);
 return {main:['Test istatistiği, t₀',t,'',4],tag:rej?'H₀ reddedilir':'H₀ reddedilemez',kpis:[['p-değeri',p,'',-1],['Serbestlik derecesi, ν',df,'',2],['Kritik değer',(v.yon==='μ₁ < μ₂'?'−':two?'±':'')+nz(tc,4),''],['Ortalamalar farkı',m1-m2,'',-1],[`%${nz((1-v.al)*100)} güven aralığı (μ₁ − μ₂)`,`${nz(m1-m2-tci*se,5)} ; ${nz(m1-m2+tci*se,5)}`,''],...(pool?[['Havuzlanmış s_p',sp,'',-1]]:[])],
@@ -2733,7 +2733,7 @@ theory:''});
 TOOLS.push({id:'orantesti',slug:'oran-hipotez-testi-tek-iki-orneklem-z',name:'Oran testi',course:21,
 title:'Oranlar Üzerine Hipotez Testi: Tek ve İki Örneklem z Testi',
 desc:'Tek örneklemde bir oranın belirli bir değerden, iki örneklemde iki oranın birbirinden farklılığını büyük örneklem z testiyle sınar; test istatistiği, p-değeri, karar ve güven aralığı.',
-intro:'Test türünü seçin. Başarı (kusurlu, olumlu vb.) sayısını ve örneklem büyüklüğünü girin. Tek örneklemde H₀ oranı p₀ gerekir. Yaklaşım için n·p ve n(1 − p) değerlerinin 5’ten büyük olması beklenir.',
+intro:'Test türünü seç. Başarı (kusurlu, olumlu vb.) sayısını ve örneklem büyüklüğünü gir. Tek örneklemde H₀ oranı p₀ gerekir. Yaklaşım için n·p ve n(1 − p) değerlerinin 5’ten büyük olması beklenir.',
 icon:'<rect x="6" y="20" width="12" height="26" fill="var(--co)"/><rect x="22" y="10" width="12" height="36" fill="var(--hot)"/><path d="M38 46V30h10v16" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/>',
 groups:[['Veri',[F('tur','Test','','Tek örneklem',['Tek örneklem','İki örneklem']),F('x1','Başarı sayısı, x₁','',38),F('n1','Örneklem büyüklüğü, n₁','',300),F('p0','H₀ oranı, p₀','',0.1),F('x2','Başarı sayısı, x₂','',22),F('n2','Örneklem büyüklüğü, n₂','',250)]],['Test',[F('yon','Alternatif hipotez, H₁','','≠',['≠','>','<']),F('al','Anlamlılık düzeyi, α','',0.05)]]],
 show(v,k){if(k==='p0')return v.tur==='Tek örneklem';if(k==='x2'||k==='n2')return v.tur!=='Tek örneklem';return true},
@@ -2750,10 +2750,10 @@ const rrefM=A0=>{const A=A0.map(r=>[...r]),n=A.length,m=A[0].length,piv=[];let r
 TOOLS.push({id:'vkume',slug:'dogrusal-bagimsizlik-rank-baz-boyut-altuzay',name:'Doğrusal bağımsızlık ve baz',course:10,
 title:'Vektör Kümesi: Doğrusal Bağımsızlık, Rank, Baz, Boyut ve Sıfır Uzayı',
 desc:'Verilen vektörlerin doğrusal bağımsızlığı, gerdikleri altuzayın boyutu ve bazı, bağımlı vektörlerin diğerleri cinsinden yazılışı; matrisin sıfır uzayı (Ax = 0 çözüm uzayı) bazı ve indirgenmiş satır eşelon formu.',
-intro:'Vektörleri noktalı virgülle ayırarak girin; her vektörün bileşenlerini boşlukla yazın (örnek: 1 2 0 1; 2 1 1 0; 3 3 1 1). Vektörler matrisin sütunları olarak yerleştirilir. İsteğe bağlı olarak bir hedef vektörün bu kümenin germesinde olup olmadığı da sınanır.',
+intro:'Vektörleri noktalı virgülle ayırarak gir; her vektörün bileşenlerini boşlukla yaz (örnek: 1 2 0 1; 2 1 1 0; 3 3 1 1). Vektörler matrisin sütunları olarak yerleştirilir. İsteğe bağlı olarak bir hedef vektörün bu kümenin germesinde olup olmadığı da sınanır.',
 icon:'<path d="M8 42L40 34M8 42L22 10M8 42L46 22" stroke="var(--co)" stroke-width="3"/><path d="M22 10L54 2" stroke="var(--hot)" stroke-width="2" stroke-dasharray="4 3"/>',
 groups:[['Vektörler',[F('V','Vektörler (v₁; v₂; …)','','1 2 0 1; 2 1 1 0; 3 3 1 1; 0 3 -1 2',null),F('w','Hedef vektör w (isteğe bağlı)','','1 0 1 -1',null)]]],txt:['V','w'],
-calc(v){const vs=String(v.V).split(';').map(parseList).filter(a=>a.length);if(vs.length<1)return {err:'En az bir vektör girin.'};const n=vs[0].length;if(vs.some(a=>a.length!==n||a.some(x=>!isFinite(x))))return {err:'Tüm vektörler aynı sayıda bileşene sahip olmalı.'};const k=vs.length,A=Array.from({length:n},(_,i)=>vs.map(c=>c[i])),{R,piv}=rrefM(A),rk=piv.length,free=[...Array(k).keys()].filter(j=>!piv.includes(j));
+calc(v){const vs=String(v.V).split(';').map(parseList).filter(a=>a.length);if(vs.length<1)return {err:'En az bir vektör gir.'};const n=vs[0].length;if(vs.some(a=>a.length!==n||a.some(x=>!isFinite(x))))return {err:'Tüm vektörler aynı sayıda bileşene sahip olmalı.'};const k=vs.length,A=Array.from({length:n},(_,i)=>vs.map(c=>c[i])),{R,piv}=rrefM(A),rk=piv.length,free=[...Array(k).keys()].filter(j=>!piv.includes(j));
 const nul=free.map(f=>{const x=Array(k).fill(0);x[f]=1;piv.forEach((p,i)=>x[p]=-R[i][f]);return x});const dep=free.map(f=>{const terms=piv.map((p,i)=>[R[i][f],p]).filter(t=>Math.abs(t[0])>1e-12);return `v${sub(f+1)} = ${terms.length?terms.map(([c,p],i)=>`${i?(c<0?' − ':' + '):(c<0?'−':'')}${nz(Math.abs(c),5)==='1'?'':nz(Math.abs(c),5)+'·'}v${sub(p+1)}`).join(''):'0'}`});
 const st=[`Vektörler sütun olarak yazılır: A (${n}×${k}) ; satır işlemleriyle indirgenmiş satır eşelon forma (RREF) getirilir.`,`Pivot sütunları: ${piv.map(p=>'v'+sub(p+1)).join(', ')} → rank(A) = ${rk}`,rk===k?`rank = vektör sayısı (${k}) → vektörler doğrusal bağımsızdır.`:`rank (${rk}) < vektör sayısı (${k}) → vektörler doğrusal bağımlıdır: ${dep.join(' ; ')}`,`Gerilen altuzayın boyutu = ${rk} ; bir baz: {${piv.map(p=>'v'+sub(p+1)).join(', ')}}${rk===n?` → kümeler ℝ${['⁰','¹','²','³','⁴','⁵','⁶'][n]||'ⁿ'}’ü gerer`:''}`,`Sıfır uzayı (Ax = 0): boyut = ${k}-${rk} = ${k-rk}${nul.length?' ; baz: '+nul.map(x=>'('+x.map(z=>nz(z,4)).join(', ')+')').join(' , '):' (yalnız sıfır çözüm)'} (rank + sıfırlık = sütun sayısı)`];
 let inSpan=null;const w=String(v.w).trim()?parseList(v.w):null;if(w){if(w.length!==n)return {err:`Hedef vektör ${n} bileşenli olmalı.`};const Aw=A.map((r,i)=>[...r,w[i]]),rw=rrefM(Aw);inSpan=rw.piv.length===rk;if(inSpan){const c=Array(k).fill(0);rw.piv.forEach((p,i)=>{if(p<k)c[p]=rw.R[i][k]});st.push(`w germede mi? [A | w] rankı = ${rw.piv.length} = rank(A) → evet: w = ${c.map((x,j)=>Math.abs(x)>1e-12?`${nz(x,5)}·v${sub(j+1)}`:'').filter(Boolean).join(' + ').replace(/\+ -/g,'− ')||'0'}`)}else st.push(`w germede mi? [A | w] rankı = ${rw.piv.length} > rank(A) → hayır, sistem tutarsız.`)}
@@ -2767,11 +2767,11 @@ function taylorCo(f,a,N,r){const M=Math.min(18,N+9),xs=[],ys=[];for(let j=0;j<M;
 TOOLS.push({id:'taylor',slug:'taylor-maclaurin-serisi-polinom-kalan-terim',name:'Taylor serisi',course:10,
 title:'Taylor ve Maclaurin Serisi: Polinom Katsayıları, Yaklaşık Değer ve Kalan Terim',
 desc:'f(x) fonksiyonunun a noktası etrafında n. dereceden Taylor polinomu (a = 0 ise Maclaurin), türev değerleri, verilen noktada yaklaşık değer, gerçek hata ve Lagrange kalan terimi tahmini; fonksiyon ile polinomun grafiği.',
-intro:'Fonksiyonu x ile yazın (örnek: exp(x), ln(1+x), sin(x)*exp(x), 1/(1-x)). Merkez a, derece n (en fazla 8) ve yaklaşık değeri istenen noktayı girin. Katsayılar sayısal olarak (Chebyshev yaklaşımıyla) hesaplanır; f’in a çevresinde düzgün olması gerekir.',
+intro:'Fonksiyonu x ile yaz (örnek: exp(x), ln(1+x), sin(x)*exp(x), 1/(1-x)). Merkez a, derece n (en fazla 8) ve yaklaşık değeri istenen noktayı gir. Katsayılar sayısal olarak (Chebyshev yaklaşımıyla) hesaplanır; f’in a çevresinde düzgün olması gerekir.',
 icon:'<path d="M4 44C16 40 26 30 32 18S42 6 48 4" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M4 40C18 38 28 30 34 20" fill="none" stroke="var(--hot)" stroke-width="2.5" stroke-dasharray="4 3"/>',
 groups:[['Seri',[F('fx','f(x)','','exp(x)*cos(x)',null),F('a','Merkez, a','',0),F('n','Derece, n','',4),F('x1','Yaklaşık değer noktası, x','',0.3)]]],txt:['fx'],
-calc(v){const f0=tryX(v.fx);if(f0.bad)return {err:f0.bad};const f=x=>f0({x});const n=Math.round(v.n),a=v.a;if(!(n>=0&&n<=8))return {err:'Derece 0 ile 8 arasında olmalı.'};let fa;try{fa=f(a)}catch(e){return {err:e.message}}if(!isFinite(fa))return {err:'f(a) tanımsız; başka bir merkez seçin.'};
-const rs=[1,0.5,0.25,0.125,0.0625],cs=rs.map(rr=>taylorCo(f,a,n+1,rr));let co=null,r=0.25;for(let i=0;i<rs.length-1;i++){const A=cs[i],B=cs[i+1];if(!A||!B)continue;const sc=Math.max(...B.map(Math.abs),1e-300);if(A.every((x,k)=>Math.abs(x-B[k])<=1e-7*sc+1e-9*Math.abs(B[k])*(k+1)**2)){co=A;r=rs[i];break}}if(!co){co=cs.filter(Boolean).pop();r=rs[cs.lastIndexOf(co)]}if(!co)return {err:'f, a çevresinde tanımsız; merkezi değiştirin.'};const sc0=Math.max(...co.map(Math.abs));const cl=x=>Math.abs(x)<1e-9*sc0?0:Math.abs(x-Math.round(x))<1e-8?Math.round(x):x;const C=co.map(cl),fact=k=>k<2?1:k*fact(k-1);
+calc(v){const f0=tryX(v.fx);if(f0.bad)return {err:f0.bad};const f=x=>f0({x});const n=Math.round(v.n),a=v.a;if(!(n>=0&&n<=8))return {err:'Derece 0 ile 8 arasında olmalı.'};let fa;try{fa=f(a)}catch(e){return {err:e.message}}if(!isFinite(fa))return {err:'f(a) tanımsız; başka bir merkez seç.'};
+const rs=[1,0.5,0.25,0.125,0.0625],cs=rs.map(rr=>taylorCo(f,a,n+1,rr));let co=null,r=0.25;for(let i=0;i<rs.length-1;i++){const A=cs[i],B=cs[i+1];if(!A||!B)continue;const sc=Math.max(...B.map(Math.abs),1e-300);if(A.every((x,k)=>Math.abs(x-B[k])<=1e-7*sc+1e-9*Math.abs(B[k])*(k+1)**2)){co=A;r=rs[i];break}}if(!co){co=cs.filter(Boolean).pop();r=rs[cs.lastIndexOf(co)]}if(!co)return {err:'f, a çevresinde tanımsız; merkezi değiştir.'};const sc0=Math.max(...co.map(Math.abs));const cl=x=>Math.abs(x)<1e-9*sc0?0:Math.abs(x-Math.round(x))<1e-8?Math.round(x):x;const C=co.map(cl),fact=k=>k<2?1:k*fact(k-1);
 const P=x=>C.slice(0,n+1).reduce((s,c,k)=>s+c*(x-a)**k,0),px=P(v.x1);let fx;try{fx=f(v.x1)}catch(e){fx=NaN}const R=C[n+1]*(v.x1-a)**(n+1),xs=a===0?'x':`(x ${a<0?'+':'−'} ${nz(Math.abs(a))})`;
 const poly=C.slice(0,n+1).map((c,k)=>[c,k]).filter(([c])=>Math.abs(c)>1e-12).map(([c,k],i)=>`${i?(c<0?' − ':' + '):(c<0?'−':'')}${k===0||nz(Math.abs(c),6)!=='1'?nz(Math.abs(c),6):''}${k===0?'':k===1?xs:xs+'^'+k}`).join('')||'0';
 const rows=C.slice(0,n+2).map((c,k)=>[k,nz(c*fact(k),6),`${k}! = ${fact(k)}`,nz(c,6)]);
@@ -2794,7 +2794,7 @@ const Sp=r134SatP(P);if(!Sp)return {err:'Basınç R-134a tablosu dışında.'};i
 TOOLS.push({id:'kapalisis',slug:'kapali-sistem-piston-silindir-is-isi-entropi',name:'Kapalı sistem (piston-silindir)',course:2,
 title:'Kapalı Sistem Hal Değişimi: Piston-Silindirde İş, Isı, İç Enerji ve Entropi Üretimi (Su, R-134a)',
 desc:'Su buharı veya R-134a için iki hal arasında sabit basınç, sabit hacim, politropik veya tersinir izotermal hal değişiminde sınır işi, ısı transferi, iç enerji ve entropi değişimi, politropik üs ve bir ısı kaynağı/ortamla toplam entropi üretimi.',
-intro:'Akışkanı ve kütleyi seçin. Her hali iki bağımsız özellikle tanımlayın (basınç kPa, sıcaklık °C, kuruluk derecesi). Hal değişiminin yolunu seçin: işi yol belirler. Isı alışverişi yapılan kaynak veya ortamın sıcaklığı entropi üretimi için kullanılır.',
+intro:'Akışkanı ve kütleyi seç. Her hali iki bağımsız özellikle tanımla (basınç kPa, sıcaklık °C, kuruluk derecesi). Hal değişiminin yolunu seç: işi yol belirler. Isı alışverişi yapılan kaynak veya ortamın sıcaklığı entropi üretimi için kullanılır.',
 icon:'<rect x="12" y="6" width="28" height="40" fill="none" stroke="var(--ink)" stroke-width="3"/><rect x="14" y="18" width="24" height="6" fill="var(--co)"/><path d="M26 18V4" stroke="var(--co)" stroke-width="3"/><path d="M16 30h20M16 36h20M16 42h20" stroke="var(--hot)" stroke-width="2"/>',
 groups:[['Sistem',[F('fl','Akışkan','','R-134a',['Su','R-134a']),F('m','Kütle, m','kg',0.4),F('yol','Hal değişimi','','Politropik (n hallerden)',['Sabit basınç','Sabit hacim','Politropik (n hallerden)','Tersinir izotermal']),F('Tr','Kaynak/ortam sıcaklığı, T_k','°C',55)]],
 ['1. hal',[F('k1','Tanım','','T ve x',['P ve x','T ve x','P ve T']),F('P1','P₁','kPa',200),F('T1','T₁','°C',55),F('x1','x₁','',0.4)]],
@@ -2814,11 +2814,11 @@ theory:''});
 TOOLS.push({id:'eksenel',slug:'kademeli-cubuk-eksenel-yukleme-hiperstatik',name:'Eksenel yüklü kademeli çubuk',course:3,
 title:'Eksenel Yüklü Kademeli Çubuk: İç Kuvvetler, Gerilmeler, Uzama, Hiperstatik Mesnet ve Isıl Etki',
 desc:'Farklı malzeme ve kesitli parçalardan oluşan çubukta düğüm noktalarına uygulanan eksenel yüklerle iç kuvvetler, normal gerilmeler, parça ve toplam uzamalar; iki ucu ankastre (hiperstatik) durum, boşluk ve sıcaklık değişimi; eğik kesitteki normal ve kayma gerilmesi.',
-intro:'Parçaları soldan sağa “L[mm] A[mm²] E[GPa]” olarak noktalı virgülle girin. Yükleri parça sonlarındaki düğümlere (1. parçanın sonu = 1. düğüm) kN olarak, sağa doğru pozitif yazın. Sol uç ankastredir; sağ uç serbest veya (boşluklu) ankastre olabilir.',
+intro:'Parçaları soldan sağa “L[mm] A[mm²] E[GPa]” olarak noktalı virgülle gir. Yükleri parça sonlarındaki düğümlere (1. parçanın sonu = 1. düğüm) kN olarak, sağa doğru pozitif yaz. Sol uç ankastredir; sağ uç serbest veya (boşluklu) ankastre olabilir.',
 icon:'<path d="M4 8v36" stroke="var(--ink)" stroke-width="4"/><rect x="6" y="18" width="20" height="16" fill="var(--l1)" stroke="var(--co)" stroke-width="2.5"/><rect x="26" y="21" width="18" height="10" fill="var(--l1)" stroke="var(--co)" stroke-width="2.5"/><path d="M44 26h6" stroke="var(--hot)" stroke-width="3"/>',
 groups:[['Çubuk',[F('seg','Parçalar (L A E; …)','','400 120 200; 400 180 70',null),F('P','Düğüm yükleri (kN, sağa +)','','0 12',null),F('sag','Sağ uç','','Serbest',['Serbest','Ankastre']),F('gap','Sağ uçtaki boşluk','mm',0)]],['Isıl ve eğik kesit',[F('dT','Sıcaklık değişimi, ΔT','°C',0),F('al','Isıl genleşme katsayısı, α','10⁻⁶/°C',12),F('ps','Eğik kesit parçası','',2),F('th','Eğik kesit açısı (kesit normali ile eksen), θ','°',35)]]],txt:['seg','P'],
 show(v,k){if(k==='gap')return v.sag==='Ankastre';return true},
-calc(v){const S=String(v.seg).split(';').map(parseList).filter(a=>a.length);if(!S.length||S.some(a=>a.length!==3||a.some(x=>!(x>0))))return {err:'Her parça için pozitif L, A, E girin.'};const n=S.length,Pn=parseList(v.P);while(Pn.length<n)Pn.push(0);if(Pn.length>n)return {err:`En fazla ${n} düğüm yükü girilebilir.`};
+calc(v){const S=String(v.seg).split(';').map(parseList).filter(a=>a.length);if(!S.length||S.some(a=>a.length!==3||a.some(x=>!(x>0))))return {err:'Her parça için pozitif L, A, E gir.'};const n=S.length,Pn=parseList(v.P);while(Pn.length<n)Pn.push(0);if(Pn.length>n)return {err:`En fazla ${n} düğüm yükü girilebilir.`};
 const k=S.map(([L,A,E])=>E*1e3*A/L),fl=S.map(([L,A,E])=>L/(E*1e3*A)),dth=S.map(([L])=>v.al*1e-6*v.dT*L);/* iç kuvvet serbest uçlu: N_i = Σ_{j≥i} P_j */const N0=S.map((_,i)=>Pn.slice(i).reduce((s,p)=>s+p,0)*1000);let R=0,N=N0.slice(),closed=false,st=[];
 const free=N0.reduce((s,Ni,i)=>s+Ni*fl[i],0)+dth.reduce((s,d)=>s+d,0);if(v.sag==='Ankastre'){if(free>v.gap+1e-12){closed=true;R=(free-v.gap)/fl.reduce((s,f)=>s+f,0);N=N0.map(x=>x-R)}}
 const sig_=N.map((Ni,i)=>Ni/S[i][1]),dl=N.map((Ni,i)=>Ni*fl[i]+dth[i]),tot=dl.reduce((s,d)=>s+d,0),j=Math.max(1,Math.min(n,Math.round(v.ps)))-1,th=v.th*Math.PI/180,sn=sig_[j]*Math.cos(th)**2,tn=sig_[j]*Math.sin(th)*Math.cos(th);
@@ -2833,7 +2833,7 @@ theory:''});
 TOOLS.push({id:'pimbag',slug:'pimli-baglanti-kayma-ezilme-net-kesit',name:'Pimli bağlantı',course:3,
 title:'Pimli Bağlantı: Pim Kesmesi, Yatak (Ezilme) Gerilmesi ve Net Kesitte Çekme',
 desc:'Çekme kuvveti taşıyan lamanın pimli bağlantısında tek veya çift tesirli kesmeye göre pim çapı veya kayma gerilmesi, delikli net kesitte en büyük normal gerilme ve pim ile lama arasındaki yatak gerilmesi; emniyet kontrolü.',
-intro:'Kuvveti, lama genişliği ve kalınlığını girin. Pim çapı biliniyorsa gerilmeler, bilinmiyorsa izin verilen kayma gerilmesinden gerekli çap hesaplanır. Çatallı (iki yanlı) bağlantıda pim çift tesirli kesmeye çalışır.',
+intro:'Kuvveti, lama genişliği ve kalınlığını gir. Pim çapı biliniyorsa gerilmeler, bilinmiyorsa izin verilen kayma gerilmesinden gerekli çap hesaplanır. Çatallı (iki yanlı) bağlantıda pim çift tesirli kesmeye çalışır.',
 icon:'<rect x="4" y="18" width="34" height="16" rx="8" fill="var(--l1)" stroke="var(--co)" stroke-width="2.5"/><circle cx="30" cy="26" r="5" fill="var(--hot)"/><path d="M38 26h12" stroke="var(--ink)" stroke-width="3"/>',
 groups:[['Bağlantı',[F('P','Çekme kuvveti, P','kN',36),F('b','Lama genişliği, b','mm',45),F('t','Lama kalınlığı, t','mm',8),F('ts','Kesme tipi','','Çift tesirli',['Tek tesirli','Çift tesirli']),F('hes','Hesap','','Pim çapı (τ_em’den)',['Pim çapı (τ_em’den)','Gerilmeler (d bilinen)']),F('tem','İzin verilen kayma, τ_em','MPa',70),F('d','Pim çapı, d','mm',26)]]],
 show(v,k){if(k==='tem')return v.hes.startsWith('Pim');if(k==='d')return !v.hes.startsWith('Pim');return true},
@@ -2845,10 +2845,10 @@ theory:''});
 TOOLS.push({id:'kablo3b',slug:'uc-kablo-ile-tasinan-yuk-uzay-denge',name:'Uzayda kablo dengesi',course:13,
 title:'Uzayda Parçacık Dengesi: Üç Kabloyla Asılı Yükte Kablo Kuvvetleri',
 desc:'Bir noktada birleşen üç kablo ile taşınan yükte, kabloların bağlandığı noktaların koordinatlarından birim vektörler ve ΣF = 0 denge denklemlerinin çözümüyle kablo kuvvetleri.',
-intro:'Kabloların birleştiği A noktasının ve üç bağlantı noktasının koordinatlarını (x y z, metre) girin. Yük A noktasında −z (aşağı) yönündedir; isterseniz ek kuvvet bileşenleri de ekleyin.',
+intro:'Kabloların birleştiği A noktasının ve üç bağlantı noktasının koordinatlarını (x y z, metre) gir. Yük A noktasında −z (aşağı) yönündedir; istersen ek kuvvet bileşenleri de ekle.',
 icon:'<path d="M6 6L26 34L46 10M26 34L30 4" stroke="var(--co)" stroke-width="2.5" fill="none"/><rect x="20" y="34" width="12" height="12" fill="var(--hot)"/>',
 groups:[['Geometri',[F('A','Birleşme noktası A','','0 0 -6',null),F('B','1. kablo ucu B','','-3 -2 0',null),F('C','2. kablo ucu C','','4 -2 0',null),F('D','3. kablo ucu D','','0 3 0',null)]],['Yük',[F('W','Ağırlık, W (aşağı)','kN',12),F('Fe','Ek kuvvet (Fx Fy Fz)','kN','0 0 0',null)]]],txt:['A','B','C','D','Fe'],
-calc(v){const P=['A','B','C','D'].map(k=>V3(v[k]));if(P.some(p=>!p))return {err:'Koordinatları 3 bileşenli girin.'};const [A,...E]=P,u=E.map(p=>{const d=vsub(p,A),l=vlen(d);return l>0?vsc(d,1/l):null});if(u.some(x=>!x))return {err:'Kablo ucu A ile çakışıyor.'};const Fe=V3(v.Fe)||[0,0,0],L=vadd(Fe,[0,0,-v.W]);
+calc(v){const P=['A','B','C','D'].map(k=>V3(v[k]));if(P.some(p=>!p))return {err:'Koordinatları 3 bileşenli gir.'};const [A,...E]=P,u=E.map(p=>{const d=vsub(p,A),l=vlen(d);return l>0?vsc(d,1/l):null});if(u.some(x=>!x))return {err:'Kablo ucu A ile çakışıyor.'};const Fe=V3(v.Fe)||[0,0,0],L=vadd(Fe,[0,0,-v.W]);
 const M=[0,1,2].map(i=>u.map(w=>w[i])),D=detM(M);if(Math.abs(D)<1e-10)return {err:'Kablolar aynı düzlemde; uzay dengesi tek çözümlü değil.'};const T=gauss(M.map(r=>r.slice()),L.map(x=>-x)).x;
 return {main:['En büyük kablo kuvveti',Math.max(...T),'kN',3],kpis:T.map((t,i)=>[`T_A${'BCD'[i]}`,t,'kN',3]),warn:T.some(t=>t<-1e-9)?'Negatif kablo kuvveti çıktı: kablo basmaya çalışamaz, bu geometride denge kablolarla sağlanamaz.':'',
 steps:[...E.map((p,i)=>`Birim vektör u_A${'BCD'[i]} = (${'BCD'[i]} − A)/|${'BCD'[i]} − A| = (${u[i].map(x=>nz(x,4)).join(', ')}) ; |AB| = ${nz(vlen(vsub(p,A)),4)} m`),`Denge: T_AB·u_AB + T_AC·u_AC + T_AD·u_AD + F = 0, F = (${L.map(x=>nz(x)).join(', ')}) kN`,`ΣFx = 0, ΣFy = 0, ΣFz = 0 → 3 bilinmeyenli doğrusal sistem (det = ${nz(D,4)})`,`Çözüm: ${T.map((t,i)=>`T_A${'BCD'[i]} = ${nz(t,4)} kN`).join(' ; ')}`]}},
@@ -2857,7 +2857,7 @@ theory:''});
 TOOLS.push({id:'isenerji',slug:'is-enerji-yontemi-yay-surtunme-egik-duzlem',name:'İş-enerji yöntemi',course:18,
 title:'İş–Enerji Yöntemi: Eğik Düzlemde Kayan Blok, Yay ve Sürtünme',
 desc:'Eğik düzlemde aşağı kayan bloğun yaya çarpması: çarpma anındaki hız, yayın en büyük sıkışması, sürtünme ile kaybedilen enerji ve geri sekme; iş–enerji ilkesiyle adım adım çözüm.',
-intro:'Blok, yayın ucundan d kadar uzaktan v₀ hızıyla harekete başlar ve eğik düzlemde aşağı kayar. Yay düzleme paraleldir. Kinetik sürtünme katsayısı ve eğim açısını girin.',
+intro:'Blok, yayın ucundan d kadar uzaktan v₀ hızıyla harekete başlar ve eğik düzlemde aşağı kayar. Yay düzleme paraleldir. Kinetik sürtünme katsayısı ve eğim açısını gir.',
 icon:'<path d="M4 44L48 14" stroke="var(--ink)" stroke-width="3"/><rect x="12" y="28" width="10" height="8" fill="var(--hot)" transform="rotate(-34 17 32)"/><path d="M34 24l4-6 4 4 4-6" stroke="var(--co)" stroke-width="2" fill="none"/>',
 groups:[['Sistem',[F('m','Kütle, m','kg',5),F('th','Eğim açısı, θ','°',30),F('mu','Kinetik sürtünme, μ_k','',0.2),F('d','Yaya mesafe, d','m',2),F('v0','Başlangıç hızı, v₀','m/s',1),F('k','Yay sabiti, k','N/m',2000),F('g','Yerçekimi, g','m/s²',9.81)]]],
 calc(v){const t=v.th*Math.PI/180,g=v.g,F=v.m*g*(Math.sin(t)-v.mu*Math.cos(t));if(!(v.m>0&&v.k>0))return {err:'m ve k pozitif olmalı.'};const E1=.5*v.m*v.v0**2+F*v.d;if(E1<0)return {main:['Yaya çarpma hızı',0,'m/s',3],kpis:[],warn:'Blok yaya ulaşmadan durur (sürtünme baskın).',steps:[`Net aşağı kuvvet = mg(sinθ − μcosθ) = ${fmt(F,3)} N < 0`]};const v1=Math.sqrt(2*E1/v.m),xm=(F+Math.sqrt(F*F+2*v.k*E1))/v.k,Wf=v.mu*v.m*g*Math.cos(t)*(v.d+xm),stays=v.k*xm*0+(v.k*xm<=v.m*g*Math.sin(t)+v.mu*v.m*g*Math.cos(t));
@@ -2873,7 +2873,7 @@ theory:''});
 TOOLS.push({id:'ikikademe',slug:'iki-kademeli-sogutma-cevrimi-flas-odasi-r134a',name:'İki kademeli soğutma',course:29,
 title:'İki Kademeli Sıkıştırmalı Soğutma Çevrimi (Flaş Odalı, R-134a): COP ve Tek Kademeyle Karşılaştırma',
 desc:'Ara basınçta flaş (açık genleşme) odası olan iki kademeli R-134a çevriminde durum noktaları, flaş odasındaki buhar oranı, alçak ve yüksek basınç kademesi debileri, güçler, COP ve aynı basınçlar arasındaki tek kademeli çevrimle karşılaştırma.',
-intro:'Evaporatör ve kondenser sıcaklıklarını (veya basınçlarını), ara basıncı ve kompresör verimini girin. Ara basınç boş bırakılırsa yaklaşık en uygun değer P_ara = √(P_e·P_k) alınır. Durum noktaları R-134a tablolarından bulunur.',
+intro:'Evaporatör ve kondenser sıcaklıklarını (veya basınçlarını), ara basıncı ve kompresör verimini gir. Ara basınç boş bırakılırsa yaklaşık en uygun değer P_ara = √(P_e·P_k) alınır. Durum noktaları R-134a tablolarından bulunur.',
 icon:'<path d="M8 44V8h36v36" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M8 26h36" stroke="var(--hot)" stroke-width="3" stroke-dasharray="4 3"/><circle cx="26" cy="26" r="6" fill="var(--l1)" stroke="var(--co)" stroke-width="2.5"/>',
 groups:[['Basınç seviyeleri',[F('gir','Giriş türü','','Sıcaklıklarla',['Sıcaklıklarla','Basınçlarla']),F('Te','Evaporatör (doyma) sıcaklığı, T_e','°C',-20),F('Tc','Kondenser (doyma) sıcaklığı, T_k','°C',40),F('Pe','Evaporatör basıncı, P_e','kPa',140),F('Pc','Kondenser basıncı, P_k','kPa',800),F('Pi','Ara basınç, P_ara (boşsa √(P_e·P_k))','kPa','')]],['Çevrim',[F('ek','Kompresörlerin izentropik verimi, η_k','',1),F('dm','Debi tanımı','','Soğutma yükü',['Soğutma yükü','Kondenser debisi']),F('QL','Soğutma yükü, Q̇_L','kW',20),F('md','Kondenserden geçen debi, ṁ_Y','kg/s',.1)]]],
 show(v,k){if(k==='Te'||k==='Tc')return v.gir==='Sıcaklıklarla';if(k==='Pe'||k==='Pc')return v.gir==='Basınçlarla';if(k==='QL')return v.dm==='Soğutma yükü';if(k==='md')return v.dm==='Kondenser debisi';return true},
@@ -2882,7 +2882,7 @@ calc(v){let se,sc;if(v.gir==='Sıcaklıklarla'){se=r134Sat(v.Te);sc=r134Sat(v.Tc
  if(!se||!sc)return {err:'Sıcaklık/basınç R-134a tablosu dışında (−40…100 °C).'};if(sc.P<=se.P)return {err:'Kondenser basıncı evaporatör basıncından büyük olmalı.'};if(v.ek<=0||v.ek>1)return {err:'Kompresör verimi 0–1 arasında olmalı.'};
  const auto=v.Pi===''||!isFinite(v.Pi),Pi=auto?Math.sqrt(se.P*sc.P):v.Pi;if(Pi<=se.P||Pi>=sc.P)return {err:'Ara basınç evaporatör ve kondenser basınçları arasında olmalı.'};const si=r134SatP(Pi);if(!si)return {err:'Ara basınç tablo dışında.'};
  const h1=se.hg,s1=se.sg,p2s=r134P(Pi,'s',s1);if(p2s.err)return {err:p2s.err};const h2=h1+(p2s.h-h1)/v.ek,p2=r134P(Pi,'h',h2);
- const h3=sc.hf,h4=h3,x4=(h4-si.hf)/(si.hg-si.hf);if(x4<0||x4>1)return {err:'Kısılma sonrası durum flaş odasında iki fazlı değil; basınçları kontrol edin.'};
+ const h3=sc.hf,h4=h3,x4=(h4-si.hf)/(si.hg-si.hf);if(x4<0||x4>1)return {err:'Kısılma sonrası durum flaş odasında iki fazlı değil; basınçları kontrol et.'};
  const h5=si.hf,h6=h5,x6=(h6-se.hf)/(se.hg-se.hf),h7=si.hg,h9=x4*h7+(1-x4)*h2,p9=r134P(Pi,'h',h9);if(p9.err)return {err:p9.err};
  const p10s=r134P(sc.P,'s',p9.s);if(p10s.err)return {err:p10s.err};const h10=h9+(p10s.h-h9)/v.ek,p10=r134P(sc.P,'h',h10);
  const qL=(1-x4)*(h1-h6),wL=(1-x4)*(h2-h1),wH=h10-h9,w=wL+wH,qH=h10-h3,cop=qL/w;
@@ -2910,13 +2910,13 @@ theory:''});
 TOOLS.push({id:'gazsogutma',slug:'gazli-sogutma-cevrimi-ters-brayton',name:'Gazlı soğutma çevrimi',course:29,
 title:'Gazlı Soğutma Çevrimi (Ters Brayton): Sıcaklıklar, Net İş, Soğutma Yükü ve COP',
 desc:'Hava (ideal gaz) ile çalışan ters Brayton soğutma çevriminde kompresör ve türbin çıkış sıcaklıkları, kompresör ve türbin işi, net iş, birim kütle başına soğutma, COP ve istenen soğutma yükü için hava debisi.',
-intro:'Kompresör girişi (soğutulan ortamdan çıkan hava) ve türbin girişi (ısı atımından sonraki hava) sıcaklıklarını, basınç oranını ve kompresör/türbin verimlerini girin. Özgül ısılar sabit kabul edilir.',
+intro:'Kompresör girişi (soğutulan ortamdan çıkan hava) ve türbin girişi (ısı atımından sonraki hava) sıcaklıklarını, basınç oranını ve kompresör/türbin verimlerini gir. Özgül ısılar sabit kabul edilir.',
 icon:'<path d="M6 36L18 16h16l12 20z" fill="var(--l1)" stroke="var(--co)" stroke-width="3" stroke-linejoin="round"/><path d="M12 44h28" stroke="var(--hot)" stroke-width="3"/><circle cx="26" cy="27" r="3" fill="var(--co)"/>',
 groups:[['Çevrim',[F('T1','Kompresör girişi, T₁','°C',-23),F('T3','Türbin girişi, T₃','°C',27),F('rp','Basınç oranı, P₂/P₁','',4),F('ec','Kompresör izentropik verimi, η_k','',0.8),F('et','Türbin izentropik verimi, η_t','',0.85)]],['Akışkan ve yük',[F('cp','Özgül ısı, c_p','kJ/kgK',1.005),F('k','Özgül ısılar oranı, k','',1.4),F('QL','Soğutma yükü, Q̇_L','kW',15)]]],
 calc(v){if(v.rp<=1)return {err:'Basınç oranı 1’den büyük olmalı.'};if(v.ec<=0||v.ec>1||v.et<=0||v.et>1)return {err:'Verimler 0–1 arasında olmalı.'};
  const T1=v.T1+273.15,T3=v.T3+273.15,e=(v.k-1)/v.k,r=v.rp**e,T2s=T1*r,T2=T1+(T2s-T1)/v.ec,T4s=T3/r,T4=T3-v.et*(T3-T4s);
  const wc=v.cp*(T2-T1),wt=v.cp*(T3-T4),wn=wc-wt,qL=v.cp*(T1-T4),qH=v.cp*(T2-T3);
- if(T4>=T1)return {err:`Türbin çıkışı (${fmt(T4-273.15,1)} °C) kompresör girişinden soğuk değil; çevrim soğutma yapmıyor. Basınç oranını artırın veya T₃’ü düşürün.`};
+ if(T4>=T1)return {err:`Türbin çıkışı (${fmt(T4-273.15,1)} °C) kompresör girişinden soğuk değil; çevrim soğutma yapmıyor. Basınç oranını artır veya T₃’ü düşür.`};
  if(T2<=T3)return {err:`Kompresör çıkışı (${fmt(T2-273.15,1)} °C) türbin girişinden sıcak olmalı; aksi hâlde çevre ısı atılamaz.`};
  const cop=qL/wn,md=v.QL/qL;
  return {main:['Soğutma etkinlik katsayısı, COP',cop,'',3],tag:`T₄ = ${fmt(T4-273.15,1)} °C · ṁ = ${fmt(md,3)} kg/s`,
@@ -2937,7 +2937,7 @@ const FUELS=[ // [ad, C, H, S (kütle kesri), HHV kJ/kg] : ders sunusundaki değ
 TOOLS.push({id:'yakitemisyon',slug:'fosil-yakit-co2-so2-emisyonu-santral-yakit-tuketimi',name:'Yakıt tüketimi ve CO₂ emisyonu',course:32,
 title:'Fosil Yakıt Yanması: Santral Yakıt Tüketimi, CO₂ ve SO₂ Emisyonu, kg CO₂/kWh',
 desc:'Kütlesel bileşimi (C, H, S) ve üst ısıl değeri bilinen yakıtın santralde ya da belirli bir miktarda yakılmasıyla açığa çıkan ısı, üretilen elektrik, yakıt tüketimi, CO₂, SO₂ ve su buharı miktarı, birim elektrik başına CO₂ ve teorik hava ihtiyacı.',
-intro:'Yakıtı seçin (ders sunusundaki bileşim ve ısıl değerler) ya da kendi bileşiminizi girin. Santral gücü ve verimiyle yıllık yakıt ve emisyonu, ya da yakılan yakıt miktarıyla enerji ve emisyonu hesaplayın. Yakıttaki karbonun tamamının CO₂’ye, kükürdün SO₂’ye, hidrojenin H₂O’ya dönüştüğü (tam yanma) kabul edilir.',
+intro:'Yakıtı seç (ders sunusundaki bileşim ve ısıl değerler) ya da kendi bileşimini gir. Santral gücü ve verimiyle yıllık yakıt ve emisyonu, ya da yakılan yakıt miktarıyla enerji ve emisyonu hesapla. Yakıttaki karbonun tamamının CO₂’ye, kükürdün SO₂’ye, hidrojenin H₂O’ya dönüştüğü (tam yanma) kabul edilir.',
 icon:'<path d="M26 6c8 10 14 16 14 26a14 14 0 0 1-28 0c0-6 4-10 6-14 2 6 4 8 8 8-2-8 0-14 0-20z" fill="var(--l2)" stroke="var(--hot)" stroke-width="2.5" stroke-linejoin="round"/>',
 groups:[['Yakıt',[F('fu','Yakıt','',FUELS[1][0],FUELS.map(f=>f[0])),F('C','Karbon, C','%',80),F('H','Hidrojen, H','%',5),F('S','Kükürt, S','%',1),F('HV','Üst ısıl değer, HHV','kJ/kg',30000)]],['Hesap',[F('md','Hesap türü','','Santral (güç → yakıt)',['Santral (güç → yakıt)','Yakıt miktarı → enerji']),F('P','Net elektrik gücü','MW',500),F('eta','Santral (ısıl) verimi','%',38),F('h','Yıllık çalışma süresi','h',7000),F('m','Yakılan yakıt','kg',1000)]]],
 show(v,k){if(['C','H','S','HV'].includes(k))return v.fu==='Özel bileşim';if(k==='P'||k==='h')return v.md==='Santral (güç → yakıt)';if(k==='m')return v.md!=='Santral (güç → yakıt)';return true},
@@ -2966,7 +2966,7 @@ theory:''});
 TOOLS.push({id:'nukleer',slug:'nukleer-santral-uranyum-235-yakit-ihtiyaci',name:'Nükleer yakıt ihtiyacı',course:32,
 title:'Nükleer Santral: Fisyona Uğrayan U-235 Miktarı, Zenginleştirilmiş Yakıt ve Eşdeğer Kömür',
 desc:'Elektrik gücü, verim ve kapasite faktöründen yıllık ısıl enerji, fisyona uğrayan U-235 kütlesi, gereken zenginleştirilmiş uranyum, aynı ısı için yakılması gereken karbon (kömür) ve önlenen CO₂.',
-intro:'Santralin net elektrik gücünü, ısıl verimini ve kapasite faktörünü girin. 1 kg U-235’in tamamen fisyonu 6,73 × 10¹⁰ kJ ısı verir (ders sunusu). Zenginleştirme oranı, yakıttaki U-235 payıdır.',
+intro:'Santralin net elektrik gücünü, ısıl verimini ve kapasite faktörünü gir. 1 kg U-235’in tamamen fisyonu 6,73 × 10¹⁰ kJ ısı verir (ders sunusu). Zenginleştirme oranı, yakıttaki U-235 payıdır.',
 icon:'<circle cx="26" cy="26" r="5" fill="var(--hot)"/><ellipse cx="26" cy="26" rx="20" ry="8" fill="none" stroke="var(--co)" stroke-width="2.5"/><ellipse cx="26" cy="26" rx="20" ry="8" fill="none" stroke="var(--co)" stroke-width="2.5" transform="rotate(60 26 26)"/><ellipse cx="26" cy="26" rx="20" ry="8" fill="none" stroke="var(--co)" stroke-width="2.5" transform="rotate(120 26 26)"/>',
 groups:[['Santral',[F('P','Net elektrik gücü','MW',4800),F('eta','Isıl verim','%',33),F('kf','Kapasite faktörü','%',83)]],['Yakıt',[F('zen','Zenginleştirme (U-235 oranı)','%',4),F('ef','U-235 fisyon enerjisi','kJ/kg',6.73e10),F('HVk','Karşılaştırma: kömür/karbon ısıl değeri','kJ/kg',32800),F('Ck','Kömürün karbon oranı','%',100)]]],
 calc(v){if(v.eta<=0||v.eta>100||v.kf<=0||v.kf>100||v.zen<=0||v.zen>100)return {err:'Verim, kapasite faktörü ve zenginleştirme 0–100 % arasında olmalı.'};
@@ -2983,7 +2983,7 @@ const BGK=[ // [kaynak, biyogaz verimi aralığı L/kg organik kuru madde, metan
 TOOLS.push({id:'biyogaz',slug:'biyogaz-uretimi-hesabi-buswell-esitligi',name:'Biyogaz üretimi',course:32,
 title:'Biyogaz Üretimi: Hammadde ve Hayvan Gübresinden Biyogaz, Metan, Elektrik Eşdeğeri ve Buswell Eşitliği',
 desc:'Hammadde miktarı ve verimden günlük biyogaz ve elektrik; hayvan sayısı ve canlı ağırlıktan yaş gübre ve biyogaz; elementel bileşimden Buswell eşitliğiyle teorik metan verimi ve biyogazdaki metan oranı.',
-intro:'Hesap türünü seçin. Biyogaz verimleri ve metan oranları ders sunusundaki tablodan (TÜBA 2022) gelir; tablodaki aralığın ortası varsayılan alınır, kendi değerinizi yazabilirsiniz. 1 m³ biyogaz ≈ 4,70 kWh elektrik kabulü sunudaki örnekten alınmıştır.',
+intro:'Hesap türünü seç. Biyogaz verimleri ve metan oranları ders sunusundaki tablodan (TÜBA 2022) gelir; tablodaki aralığın ortası varsayılan alınır, kendi değerini yazabilirsin. 1 m³ biyogaz ≈ 4,70 kWh elektrik kabulü sunudaki örnekten alınmıştır.',
 icon:'<path d="M10 22h32v20a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z" fill="var(--l3)" stroke="var(--co)" stroke-width="2.5"/><path d="M16 22c0-8 20-8 20 0" fill="none" stroke="var(--co)" stroke-width="2.5"/><path d="M26 14V4M22 8l4-4 4 4" fill="none" stroke="var(--hot)" stroke-width="2.5"/>',
 groups:[['Hesap',[F('md','Hesap türü','','Hammadde ve verim',['Hammadde ve verim','Hayvan gübresi','Buswell eşitliği'])]],
  ['Hammadde',[F('Q','Hammadde miktarı','ton/gün',5),F('Y','Biyogaz verimi','m³/ton',185)]],
@@ -2995,7 +2995,7 @@ pos:['Q','Y','N','W','okm','c','mo','ke'],blank:['go','Yg'],
 calc(v){
  if(v.md==='Buswell eşitliği'){const {c,hh:h,o,n,s}=v;if(c<=0)return {err:'c sıfırdan büyük olmalı.'};
   const x=(4*c+h-2*o-3*n-2*s)/8,y=(4*c-h-2*o+3*n+2*s)/4,co2=c-x,M=12.011*c+1.008*h+15.999*o+14.007*n+32.06*s,L=x*22.414/M*1000,fr=x/(x+co2);
-  if(x<=0)return {err:'Bu bileşim metan vermiyor (x ≤ 0).'};if(co2<0)return {err:'Bu bileşimde CO₂ katsayısı negatif çıkıyor; bileşimi kontrol edin.'};
+  if(x<=0)return {err:'Bu bileşim metan vermiyor (x ≤ 0).'};if(co2<0)return {err:'Bu bileşimde CO₂ katsayısı negatif çıkıyor; bileşimi kontrol et.'};
   return {main:['Teorik metan verimi',L,'L CH₄/kg (0 °C, 1 atm)',1],tag:`Biyogazda CH₄ = %${fmt(fr*100,1)}`,
   kpis:[['CH₄ katsayısı, x',x,'mol',4],['CO₂ katsayısı, c − x',co2,'mol',4],['Gereken su, y',y,'mol',4],['NH₃',n,'mol',2],['H₂S',s,'mol',2],['Mol kütlesi, M',M,'g/mol',2],['Biyogazda metan oranı',fr*100,'%',1],['Toplam biyogaz verimi',(x+co2)*22.414/M*1000,'L/kg',1],['Metan kütle verimi',x*16.043/M,'kg CH₄/kg',4]],
   warn:'Sunudaki x ifadesinde S teriminin işareti +2S yazılmış; H ve O atom dengesi kurulduğunda x = (4c + h − 2o − 3n − 2s)/8 çıkar. Kükürt yoksa (s = 0) iki ifade aynıdır.',
@@ -3029,7 +3029,7 @@ function oneTermAt(geo,Bi,tau){const o=oneTerm(geo,Bi),th0=o.A*Math.exp(-o.l*o.l
 TOOLS.push({id:'tekterim',slug:'gecici-iletim-tek-terim-yaklasimi-cok-boyutlu',name:'Tek terim yaklaşımı',course:1,
 title:'Geçici Isı İletimi: Tek Terim Yaklaşımı (Duvar, Silindir, Küre) ve Çok Boyutlu Çarpım Çözümü',
 desc:'Biot sayısı 0,1’den büyük olduğu için toplu kapasite yönteminin kullanılamadığı cisimlerde λ₁ ve A₁ katsayılarıyla merkez ve yüzey sıcaklığı, aktarılan ısı oranı Q/Q_max ve istenen merkez sıcaklığına ulaşma süresi; kısa silindir ve dikdörtgen blok için çarpım çözümü.',
-intro:'Geometriyi, boyutları, ısıl iletkenlik ve ısıl yayınım katsayısını, başlangıç ve ortam sıcaklıklarını, taşınım katsayısını ve süreyi girin. λ₁ ve A₁ tablodan okunmaz, karakteristik denklemden hesaplanır. Fourier sayısı τ > 0,2 olmalıdır.',
+intro:'Geometriyi, boyutları, ısıl iletkenlik ve ısıl yayınım katsayısını, başlangıç ve ortam sıcaklıklarını, taşınım katsayısını ve süreyi gir. λ₁ ve A₁ tablodan okunmaz, karakteristik denklemden hesaplanır. Fourier sayısı τ > 0,2 olmalıdır.',
 icon:'<rect x="8" y="12" width="36" height="28" rx="3" fill="var(--l2)" stroke="var(--hot)" stroke-width="2.5"/><path d="M8 26c8-14 28-14 36 0" fill="none" stroke="var(--co)" stroke-width="2.5"/><circle cx="26" cy="26" r="3" fill="var(--co)"/>',
 groups:[['Geometri',[F('geo','Cisim','','Küre',['Düzlem duvar (2L kalınlık)','Uzun silindir','Küre','Kısa silindir (çarpım)','Dikdörtgen blok (çarpım)']),F('L','Duvar kalınlığı 2L','mm',40),F('D','Çap D','mm',80),F('H','Yükseklik H','mm',50),F('a','Kenar a','mm',50),F('b','Kenar b','mm',50),F('c','Kenar c','mm',50)]],
  ['Malzeme',[F('k','Isıl iletkenlik, k','W/m·K',0.571),F('al','Isıl yayınım, α','m²/s',1.36e-7)]],
@@ -3070,7 +3070,7 @@ const ZKF={'Sıralı':[.70,.80,.86,.90,.93,.96,.98,.99],'Şaşırtmalı':[.64,.7
 TOOLS.push({id:'borudemeti',slug:'boru-demeti-capraz-akis-zukauskas',name:'Boru demeti (çapraz akış)',course:1,
 title:'Boru Demeti Üzerinde Çapraz Akış: Zukauskas Bağıntısı, Çıkış Sıcaklığı, Isı Transferi ve Basınç Düşüşü',
 desc:'Sıralı veya şaşırtmalı dizilmiş boru demetinde en büyük hız, Reynolds sayısı, Zukauskas bağıntısıyla Nusselt sayısı ve sıra sayısı düzeltmesi, ısı taşınım katsayısı, akışkan çıkış sıcaklığı, logaritmik sıcaklık farkı, ısı transferi ve (sürtünme katsayısı girilirse) basınç düşüşü.',
-intro:'Diziliş, boru çapı, enine ve boyuna adımlar, sıra sayısı ve her sıradaki boru sayısını girin. Akışkan özelliklerini (ortalama sıcaklıkta) ve yüzey sıcaklığındaki Pr_s değerini tablodan yazın. Basınç düşüşü için f ve χ, ders kitabındaki grafikten okunarak girilir; boş bırakılırsa hesaplanmaz.',
+intro:'Diziliş, boru çapı, enine ve boyuna adımlar, sıra sayısı ve her sıradaki boru sayısını gir. Akışkan özelliklerini (ortalama sıcaklıkta) ve yüzey sıcaklığındaki Pr_s değerini tablodan yaz. Basınç düşüşü için f ve χ, ders kitabındaki grafikten okunarak girilir; boş bırakılırsa hesaplanmaz.',
 icon:'<g fill="var(--l1)" stroke="var(--co)" stroke-width="2"><circle cx="16" cy="14" r="5"/><circle cx="16" cy="38" r="5"/><circle cx="36" cy="26" r="5"/><circle cx="36" cy="50" r="5"/><circle cx="36" cy="2" r="5"/></g><path d="M2 26h8" stroke="var(--hot)" stroke-width="2.5"/>',
 groups:[['Demet',[F('dz','Diziliş','','Sıralı',['Sıralı','Şaşırtmalı']),F('D','Boru dış çapı, D','mm',21),F('ST','Enine adım, S_T','mm',80),F('SL','Boyuna adım, S_L','mm',80),F('NL','Akış yönünde sıra sayısı, N_L','',16),F('NT','Her sıradaki boru sayısı, N_T','',8),F('Lb','Boru boyu','m',1)]],
  ['Akış',[F('V','Yaklaşım hızı, V','m/s',4.5),F('Ti','Akışkan giriş sıcaklığı, T_i','°C',300),F('Ts','Boru yüzey sıcaklığı, T_s','°C',80)]],
@@ -3087,7 +3087,7 @@ calc(v){const D=v.D/1000,ST=v.ST/1000,SL=v.SL/1000;if(ST<=D)return {err:'Enine a
  return {main:['Isı transferi, Q̇',Q/1000,'kW',3],tag:`T_e = ${fmt(Te,2)} °C · ısı ${yon}`,
  kpis:[['Akışkan çıkış sıcaklığı, T_e',Te,'°C',2],['Isı taşınım katsayısı, h',h,'W/m²·K',2],['En büyük hız, V_max',Vmax,'m/s',3],['Reynolds sayısı, Re_D',Re,'',0],['Nusselt sayısı (N_L ≥ 16)',Nu16,'',3],['Sıra düzeltmesi, F',Fc,'',3],['Ortalama Nusselt sayısı, Nu_D',Nu,'',3],['Toplam boru sayısı, N',N,'',0],['Isı transfer alanı, A_s',As,'m²',3],['Kütlesel debi, ṁ',md,'kg/s',4],['Logaritmik sıcaklık farkı, ΔT_lm',Math.abs(dTlm),'°C',2],...(hasP?[['Basınç düşüşü, ΔP',dP,'Pa',2]]:[])],
  warn:v.Pr<0.7||v.Pr>500?'Zukauskas bağıntısı 0,7 < Pr < 500 için geçerlidir.':'',
- steps:[`${how} = ${fmt(Vmax,3)} m/s`,`Re_D = ρV_maxD/μ = ${sig(v.rho)}·${fmt(Vmax,3)}·${fmt(D,4)}/${sig(v.mu)} = ${fmt(Re,0)}`,`${v.dz} düzen, Re = ${fmt(Re,0)} aralığı: Nu_D = ${fRow} = ${fmt(Nu16,3)}`,v.NL<16?`N_L = ${sig(v.NL)} < 16 → düzeltme F = ${fmt(Fc,3)} → Nu_D = ${fmt(Nu,3)}`:`N_L ≥ 16, düzeltme gerekmez`,`h = Nu·k/D = ${fmt(Nu,3)}·${sig(v.kf)}/${fmt(D,4)} = ${fmt(h,2)} W/m²K`,`N = N_L·N_T = ${N} ; A_s = NπDL = ${fmt(As,3)} m² ; ṁ = ρ_i·V·(N_T·S_T·L) = ${fmt(md,4)} kg/s`,`T_e = T_s − (T_s − T_i)·exp(−A_s·h/(ṁc_p)) = ${fmt(Te,2)} °C`,`ΔT_lm = [(T_s − T_i) − (T_s − T_e)]/ln[(T_s − T_i)/(T_s − T_e)] = ${fmt(dTlm,2)} °C → Q̇ = hA_s|ΔT_lm| = ${fmt(Q,0)} W (${yon})`,hasP?`ΔP = N_L·f·χ·ρV_max²/2 = ${sig(v.NL)}·${sig(v.f)}·${sig(v.chi)}·${sig(v.rho)}·${fmt(Vmax,3)}²/2 = ${fmt(dP,2)} Pa`:'Basınç düşüşü için f ve χ değerlerini grafikten okuyup girin.']}},
+ steps:[`${how} = ${fmt(Vmax,3)} m/s`,`Re_D = ρV_maxD/μ = ${sig(v.rho)}·${fmt(Vmax,3)}·${fmt(D,4)}/${sig(v.mu)} = ${fmt(Re,0)}`,`${v.dz} düzen, Re = ${fmt(Re,0)} aralığı: Nu_D = ${fRow} = ${fmt(Nu16,3)}`,v.NL<16?`N_L = ${sig(v.NL)} < 16 → düzeltme F = ${fmt(Fc,3)} → Nu_D = ${fmt(Nu,3)}`:`N_L ≥ 16, düzeltme gerekmez`,`h = Nu·k/D = ${fmt(Nu,3)}·${sig(v.kf)}/${fmt(D,4)} = ${fmt(h,2)} W/m²K`,`N = N_L·N_T = ${N} ; A_s = NπDL = ${fmt(As,3)} m² ; ṁ = ρ_i·V·(N_T·S_T·L) = ${fmt(md,4)} kg/s`,`T_e = T_s − (T_s − T_i)·exp(−A_s·h/(ṁc_p)) = ${fmt(Te,2)} °C`,`ΔT_lm = [(T_s − T_i) − (T_s − T_e)]/ln[(T_s − T_i)/(T_s − T_e)] = ${fmt(dTlm,2)} °C → Q̇ = hA_s|ΔT_lm| = ${fmt(Q,0)} W (${yon})`,hasP?`ΔP = N_L·f·χ·ρV_max²/2 = ${sig(v.NL)}·${sig(v.f)}·${sig(v.chi)}·${sig(v.rho)}·${fmt(Vmax,3)}²/2 = ${fmt(dP,2)} Pa`:'Basınç düşüşü için f ve χ değerlerini grafikten okuyup gir.']}},
 theory:''});
 
 /* ---------- Tablolar ve diyagramlar ---------- */
@@ -3129,7 +3129,7 @@ o+=dot(X(crit[0]),Y(crit[yi]))+(hs?lbl(X(crit[0])+10,Y(crit[yi])+18,'kritik nokt
 return tSvg(W,H,o+lbl((x0+x1)/2,H-6,'entropi s [kJ/kg·K]','middle')+lbl(x0-6,y1-6,hs?'h [kJ/kg]':'T [°C]','end'),hs?'Suyun h-s (Mollier) diyagramı':'Suyun T-s diyagramı')}
 
 function superheatHTML(){const PS=[10,50,100,200,300,500,800,1000,1400,2000,3000,4000,6000,8000,10000,15000],TS=[50,100,150,200,250,300,350,400,450,500,600,700,800];
-return `<p class="tnote">Her basınç için ilk satır doymuş buhar (g) değerleridir. Başlığa tıklayarak açın.</p>`+PS.map((P,i)=>{const Pm=P/1000,Ts=tsat(Pm),g=reg2(Ts+1e-6,Pm),rows=[[`Doymuş (${tN(Ts-273.15,2)})`,sig(g.v,4),tN(g.u,1),tN(g.h,1),tN(g.s,4)]];for(const T of TS){if(T+273.15<=Ts+.01)continue;const q=props(T+273.15,Pm);if(!q||q.reg!==2)continue;rows.push([String(T),sig(q.v,4),tN(q.u,1),tN(q.h,1),tN(q.s,4)])}
+return `<p class="tnote">Her basınç için ilk satır doymuş buhar (g) değerleridir. Başlığa tıklayarak aç.</p>`+PS.map((P,i)=>{const Pm=P/1000,Ts=tsat(Pm),g=reg2(Ts+1e-6,Pm),rows=[[`Doymuş (${tN(Ts-273.15,2)})`,sig(g.v,4),tN(g.u,1),tN(g.h,1),tN(g.s,4)]];for(const T of TS){if(T+273.15<=Ts+.01)continue;const q=props(T+273.15,Pm);if(!q||q.reg!==2)continue;rows.push([String(T),sig(q.v,4),tN(q.u,1),tN(q.h,1),tN(q.s,4)])}
 return `<details class="tacc"${i===5?' open':''}><summary>P = ${fmt(P,0)} kPa (${fmt(Pm,P<100?2:Pm<1?1:0)} MPa) &nbsp;·&nbsp; T<sub>doyma</sub> = ${tN(Ts-273.15,2)} °C</summary>${tTab(['T [°C]','v [m³/kg]','u [kJ/kg]','h [kJ/kg]','s [kJ/kg·K]'],rows)}</details>`}).join('')}
 function compressedHTML(){const PS=[5000,10000,15000,20000,30000],TS=[0,20,40,60,80,100,140,180,220,260,300,340];
 return PS.map((P,i)=>{const Pm=P/1000,Ts=Pm<=22?tsat(Pm):1e9,rows=[];for(const T of TS){const Tk=T+273.15;if(Tk>=Ts||Tk>623.15)continue;const q=reg1(Math.max(Tk,273.16),Pm);rows.push([String(T),sig(q.v,5),tN(q.u,2),tN(q.h,2),tN(q.s,4)])}
@@ -3155,10 +3155,10 @@ const TABLES=[
 {id:'moody',k:'Diyagram',c:0,t:'Moody diyagramı',d:'Darcy sürtünme katsayısı f; laminer bölgede f = 64/Re, türbülanslı bölgede Colebrook denklemiyle çizilmiştir. Sağdaki sayılar bağıl pürüzlülük ε/D.',h:moodySvg},
 {id:'ntu',k:'Diyagram',c:1,t:'Etkenlik–NTU diyagramı',d:'Isı değiştiricilerde ε = q/q<sub>max</sub>. C<sub>r</sub> = C<sub>min</sub>/C<sub>max</sub>. Aynı NTU’da ters akış her zaman daha etkilidir.',
  h:()=>ntuSvg()+`<p class="tnote">Ters akış: ε = [1 − e<sup>−NTU(1−C<sub>r</sub>)</sup>] / [1 − C<sub>r</sub>e<sup>−NTU(1−C<sub>r</sub>)</sup>] (C<sub>r</sub> = 1 için ε = NTU/(1+NTU)). Paralel akış: ε = [1 − e<sup>−NTU(1+C<sub>r</sub>)</sup>] / (1 + C<sub>r</sub>).</p>`},
-{id:'iletkenlik',k:'Tablo',c:1,t:'Isıl iletkenlik ve taşınım katsayıları',d:'Oda sıcaklığına yakın tipik değerler. Tasarımda üretici verisini kullanın.',
+{id:'iletkenlik',k:'Tablo',c:1,t:'Isıl iletkenlik ve taşınım katsayıları',d:'Oda sıcaklığına yakın tipik değerler. Tasarımda üretici verisini kullan.',
  h:()=>tTab(['Malzeme','k [W/m·K]'],[['Bakır (saf)','≈ 400'],['Alüminyum (saf)','≈ 237'],['Alüminyum alaşımı','120–180'],['Pirinç','≈ 110'],['Karbon çeliği','45–55'],['Paslanmaz çelik','14–16'],['Dökme demir','≈ 50'],['Beton','1,0–1,8'],['Cam','0,8–1,4'],['Tuğla','0,6–0,9'],['Su (sıvı)','≈ 0,6'],['Ahşap','0,1–0,2'],['Taş yünü / cam yünü','0,035–0,045'],['EPS / XPS köpük','0,030–0,040'],['Poliüretan köpük','0,022–0,028'],['Hava (durgun)','≈ 0,026']])+tTab(['Taşınım türü','h [W/m²·K]'],[['Doğal taşınım, gaz','2–25'],['Doğal taşınım, sıvı','50–1 000'],['Zorlanmış taşınım, gaz','25–300'],['Zorlanmış taşınım, sıvı','100–20 000'],['Kaynama ve yoğuşma','2 500–100 000']])},
 {id:'malzeme',k:'Tablo',c:3,t:'Yapı ve makine malzemelerinin mukavemet değerleri',d:'Minimum akma (R<sub>e</sub>) ve çekme (R<sub>m</sub>) dayanımları ince kesitler (t veya d ≤ 16 mm) içindir; kalın kesitlerde değerler düşer. Yorulma dayanımları çelikler için R<sub>m</sub>’den yaklaşık oranlarla hesaplanmıştır: σ<sub>bW</sub> ≈ 0,5·R<sub>m</sub> (tam değişken eğilme), σ<sub>zdW</sub> ≈ 0,4·R<sub>m</sub> (tam değişken çekme-basma), τ<sub>tW</sub> ≈ 0,3·R<sub>m</sub> (tam değişken burulma).',
- h:()=>tTab(['Malzeme (EN)','Eski ad (DIN)','Durum','R<sub>e</sub><br>MPa','R<sub>m</sub><br>MPa','σ<sub>bW</sub><br>MPa','σ<sub>zdW</sub><br>MPa','τ<sub>tW</sub><br>MPa','Tipik kullanım'],MATL.map(m=>[m[0],m[1],m[2],String(m[3]),String(m[4]),...(m[5]?[0.5,0.4,0.3].map(f=>fmt(f*m[4],0)):['—','—','—']),m[6]]))+`<p class="tnote">Dökme demirlerde yorulma oranları farklıdır ve çentiğe duyarlılık düşüktür; değerler için malzeme standardına bakın. Islah edilmiş çeliklerde dayanım çapla belirgin biçimde azalır (örneğin C45E: d ≤ 16 mm’de R<sub>e</sub> = 490 MPa, 40–100 mm’de yaklaşık 370 MPa).</p>`+tTab(['Malzeme','E [GPa]','G [GPa]','ν','ρ [kg/m³]'],[['Çelik','200–210','≈ 80','0,30','7850'],['Paslanmaz çelik (östenitik)','≈ 195','≈ 75','0,30','7900'],['Gri dökme demir','100–130','≈ 45','0,26','7200'],['Küresel grafitli dökme demir','≈ 170','≈ 65','0,28','7100'],['Alüminyum alaşımı','≈ 70','≈ 26','0,33','2700'],['Bakır','110–120','≈ 45','0,34','8900'],['Pirinç','≈ 100','≈ 37','0,34','8500'],['Titanyum alaşımı','≈ 114','≈ 44','0,34','4430']])},
+ h:()=>tTab(['Malzeme (EN)','Eski ad (DIN)','Durum','R<sub>e</sub><br>MPa','R<sub>m</sub><br>MPa','σ<sub>bW</sub><br>MPa','σ<sub>zdW</sub><br>MPa','τ<sub>tW</sub><br>MPa','Tipik kullanım'],MATL.map(m=>[m[0],m[1],m[2],String(m[3]),String(m[4]),...(m[5]?[0.5,0.4,0.3].map(f=>fmt(f*m[4],0)):['—','—','—']),m[6]]))+`<p class="tnote">Dökme demirlerde yorulma oranları farklıdır ve çentiğe duyarlılık düşüktür; değerler için malzeme standardına bak. Islah edilmiş çeliklerde dayanım çapla belirgin biçimde azalır (örneğin C45E: d ≤ 16 mm’de R<sub>e</sub> = 490 MPa, 40–100 mm’de yaklaşık 370 MPa).</p>`+tTab(['Malzeme','E [GPa]','G [GPa]','ν','ρ [kg/m³]'],[['Çelik','200–210','≈ 80','0,30','7850'],['Paslanmaz çelik (östenitik)','≈ 195','≈ 75','0,30','7900'],['Gri dökme demir','100–130','≈ 45','0,26','7200'],['Küresel grafitli dökme demir','≈ 170','≈ 65','0,28','7100'],['Alüminyum alaşımı','≈ 70','≈ 26','0,33','2700'],['Bakır','110–120','≈ 45','0,34','8900'],['Pirinç','≈ 100','≈ 37','0,34','8500'],['Titanyum alaşımı','≈ 114','≈ 44','0,34','4430']])},
 {id:'ipe',k:'Tablo',c:3,t:'IPE profilleri',d:'Avrupa standart I profilleri. I<sub>y</sub> ve W<sub>y</sub> güçlü eksen (gövdeye dik eksen) etrafındadır.',
  h:()=>tTab(['Profil','h [mm]','b [mm]','A [cm²]','I<sub>y</sub> [cm⁴]','W<sub>y</sub> [cm³]','kütle [kg/m]'],[['IPE 80',80,46,'7,64','80,1','20,0','6,0'],['IPE 100',100,55,'10,3','171','34,2','8,1'],['IPE 120',120,64,'13,2','318','53,0','10,4'],['IPE 140',140,73,'16,4','541','77,3','12,9'],['IPE 160',160,82,'20,1','869','109','15,8'],['IPE 180',180,91,'23,9','1317','146','18,8'],['IPE 200',200,100,'28,5','1943','194','22,4'],['IPE 220',220,110,'33,4','2772','252','26,2'],['IPE 240',240,120,'39,1','3892','324','30,7'],['IPE 270',270,135,'45,9','5790','429','36,1'],['IPE 300',300,150,'53,8','8356','557','42,2']].map(r=>r.map(String)))},
 {id:'mil-cap',k:'Tablo',c:4,t:'Standart mil çapları',d:'Hesaplanan çaptan büyük ilk standart çap seçilir.',h:()=>`<div class="chips">${SHAFTS.map(d=>`<span>${d}</span>`).join('')}</div><p class="tnote">Değerler mm cinsindendir. Rulman yataklarında iç çap 20 mm’den sonra 5’in katlarıdır.</p>`},
