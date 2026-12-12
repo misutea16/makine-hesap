@@ -206,8 +206,8 @@ function stepWhy(t){for(const [re,s] of STEPWHY)if(re.test(t))return s;return ''
 
 /* ---------- araçlar ---------- */
 const F=(k,l,u,d,o)=>({k,l,u,d,o});
-const COURSES=["Akışkanlar Mekaniği","Isı Transferi","Termodinamik","Mukavemet","Makine Elemanları","Genel","Atölye ve Pratik","Mühendislik Ekonomisi","İmalat Yöntemleri","Kütle Transferi","Matematik ve Lineer Cebir","Fizik","Genel Kimya","Statik","Teknik Resim","İş Sağlığı ve Güvenliği","Diferansiyel Denklemler","Sayısal Yöntemler","Dinamik","Malzeme Bilimi","Ölçme Tekniği","İstatistik","Sonlu Elemanlar","Elektrik-Elektronik","İçten Yanmalı Motorlar","Turbo Makineler","Makine Dinamiği","Mekanik Titreşimler","Otomatik Kontrol","Soğutma Tekniği","Yenilenebilir Enerji","Taşıt Sistemleri"];
-const YEARS=[["1. Sınıf",[10,11,12,13,14]],["2. Sınıf",[16,17,18,19,20,3,2,0,8,21,23]],["3. Sınıf",[4,1,9,29,31,7,0,8,26,25]],["4. Sınıf",[28,27,15]],["Seçmeli",[22,24,30]],["Atölye",[6,5]]];
+const COURSES=["Akışkanlar Mekaniği","Isı Transferi","Termodinamik","Mukavemet","Makine Elemanları","Genel","Atölye ve Pratik","Mühendislik Ekonomisi","İmalat Yöntemleri","Kütle Transferi","Matematik ve Lineer Cebir","Fizik","Genel Kimya","Statik","Teknik Resim","İş Sağlığı ve Güvenliği","Diferansiyel Denklemler","Sayısal Yöntemler","Dinamik","Malzeme Bilimi","Ölçme Tekniği","İstatistik","Sonlu Elemanlar","Elektrik-Elektronik","İçten Yanmalı Motorlar","Turbo Makineler","Makine Dinamiği","Mekanik Titreşimler","Otomatik Kontrol","Soğutma Tekniği","Yenilenebilir Enerji","Taşıt Sistemleri","Enerji Sistemlerinde Sürdürülebilirlik"];
+const YEARS=[["1. Sınıf",[10,11,12,13,14]],["2. Sınıf",[16,17,18,19,20,3,2,0,8,21,23]],["3. Sınıf",[4,1,9,29,31,7,0,8,26,25]],["4. Sınıf",[28,27,15]],["Seçmeli",[32,30,22,24]],["Atölye",[6,5]]];
 const PYEAR=c=>YEARS.findIndex(y=>y[1].includes(c));
 const TOOLS=[];
 
@@ -2863,6 +2863,154 @@ groups:[['Sistem',[F('m','Kütle, m','kg',5),F('th','Eğim açısı, θ','°',30
 calc(v){const t=v.th*Math.PI/180,g=v.g,F=v.m*g*(Math.sin(t)-v.mu*Math.cos(t));if(!(v.m>0&&v.k>0))return {err:'m ve k pozitif olmalı.'};const E1=.5*v.m*v.v0**2+F*v.d;if(E1<0)return {main:['Yaya çarpma hızı',0,'m/s',3],kpis:[],warn:'Blok yaya ulaşmadan durur (sürtünme baskın).',steps:[`Net aşağı kuvvet = mg(sinθ − μcosθ) = ${fmt(F,3)} N < 0`]};const v1=Math.sqrt(2*E1/v.m),xm=(F+Math.sqrt(F*F+2*v.k*E1))/v.k,Wf=v.mu*v.m*g*Math.cos(t)*(v.d+xm),stays=v.k*xm*0+(v.k*xm<=v.m*g*Math.sin(t)+v.mu*v.m*g*Math.cos(t));
 return {main:['Yayın en büyük sıkışması, x_max',xm*1000,'mm',2],kpis:[['Yaya çarpma hızı, v₁',v1,'m/s',3],['Yaydaki en büyük kuvvet',v.k*xm,'N',2],['Sürtünmeyle kaybedilen enerji',Wf,'J',3],['Yayda depolanan enerji',.5*v.k*xm*xm,'J',3],['En büyük sıkışmada blok',stays?'durur (statik denge)':'geri sekmeye başlar','']],
 steps:[`Düzleme paralel net kuvvet (aşağı): F = mg(sinθ − μ_k cosθ) = ${sig(v.m)}·${sig(g)}·(${fmt(Math.sin(t),4)} − ${sig(v.mu)}·${fmt(Math.cos(t),4)}) = ${fmt(F,3)} N`,`1 → 2 (yaya kadar): ½mv₀² + F·d = ½mv₁² → v₁ = √(v₀² + 2Fd/m) = ${fmt(v1,3)} m/s`,`2 → 3 (en büyük sıkışma, v = 0): ½mv₁² + F·x = ½kx² → ½kx² − Fx − ½mv₁² = 0`,`x_max = [F + √(F² + 2k·½mv₁²)]/k = ${fmt(xm*1000,2)} mm ; yay kuvveti kx = ${fmt(v.k*xm,2)} N`,`Enerji dengesi: sürtünme işi μmg cosθ(d + x) = ${fmt(Wf,3)} J ; yay enerjisi ½kx² = ${fmt(.5*v.k*xm*xm,3)} J`]}},
+theory:''});
+
+/* Soğutma Tekniği (29) ve Enerji Sistemlerinde Sürdürülebilirlik (32) araçları.
+   Enerji araçlarındaki sayısal kabuller (ısıl değerler, fisyon enerjisi, biyogaz verimleri,
+   elektrik eşdeğeri) YTÜ MAK4603 ders sunularındaki değerlerdir. */
+
+/* ---------- İki kademeli sıkıştırmalı soğutma (flaş odalı), R-134a ---------- */
+TOOLS.push({id:'ikikademe',slug:'iki-kademeli-sogutma-cevrimi-flas-odasi-r134a',name:'İki kademeli soğutma',course:29,
+title:'İki Kademeli Sıkıştırmalı Soğutma Çevrimi (Flaş Odalı, R-134a): COP ve Tek Kademeyle Karşılaştırma',
+desc:'Ara basınçta flaş (açık genleşme) odası olan iki kademeli R-134a çevriminde durum noktaları, flaş odasındaki buhar oranı, alçak ve yüksek basınç kademesi debileri, güçler, COP ve aynı basınçlar arasındaki tek kademeli çevrimle karşılaştırma.',
+intro:'Evaporatör ve kondenser sıcaklıklarını (veya basınçlarını), ara basıncı ve kompresör verimini girin. Ara basınç boş bırakılırsa yaklaşık en uygun değer P_ara = √(P_e·P_k) alınır. Durum noktaları R-134a tablolarından bulunur.',
+icon:'<path d="M8 44V8h36v36" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M8 26h36" stroke="var(--hot)" stroke-width="3" stroke-dasharray="4 3"/><circle cx="26" cy="26" r="6" fill="var(--l1)" stroke="var(--co)" stroke-width="2.5"/>',
+groups:[['Basınç seviyeleri',[F('gir','Giriş türü','','Sıcaklıklarla',['Sıcaklıklarla','Basınçlarla']),F('Te','Evaporatör (doyma) sıcaklığı, T_e','°C',-20),F('Tc','Kondenser (doyma) sıcaklığı, T_k','°C',40),F('Pe','Evaporatör basıncı, P_e','kPa',140),F('Pc','Kondenser basıncı, P_k','kPa',800),F('Pi','Ara basınç, P_ara (boşsa √(P_e·P_k))','kPa','')]],['Çevrim',[F('ek','Kompresörlerin izentropik verimi, η_k','',1),F('dm','Debi tanımı','','Soğutma yükü',['Soğutma yükü','Kondenser debisi']),F('QL','Soğutma yükü, Q̇_L','kW',20),F('md','Kondenserden geçen debi, ṁ_Y','kg/s',.1)]]],
+show(v,k){if(k==='Te'||k==='Tc')return v.gir==='Sıcaklıklarla';if(k==='Pe'||k==='Pc')return v.gir==='Basınçlarla';if(k==='QL')return v.dm==='Soğutma yükü';if(k==='md')return v.dm==='Kondenser debisi';return true},
+pos:['Pe','Pc','ek','QL','md'],blank:['Pi'],
+calc(v){let se,sc;if(v.gir==='Sıcaklıklarla'){se=r134Sat(v.Te);sc=r134Sat(v.Tc)}else{se=r134SatP(v.Pe);sc=r134SatP(v.Pc)}
+ if(!se||!sc)return {err:'Sıcaklık/basınç R-134a tablosu dışında (−40…100 °C).'};if(sc.P<=se.P)return {err:'Kondenser basıncı evaporatör basıncından büyük olmalı.'};if(v.ek<=0||v.ek>1)return {err:'Kompresör verimi 0–1 arasında olmalı.'};
+ const auto=v.Pi===''||!isFinite(v.Pi),Pi=auto?Math.sqrt(se.P*sc.P):v.Pi;if(Pi<=se.P||Pi>=sc.P)return {err:'Ara basınç evaporatör ve kondenser basınçları arasında olmalı.'};const si=r134SatP(Pi);if(!si)return {err:'Ara basınç tablo dışında.'};
+ const h1=se.hg,s1=se.sg,p2s=r134P(Pi,'s',s1);if(p2s.err)return {err:p2s.err};const h2=h1+(p2s.h-h1)/v.ek,p2=r134P(Pi,'h',h2);
+ const h3=sc.hf,h4=h3,x4=(h4-si.hf)/(si.hg-si.hf);if(x4<0||x4>1)return {err:'Kısılma sonrası durum flaş odasında iki fazlı değil; basınçları kontrol edin.'};
+ const h5=si.hf,h6=h5,x6=(h6-se.hf)/(se.hg-se.hf),h7=si.hg,h9=x4*h7+(1-x4)*h2,p9=r134P(Pi,'h',h9);if(p9.err)return {err:p9.err};
+ const p10s=r134P(sc.P,'s',p9.s);if(p10s.err)return {err:p10s.err};const h10=h9+(p10s.h-h9)/v.ek,p10=r134P(sc.P,'h',h10);
+ const qL=(1-x4)*(h1-h6),wL=(1-x4)*(h2-h1),wH=h10-h9,w=wL+wH,qH=h10-h3,cop=qL/w;
+ const mH=v.dm==='Soğutma yükü'?v.QL/qL:v.md,mL=(1-x4)*mH,QL=mH*qL,W=mH*w;
+ const t2s=r134P(sc.P,'s',s1),h2t=h1+(t2s.h-h1)/v.ek,cop1=(h1-h3)/(h2t-h1),W1=QL/cop1;
+ const S=[[1,'Doymuş buhar',se.P,se.T,h1],[2,'Kızgın buhar (AB kompresör çıkışı)',Pi,p2.T,h2],[3,'Doymuş sıvı',sc.P,sc.T,h3],[4,`Islak buhar, x = ${fmt(x4,4)}`,Pi,si.T,h4],[5,'Doymuş sıvı',Pi,si.T,h5],[6,`Islak buhar, x = ${fmt(x6,4)}`,se.P,se.T,h6],[7,'Doymuş buhar',Pi,si.T,h7],[9,'Karışım (YB kompresör girişi)',Pi,p9.T,h9],[10,'Kızgın buhar (YB kompresör çıkışı)',sc.P,p10.T,h10]];
+ return {main:['Soğutma etkinlik katsayısı, COP',cop,'',3],tag:`Tek kademe: COP = ${fmt(cop1,3)} · iyileşme %${fmt((cop/cop1-1)*100,1)}`,
+ kpis:[['Ara basınç, P_ara',Pi,'kPa',1],['Flaş odasında buharlaşan oran, x₄',x4,'',4],['Soğutma yükü, Q̇_L',QL,'kW',3],['Toplam kompresör gücü',W,'kW',3],['Alçak basınç kademesi gücü',mH*wL,'kW',3],['Yüksek basınç kademesi gücü',mH*wH,'kW',3],['Kondenser (YB) debisi, ṁ_Y',mH,'kg/s',4],['Evaporatör (AB) debisi, ṁ_A',mL,'kg/s',4],['Kondenserde atılan ısı',mH*qH,'kW',3],['Tek kademeli COP (aynı P_e, P_k)',cop1,'',3],['Tek kademede gereken güç',W1,'kW',3],['Güç tasarrufu',W1-W,'kW',3],['YB kompresör çıkış sıcaklığı, T₁₀',p10.T,'°C',2]],
+ warn:auto?'Ara basınç girilmediği için yaklaşık en uygun değer √(P_e·P_k) kullanıldı.':'',
+ steps:[`Basınçlar: P_e = ${fmt(se.P,2)} kPa (T_e = ${fmt(se.T,2)} °C) ; P_k = ${fmt(sc.P,2)} kPa (T_k = ${fmt(sc.T,2)} °C) ; P_ara = ${fmt(Pi,2)} kPa${auto?' = √(P_e·P_k)':''} (T_doyma = ${fmt(si.T,2)} °C)`,
+ `Durum 1 (P_e, doymuş buhar): h₁ = ${fmt(h1,2)} kJ/kg ; s₁ = ${fmt(s1,5)} kJ/kgK`,
+ `Durum 2 (AB kompresörü, P_ara): h₂s = ${fmt(p2s.h,2)}${v.ek<1?` ; h₂ = h₁ + (h₂s − h₁)/η_k = ${fmt(h2,2)}`:''} kJ/kg`,
+ `Durum 3 (P_k, doymuş sıvı): h₃ = ${fmt(h3,2)} kJ/kg → 4 (kısılma, h₄ = h₃): x₄ = (h₄ − h_f)/(h_g − h_f) = (${fmt(h4,2)} − ${fmt(si.hf,2)})/(${fmt(si.hg,2)} − ${fmt(si.hf,2)}) = ${fmt(x4,4)}`,
+ `Flaş odası: sıvı (5) h₅ = ${fmt(h5,2)} → kısılma ile 6: h₆ = ${fmt(h6,2)} kJ/kg ; buhar (7) h₇ = ${fmt(h7,2)} kJ/kg`,
+ `Karışım odası (enerji dengesi): h₉ = x₄·h₇ + (1 − x₄)·h₂ = ${fmt(x4,4)}·${fmt(h7,2)} + ${fmt(1-x4,4)}·${fmt(h2,2)} = ${fmt(h9,2)} kJ/kg`,
+ `Durum 10 (YB kompresörü, P_k, s = s₉ = ${fmt(p9.s,5)}): h₁₀s = ${fmt(p10s.h,2)}${v.ek<1?` ; h₁₀ = ${fmt(h10,2)}`:''} kJ/kg`,
+ `Kondenserden geçen birim kütle başına: q_L = (1 − x₄)(h₁ − h₆) = ${fmt(qL,2)} ; w = (1 − x₄)(h₂ − h₁) + (h₁₀ − h₉) = ${fmt(wL,2)} + ${fmt(wH,2)} = ${fmt(w,2)} kJ/kg`,
+ `COP = q_L/w = ${fmt(qL,2)}/${fmt(w,2)} = ${fmt(cop,3)}`,
+ v.dm==='Soğutma yükü'?`Debiler: ṁ_Y = Q̇_L/q_L = ${sig(v.QL)}/${fmt(qL,2)} = ${fmt(mH,4)} kg/s ; ṁ_A = (1 − x₄)·ṁ_Y = ${fmt(mL,4)} kg/s`:`Debiler: ṁ_Y = ${sig(mH)} kg/s ; ṁ_A = (1 − x₄)·ṁ_Y = ${fmt(mL,4)} kg/s → Q̇_L = ${fmt(QL,3)} kW`,
+ `Karşılaştırma (tek kademe, aynı P_e ve P_k): COP₁ = (h₁ − h₃)/(h₂′ − h₁) = (${fmt(h1,2)} − ${fmt(h3,2)})/(${fmt(h2t,2)} − ${fmt(h1,2)}) = ${fmt(cop1,3)}`],
+ table:{head:['Durum','Hâl','P [kPa]','T [°C]','h [kJ/kg]'],rows:S.map(r=>[r[0],r[1],fmt(r[2],1),fmt(r[3],2),fmt(r[4],2)])}}},
+theory:''});
+
+/* ---------- Gazlı (ters Brayton) soğutma çevrimi ---------- */
+TOOLS.push({id:'gazsogutma',slug:'gazli-sogutma-cevrimi-ters-brayton',name:'Gazlı soğutma çevrimi',course:29,
+title:'Gazlı Soğutma Çevrimi (Ters Brayton): Sıcaklıklar, Net İş, Soğutma Yükü ve COP',
+desc:'Hava (ideal gaz) ile çalışan ters Brayton soğutma çevriminde kompresör ve türbin çıkış sıcaklıkları, kompresör ve türbin işi, net iş, birim kütle başına soğutma, COP ve istenen soğutma yükü için hava debisi.',
+intro:'Kompresör girişi (soğutulan ortamdan çıkan hava) ve türbin girişi (ısı atımından sonraki hava) sıcaklıklarını, basınç oranını ve kompresör/türbin verimlerini girin. Özgül ısılar sabit kabul edilir.',
+icon:'<path d="M6 36L18 16h16l12 20z" fill="var(--l1)" stroke="var(--co)" stroke-width="3" stroke-linejoin="round"/><path d="M12 44h28" stroke="var(--hot)" stroke-width="3"/><circle cx="26" cy="27" r="3" fill="var(--co)"/>',
+groups:[['Çevrim',[F('T1','Kompresör girişi, T₁','°C',-23),F('T3','Türbin girişi, T₃','°C',27),F('rp','Basınç oranı, P₂/P₁','',4),F('ec','Kompresör izentropik verimi, η_k','',0.8),F('et','Türbin izentropik verimi, η_t','',0.85)]],['Akışkan ve yük',[F('cp','Özgül ısı, c_p','kJ/kgK',1.005),F('k','Özgül ısılar oranı, k','',1.4),F('QL','Soğutma yükü, Q̇_L','kW',15)]]],
+calc(v){if(v.rp<=1)return {err:'Basınç oranı 1’den büyük olmalı.'};if(v.ec<=0||v.ec>1||v.et<=0||v.et>1)return {err:'Verimler 0–1 arasında olmalı.'};
+ const T1=v.T1+273.15,T3=v.T3+273.15,e=(v.k-1)/v.k,r=v.rp**e,T2s=T1*r,T2=T1+(T2s-T1)/v.ec,T4s=T3/r,T4=T3-v.et*(T3-T4s);
+ const wc=v.cp*(T2-T1),wt=v.cp*(T3-T4),wn=wc-wt,qL=v.cp*(T1-T4),qH=v.cp*(T2-T3);
+ if(T4>=T1)return {err:`Türbin çıkışı (${fmt(T4-273.15,1)} °C) kompresör girişinden soğuk değil; çevrim soğutma yapmıyor. Basınç oranını artırın veya T₃’ü düşürün.`};
+ if(T2<=T3)return {err:`Kompresör çıkışı (${fmt(T2-273.15,1)} °C) türbin girişinden sıcak olmalı; aksi hâlde çevre ısı atılamaz.`};
+ const cop=qL/wn,md=v.QL/qL;
+ return {main:['Soğutma etkinlik katsayısı, COP',cop,'',3],tag:`T₄ = ${fmt(T4-273.15,1)} °C · ṁ = ${fmt(md,3)} kg/s`,
+ kpis:[['Kompresör çıkışı, T₂',T2-273.15,'°C',1],['Türbin çıkışı, T₄',T4-273.15,'°C',1],['Kompresör işi, w_k',wc,'kJ/kg',2],['Türbin işi, w_t',wt,'kJ/kg',2],['Net iş girişi, w_net',wn,'kJ/kg',2],['Birim kütle başına soğutma, q_L',qL,'kJ/kg',2],['Atılan ısı, q_H',qH,'kJ/kg',2],['Hava debisi, ṁ',md,'kg/s',4],['Net güç girişi',md*wn,'kW',3],['Carnot COP’u (T₁, T₃ arası)',T1/(T3-T1),'',3]],
+ steps:[`Sıcaklıklar mutlak: T₁ = ${fmt(T1,2)} K ; T₃ = ${fmt(T3,2)} K ; (P₂/P₁)^((k−1)/k) = ${sig(v.rp)}^${fmt(e,4)} = ${fmt(r,4)}`,
+ `Kompresör: T₂s = T₁·${fmt(r,4)} = ${fmt(T2s,2)} K${v.ec<1?` ; T₂ = T₁ + (T₂s − T₁)/η_k = ${fmt(T2,2)} K`:''}`,
+ `Türbin: T₄s = T₃/${fmt(r,4)} = ${fmt(T4s,2)} K${v.et<1?` ; T₄ = T₃ − η_t(T₃ − T₄s) = ${fmt(T4,2)} K`:''}`,
+ `İşler: w_k = c_p(T₂ − T₁) = ${fmt(wc,2)} ; w_t = c_p(T₃ − T₄) = ${fmt(wt,2)} ; w_net = ${fmt(wn,2)} kJ/kg`,
+ `Soğutma: q_L = c_p(T₁ − T₄) = ${fmt(qL,2)} kJ/kg → COP = q_L/w_net = ${fmt(cop,3)}`,
+ `Debi: ṁ = Q̇_L/q_L = ${sig(v.QL)}/${fmt(qL,2)} = ${fmt(md,4)} kg/s ; Ẇ_net = ${fmt(md*wn,3)} kW`]}},
+theory:''});
+
+/* ---------- Fosil yakıt: yakıt tüketimi ve emisyonlar ---------- */
+const FUELS=[ // [ad, C, H, S (kütle kesri), HHV kJ/kg] : ders sunusundaki değerler
+ ['Karbon (saf)',1,0,0,32800],['Benzin (≈ C₈H₁₅)',96/111,15/111,0,47300],['Dizel (≈ C₁₂H₂₂)',144/166,22/166,0,46100],
+ ['Damıtılmış yağ (%87,2 C · %12,5 H · %0,3 S)',.872,.125,.003,45200],['Kalıntı yağ / fuel-oil (%85,6 C · %9,7 H · %2,3 S)',.856,.097,.023,42500],
+ ['Metan (CH₄)',12/16,4/16,0,55530],['Özel bileşim',null,null,null,null]];
+TOOLS.push({id:'yakitemisyon',slug:'fosil-yakit-co2-so2-emisyonu-santral-yakit-tuketimi',name:'Yakıt tüketimi ve CO₂ emisyonu',course:32,
+title:'Fosil Yakıt Yanması: Santral Yakıt Tüketimi, CO₂ ve SO₂ Emisyonu, kg CO₂/kWh',
+desc:'Kütlesel bileşimi (C, H, S) ve üst ısıl değeri bilinen yakıtın santralde ya da belirli bir miktarda yakılmasıyla açığa çıkan ısı, üretilen elektrik, yakıt tüketimi, CO₂, SO₂ ve su buharı miktarı, birim elektrik başına CO₂ ve teorik hava ihtiyacı.',
+intro:'Yakıtı seçin (ders sunusundaki bileşim ve ısıl değerler) ya da kendi bileşiminizi girin. Santral gücü ve verimiyle yıllık yakıt ve emisyonu, ya da yakılan yakıt miktarıyla enerji ve emisyonu hesaplayın. Yakıttaki karbonun tamamının CO₂’ye, kükürdün SO₂’ye, hidrojenin H₂O’ya dönüştüğü (tam yanma) kabul edilir.',
+icon:'<path d="M26 6c8 10 14 16 14 26a14 14 0 0 1-28 0c0-6 4-10 6-14 2 6 4 8 8 8-2-8 0-14 0-20z" fill="var(--l2)" stroke="var(--hot)" stroke-width="2.5" stroke-linejoin="round"/>',
+groups:[['Yakıt',[F('fu','Yakıt','',FUELS[1][0],FUELS.map(f=>f[0])),F('C','Karbon, C','%',80),F('H','Hidrojen, H','%',5),F('S','Kükürt, S','%',1),F('HV','Üst ısıl değer, HHV','kJ/kg',30000)]],['Hesap',[F('md','Hesap türü','','Santral (güç → yakıt)',['Santral (güç → yakıt)','Yakıt miktarı → enerji']),F('P','Net elektrik gücü','MW',500),F('eta','Santral (ısıl) verimi','%',38),F('h','Yıllık çalışma süresi','h',7000),F('m','Yakılan yakıt','kg',1000)]]],
+show(v,k){if(['C','H','S','HV'].includes(k))return v.fu==='Özel bileşim';if(k==='P'||k==='h')return v.md==='Santral (güç → yakıt)';if(k==='m')return v.md!=='Santral (güç → yakıt)';return true},
+pos:['C','H','S','HV','P','eta','h','m'],
+calc(v){const f=FUELS.find(x=>x[0]===v.fu)||FUELS[0],oz=f[1]==null,C=oz?v.C/100:f[1],H=oz?v.H/100:f[2],S=oz?v.S/100:f[3],HV=oz?v.HV:f[4];
+ if(C+H+S>1.0001)return {err:'C + H + S kütle oranları toplamı %100’ü geçemez.'};if(v.eta<=0||v.eta>100)return {err:'Verim 0–100 % arasında olmalı.'};
+ const eta=v.eta/100,air=(C*32/12+H*8+S)/0.232,san=v.md==='Santral (güç → yakıt)';
+ let mf,Qth,Eel,unit;if(san){const Pth=v.P*1000/eta;mf=Pth/HV;const sec=v.h*3600;Qth=Pth*sec;Eel=v.P*1000*v.h;unit='yıllık'}else{mf=v.m;Qth=v.m*HV;Eel=Qth*eta/3600;unit=''}
+ const mF=san?mf*v.h*3600:mf,CO2=mF*C*44/12,SO2=mF*S*64/32,H2O=mF*H*18/2,ci=CO2/Eel;
+ const t=x=>san?[x/1000,'ton/yıl']:[x,'kg'];
+ return {main:['Birim elektrik başına CO₂',ci,'kg/kWh',3],tag:`CO₂ = ${fmt(t(CO2)[0],san?0:2)} ${t(CO2)[1]}`,
+ kpis:[...(san?[['Yakıt debisi',mf,'kg/s',3],['Isıl güç (yakıt girişi)',v.P/eta,'MW',1],['Yıllık yakıt tüketimi',mF/1000,'ton/yıl',0],['Yıllık elektrik üretimi',Eel/1e6,'GWh/yıl',1]]:[['Açığa çıkan ısı',Qth/1000,'MJ',1],['Açığa çıkan ısı',Qth/3600,'kWh',1],['Üretilebilecek elektrik',Eel,'kWh',1]]),
+  ['CO₂ emisyonu',...t(CO2),san?0:2],['SO₂ emisyonu',...t(SO2),san?1:3],['Su buharı (H₂O)',...t(H2O),san?0:2],['Yakıt başına CO₂',C*44/12,'kg CO₂/kg yakıt',3],['Isı başına CO₂',C*44/12/HV*1e6,'g CO₂/MJ',1],['Teorik (stokiyometrik) hava',air,'kg hava/kg yakıt',2]],
+ warn:oz?'':`Yakıt: %${fmt(C*100,2)} C, %${fmt(H*100,2)} H, %${fmt(S*100,2)} S ; HHV = ${fmt(HV,0)} kJ/kg (ders sunusu).`,
+ steps:[`Yakıt bileşimi (kütlece): C = ${fmt(C,4)} ; H = ${fmt(H,4)} ; S = ${fmt(S,4)} ; HHV = ${fmt(HV,0)} kJ/kg`,
+ san?`Isıl güç: Q̇ = Ẇ_e/η = ${sig(v.P)} MW/${fmt(eta,3)} = ${fmt(v.P/eta,2)} MW → ṁ_yakıt = Q̇/HHV = ${fmt(v.P*1000/eta,0)}/${fmt(HV,0)} = ${fmt(mf,3)} kg/s`:`Isı: Q = m·HHV = ${sig(v.m)}·${fmt(HV,0)} = ${fmt(Qth,0)} kJ = ${fmt(Qth/3600,1)} kWh ; elektrik = η·Q = ${fmt(Eel,1)} kWh`,
+ san?`Yıllık yakıt: ${fmt(mf,3)} kg/s · ${sig(v.h)} h · 3600 s/h = ${fmt(mF/1000,0)} ton ; elektrik = ${sig(v.P)} MW · ${sig(v.h)} h = ${fmt(Eel/1e6,1)} GWh`:'',
+ `C + O₂ → CO₂: 12 kg C → 44 kg CO₂ → m_CO₂ = m_yakıt·C·44/12 = ${fmt(CO2/(san?1000:1),san?0:2)} ${san?'ton':'kg'}`,
+ `S + O₂ → SO₂: 32 kg S → 64 kg SO₂ → m_SO₂ = m_yakıt·S·2 = ${fmt(SO2/(san?1000:1),san?1:3)} ${san?'ton':'kg'}`,
+ `H₂ + ½O₂ → H₂O: 2 kg H → 18 kg H₂O → m_H₂O = m_yakıt·H·9 = ${fmt(H2O/(san?1000:1),san?0:2)} ${san?'ton':'kg'}`,
+ `Birim elektrik başına: ${fmt(CO2,0)} kg / ${fmt(Eel,0)} kWh = ${fmt(ci,3)} kg CO₂/kWh`,
+ `Teorik hava: (C·32/12 + H·8 + S)/0,232 = ${fmt(air,2)} kg hava/kg yakıt (havada kütlece %23,2 O₂; yakıtta oksijen yok kabul)`].filter(Boolean)}},
+theory:''});
+
+/* ---------- Nükleer: U-235 ihtiyacı ve eşdeğer fosil yakıt ---------- */
+TOOLS.push({id:'nukleer',slug:'nukleer-santral-uranyum-235-yakit-ihtiyaci',name:'Nükleer yakıt ihtiyacı',course:32,
+title:'Nükleer Santral: Fisyona Uğrayan U-235 Miktarı, Zenginleştirilmiş Yakıt ve Eşdeğer Kömür',
+desc:'Elektrik gücü, verim ve kapasite faktöründen yıllık ısıl enerji, fisyona uğrayan U-235 kütlesi, gereken zenginleştirilmiş uranyum, aynı ısı için yakılması gereken karbon (kömür) ve önlenen CO₂.',
+intro:'Santralin net elektrik gücünü, ısıl verimini ve kapasite faktörünü girin. 1 kg U-235’in tamamen fisyonu 6,73 × 10¹⁰ kJ ısı verir (ders sunusu). Zenginleştirme oranı, yakıttaki U-235 payıdır.',
+icon:'<circle cx="26" cy="26" r="5" fill="var(--hot)"/><ellipse cx="26" cy="26" rx="20" ry="8" fill="none" stroke="var(--co)" stroke-width="2.5"/><ellipse cx="26" cy="26" rx="20" ry="8" fill="none" stroke="var(--co)" stroke-width="2.5" transform="rotate(60 26 26)"/><ellipse cx="26" cy="26" rx="20" ry="8" fill="none" stroke="var(--co)" stroke-width="2.5" transform="rotate(120 26 26)"/>',
+groups:[['Santral',[F('P','Net elektrik gücü','MW',4800),F('eta','Isıl verim','%',33),F('kf','Kapasite faktörü','%',83)]],['Yakıt',[F('zen','Zenginleştirme (U-235 oranı)','%',4),F('ef','U-235 fisyon enerjisi','kJ/kg',6.73e10),F('HVk','Karşılaştırma: kömür/karbon ısıl değeri','kJ/kg',32800),F('Ck','Kömürün karbon oranı','%',100)]]],
+calc(v){if(v.eta<=0||v.eta>100||v.kf<=0||v.kf>100||v.zen<=0||v.zen>100)return {err:'Verim, kapasite faktörü ve zenginleştirme 0–100 % arasında olmalı.'};
+ const eta=v.eta/100,E=v.P*1000*8760*v.kf/100,Qth=E*3600/eta,mU=Qth/v.ef,mF=mU/(v.zen/100),mC=Qth/v.HVk,CO2=mC*v.Ck/100*44/12,ratio=v.ef/v.HVk;
+ return {main:['Yılda fisyona uğrayan U-235',mU,'kg/yıl',1],tag:`≈ ${fmt(mC/1e9,2)} milyon ton kömüre eşdeğer`,
+ kpis:[['Yıllık elektrik üretimi',E/1e9,'TWh/yıl',2],['Isıl güç',v.P/eta,'MW',0],['Yıllık ısıl enerji',Qth,'kJ/yıl',0],['Gereken zenginleştirilmiş uranyum (ideal)',mF/1000,'ton/yıl',2],['Günlük U-235 tüketimi',mU/365,'kg/gün',3],['Aynı ısı için kömür (karbon)',mC/1000,'ton/yıl',0],['Önlenen CO₂ (kömüre göre)',CO2/1000,'ton/yıl',0],['1 kg U-235 ≈',ratio/1000,'ton kömür',0],['Enerji yoğunluğu oranı',ratio,'kat',0]],
+ warn:'Basitleştirilmiş hesap: yakıttaki U-235’in tamamının fisyona uğradığı ve U-238’in katkısı olmadığı kabul edilir. Gerçek reaktörlerde yakıt, U-235’in bir kısmı tüketildiğinde değiştirilir; bu yüzden gerçek uranyum ihtiyacı daha fazladır.',
+ steps:[`Yıllık elektrik: E = P·8760·KF = ${sig(v.P)} MW · 8760 h · ${fmt(v.kf/100,2)} = ${fmt(E/1e6,0)} MWh = ${fmt(E/1e9,2)} TWh`,`Yıllık ısı: Q = E/η = ${fmt(E,0)} kWh · 3600 / ${fmt(eta,3)} = ${fmt(Qth,0)} kJ`,`Fisyona uğrayan U-235: m = Q/(6,73·10¹⁰ kJ/kg) = ${fmt(mU,1)} kg/yıl`,`Zenginleştirilmiş yakıt (%${sig(v.zen)} U-235): ${fmt(mU,1)}/${fmt(v.zen/100,3)} = ${fmt(mF,0)} kg/yıl`,`Eşdeğer kömür: Q/HHV = ${fmt(Qth,0)}/${fmt(v.HVk,0)} = ${fmt(mC/1000,0)} ton/yıl → CO₂ = m·C·44/12 = ${fmt(CO2/1000,0)} ton/yıl`,`Enerji yoğunluğu: 6,73·10¹⁰ / ${fmt(v.HVk,0)} = ${fmt(ratio,0)} → 1 kg U-235 ≈ ${fmt(ratio/1000,0)} ton kömür`]}},
+theory:''});
+
+/* ---------- Biyogaz ---------- */
+const BGK=[ // [kaynak, biyogaz verimi aralığı L/kg organik kuru madde, metan %] (TÜBA 2022, ders sunusu)
+ ['Sığır gübresi',90,310,65],['Kanatlı gübresi',310,620,60],['Domuz gübresi',340,550,67.5],['Buğday samanı',200,300,55],['Çavdar samanı',200,300,59],['Arpa samanı',290,310,59],['Mısır sapları ve artıkları',380,460,59],['Keten, kenevir',360,360,59],['Çimen',280,550,70],['Ziraat atıkları',310,430,65],['Dökülmüş ağaç yaprakları',210,290,58],['Algler',420,500,63],['Atık su çamuru',310,800,72.5]];
+TOOLS.push({id:'biyogaz',slug:'biyogaz-uretimi-hesabi-buswell-esitligi',name:'Biyogaz üretimi',course:32,
+title:'Biyogaz Üretimi: Hammadde ve Hayvan Gübresinden Biyogaz, Metan, Elektrik Eşdeğeri ve Buswell Eşitliği',
+desc:'Hammadde miktarı ve verimden günlük biyogaz ve elektrik; hayvan sayısı ve canlı ağırlıktan yaş gübre ve biyogaz; elementel bileşimden Buswell eşitliğiyle teorik metan verimi ve biyogazdaki metan oranı.',
+intro:'Hesap türünü seçin. Biyogaz verimleri ve metan oranları ders sunusundaki tablodan (TÜBA 2022) gelir; tablodaki aralığın ortası varsayılan alınır, kendi değerinizi yazabilirsiniz. 1 m³ biyogaz ≈ 4,70 kWh elektrik kabulü sunudaki örnekten alınmıştır.',
+icon:'<path d="M10 22h32v20a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z" fill="var(--l3)" stroke="var(--co)" stroke-width="2.5"/><path d="M16 22c0-8 20-8 20 0" fill="none" stroke="var(--co)" stroke-width="2.5"/><path d="M26 14V4M22 8l4-4 4 4" fill="none" stroke="var(--hot)" stroke-width="2.5"/>',
+groups:[['Hesap',[F('md','Hesap türü','','Hammadde ve verim',['Hammadde ve verim','Hayvan gübresi','Buswell eşitliği'])]],
+ ['Hammadde',[F('Q','Hammadde miktarı','ton/gün',5),F('Y','Biyogaz verimi','m³/ton',185)]],
+ ['Hayvan gübresi',[F('tur','Hayvan türü','','Büyükbaş',['Büyükbaş','Koyun-keçi','Tavuk']),F('N','Hayvan sayısı','',200),F('W','Ortalama canlı ağırlık','kg',500),F('go','Günlük yaş gübre (canlı ağırlığın)','%',''),F('okm','Yaş gübrede organik kuru madde oranı','%',8),F('Yg','Biyogaz verimi (L/kg organik kuru madde)','L/kg','')]],
+ ['Buswell (CcHhOoNnSs)',[F('c','c (karbon)','',6),F('hh','h (hidrojen)','',10),F('o','o (oksijen)','',5),F('n','n (azot)','',0),F('s','s (kükürt)','',0)]],
+ ['Enerji',[F('mo','Biyogazdaki metan oranı (Buswell dışında)','%',60),F('ke','Elektrik eşdeğeri','kWh/m³',4.7)]]],
+show(v,k){const a=v.md==='Hammadde ve verim',b=v.md==='Hayvan gübresi',c=v.md==='Buswell eşitliği';if(k==='Q'||k==='Y')return a;if(['tur','N','W','go','okm','Yg'].includes(k))return b;if(['c','hh','o','n','s'].includes(k))return c;if(k==='mo'||k==='ke')return !c;return true},
+pos:['Q','Y','N','W','okm','c','mo','ke'],blank:['go','Yg'],
+calc(v){
+ if(v.md==='Buswell eşitliği'){const {c,hh:h,o,n,s}=v;if(c<=0)return {err:'c sıfırdan büyük olmalı.'};
+  const x=(4*c+h-2*o-3*n-2*s)/8,y=(4*c-h-2*o+3*n+2*s)/4,co2=c-x,M=12.011*c+1.008*h+15.999*o+14.007*n+32.06*s,L=x*22.414/M*1000,fr=x/(x+co2);
+  if(x<=0)return {err:'Bu bileşim metan vermiyor (x ≤ 0).'};if(co2<0)return {err:'Bu bileşimde CO₂ katsayısı negatif çıkıyor; bileşimi kontrol edin.'};
+  return {main:['Teorik metan verimi',L,'L CH₄/kg (0 °C, 1 atm)',1],tag:`Biyogazda CH₄ = %${fmt(fr*100,1)}`,
+  kpis:[['CH₄ katsayısı, x',x,'mol',4],['CO₂ katsayısı, c − x',co2,'mol',4],['Gereken su, y',y,'mol',4],['NH₃',n,'mol',2],['H₂S',s,'mol',2],['Mol kütlesi, M',M,'g/mol',2],['Biyogazda metan oranı',fr*100,'%',1],['Toplam biyogaz verimi',(x+co2)*22.414/M*1000,'L/kg',1],['Metan kütle verimi',x*16.043/M,'kg CH₄/kg',4]],
+  warn:'Sunudaki x ifadesinde S teriminin işareti +2S yazılmış; H ve O atom dengesi kurulduğunda x = (4c + h − 2o − 3n − 2s)/8 çıkar. Kükürt yoksa (s = 0) iki ifade aynıdır.',
+  steps:[`C${sig(c)}H${sig(h)}O${sig(o)}N${sig(n)}S${sig(s)} + y H₂O → x CH₄ + (c − x) CO₂ + n NH₃ + s H₂S`,`x = (4c + h − 2o − 3n − 2s)/8 = (${fmt(4*c,3)} + ${sig(h)} − ${fmt(2*o,3)} − ${fmt(3*n,3)} − ${fmt(2*s,3)})/8 = ${fmt(x,4)}`,`y = (4c − h − 2o + 3n + 2s)/4 = ${fmt(y,4)} ; CO₂ = c − x = ${fmt(co2,4)}`,`Kontrol (H dengesi): h + 2y = ${fmt(h+2*y,4)} = 4x + 3n + 2s = ${fmt(4*x+3*n+2*s,4)}`,`M = 12,011c + 1,008h + 15,999o + 14,007n + 32,06s = ${fmt(M,2)} g/mol`,`Metan hacmi (0 °C, 1 atm’de 1 mol = 22,414 L): ${fmt(x,4)}·22,414/${fmt(M,2)} = ${fmt(L/1000,4)} L/g = ${fmt(L,1)} L/kg`,`Metan oranı: x/(x + c − x) = x/c = ${fmt(fr*100,1)} %`]}}
+ let Vb,steps=[],kp=[],mo=v.mo;
+ if(v.md==='Hammadde ve verim'){Vb=v.Q*v.Y;steps.push(`Günlük biyogaz: ${sig(v.Q)} ton/gün · ${sig(v.Y)} m³/ton = ${fmt(Vb,1)} m³/gün`)}
+ else{const gd={Büyükbaş:5.5,'Koyun-keçi':4.5,Tavuk:3.5}[v.tur],gm={Büyükbaş:'%5–6','Koyun-keçi':'%4–5',Tavuk:'%3–4'}[v.tur],src={Büyükbaş:'Sığır gübresi','Koyun-keçi':'Sığır gübresi',Tavuk:'Kanatlı gübresi'}[v.tur],row=BGK.find(r=>r[0]===src);
+  const go=v.go===''||!isFinite(v.go)?gd:v.go,Yg=v.Yg===''||!isFinite(v.Yg)?(row[1]+row[2])/2:v.Yg,wet=v.N*v.W*go/100,dry=wet*v.okm/100;Vb=dry*Yg/1000;
+  kp.push(['Günlük yaş gübre',wet/1000,'ton/gün',2],['Organik kuru madde',dry,'kg/gün',0]);
+  steps.push(`Yaş gübre: ${sig(v.N)} hayvan · ${sig(v.W)} kg · ${fmt(go,2)} % = ${fmt(wet,0)} kg/gün (sunu: ${v.tur.toLowerCase()} canlı ağırlığın ${gm}’i)`,`Organik kuru madde: ${fmt(wet,0)} · ${sig(v.okm)} % = ${fmt(dry,0)} kg/gün`,`Biyogaz: ${fmt(dry,0)} kg · ${fmt(Yg,0)} L/kg = ${fmt(Vb,1)} m³/gün${v.Yg===''?` (${src.toLowerCase()}: ${row[1]}–${row[2]} L/kg aralığının ortası)`:''}`)}
+ const VCH4=Vb*mo/100,E=Vb*v.ke,P=E/24;
+ steps.push(`Metan: ${fmt(Vb,1)} · ${sig(mo)} % = ${fmt(VCH4,1)} m³ CH₄/gün`,`Elektrik eşdeğeri: ${fmt(Vb,1)} m³ · ${sig(v.ke)} kWh/m³ = ${fmt(E,1)} kWh/gün → ortalama güç ${fmt(P,1)} kW ; yıllık ${fmt(E*365/1000,1)} MWh`);
+ return {main:['Günlük biyogaz üretimi',Vb,'m³/gün',1],tag:`${fmt(E,0)} kWh/gün elektrik eşdeğeri`,
+  kpis:[...kp,['Günlük metan',VCH4,'m³/gün',1],['Günlük elektrik eşdeğeri',E,'kWh/gün',1],['Ortalama elektrik gücü',P,'kW',2],['Yıllık elektrik',E*365/1000,'MWh/yıl',1],['Yıllık biyogaz',Vb*365,'m³/yıl',0]],steps,
+  table:v.md==='Hayvan gübresi'?{head:['Kaynak','Biyogaz verimi [L/kg OKM]','Metan [%]'],rows:BGK.map(r=>[r[0],r[1]===r[2]?r[1]:`${r[1]}–${r[2]}`,r[3]])}:null}},
 theory:''});
 
 /* ---------- Tablolar ve diyagramlar ---------- */

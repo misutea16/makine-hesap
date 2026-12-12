@@ -43,7 +43,7 @@ render();if(keepFocus){const el=document.querySelector(`[data-u="${keepFocus}"]`
 function kpi([lab,val,unit,d,sub]){const txt=typeof val==='string'?esc(val):(d<0?sig(val,5):fmt(val,d));return `<div class="kpi"><div class="num${typeof val==='string'&&val.length>14?' txt':''}">${txt}${unit?`<small>${esc(unit)}</small>`:''}</div><div class="lab">${esc(lab)}${sub?` · ${esc(sub)}`:''}</div></div>`}
 
 function render(){const t=cur,v=state[t.id],vis=k=>!t.show||t.show(v,k);let r,bad=[];
-for(const [,fs] of t.groups)for(const f of fs){if(!vis(f.k)||f.o||(t.txt||[]).includes(f.k))continue;const x=v[f.k];if(f.k==='ek'&&x==='')continue;if(x===''||!isFinite(x))bad.push(f.k);else if((t.pos||[]).includes(f.k)&&x<=0)bad.push(f.k)}
+for(const [,fs] of t.groups)for(const f of fs){if(!vis(f.k)||f.o||(t.txt||[]).includes(f.k))continue;const x=v[f.k];if(x===''&&(f.k==='ek'||(t.blank||[]).includes(f.k)))continue;if(x===''||!isFinite(x))bad.push(f.k);else if((t.pos||[]).includes(f.k)&&x<=0)bad.push(f.k)}
 document.querySelectorAll('#frm .box').forEach(b=>b.classList.remove('bad'));bad.forEach(k=>{const el=document.getElementById(`${t.id}-${k}`);if(el)el.parentNode.classList.add('bad')});
 if(bad.length)r={err:'İşaretli alanlara geçerli (pozitif) bir sayı girin.'};else{try{r=t.calc(toSI(t,v))}catch(e){r={err:'Hesaplanamadı. Girdileri kontrol edin.'}}}
 if(r.err){$('#res').innerHTML=`<div class="hero"><div class="lab">Sonuç</div><div class="num">—</div></div><div class="warn">${esc(r.err)}</div>`;$('#mini').classList.add('off');if(ro){ro.disconnect();ro=null}return}
