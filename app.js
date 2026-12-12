@@ -5649,3 +5649,22 @@ d.showModal();setTimeout(()=>{const ta=d.querySelector('textarea');if(ta)ta.focu
 document.addEventListener('click',e=>{const b=e.target.closest('[data-fb]');if(b){e.preventDefault();fbOpen(b.dataset.fb||'Öneri')}});
 (function(){if(document.querySelector('.fbfab'))return;const b=document.createElement('button');b.className='fbfab';b.type='button';b.dataset.fb='Öneri';b.setAttribute('aria-label','Geri bildirim gönder');b.innerHTML='<span aria-hidden="true">💬</span><span class="fbt">Geri bildirim</span>';document.body.appendChild(b)})();
 
+/* Site eklentileri: çerez onayı, tema düğmesi, uygulama olarak yükleme */
+if(SITE){(function(){
+ const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+ /* çerez bandı: reklam betiği yalnızca onayla yüklenir */
+ function banner(){let b=document.getElementById('cerez');if(b){b.hidden=false;return}b=document.createElement('div');b.id='cerez';b.className='cerez';b.setAttribute('role','region');b.setAttribute('aria-label','Çerez tercihi');
+  b.innerHTML=`<p>Reklam göstermek için Google AdSense çerezlerini kullanmak istiyoruz. Onay vermezsen reklam çerezleri yüklenmez; hesap araçları her durumda çalışır. <a href="${BASE}gizlilik/">Ayrıntılar</a></p><div><button type="button" class="btn" data-c="0">Reddet</button><button type="button" class="btn pri" data-c="1">Kabul et</button></div>`;
+  b.addEventListener('click',e=>{const x=e.target.closest('[data-c]');if(!x)return;const v=x.dataset.c;const eski=ls.get('mh_cerez');ls.set('mh_cerez',v);b.hidden=true;if(v==='1'&&window.MH_ADS)MH_ADS();else if(v==='0'&&eski==='1')location.reload()});document.body.appendChild(b)}
+ if(window.MH_ADS&&ls.get('mh_cerez')===null)banner();
+ document.addEventListener('click',e=>{if(e.target.closest('[data-cerez]')){e.preventDefault();banner()}});
+ /* tema */
+ const tb=document.getElementById('tema');if(tb){const cur=()=>document.documentElement.style.colorScheme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const lab=()=>{const d=cur()==='dark';tb.textContent=d?'☀':'☾';tb.setAttribute('aria-label',d?'Açık temaya geç':'Koyu temaya geç');tb.title=tb.getAttribute('aria-label')};lab();
+  tb.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';document.documentElement.style.colorScheme=n;ls.set('mh_tema',n);lab()})}
+ /* uygulama olarak yükleme + çevrimdışı */
+ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('/sw.js').catch(()=>{});
+ let dp=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;const y=document.getElementById('ykl');if(y)y.hidden=false});
+ document.addEventListener('click',e=>{if(e.target.id==='yklbtn'&&dp){e.preventDefault();dp.prompt();dp.userChoice.finally(()=>{dp=null;const y=document.getElementById('ykl');if(y)y.hidden=true})}});
+})()}
+
