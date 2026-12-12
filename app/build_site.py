@@ -38,14 +38,14 @@ def page(title, desc, body_main, *, site, base, start, canonical=None, theory=''
     if search_meta: head.append('<meta name="claude:search" content="Makine mühendisliği öğrencileri için Türkçe hesap uygulaması. Boru akışı, ısı değiştirici, ısıl direnç, buhar tablosu, gaz çevrimleri, kesit özellikleri, kiriş analizi, mil ve cıvata seçimi ile birim dönüştürücü araçları adım adım çözüm ve grafikle sonuç verir. Mavi başlık şeritli, teknik veri sayfası görünümünde bir mühendislik hesap sitesi.">')
     head.append(f'<meta name="description" content="{html.escape(desc)}">')
     if canonical:
-        head.append(f'<link rel="canonical" href="{canonical}"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{canonical}"><meta property="og:locale" content="tr_TR">')
+        head.append(f'<link rel="canonical" href="{canonical}"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{canonical}"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Makine Hesap">')
     head.append(FONTS); head.append(extra_head)
     if CFG.get('adsense'): head.append(f'<meta name="google-adsense-account" content="{CFG["adsense"]}"><script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={CFG["adsense"]}" crossorigin="anonymous"></script>')
     head.append(f'<style>{css}</style>')
     nav_home = base if site else '#'
     foot_links = f'<a href="{base}hakkinda/">Hakkında</a> · <a href="{base}gizlilik/">Gizlilik politikası</a> · <a href="#" data-fb="Öneri">Geri bildirim</a>' if site else 'Girdiler yalnızca bu tarayıcıda saklanır.'
     main = body_main if body_main is not None else '<main id="app"></main>'
-    th = f'<main><article class="theory" id="theory">{theory}</article></main>' if (theory or not site) and body_main is None else ''
+    th = f'<main><article class="theory" id="theory">{theory}</article></main>' if (site and theory) or (not site and body_main is None) else ''
     return f'''<!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -72,12 +72,32 @@ S=os.path.join(out,'site'); os.makedirs(S)
 open(os.path.join(S,'app.js'),'w').write(APPJS)
 def w(path,content):
     p=os.path.join(S,path); os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w').write(content)
+KW=re.compile(r'hesap|hesab|tablo|dönüştür|diyagram',re.I)
+def seo_title(t):
+    """Arama başlığı: anahtar kelime 'Hesaplama' yoksa ilk bölüme eklenir; marka yalnızca sığarsa."""
+    if not KW.search(t):
+        head,sep,rest=t.partition(': ')
+        t=head+' Hesaplama'+(': '+rest if sep else '')
+    return t+' | Makine Hesap' if len(t)<=50 else t
+def clip(txt,n=155):
+    txt=' '.join(txt.split())
+    if len(txt)<=n: return txt
+    cut=txt[:n].rsplit(' ',1)[0].rstrip(',;:–-')
+    return cut+'…'
+def tool_desc(t):
+    d=t['intro']
+    tail=' Ücretsiz, adım adım çözümlü.'
+    return clip(d+tail) if len(d)+len(tail)<=155 else clip(d)
+def related(t):
+    rs=[r for r in META if r['course']==t['course'] and r['slug']!=t['slug']][:8]
+    if not rs: return ''
+    return '<h2>İlgili hesap araçları</h2><ul class="exlinks">'+''.join(f'<li><a href="../{r["slug"]}/">{html.escape(r["title"])}</a></li>' for r in rs)+'</ul>'
 ld=lambda d: '<script type="application/ld+json">'+json.dumps(d,ensure_ascii=False)+'</script>'
-w('index.html',page('Makine Hesap: Makine Mühendisliği Hesap Araçları','Boru akışı, ısı değiştirici, buhar tablosu, kiriş, kesit, mil ve cıvata hesapları. Türkçe, adım adım çözümlü ve ücretsiz.','<main id="app"><section class="home"><h1>Makine mühendisliği hesapları, adım adım</h1><p class="lead">Ders kitabındaki formüllerle çalışan, sonucu ve çözüm adımlarını Türkçe gösteren ücretsiz hesap araçları.</p><ul>'+''.join(f'<li><a href="./{t["slug"]}/">{html.escape(t["title"])}</a></li>' for t in META)+'</ul></section></main>',site=True,base='./',start=None,canonical=DOMAIN+'/',js_on=True,extra_head=ld({"@context":"https://schema.org","@type":"WebSite","name":"Makine Hesap","url":DOMAIN+'/',"inLanguage":"tr"})))
+w('index.html',page('Makine Hesap: Makine Mühendisliği Hesap Araçları','Boru akışı, ısı değiştirici, buhar tablosu, kiriş, kesit, mil ve cıvata hesapları. Türkçe, adım adım çözümlü ve ücretsiz.','<main id="app"><section class="home"><h1>Makine mühendisliği hesapları, adım adım</h1><p class="lead">Ders kitabındaki formüllerle çalışan, sonucu ve çözüm adımlarını Türkçe gösteren ücretsiz hesap araçları.</p><ul>'+''.join(f'<li><a href="./{t["slug"]}/">{html.escape(t["title"])}</a></li>' for t in META)+'</ul></section></main>',site=True,base='./',start=None,canonical=DOMAIN+'/',js_on=True,extra_head=ld({"@context":"https://schema.org","@type":"WebSite","name":"Makine Hesap","alternateName":["makinehesap.com","Makinehesap"],"url":DOMAIN+'/',"inLanguage":"tr"})))
 for t in META:
     url=f"{DOMAIN}/{t['slug']}/"
-    w(f"{t['slug']}/index.html",page(t['title']+' | Makine Hesap',t['intro'][:158],f'<main id="app"><div class="ttl"><h1>{html.escape(t["title"])}</h1><p>{html.escape(t["intro"])}</p></div></main>',site=True,base='../',start=t['id'],canonical=url,theory=t['theory'],js_on=True,
-      extra_head=ld({"@context":"https://schema.org","@type":"WebApplication","name":t['title'],"url":url,"applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"tr","offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"description":t['intro']})))
+    w(f"{t['slug']}/index.html",page(seo_title(t['title']),tool_desc(t),f'<main id="app"><div class="ttl"><h1>{html.escape(t["title"])}</h1><p>{html.escape(t["intro"])}</p></div></main>',site=True,base='../',start=t['id'],canonical=url,theory=t['theory']+related(t),js_on=True,
+      extra_head=ld({"@context":"https://schema.org","@type":"WebApplication","name":t['title'],"url":url,"applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"tr","isAccessibleForFree":True,"offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"description":t['intro']})+ld({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Makine Hesap","item":DOMAIN+'/'},{"@type":"ListItem","position":2,"name":t['name'],"item":url}]})))
 about=f'''<main><article class="page"><h1>Hakkında</h1><p>Makine Hesap, makine mühendisliği öğrencilerinin derslerde en sık yaptığı hesapları hızlı ve anlaşılır şekilde yapabilmesi için hazırlanmış ücretsiz bir araç setidir. Her araç sonucu, ilgili grafiği ve sayıların yerine konduğu adım adım çözümü gösterir.</p><h2>Hazırlayan</h2><p>{html.escape(CFG['author'])}</p><h2>Doğruluk</h2><p>Hesaplar ders kitaplarındaki standart bağıntılarla yapılır ve bağımsız referans çözümlerle test edilmiştir. Su ve buhar özellikleri uluslararası IAPWS-IF97 formülasyonundan hesaplanır. Yine de araçlar eğitim amaçlıdır; tasarım ve üretim kararlarında sonuçları bağımsız olarak doğrulayın.</p><h2>İletişim</h2><p>Hata bildirimi ve öneriler için: {CONTACT}</p></article></main>'''
 w('hakkinda/index.html',page('Hakkında | Makine Hesap','Makine Hesap hakkında.',about,site=True,base='../',start=None,canonical=DOMAIN+'/hakkinda/'))
 today=datetime.date.today().strftime('%d.%m.%Y')
@@ -88,9 +108,9 @@ w('ornekler/index.html',page('Çözümlü Örnek Sorular | Makine Hesap','Makine
 w('sinavlar/index.html',page('Sınav Soruları: YTÜ Makine Tarzı Çözümlü Sorular | Makine Hesap','YTÜ makine mühendisliği vize ve final tarzında, öğrenci numarasına göre değişen çok şıklı, adım adım çözümlü sınav soruları.','<main id="app">'+EXD['sv']+'</main>',site=True,base='../',start='sinavlar',canonical=DOMAIN+'/sinavlar/',js_on=True))
 w('tablolar/index.html',page('Tablolar ve Diyagramlar: Buhar Tablosu, Moody, IPE | Makine Hesap','Doymuş ve kızgın su buharı tabloları, Moody diyagramı, T-s ve h-s diyagramları, ideal gaz özellikleri, IPE profilleri, cıvata ve malzeme tabloları.','<main id="app">'+EXD['tbl']+'</main>',site=True,base='../',start='tablolar',canonical=DOMAIN+'/tablolar/',js_on=True))
 for x in EXD['ex']:
-    w(f"ornekler/{x['slug']}/index.html",page(x['title']+' (Çözümlü Örnek) | Makine Hesap',x['q'][:158],'<main id="app">'+x['html']+'</main>',site=True,base='../../',start='ornek-'+x['id'],canonical=f"{DOMAIN}/ornekler/{x['slug']}/",js_on=True))
+    w(f"ornekler/{x['slug']}/index.html",page(x['title']+' (Çözümlü Örnek) | Makine Hesap',clip(x['q']),'<main id="app">'+x['html']+'</main>',site=True,base='../../',start='ornek-'+x['id'],canonical=f"{DOMAIN}/ornekler/{x['slug']}/",js_on=True))
 for s in EXD['sz']:
-    w(f"{s['slug']}/index.html",page(s['title']+' | Makine Hesap',s['desc'][:158],'<main id="app">'+s['html']+'</main>',site=True,base='../',start='sz-'+s['id'],canonical=f"{DOMAIN}/{s['slug']}/",js_on=True))
+    w(f"{s['slug']}/index.html",page(s['title']+' | Makine Hesap',clip(s['desc']),'<main id="app">'+s['html']+'</main>',site=True,base='../',start='sz-'+s['id'],canonical=f"{DOMAIN}/{s['slug']}/",js_on=True))
 urls=[DOMAIN+'/',DOMAIN+'/ornekler/',DOMAIN+'/sinavlar/',DOMAIN+'/tablolar/']+[f"{DOMAIN}/{t['slug']}/" for t in META]+[f"{DOMAIN}/{s['slug']}/" for s in EXD['sz']]+[f"{DOMAIN}/ornekler/{x['slug']}/" for x in EXD['ex']]+[DOMAIN+'/hakkinda/',DOMAIN+'/gizlilik/']
 d=datetime.date.today().isoformat()
 w('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n' for u in urls)+'</urlset>\n')
