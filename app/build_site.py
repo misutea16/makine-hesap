@@ -45,7 +45,7 @@ def page(title, desc, body_main, *, site, base, start, canonical=None, theory=''
     nav_home = base if site else '#'
     foot_links = f'<a href="{base}hakkinda/">Hakkında</a> · <a href="{base}gizlilik/">Gizlilik politikası</a> · <a href="#" data-fb="Öneri">Geri bildirim</a>' if site else 'Girdiler yalnızca bu tarayıcıda saklanır.'
     main = body_main if body_main is not None else '<main id="app"></main>'
-    th = f'<main><article class="theory" id="theory">{theory}</article></main>' if (site and theory) or (not site and body_main is None) else ''
+    th = f'<section class="mainx" aria-label="Konu anlatımı"><article class="theory" id="theory">{theory}</article></section>' if (site and theory) or (not site and body_main is None) else ''
     return f'''<!DOCTYPE html>
 <html lang="tr">
 <head>

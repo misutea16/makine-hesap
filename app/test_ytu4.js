@@ -1,4 +1,4 @@
-const fs=require('fs');const D='/home/claude/paket/app/';
+const fs=require('fs');const D=__dirname+'/';
 const STEAM=JSON.parse(fs.readFileSync(D+'steam.json')),IF97=JSON.parse(fs.readFileSync(D+'if97.json')),R134=JSON.parse(fs.readFileSync(D+'r134a.json'));
 const document={querySelectorAll:()=>[]};const localStorage={getItem:()=>null,setItem(){}};
 eval(['lib.js','tools.js','examples.js','tables.js','ytu.js','ytu2.js','ytu3.js','ytu4.js'].map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+`

@@ -1,5 +1,5 @@
 import json,math
-O=json.load(open('/home/claude/paket/app/yd.json'));n=e=0
+O=json.load(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'yd.json')));n=e=0
 def ok(l,a,b,t=1e-6):
     global n,e;n+=1
     if isinstance(a,str): a=float(a.replace('.','').replace(',','.'))

@@ -318,7 +318,7 @@ for _ in range(10):
     sp=Fn/A+Ft*L/(I/(Hh/2)); tp=Ft/(2*a*h)
     add('kaynakek',dict(F=F,al=al,L=L,h=h,b=b,a=a,Re=Re,kal=kal,S=S),{'main':math.sqrt(sp*sp+tp*tp)},1e-9)
 json.dump(cases,open('/tmp/cases.json','w'))
-res=json.loads(subprocess.run(['node','/tmp/harness.js'],capture_output=True,text=True,check=True).stdout)
+res=json.loads(subprocess.run(['node',__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'test_harness.js')],capture_output=True,text=True,check=True).stdout)
 fails=0; by={}
 for o in res:
     ref,tol,tool,v=refs[o['id']]; by.setdefault(tool,[0,0]); by[tool][0]+=1

@@ -1,4 +1,4 @@
-const fs=require('fs');const D='/home/claude/paket/app/';
+const fs=require('fs');const D=__dirname+'/';
 const STEAM=JSON.parse(fs.readFileSync(D+'steam.json')),IF97=JSON.parse(fs.readFileSync(D+'if97.json')),R134=JSON.parse(fs.readFileSync(D+'r134a.json'));
 const document={querySelectorAll:()=>[]};const localStorage={getItem:()=>null,setItem(){}};
 eval(['lib.js','tools.js','tools2.js','tools3.js','tools4.js','tools5.js','tools6.js','tools7.js','examples.js','tables.js','ytu.js','ytu2.js','ytu3.js','ytu4.js'].concat(process.argv[2]==='ytu6.js'?['ytu5.js']:process.argv[2]==='ytu7.js'?['ytu5.js','ytu6.js']:process.argv[2]==='ytu8.js'?['ytu5.js','ytu6.js','ytu7.js']:process.argv[2]==='ytu9.js'?['ytu5.js','ytu6.js','ytu7.js','ytu8.js']:process.argv[2]==='ytu10.js'?['ytu5.js','ytu6.js','ytu7.js','ytu8.js','ytu9.js']:process.argv[2]==='ytu11.js'?['ytu5.js','ytu6.js','ytu7.js','ytu8.js','ytu9.js','ytu10.js']:[]).map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+`

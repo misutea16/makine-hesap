@@ -1,5 +1,5 @@
 import json,math
-D=json.load(open('/home/claude/paket/app/y3.json'))
+D=json.load(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'y3.json')))
 PA=lambda i,n:((1+i)**n-1)/(i*(1+i)**n); FA=lambda i,n:((1+i)**n-1)/i; PG=lambda i,n:((1+i)**n-i*n-1)/(i*i*(1+i)**n)
 geo=lambda A,g,i,n: sum(A*(1+g)**(t-1)/(1+i)**t for t in range(1,n+1))
 def npv(cf,i): return sum(c/(1+i)**t for t,c in enumerate(cf))

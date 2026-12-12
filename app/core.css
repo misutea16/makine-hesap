@@ -304,3 +304,23 @@ table.ytuh{border-collapse:collapse;margin:10px 0;font-size:14px}table.ytuh th,t
 .hbtns .btn{width:100%;justify-content:center;padding:9px 8px;font-size:14px;min-height:42px}
 }
 @media(max-width:760px){.mini b{white-space:normal;min-width:0;text-align:right;font-size:17px;line-height:1.2;overflow-wrap:anywhere}.mini>span{flex:none}.hero .num{white-space:normal;overflow-wrap:anywhere}.qbox li b{white-space:normal;overflow-wrap:anywhere;min-width:0}.qbox li span{flex:none;max-width:55%}}
+
+.hquick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 6px;max-width:760px}
+.hquick a{display:block;padding:12px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--mut);font-size:14px;line-height:1.3;background:var(--zone)}
+.hquick a:hover{border-color:var(--co)}
+.hquick b{display:block;color:var(--ink);font-family:"Space Grotesk",Inter,sans-serif;font-size:22px}
+.hyr{margin-top:18px}
+.hcount{color:var(--mut);font-size:14px;margin:6px 0 0;min-height:1em}
+.home .card span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+table.ytuh{display:block;max-width:100%;overflow-x:auto}
+@media(max-width:600px){
+.hquick{gap:6px}.hquick a{padding:10px;font-size:12px}.hquick b{font-size:18px}
+.home .cards{grid-template-columns:1fr 1fr;gap:8px}
+.home .card{grid-template-columns:1fr;gap:6px;padding:12px}
+.home .card svg{width:34px;height:34px}
+.home .card b{font-size:15px;line-height:1.25}
+.home .card span{display:none}
+.home .yh{font-size:22px;margin-top:26px}
+}
+.hyr[hidden]{display:none!important}
+.mainx{padding:clamp(18px,3vw,36px) max(4vw,16px) 0;max-width:1240px;margin:0 auto}

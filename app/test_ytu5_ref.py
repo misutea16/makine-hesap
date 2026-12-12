@@ -1,5 +1,5 @@
 import json,math
-D=json.load(open('/home/claude/paket/app/y5.json'));n=e=0
+D=json.load(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'y5.json')));n=e=0
 def ok(l,a,b,t=1e-4):
     global n,e;n+=1
     if abs(a-b)>t*max(1e-9,abs(b)):e+=1;print('FAIL',l,a,b)

@@ -1,6 +1,6 @@
 import json,math
 from CoolProp.CoolProp import PropsSI as PS
-d=json.load(open('/tmp/y2.json'));err=0;n=0
+d=json.load(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)),'y2.json')));err=0;n=0
 def chk(x,key,ref,tol=2e-3):
     global err,n
     v=x['k'][key];n+=1
