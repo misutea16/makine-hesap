@@ -1,4 +1,4 @@
-/* YTÜ sınav tarzı sorular – 2. sınıf: Termodinamik 1, Mukavemet 1, Statik, Dinamik (özgün sorular, yeni değerler) */
+/* Sınav tarzı sorular – 2. sınıf: Termodinamik 1, Mukavemet 1, Statik, Dinamik (özgün sorular, yeni değerler) */
 const KZ=(r,s,lab)=>{const k=[r.main,...r.kpis].find(k=>k[0].startsWith(s));if(!k)throw new Error('kpi: '+s);return [lab||k[0],k[1],k[2],k[3]]};
 
 ytu('kapalisis',{t:'R-134a’nın politropik genişlemesi ve ikinci yasa',sure:30,figH:120,base:{},

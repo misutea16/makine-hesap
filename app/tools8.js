@@ -1,6 +1,6 @@
 /* Soğutma Tekniği (29) ve Enerji Sistemlerinde Sürdürülebilirlik (32) araçları.
    Enerji araçlarındaki sayısal kabuller (ısıl değerler, fisyon enerjisi, biyogaz verimleri,
-   elektrik eşdeğeri) YTÜ MAK4603 ders sunularındaki değerlerdir. */
+   elektrik eşdeğeri) ders sunularındaki değerlerdir. */
 
 /* ---------- İki kademeli sıkıştırmalı soğutma (flaş odalı), R-134a ---------- */
 TOOLS.push({id:'ikikademe',slug:'iki-kademeli-sogutma-cevrimi-flas-odasi-r134a',name:'İki kademeli soğutma',course:29,

@@ -1,4 +1,4 @@
-/* YTÜ sınav tarzı sorular (özgün değerlerle) */
+/* Sınav tarzı sorular (özgün değerlerle) */
 const nf=(x,d=2)=>fmt(x,d),secI=d=>Math.PI*d**4/64,secW=d=>Math.PI*d**3/32,num_=x=>String(x).replace('.',',');
 
 const yHd=(x,y,a,c)=>{const h=8;return `<path d="M${x},${y}L${x-h*Math.cos(a-.45)},${y-h*Math.sin(a-.45)}L${x-h*Math.cos(a+.45)},${y-h*Math.sin(a+.45)}Z" fill="${c}"/>`};

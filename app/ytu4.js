@@ -1,4 +1,4 @@
-/* YTÜ sınav tarzı İmalat 2 ve Kütle Transferi soruları (özgün değerlerle) */
+/* Sınav tarzı İmalat 2 ve Kütle Transferi soruları (özgün değerlerle) */
 const ykB=(T,x,y,w,h,t)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/>`+(t?T(x+w/2,y+h/2+5,t,'middle'):'');
 
 /* ===== İMALAT 1: delme, HSS ve karbür matkap ===== */

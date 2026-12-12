@@ -1,4 +1,4 @@
-/* YTÜ sınav tarzı sorular – 3. grup: Makine Elemanları, Isı, Termo, Mukavemet, Atölye araçları */
+/* Sınav tarzı sorular – 3. grup: Makine Elemanları, Isı, Termo, Mukavemet, Atölye araçları */
 const H1=r=>r.steps.slice(0,Math.ceil(r.steps.length/2)),H2=r=>r.steps.slice(Math.ceil(r.steps.length/2));
 
 ytu('isi',{t:'Ters akışlı ısı değiştiricide yağın soğutulması',sure:30,figH:150,base:{U:450,A:12,mh:1.8,Thi:110,mc:2.2,Tci:18},

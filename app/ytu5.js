@@ -1,4 +1,4 @@
-/* YTÜ sınav tarzı sorular: 1.–4. sınıf yeni dersler (özgün değerlerle). Hesaplar ilgili aracın doğrulanmış fonksiyonlarını kullanır. */
+/* Sınav tarzı sorular: 1.–4. sınıf yeni dersler (özgün değerlerle). Hesaplar ilgili aracın doğrulanmış fonksiyonlarını kullanır. */
 const TC=(id,o)=>{const t=TOOLS.find(x=>x.id===id);const v=Object.fromEntries(t.groups.flatMap(g=>g[1]).map(f=>[f.k,f.d]));Object.assign(v,o);return t.calc(v)};
 const KP=(r,s,lab)=>{const k=r.kpis.find(k=>k[0].startsWith(s));if(!k)throw new Error('kpi: '+s);return [lab||k[0],k[1],k[2],k[3]]};
 const MP=(r,lab)=>[lab||r.main[0],r.main[1],r.main[2],r.main[3]];

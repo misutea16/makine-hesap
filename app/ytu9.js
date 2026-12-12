@@ -1,4 +1,4 @@
-/* YTÜ sınav tarzı sorular – eksik konular: Akışkanlar, Isı (Çengel), Makel 2, DD, Kontrol, Sayısal, Turbo, Titreşim, İstatistik */
+/* Sınav tarzı sorular – eksik konular: Akışkanlar, Isı (Çengel), Makel 2, DD, Kontrol, Sayısal, Turbo, Titreşim, İstatistik */
 const KX=(r,s,lab)=>{const k=[r.main,...r.kpis].find(k=>k[0].startsWith(s));if(!k)throw new Error('kpi: '+s);return [lab||k[0],k[1],k[2],k[3]]};
 
 ytu('acikkanal',{t:'Beton kanalda düzgün akış ve hidrolik sıçrama',sure:25,figH:120,base:{},

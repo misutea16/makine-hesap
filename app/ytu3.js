@@ -1,4 +1,4 @@
-/* YTÜ sınav tarzı Mühendislik Ekonomisi soruları (arşivdeki konu dağılımına göre, özgün değerlerle) */
+/* Sınav tarzı Mühendislik Ekonomisi soruları (arşivdeki konu dağılımına göre, özgün değerlerle) */
 const ekM=x=>fmt(x,2),ekP=x=>fmt(x*100,4),ekN=x=>Number(x).toLocaleString('tr-TR');
 /* nakit akış diyagramı: it=[[t,değer,etiket]], n son dönem */
 const yCF=(T,it,n,birim='yıl',x0=40,x1=600,ym=120)=>{const mx=Math.max(...it.map(z=>Math.abs(z[1])))||1,sc=80/mx,X=t=>x0+(x1-x0)*t/n;let o=`<line x1="${x0-10}" x2="${x1+10}" y1="${ym}" y2="${ym}" stroke="var(--ink)" stroke-width="2"/>`;for(let t=0;t<=n;t++)o+=`<line x1="${X(t)}" x2="${X(t)}" y1="${ym-4}" y2="${ym+4}" stroke="var(--ink)"/>`;o+=T(x1+12,ym+18,birim,'end');

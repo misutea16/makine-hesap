@@ -1,4 +1,4 @@
-/* YTÜ sınav tarzı sorular – Isı Transferi 1 uygulama konuları: geçici iletim (tek terim, çarpım, toplu),
+/* Sınav tarzı sorular – Isı Transferi 1 uygulama konuları: geçici iletim (tek terim, çarpım, toplu),
    boru demeti, düz levha, ısı üretimli kompozit sistemler, ısı değiştirici. Özgün sorular, yeni değerler. */
 
 /* 1) Tek terim yaklaşımı: küresel meyve donar mı */

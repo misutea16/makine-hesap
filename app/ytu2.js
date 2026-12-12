@@ -1,4 +1,4 @@
-/* YTÜ sınav tarzı sorular, 2. grup (sınav arşivindeki konu dağılımına göre, özgün değerlerle) */
+/* Sınav tarzı sorular, 2. grup (sınav arşivindeki konu dağılımına göre, özgün değerlerle) */
 const ycp=1.005,ycv=0.718,yk=1.4,yRa=0.287;
 const yB=(T,x,y,w,h,t,f='var(--l1)',c='var(--co)')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${f}" stroke="${c}" stroke-width="2"/>`+T(x+w/2,y+h/2+5,t,'middle',1);
 const ySat=P=>{const Ts=tsat(P),L=reg1(Ts,P),G=reg2(Ts,P);return {T:Ts-273.15,hf:L.h,hg:G.h,sf:L.s,sg:G.s,vf:L.v}};

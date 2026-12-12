@@ -1,4 +1,4 @@
-/* YTÜ sınav tarzı sorular – 2. grup: soru olmayan araçların tamamlanması */
+/* Sınav tarzı sorular – 2. grup: soru olmayan araçların tamamlanması */
 const Q2=(host,o)=>ytu(host,o);
 const boxFig=(lbl)=>(V,T)=>ykB(T,200,40,200,70,lbl);
 

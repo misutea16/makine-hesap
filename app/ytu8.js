@@ -1,4 +1,4 @@
-/* YTÜ sınav tarzı sorular – 1. sınıf: Fizik 1-2, Kimya, Matematik 1-2, Statik (özgün sorular, yeni değerler) */
+/* Sınav tarzı sorular – 1. sınıf: Fizik 1-2, Kimya, Matematik 1-2, Statik (özgün sorular, yeni değerler) */
 const KN=(r,s,lab)=>{const k=[r.main,...r.kpis].find(k=>k[0].startsWith(s));if(!k)throw new Error('kpi: '+s);return [lab||k[0],k[1],k[2],k[3]]};
 
 ytu('vektor',{t:'Konum vektörleri ve üçgen alanı',sure:15,figH:120,base:{},

@@ -1,4 +1,4 @@
-/* YTÜ sınav tarzı sorular – Lineer Cebir (Cramer, doğrusal bağımsızlık/altuzay) ve Matematik 2 (Taylor) */
+/* Sınav tarzı sorular – Lineer Cebir (Cramer, doğrusal bağımsızlık/altuzay) ve Matematik 2 (Taylor) */
 const KY=(r,s,lab)=>{const k=[r.main,...r.kpis].find(k=>k[0].startsWith(s));if(!k)throw new Error('kpi: '+s);return [lab||k[0],k[1],k[2],k[3]]};
 
 ytu('linsis',{t:'Cramer kuralıyla 3×3 denklem sistemi',sure:20,figH:110,base:{},
