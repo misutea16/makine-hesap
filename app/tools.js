@@ -1,7 +1,7 @@
 /* ---------- araçlar ---------- */
 const F=(k,l,u,d,o)=>({k,l,u,d,o});
-const COURSES=["Akışkanlar Mekaniği","Isı Transferi","Termodinamik","Mukavemet","Makine Elemanları","Genel","Atölye ve Pratik","Mühendislik Ekonomisi","İmalat Yöntemleri","Kütle Transferi","Matematik ve Lineer Cebir","Fizik","Genel Kimya","Statik","Teknik Resim","İş Sağlığı ve Güvenliği","Diferansiyel Denklemler","Sayısal Yöntemler","Dinamik","Malzeme Bilimi","Ölçme Tekniği","İstatistik","Sonlu Elemanlar","Elektrik-Elektronik","İçten Yanmalı Motorlar","Turbo Makineler","Makine Dinamiği","Mekanik Titreşimler","Otomatik Kontrol","Soğutma Tekniği","Yenilenebilir Enerji","Taşıt Sistemleri"];
-const YEARS=[["1. Sınıf",[10,11,12,13,14]],["2. Sınıf",[16,17,18,19,20,3,2,0,8,21,23]],["3. Sınıf",[4,1,9,29,31,7,0,8,26,25]],["4. Sınıf",[28,27,15]],["Seçmeli",[22,24,30]],["Atölye",[6,5]]];
+const COURSES=["Akışkanlar Mekaniği","Isı Transferi","Termodinamik","Mukavemet","Makine Elemanları","Genel","Atölye ve Pratik","Mühendislik Ekonomisi","İmalat Yöntemleri","Kütle Transferi","Matematik ve Lineer Cebir","Fizik","Genel Kimya","Statik","Teknik Resim","İş Sağlığı ve Güvenliği","Diferansiyel Denklemler","Sayısal Yöntemler","Dinamik","Malzeme Bilimi","Ölçme Tekniği","İstatistik","Sonlu Elemanlar","Elektrik-Elektronik","İçten Yanmalı Motorlar","Turbo Makineler","Makine Dinamiği","Mekanik Titreşimler","Otomatik Kontrol","Soğutma Tekniği","Yenilenebilir Enerji","Taşıt Sistemleri","Enerji Sistemlerinde Sürdürülebilirlik"];
+const YEARS=[["1. Sınıf",[10,11,12,13,14]],["2. Sınıf",[16,17,18,19,20,3,2,0,8,21,23]],["3. Sınıf",[4,1,9,29,31,7,0,8,26,25]],["4. Sınıf",[28,27,15]],["Seçmeli",[32,30,22,24]],["Atölye",[6,5]]];
 const PYEAR=c=>YEARS.findIndex(y=>y[1].includes(c));
 const TOOLS=[];
 
