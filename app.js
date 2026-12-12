@@ -1290,7 +1290,7 @@ else if(tip.startsWith('Aritmetik')){P=X*ekPG(i,n);F_=X*ekFG(i,n);A=X*ekAG(i,n);
 else {const gg=tip.includes('azalan')?-g:g;P=ekGeoP(X,gg,i,n);F_=P*ekFP(i,n);A=P*ekAP(i,n);st=[`Seri: 1. dönem A₁, sonra her dönem %${sig(v.g)} ${tip.includes('azalan')?'azalarak':'artarak'}`,Math.abs(i-gg)<1e-12?`Bugünkü değer (i = g): P = A₁·n/(1 + i) = ${EKTL(P)} TL`:tip.includes('azalan')?`Bugünkü değer: P = A₁·[(1 − g)ⁿ(1 + i)⁻ⁿ − 1]/[(1 − g) − (1 + i)] = ${EKTL(P)} TL`:`Bugünkü değer: P = A₁·[1 − (1 + g)ⁿ(1 + i)⁻ⁿ]/(i − g) = ${EKTL(P)} TL`,`Gelecek değer: F = P·(1 + i)ⁿ = ${EKTL(F_)} TL`,`Eşdeğer seri: A = P·(A/P, i, n) = ${EKTL(A)} TL`]}
 return {main:['Bugünkü değer, P',P,'TL',2],kpis:[['Gelecek değer, F',F_,'TL',2],['Eşdeğer eşit seri, A',A,'TL',2],['(P/F, i, n)',ekPF(i,n),'',5],['(P/A, i, n)',ekPA(i,n),'',5],['(A/P, i, n)',ekAP(i,n),'',5],['(F/A, i, n)',ekFA(i,n),'',5]],steps:st,
 table:{head:['Dönem','Nakit akışı [TL]','Bugünkü değeri [TL]'],rows:Array.from({length:Math.min(n,60)},(_,k)=>{const t=k+1;let c=0;if(tip.startsWith('Tek'))c=t===n?F_:0;else if(tip.startsWith('Eşit'))c=X;else if(tip.startsWith('Aritmetik'))c=(t-1)*X;else c=X*(1+(tip.includes('azalan')?-g:g))**(t-1);return [t,EKTL(c),EKTL(c*ekPF(i,t))]})}}},
-theory:`<h2>Paranın zaman değeri</h2><p>Bugün elinizdeki 1 TL, bir yıl sonraki 1 TL’den değerlidir; çünkü faizle büyütülebilir. Farklı zamanlardaki paralar ancak aynı ana taşınarak (eşdeğer hale getirilerek) karşılaştırılabilir. YTÜ sınavlarında formül kâğıdında verilen bağıntılar:</p><table><tr><th>Seri</th><th>Bugünkü değer P</th></tr><tr><td>Tek ödeme</td><td>P = F·(1 + i)⁻ⁿ</td></tr><tr><td>Eşit seri A</td><td>P = A·[(1 + i)ⁿ − 1]/[i(1 + i)ⁿ]</td></tr><tr><td>Aritmetik artan G</td><td>P = G·[(1 + i)ⁿ − i·n − 1]/[i²(1 + i)ⁿ]</td></tr><tr><td>Geometrik artan (i ≠ g)</td><td>P = A₁·[1 − (1 + g)ⁿ(1 + i)⁻ⁿ]/(i − g)</td></tr><tr><td>Geometrik artan (i = g)</td><td>P = A₁·n/(1 + i)</td></tr><tr><td>Geometrik azalan</td><td>P = A₁·[(1 − g)ⁿ(1 + i)⁻ⁿ − 1]/[(1 − g) − (1 + i)]</td></tr></table><p>Aritmetik seride ilk dönemde artış yoktur (0, G, 2G, …). “İlk yıl 700 TL, her yıl 100 TL artıyor” gibi bir seri, 700 TL’lik eşit seri ile G = 100 TL’lik aritmetik serinin toplamıdır.</p>`});
+theory:`<h2>Paranın zaman değeri</h2><p>Bugün elinizdeki 1 TL, bir yıl sonraki 1 TL’den değerlidir; çünkü faizle büyütülebilir. Farklı zamanlardaki paralar ancak aynı ana taşınarak (eşdeğer hale getirilerek) karşılaştırılabilir. Sınavlarda formül kâğıdında verilen bağıntılar:</p><table><tr><th>Seri</th><th>Bugünkü değer P</th></tr><tr><td>Tek ödeme</td><td>P = F·(1 + i)⁻ⁿ</td></tr><tr><td>Eşit seri A</td><td>P = A·[(1 + i)ⁿ − 1]/[i(1 + i)ⁿ]</td></tr><tr><td>Aritmetik artan G</td><td>P = G·[(1 + i)ⁿ − i·n − 1]/[i²(1 + i)ⁿ]</td></tr><tr><td>Geometrik artan (i ≠ g)</td><td>P = A₁·[1 − (1 + g)ⁿ(1 + i)⁻ⁿ]/(i − g)</td></tr><tr><td>Geometrik artan (i = g)</td><td>P = A₁·n/(1 + i)</td></tr><tr><td>Geometrik azalan</td><td>P = A₁·[(1 − g)ⁿ(1 + i)⁻ⁿ − 1]/[(1 − g) − (1 + i)]</td></tr></table><p>Aritmetik seride ilk dönemde artış yoktur (0, G, 2G, …). “İlk yıl 700 TL, her yıl 100 TL artıyor” gibi bir seri, 700 TL’lik eşit seri ile G = 100 TL’lik aritmetik serinin toplamıdır.</p>`});
 
 TOOLS.push({id:'eknakit',slug:'nakit-akisi-bugunku-deger-geri-odeme',name:'Nakit akışı analizi',course:7,
 title:'Nakit Akışı Analizi: Bugünkü Değer, Geri Ödeme Süresi ve Geri Ödeme Oranı (İKO)',
@@ -2886,7 +2886,7 @@ theory:`<h2>İş–enerji ilkesi</h2><p>Bir cismin kinetik enerjisindeki değiş
 
 /* Soğutma Tekniği (29) ve Enerji Sistemlerinde Sürdürülebilirlik (32) araçları.
    Enerji araçlarındaki sayısal kabuller (ısıl değerler, fisyon enerjisi, biyogaz verimleri,
-   elektrik eşdeğeri) YTÜ MAK4603 ders sunularındaki değerlerdir. */
+   elektrik eşdeğeri) ders sunularındaki değerlerdir. */
 
 /* ---------- İki kademeli sıkıştırmalı soğutma (flaş odalı), R-134a ---------- */
 TOOLS.push({id:'ikikademe',slug:'iki-kademeli-sogutma-cevrimi-flas-odasi-r134a',name:'İki kademeli soğutma',course:29,
@@ -3432,7 +3432,7 @@ else{s+=`<rect x="80" y="105" width="440" height="40" rx="4" fill="var(--l1)" st
 default:return ''}
 return `<figure class="exfig"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Soru şeması">${s}</svg></figure>`}
 
-/* ---------- YTÜ tarzı çok parçalı sınav soruları ---------- */
+/* ---------- sınav tarzı çok parçalı sınav soruları ---------- */
 const EXDIG={};
 const kv=(r,lab)=>{const k=(r.kpis||[]).find(z=>z[0]===lab);return k?k[1]:(r.main&&r.main[0]===lab?r.main[1]:NaN)};
 const tdef=id=>{const t=byIdT(id);return Object.fromEntries(t.groups.flatMap(g=>g[1]).map(f=>[f.k,f.d]))};
@@ -3447,12 +3447,12 @@ const dig=e.dig?`<div class="ytudig"><label>${esc(e.dig.lab||'Öğrenci numaran�
 const giv=e.giv?e.giv(V):[];
 const q=`<section class="exq ytuq"><div class="ytutop"><span>${esc(COURSES[x.t.course])}</span><span>Süre: ${e.sure||75} dk</span></div>${head}<h2>Soru</h2><p class="qtext">${esc(e.qf(V))}</p>${dig}${e.fig?`<figure class="exfig"><svg viewBox="0 0 640 ${e.figH||250}" role="img" aria-label="Şekil 1">${e.fig(V,figT)}</svg><figcaption>Şekil 1</figcaption></figure>`:''}${giv.length?`<div class="qgrid"><div class="qbox"><h3>Verilenler</h3><ul>${giv.map(([n,s_,v,u])=>`<li><span>${esc(n)}</span><b>${s_?esc(s_)+' = ':''}${esc(String(v))}${u?' '+esc(u):''}</b></li>`).join('')}</ul></div><div class="qbox"><h3>İstenenler</h3><ol class="ytup" type="a">${e.parts.map(p=>`<li>${esc(p.q)} <b class="pt">(${p.p}P)</b></li>`).join('')}</ol></div></div>`:`<ol class="qsub ytup" type="a">${e.parts.map(p=>`<li>${esc(p.q)} <b class="pt">(${p.p}P)</b></li>`).join('')}</ol>`}<p class="tip">Önce kendin çözmeyi dene. Takılırsan aşağıdan çözüme bak.</p></section>`;
 const seen={};const sol=`<details class="sol"><summary><span class="c">Çözümü göster</span><span class="o">Çözümü gizle</span></summary><section><h2>Çözüm</h2>${e.parts.map((p,i)=>{const r=R[i];const key=p.tool?p.tool+JSON.stringify(r.vin):null,rep_=key&&seen[key]!=null?seen[key]:null;if(key&&rep_==null)seen[key]=LET[i];const md=r.modes?(p.mode||r.modes[0]):null,cap=r.caps&&md?r.caps[md]:r.cap;return `<div class="ytupart"><h3><span class="pl">${LET[i]})</span> ${esc(p.q)} <span class="pt">(${p.p}P)</span></h3>${p.tool&&rep_==null?tblChips(p.tool):''}${rep_!=null?`<p class="tnote">Çözüm adımları ${rep_}) şıkkındadır; bu şıkkın sonuçları:</p>`:(r.steps&&r.steps.length?stepsHTML(r.steps):'')}${p.txt?`<p class="exnote">${esc(typeof p.txt==='function'?p.txt(V,R):p.txt)}</p>`:''}${ytuAns(typeof p.a==='function'?p.a(V,R):p.a,r)}${p.draw&&r.draw?`<div class="tfig"><svg viewBox="0 0 760 380" role="img" aria-label="${esc(cap||'')}">${(()=>{try{return r.draw(760,380,md)}catch(err){return ''}})()}</svg></div><p class="figcap">${esc(cap||'')}</p>`:''}${p.tool&&rep_==null?`<p><button class="btn" type="button" data-exj='${esc(JSON.stringify({t:p.tool,v:r.vin}))}'>Bu şıkkı araçta aç</button></p>`:''}</div>`}).join('')}${e.n?`<p class="exnote">${esc(typeof e.n==='function'?e.n(V,R):e.n)}</p>`:''}</section></details>`;
-return `<div class="ttl"><p class="crumb"><a href="${exListHref(site,base)}">Örnek sorular</a> › ${esc(COURSES[x.t.course])}</p><h1>${esc(e.t)}</h1><span class="tag">YTÜ sınav tarzı</span></div><div class="exwrap">${q}${sol}<nav class="pn">${pv?`<a class="btn" href="${exHref(pv,site,base)}">← ${esc(pv.e.t)}</a>`:'<span></span>'}${nx?`<a class="btn" href="${exHref(nx,site,base)}">${esc(nx.e.t)} →</a>`:''}</nav></div>`}
+return `<div class="ttl"><p class="crumb"><a href="${exListHref(site,base)}">Örnek sorular</a> › ${esc(COURSES[x.t.course])}</p><h1>${esc(e.t)}</h1><span class="tag">Sınav tarzı</span></div><div class="exwrap">${q}${sol}<nav class="pn">${pv?`<a class="btn" href="${exHref(pv,site,base)}">← ${esc(pv.e.t)}</a>`:'<span></span>'}${nx?`<a class="btn" href="${exHref(nx,site,base)}">${esc(nx.e.t)} →</a>`:''}</nav></div>`}
 const figT=(x,y,s,a='middle',b)=>`<text x="${x}" y="${y}" text-anchor="${a}"${b?' font-weight="600"':''}>${esc(s)}</text>`;
 function ytu(host,e){e.ytu=true;e.lv='Sınav';e.q=e.qf(ytuV(e,e.dig?0:null));e.v={};e.a=[];(EX[host]=EX[host]||[]).push(e)}
 
 const sinavHref=(site,base)=>site?`${base}sinavlar/`:'#sinavlar';
-function sinavHTML(site,base){const all=exAll().filter(x=>x.e.lv);const ny=all.filter(x=>x.e.ytu).length;return `<section class="home"><h1>Sınav soruları</h1><p class="lead">YTÜ Makine sınavlarının tarzında yazılmış ${all.length} çözümlü soru. ${ny} tanesi öğrenci numarasına göre değişen, çok şıklı sınav formatında. Sorular sınavlardaki konu dağılımına ve soru kalıplarına göre özgün olarak hazırlandı.</p><div class="svinfo"><div><b>Nasıl çalışılır?</b><span>Süre tut, soruyu kağıtta çöz, sonra "Çözümü göster" ile adım adım karşılaştır.</span></div><div><b>Numaraya göre veri</b><span>"Öğrenci no son hanesi" seçilince sorudaki değerler sınavdaki gibi değişir.</span></div></div><div class="box search"><input id="qx" type="search" placeholder="Sınav sorusu ara: mil, çevrim, kapak…" aria-label="Sınav sorusu ara" style="text-align:left"></div><div class="fchips" role="group" aria-label="Ders filtresi"><button type="button" class="fc" data-fc="" aria-pressed="true">Tüm dersler</button>${COURSES.map((c,ci)=>all.some(x=>x.t.course===ci)?`<button type="button" class="fc" data-fc="${ci}" aria-pressed="false">${esc(c)} (${all.filter(x=>x.t.course===ci).length})</button>`:'').join('')}</div><p class="mut" id="excnt" aria-live="polite"></p><div id="exlist">${COURSES.map((c,ci)=>{const xs=all.filter(x=>x.t.course===ci);return xs.length?`<div class="cgrp" data-c="${ci}"><h2>${esc(c)}</h2><div class="cards">${xs.map(x=>`<a class="card excard" href="${exHref(x,site,base)}" data-lv="1" data-s="${esc((x.e.t+' '+x.e.q+' '+x.t.name).toLocaleLowerCase('tr'))}"><div><em>${x.e.ytu?`YTÜ formatı · ${x.e.parts.length} şık${x.e.sure?` · ${esc(x.e.sure)} dk`:''}`:esc(x.t.name)+' · Sınav'}</em><b>${esc(x.e.t)}</b><span>${esc(x.e.q.length>130?x.e.q.slice(0,128).replace(/\s\S*$/,'')+'…':x.e.q)}</span></div></a>`).join('')}</div></div>`:''}).join('')}</div><p class="empty" id="exnone" hidden>Bu aramaya uyan soru yok.</p></section>`}
+function sinavHTML(site,base){const all=exAll().filter(x=>x.e.lv);const ny=all.filter(x=>x.e.ytu).length;return `<section class="home"><h1>Sınav soruları</h1><p class="lead">Makine mühendisliği vize ve final sınavlarının tarzında yazılmış ${all.length} çözümlü soru. ${ny} tanesi öğrenci numarasına göre değişen, çok şıklı sınav formatında. Sorular sınavlardaki konu dağılımına ve soru kalıplarına göre özgün olarak hazırlandı.</p><div class="svinfo"><div><b>Nasıl çalışılır?</b><span>Süre tut, soruyu kağıtta çöz, sonra "Çözümü göster" ile adım adım karşılaştır.</span></div><div><b>Numaraya göre veri</b><span>"Öğrenci no son hanesi" seçilince sorudaki değerler sınavdaki gibi değişir.</span></div></div><div class="box search"><input id="qx" type="search" placeholder="Sınav sorusu ara: mil, çevrim, kapak…" aria-label="Sınav sorusu ara" style="text-align:left"></div><div class="fchips" role="group" aria-label="Ders filtresi"><button type="button" class="fc" data-fc="" aria-pressed="true">Tüm dersler</button>${COURSES.map((c,ci)=>all.some(x=>x.t.course===ci)?`<button type="button" class="fc" data-fc="${ci}" aria-pressed="false">${esc(c)} (${all.filter(x=>x.t.course===ci).length})</button>`:'').join('')}</div><p class="mut" id="excnt" aria-live="polite"></p><div id="exlist">${COURSES.map((c,ci)=>{const xs=all.filter(x=>x.t.course===ci);return xs.length?`<div class="cgrp" data-c="${ci}"><h2>${esc(c)}</h2><div class="cards">${xs.map(x=>`<a class="card excard" href="${exHref(x,site,base)}" data-lv="1" data-s="${esc((x.e.t+' '+x.e.q+' '+x.t.name).toLocaleLowerCase('tr'))}"><div><em>${x.e.ytu?`Sınav formatı · ${x.e.parts.length} şık${x.e.sure?` · ${esc(x.e.sure)} dk`:''}`:esc(x.t.name)+' · Sınav'}</em><b>${esc(x.e.t)}</b><span>${esc(x.e.q.length>130?x.e.q.slice(0,128).replace(/\s\S*$/,'')+'…':x.e.q)}</span></div></a>`).join('')}</div></div>`:''}).join('')}</div><p class="empty" id="exnone" hidden>Bu aramaya uyan soru yok.</p></section>`}
 
 /* ---------- Tablolar ve diyagramlar ---------- */
 const tN=(x,d)=>x==null||!isFinite(x)?'—':fmt(x,d);
@@ -3574,7 +3574,7 @@ function tblSection(t,site,base){const tools=TOOLS.filter(x=>(REFS[x.id]||[]).in
 function tablesHTML(site,base){const groups=COURSES.map((c,i)=>[c,TABLES.filter(t=>t.c===i)]).filter(g=>g[1].length);
 return `<div class="ttl"><h1>Tablolar ve diyagramlar</h1><p class="lead">Araçlarda ve çözümlü sorularda kullanılan bütün özellik tabloları ve diyagramlar. Su ve buhar değerleri IAPWS-IF97 denklemleriyle hesaplanmıştır.</p></div><nav class="toc">${groups.map(([c,ts])=>`<div><h3>${esc(c)}</h3><ul>${ts.map(t=>`<li><a class="tjump" href="#${t.id}">${t.k} ${t.no}. ${esc(t.t)}</a></li>`).join('')}</ul></div>`).join('')}</nav>${groups.map(([c,ts])=>`<h2 class="tgrp">${esc(c)}</h2>${ts.map(t=>tblSection(t,site,base)).join('')}`).join('')}`}
 
-/* YTÜ sınav tarzı sorular (özgün değerlerle) */
+/* Sınav tarzı sorular (özgün değerlerle) */
 const nf=(x,d=2)=>fmt(x,d),secI=d=>Math.PI*d**4/64,secW=d=>Math.PI*d**3/32,num_=x=>String(x).replace('.',',');
 
 const yHd=(x,y,a,c)=>{const h=8;return `<path d="M${x},${y}L${x-h*Math.cos(a-.45)},${y-h*Math.sin(a-.45)}L${x-h*Math.cos(a+.45)},${y-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
@@ -3813,7 +3813,7 @@ parts:(()=>{const v=V=>({F:V.F,al:V.al,L:V.L,h:V.h,b:V.b,a:V.a,Re:260,kal:'II. k
 {p:40,q:'Kaynak dikişinde oluşan normal gerilmeyi (σ⊥) hesaplayınız.',tool:'kaynakek',v,a:['Normal bileşen, F cos α','Eğilme momenti, M','Kaynak mukavemet momenti, W_k','Toplam normal gerilme, σ⊥'],draw:1},
 {p:30,q:'Kaynak dikişinin mukavemet kontrolünü yapınız. Emniyetli midir?',tool:'kaynakek',v,a:['Eşdeğer gerilme, σ_v','Emniyetli gerilme, σ_em','Emniyet oranı, σ_em/σ_v']}]})()});
 
-/* YTÜ sınav tarzı sorular, 2. grup (sınav arşivindeki konu dağılımına göre, özgün değerlerle) */
+/* Sınav tarzı sorular, 2. grup (sınav arşivindeki konu dağılımına göre, özgün değerlerle) */
 const ycp=1.005,ycv=0.718,yk=1.4,yRa=0.287;
 const yB=(T,x,y,w,h,t,f='var(--l1)',c='var(--co)')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${f}" stroke="${c}" stroke-width="2"/>`+T(x+w/2,y+h/2+5,t,'middle',1);
 const ySat=P=>{const Ts=tsat(P),L=reg1(Ts,P),G=reg2(Ts,P);return {T:Ts-273.15,hf:L.h,hg:G.h,sf:L.s,sg:G.s,vf:L.v}};
@@ -4077,7 +4077,7 @@ parts:(()=>{const S=V=>{const g=9.81,R=.15,w=2*Math.PI*V.n/60,dz=w*w*R*R/(2*g),z
 {p:30,q:'Suyun kaptan taşmaya başladığı dönme hızını bulunuz.',calc:V=>{const s=S(V);return {steps:[`Taşma: z_R = H → h₀ + ω²R²/(4g) = H → ω = √(4g(H − h₀))/R`,`n = ${fmt(s.nsp,2)} dev/dk`],kpis:[['Taşma hızı',s.nsp,'dev/dk',2]]}},a:['Taşma hızı']},
 {p:30,q:'Kap tabanının merkezinin açığa çıktığı dönme hızını bulunuz (taşma yokmuş gibi).',calc:V=>{const s=S(V);return {steps:[`z_c = 0 → h₀ = ω²R²/(4g) → ω = √(4g·h₀)/R`,`n = ${fmt(s.nb,2)} dev/dk ${s.nb>s.nsp?'(bu hızdan önce su taşar)':''}`],kpis:[['Taban merkezi açılma hızı',s.nb,'dev/dk',2]]}},a:['Taban merkezi açılma hızı']}]})()});
 
-/* YTÜ sınav tarzı Mühendislik Ekonomisi soruları (arşivdeki konu dağılımına göre, özgün değerlerle) */
+/* Sınav tarzı Mühendislik Ekonomisi soruları (arşivdeki konu dağılımına göre, özgün değerlerle) */
 const ekM=x=>fmt(x,2),ekP=x=>fmt(x*100,4),ekN=x=>Number(x).toLocaleString('tr-TR');
 /* nakit akış diyagramı: it=[[t,değer,etiket]], n son dönem */
 const yCF=(T,it,n,birim='yıl',x0=40,x1=600,ym=120)=>{const mx=Math.max(...it.map(z=>Math.abs(z[1])))||1,sc=80/mx,X=t=>x0+(x1-x0)*t/n;let o=`<line x1="${x0-10}" x2="${x1+10}" y1="${ym}" y2="${ym}" stroke="var(--ink)" stroke-width="2"/>`;for(let t=0;t<=n;t++)o+=`<line x1="${X(t)}" x2="${X(t)}" y1="${ym-4}" y2="${ym+4}" stroke="var(--ink)"/>`;o+=T(x1+12,ym+18,birim,'end');
@@ -4149,7 +4149,7 @@ parts:(()=>{const S=V=>{const i=V.i/100,g=V.g/100,kWh=V.Pm*V.h*V.s/100,A1=kWh*V.
 {p:40,q:'Konvertör için ödenebilecek en yüksek fiyatı bulunuz.',calc:V=>{const s=S(V);return {steps:[`Yatırım, tasarrufların bugünkü değerini aşmamalıdır (NBD ≥ 0)`,`Geometrik artan seri: P = A₁·[1 − (1 + g)ⁿ(1 + i)⁻ⁿ]/(i − g)`,`P = ${ekM(s.A1)}·[1 − ${fmt(1+s.g,2)}^${V.n}·${fmt(1+s.i,2)}^−${V.n}]/(${fmt(s.i,2)} − ${fmt(s.g,2)}) = ${ekM(s.P)} TL`],kpis:[['En yüksek yatırım tutarı, I_maks',s.P,'TL',2]]}},a:['En yüksek yatırım tutarı, I_maks'],txt:'Bu tutar, yatırımın geri ödeme oranının sermaye maliyetine tam eşit olduğu (NBD = 0) fiyattır.'},
 {p:35,q:'Konvertörün piyasa fiyatı, bulduğunuz en yüksek tutarın yaklaşık %70’i kadardır (10 000 TL’ye yuvarlanmış). Bu fiyat için net bugünkü değeri ve basit geri ödeme süresini bulunuz.',calc:V=>{const s=S(V);return {steps:[`Piyasa fiyatı: I ≈ 0,70·${ekM(s.P)} → ${ekN(s.Iv)} TL`,`NBD = P − I = ${ekM(s.P)} − ${ekN(s.Iv)} = ${ekM(s.NBD)} TL`,`Basit geri ödeme (zamlı tasarruflarla): n = ln(1 + I·g/A₁)/ln(1 + g) = ${fmt(s.nb,3)} yıl`],kpis:[['Net bugünkü değer, NBD',s.NBD,'TL',2],['Basit geri ödeme süresi',s.nb,'yıl',3]]}},a:['Net bugünkü değer, NBD','Basit geri ödeme süresi']}]})()});
 
-/* YTÜ sınav tarzı İmalat 2 ve Kütle Transferi soruları (özgün değerlerle) */
+/* Sınav tarzı İmalat 2 ve Kütle Transferi soruları (özgün değerlerle) */
 const ykB=(T,x,y,w,h,t)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/>`+(t?T(x+w/2,y+h/2+5,t,'middle'):'');
 
 /* ===== İMALAT 1: delme, HSS ve karbür matkap ===== */
@@ -4246,7 +4246,7 @@ parts:(()=>{const S=V=>{const r=TOOLS.find(t=>t.id==='kbuharlasma').calc({Ts:V.T
 {p:35,q:'Havuzdan saatte buharlaşan su miktarını bulunuz.',calc:V=>{const s=S(V);return {steps:s.st.slice(4,6).concat([`Saatlik: ${fmt(s.m,3)} kg/saat`]),kpis:[['Buharlaşma, ṁ',s.m,'kg/saat',3]]}},a:['Buharlaşma, ṁ']},
 {p:30,q:'Buharlaşma ve taşınımla olan ısı kayıplarını bulunuz; havuz suyunu sabit sıcaklıkta tutmak için gereken ısıtma gücünü hesaplayınız (ışınım ihmal).',calc:V=>{const s=S(V);return {steps:[s.st[6],`Taşınım: Q = h·A·(T_s − T_∞) = ${V.h}·${V.L*V.W}·(${V.Ts} − ${V.Ti}) = ${fmt(s.Qc,1)} W`,`Gerekli ısıtma gücü: ${fmt(s.Qe,1)} + ${fmt(s.Qc,1)} = ${fmt(s.Qe+s.Qc,1)} W`],kpis:[['Buharlaşma ısı kaybı',s.Qe,'W',1],['Taşınım ısı kaybı',s.Qc,'W',1],['Gerekli ısıtma gücü',s.Qe+s.Qc,'W',1]]}},a:['Buharlaşma ısı kaybı','Taşınım ısı kaybı','Gerekli ısıtma gücü'],txt:'Havuzlarda buharlaşma ısı kaybı genellikle taşınım kaybından büyüktür; bu yüzden havuz örtüsü enerji tasarrufunda çok etkilidir.'}]})()});
 
-/* YTÜ sınav tarzı sorular: 1.–4. sınıf yeni dersler (özgün değerlerle). Hesaplar ilgili aracın doğrulanmış fonksiyonlarını kullanır. */
+/* Sınav tarzı sorular: 1.–4. sınıf yeni dersler (özgün değerlerle). Hesaplar ilgili aracın doğrulanmış fonksiyonlarını kullanır. */
 const TC=(id,o)=>{const t=TOOLS.find(x=>x.id===id);const v=Object.fromEntries(t.groups.flatMap(g=>g[1]).map(f=>[f.k,f.d]));Object.assign(v,o);return t.calc(v)};
 const KP=(r,s,lab)=>{const k=r.kpis.find(k=>k[0].startsWith(s));if(!k)throw new Error('kpi: '+s);return [lab||k[0],k[1],k[2],k[3]]};
 const MP=(r,lab)=>[lab||r.main[0],r.main[1],r.main[2],r.main[3]];
@@ -4586,7 +4586,7 @@ parts:(()=>{const S=V=>TC('kayis',{P:V.P,n1:V.n1,d1:V.d1,d2:Math.round(V.d1*2.5)
 {p:40,q:'Kayış hızını, gergin ve gevşek kol kuvvetlerini bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(3,6),kpis:[KP(r,'Kayış hızı','Kayış hızı'),KP(r,'Gergin','Gergin kol kuvveti'),KP(r,'Gevşek','Gevşek kol kuvveti')]}},a:['Kayış hızı','Gergin kol kuvveti','Gevşek kol kuvveti']},
 {p:25,q:'Gerekli kayış sayısını bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(6),kpis:[MP(r,'Kayış sayısı')]}},a:['Kayış sayısı']}]})()});
 
-/* YTÜ sınav tarzı sorular – 2. grup: soru olmayan araçların tamamlanması */
+/* Sınav tarzı sorular – 2. grup: soru olmayan araçların tamamlanması */
 const Q2=(host,o)=>ytu(host,o);
 const boxFig=(lbl)=>(V,T)=>ykB(T,200,40,200,70,lbl);
 
@@ -4879,7 +4879,7 @@ parts:(()=>{const S=V=>TC('kolektor',{eo:0.75,ul:4.5,A:4,G:V.G,Ti:V.Ti,Ta:V.Ta,m
 {p:50,q:'Suyun çıkış sıcaklığını ve durgunluk sıcaklığını bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(2),kpis:[KP(r,'Çıkış','Çıkış sıcaklığı'),KP(r,'Durgunluk','Durgunluk sıcaklığı')]}},a:['Çıkış sıcaklığı','Durgunluk sıcaklığı']}]})()});
 
 
-/* YTÜ sınav tarzı sorular – 3. grup: Makine Elemanları, Isı, Termo, Mukavemet, Atölye araçları */
+/* Sınav tarzı sorular – 3. grup: Makine Elemanları, Isı, Termo, Mukavemet, Atölye araçları */
 const H1=r=>r.steps.slice(0,Math.ceil(r.steps.length/2)),H2=r=>r.steps.slice(Math.ceil(r.steps.length/2));
 
 ytu('isi',{t:'Ters akışlı ısı değiştiricide yağın soğutulması',sure:30,figH:150,base:{U:450,A:12,mh:1.8,Thi:110,mc:2.2,Tci:18},
@@ -5020,7 +5020,7 @@ parts:(()=>{const S=V=>TC('mil',{M:V.M,T:V.T,Sy:V.Sy,n:2,F:V.F,cls:'8.8',nb:2});
 {p:60,q:'von Mises ve Tresca ölçütlerine göre gerekli mil çapını bulunuz; standart çap seçerek güvenliği kontrol ediniz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(0,4),kpis:[KP(r,'von Mises','von Mises çapı'),KP(r,'Tresca','Tresca çapı'),KP(r,'Mildeki','Mil güvenliği')]}},a:['von Mises çapı','Tresca çapı','Mil güvenliği']},
 {p:40,q:'Flanş cıvatalarının boyutunu seçiniz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(4),kpis:[KP(r,'Cıvatadaki','Cıvata güvenliği')]}},a:['Cıvata güvenliği']}]})()});
 
-/* YTÜ sınav tarzı sorular – 1. sınıf: Fizik 1-2, Kimya, Matematik 1-2, Statik (özgün sorular, yeni değerler) */
+/* Sınav tarzı sorular – 1. sınıf: Fizik 1-2, Kimya, Matematik 1-2, Statik (özgün sorular, yeni değerler) */
 const KN=(r,s,lab)=>{const k=[r.main,...r.kpis].find(k=>k[0].startsWith(s));if(!k)throw new Error('kpi: '+s);return [lab||k[0],k[1],k[2],k[3]]};
 
 ytu('vektor',{t:'Konum vektörleri ve üçgen alanı',sure:15,figH:120,base:{},
@@ -5137,7 +5137,7 @@ parts:(()=>{const S=V=>TC('halat',{T:V.T,yer:'Büyük taraf (T₂)',mu:V.mu,be:V
 {p:60,q:'Kayışın kaymaması için diğer uçta uygulanması gereken en küçük kuvveti bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(0,2),kpis:[MP(r,'En küçük kuvvet')]}},a:['En küçük kuvvet']},
 {p:40,q:'Bu durumda kasnağı dengede tutmak için mile uygulanması gereken momenti bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(2,3),kpis:[KN(r,'Sürtünme momenti','Moment')]}},a:['Moment']}]})()});
 
-/* YTÜ sınav tarzı sorular – eksik konular: Akışkanlar, Isı (Çengel), Makel 2, DD, Kontrol, Sayısal, Turbo, Titreşim, İstatistik */
+/* Sınav tarzı sorular – eksik konular: Akışkanlar, Isı (Çengel), Makel 2, DD, Kontrol, Sayısal, Turbo, Titreşim, İstatistik */
 const KX=(r,s,lab)=>{const k=[r.main,...r.kpis].find(k=>k[0].startsWith(s));if(!k)throw new Error('kpi: '+s);return [lab||k[0],k[1],k[2],k[3]]};
 
 ytu('acikkanal',{t:'Beton kanalda düzgün akış ve hidrolik sıçrama',sure:25,figH:120,base:{},
@@ -5287,7 +5287,7 @@ parts:(()=>{const S=V=>TC('orantesti',{tur:'İki örneklem',x1:V.x1,n1:300,x2:V.
 {p:50,q:'Örneklem oranlarını, havuzlanmış oranı ve test istatistiğini bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(1,3),kpis:[['p̂₁',V.x1/300,'',4],['p̂₂',V.x2/250,'',4],MP(r,'Test istatistiği')]}},a:['p̂₁','p̂₂','Test istatistiği']},
 {p:50,q:'p-değerini hesaplayıp karar veriniz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(3),kpis:[KX(r,'p-değeri')]}},a:['p-değeri']}]})()});
 
-/* YTÜ sınav tarzı sorular – Lineer Cebir (Cramer, doğrusal bağımsızlık/altuzay) ve Matematik 2 (Taylor) */
+/* Sınav tarzı sorular – Lineer Cebir (Cramer, doğrusal bağımsızlık/altuzay) ve Matematik 2 (Taylor) */
 const KY=(r,s,lab)=>{const k=[r.main,...r.kpis].find(k=>k[0].startsWith(s));if(!k)throw new Error('kpi: '+s);return [lab||k[0],k[1],k[2],k[3]]};
 
 ytu('linsis',{t:'Cramer kuralıyla 3×3 denklem sistemi',sure:20,figH:110,base:{},
@@ -5315,7 +5315,7 @@ parts:(()=>{const S=V=>TC('taylor',{fx:V.f,a:0,n:3,x1:V.x1});return [
 {p:50,q:'f’in 3. dereceden Maclaurin polinomunu yazınız; x³’ün katsayısını belirtiniz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(0,3),kpis:[KY(r,'x^3','x³ katsayısı')]}},a:['x³ katsayısı']},
 {p:50,q:'Bu polinomla f(x)’in yaklaşık değerini hesaplayınız; gerçek hatayı bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(3),kpis:[MP(r,'P₃(x)'),KY(r,'Gerçek hata','Hata')]}},a:['P₃(x)','Hata']}]})()});
 
-/* YTÜ sınav tarzı sorular – 2. sınıf: Termodinamik 1, Mukavemet 1, Statik, Dinamik (özgün sorular, yeni değerler) */
+/* Sınav tarzı sorular – 2. sınıf: Termodinamik 1, Mukavemet 1, Statik, Dinamik (özgün sorular, yeni değerler) */
 const KZ=(r,s,lab)=>{const k=[r.main,...r.kpis].find(k=>k[0].startsWith(s));if(!k)throw new Error('kpi: '+s);return [lab||k[0],k[1],k[2],k[3]]};
 
 ytu('kapalisis',{t:'R-134a’nın politropik genişlemesi ve ikinci yasa',sure:30,figH:120,base:{},
@@ -5384,7 +5384,7 @@ parts:(()=>{const S=V=>TC('isenerji',{m:V.m,th:30,mu:0.2,d:V.d,v0:1,k:V.k,g:9.81
 {p:40,q:'Bloğun yaya çarptığı andaki hızını bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(0,2),kpis:[KZ(r,'Yaya çarpma')]}},a:['Yaya çarpma hızı, v₁']},
 {p:60,q:'Yayın en büyük sıkışmasını ve bu andaki yay kuvvetini bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(2,4),kpis:[MP(r,'Yayın en büyük sıkışması'),KZ(r,'Yaydaki en büyük')]}},a:['Yayın en büyük sıkışması','Yaydaki en büyük kuvvet']}]})()});
 
-/* YTÜ sınav tarzı sorular – Isı Transferi 1 uygulama konuları: geçici iletim (tek terim, çarpım, toplu),
+/* Sınav tarzı sorular – Isı Transferi 1 uygulama konuları: geçici iletim (tek terim, çarpım, toplu),
    boru demeti, düz levha, ısı üretimli kompozit sistemler, ısı değiştirici. Özgün sorular, yeni değerler. */
 
 /* 1) Tek terim yaklaşımı: küresel meyve donar mı */
@@ -5982,7 +5982,7 @@ function tblPage(){cur=null;if(ro){ro.disconnect();ro=null}if(io){io.disconnect(
 function tblOpen(id){const t=TABLES.find(z=>z.id===id);if(!t)return;let d=$('#tdlg');if(!d){d=document.createElement('dialog');d.id='tdlg';d.className='tdlg';document.body.appendChild(d);d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()})}d.innerHTML=`<header><h2><span class="tno">${t.k} ${t.no}</span>${esc(t.t)}</h2><button type="button" class="btn" data-close aria-label="Kapat">Kapat ✕</button></header><div class="tbody"><p class="tdesc">${t.d}</p>${t.h()}<p><a href="${SITE?BASE+'tablolar/#'+t.id:'#tablolar'}">Bütün tablolar ve diyagramlar →</a></p></div>`;if(d.showModal)d.showModal();else d.setAttribute('open','')}
 window.addEventListener('beforeprint',()=>document.querySelectorAll('details').forEach(d=>d.open=true));document.addEventListener('click',e=>{const j=e.target.closest('a.tjump');if(j){e.preventDefault();const el=document.getElementById(j.getAttribute('href').slice(1));if(el)el.scrollIntoView({behavior:'smooth'});return}const b=e.target.closest('[data-tbl]');if(b){e.preventDefault();tblOpen(b.dataset.tbl)}});
 function bindFilt(){let fc='';const filt=()=>{const q=$('#qx').value.toLocaleLowerCase('tr').trim(),oe=$('#onlyex'),ox=oe&&oe.getAttribute('aria-pressed')==='true';let n=0;document.querySelectorAll('#exlist .cgrp').forEach(g=>{const cok=fc===''||g.dataset.c===fc;g.querySelectorAll('.excard').forEach(a=>{const ok=cok&&(!q||a.dataset.s.includes(q))&&(!ox||a.dataset.lv==='1');a.hidden=!ok;if(ok)n++})});document.querySelectorAll('#exlist .cgrp').forEach(g=>g.hidden=![...g.querySelectorAll('.excard')].some(a=>!a.hidden));$('#exnone').hidden=n>0;const cn=$('#excnt');if(cn)cn.textContent=n+' soru gösteriliyor'};document.querySelectorAll('.fc').forEach(b=>b.addEventListener('click',()=>{fc=b.dataset.fc;document.querySelectorAll('.fc').forEach(z=>z.setAttribute('aria-pressed',String(z===b)));filt()}));const oe=$('#onlyex');if(oe)oe.addEventListener('click',()=>{oe.setAttribute('aria-pressed',String(oe.getAttribute('aria-pressed')!=='true'));filt()});$('#qx').addEventListener('input',filt);filt()}
-function svPage(){cur=null;if(ro){ro.disconnect();ro=null}if(io){io.disconnect();io=null}nav('sv');document.title='Sınav Soruları (YTÜ tarzı, çözümlü) | Makine Hesap';$('#app').innerHTML=sinavHTML(SITE,BASE);const th=$('#theory');if(th)th.innerHTML='';bindFilt();window.scrollTo(0,0)}
+function svPage(){cur=null;if(ro){ro.disconnect();ro=null}if(io){io.disconnect();io=null}nav('sv');document.title='Sınav Soruları (çözümlü) | Makine Hesap';$('#app').innerHTML=sinavHTML(SITE,BASE);const th=$('#theory');if(th)th.innerHTML='';bindFilt();window.scrollTo(0,0)}
 function routeTo(h){if(h==='sinavlar')return svPage();if(h==='tablolar')return tblPage();if(h==='ornekler')return exList();if(h.startsWith('ornek-'))return exDetail(h.slice(6));if(h.startsWith('sz-'))return szPage(h.slice(3));h&&byId(h)?show(h):home()}
 if(SITE){const ps=new URLSearchParams(location.search),tt=START&&byId(START);if(tt&&[...ps.keys()].length){const fs=allF(tt);for(const [k,x] of ps){const f=fs.find(z=>z.k===k);if(f){if(f.o){if(f.o.includes(x))state[tt.id][k]=x}else{const n=parseFloat(x);if(isFinite(n))state[tt.id][k]=n}}else if(k.startsWith('_u_')&&fs.some(z=>'_u_'+z.k===k))state[tt.id][k]=x}}START?routeTo(START):home()}else{const route=()=>routeTo((location.hash||'').slice(1));window.addEventListener('hashchange',route);route()}
 
