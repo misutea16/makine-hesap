@@ -2500,6 +2500,18 @@ v:{P:7.5,n:2900,eta:88,pf:.85,V:400,f:50,p:2},a:['Senkron devir, n_s','Kayma, s'
 {t:'Pompa motorunun kayıpları',q:'30 kW, 4 kutuplu bir pompa motoru 400 V, 50 Hz şebekede 1475 dev/dk ile çalışıyor. Verimi %93, güç faktörü 0,87. Şebekeden çekilen gücü, toplam kaybı ve yaklaşık rotor bakır kaybını bul.',
 v:{P:30,n:1475,eta:93,pf:.87,V:400,f:50,p:4},a:['Şebekeden çekilen güç','Toplam kayıp','Rotor bakır kaybı (yaklaşık)']}]);
 
+/* Isı Transferi: dikdörtgen kanal ve ampul */
+ex2Add('kanaltasinim',[
+{t:'Çatı arasındaki sıcak hava kanalının ısı kaybı',q:'Kesiti 250 mm × 150 mm olan, 12 m uzunluğundaki yalıtımsız bir sac kanaldan 50 °C’de giren hava 0,2 kg/s debiyle akıyor. Kanal duvarlarının sıcaklığı her yerde 10 °C kabul ediliyor. Hidrolik çapı, Reynolds sayısını, havanın çıkış sıcaklığını, kaybedilen ısıyı ve basınç kaybını bul.',
+v:{fl:'Hava',a:250,b:150,L:12,m:.2,Ti:50,bs:'Sabit yüzey sıcaklığı',Ts:10},a:['Hidrolik çap, D_h','Reynolds sayısı, Re','Akışkandan atılan ısı, Q̇','Basınç kaybı, ΔP']},
+{t:'Yassı soğutma kanalında laminer su akışı',q:'Bir elektronik kartın soğutma plakasında kesiti 20 mm × 4 mm, boyu 0,6 m olan bir kanal var. Kanala 20 °C’de 0,004 kg/s su giriyor ve kanal duvarlarına her yerde 2000 W/m² ısı akısı geliyor. Akışın laminer olduğunu göster; kenar oranına göre Nusselt sayısını bul, suyun çıkış sıcaklığını ve çıkışta duvar sıcaklığını hesapla.',
+v:{fl:'Su',a:20,b:4,L:.6,m:.004,Ti:20,bs:'Sabit ısı akısı',qs:2000},a:['Hidrolik çap, D_h','Reynolds sayısı, Re','Nusselt sayısı, Nu','Çıkışta yüzey sıcaklığı']}]);
+ex2Add('ampul',[
+{t:'Masa lambası ampulünün cam sıcaklığı',q:'Dış çapı 60 mm olan 60 W’lık bir akkor ampulün gücünün %92’si cam yüzeyden ısı olarak atılıyor. Oda havası ve duvarlar 22 °C, camın yayıcılığı 0,9. Kararlı durumda cam yüzey sıcaklığını bul. Isının ne kadarı doğal taşınımla, ne kadarı ışınımla atılıyor?',
+v:{md:'Güçten yüzey sıcaklığı',D:60,P:60,fh:92,Ti:22,Tsur:22,eps:.9},a:['Taşınımla atılan, Q̇_taş','Işınımla atılan, Q̇_ış','Işınımın payı','Isı taşınım katsayısı, h_taş']},
+{t:'Yüzey sıcaklığı ölçülen ampulün ısı kaybı',q:'Dış çapı 70 mm olan bir ampulün cam yüzey sıcaklığı termokuplla 130 °C ölçülüyor. Ortam havası 25 °C, çevre duvarlar 18 °C ve camın yayıcılığı 0,85. Ampulün taşınım ve ışınımla toplam ısı kaybını bul ve iki yolun payını karşılaştır.',
+v:{md:'Yüzey sıcaklığından ısı kaybı',D:70,Ts:130,Ti:25,Tsur:18,eps:.85},a:['Taşınımla atılan, Q̇_taş','Işınımla atılan, Q̇_ış','Işınımın payı','Rayleigh sayısı, Ra']}]);
+
 /* Sözel dersler: konu özeti + çoktan seçmeli test + açık uçlu sınav soruları.
    İçerik ders sunularından kendi cümlelerimizle özetlenmiştir. */
 /* Taşıt Sistemleri şekilleri (özgün SVG çizimler) */
