@@ -182,7 +182,7 @@ const STEPWHY=[
 [/^Sıkma momenti/,'Gereken sıkma momenti T = K·F·d bağıntısıyla bulunur (K ≈ 0,2 kuru çelik için).'],
 [/^Dış yük paylaşımı|^Ayrılma güvenliği/,'Dış yükün bir kısmını cıvata, kalanını sıkıştırılmış parçalar taşır; rijitlik oranı C ile paylaşılır.'],
 [/^Eşdeğer yük/,'Rulmana gelen radyal ve eksenel yük, X ve Y katsayılarıyla tek bir eşdeğer yüke çevrilir.'],
-[/^Nominal ömür|^Saat olarak|^Hedef/,'Rulman ömrü L10 = (C/P)^p milyon devir (bilyalıda p = 3); sonra devir sayısıyla saate çevrilir.'],
+[/^Nominal ömür|^Saat olarak|^Hedef ömür|^Hedef [\d.,]+ saat/,'Rulman ömrü L10 = (C/P)^p milyon devir (bilyalıda p = 3); sonra devir sayısıyla saate çevrilir.'],
 [/^Pinyon momenti|^Çevresel kuvvet|^Kuvvet bileşenleri|^Kuvvetler/,'Moment ve bölüm dairesi çapından teğetsel kuvvet bulunur; radyal kuvvet basınç açısıyla Ft·tan α’dır.'],
 [/^Çevre hızı|^Dinamik faktör/,'Dişli hızlandıkça darbeler artar; dinamik faktör bu etkiyi gerilmeye ekler.'],
 [/^Diş dibi gerilmesi/,'Lewis formülü dişi bir konsol kiriş gibi alır; Y form faktörü diş sayısına bağlıdır.'],
