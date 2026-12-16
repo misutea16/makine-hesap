@@ -239,6 +239,16 @@ for r in R:
         near(M, v['P'] * 1e3 / (2 * math.pi * v['n'] / 60), m=tag); near(K(r, 'Şebekeden çekilen güç'), Pin, m=tag)
         near(K(r, 'Hat akımı'), Pin * 1e3 / (math.sqrt(3) * v['V'] * v['pf']), m=tag); near(K(r, 'Toplam kayıp'), Pin - v['P'], m=tag)
         near(K(r, 'Rotor bakır kaybı (yaklaşık)'), s * Pag, m=tag)
+    elif i == 'kanaltasinim':
+        # Ayrıntılı bağımsız kontrol test_isi2_ref.py dosyasında (CoolProp ile); burada geometri ve enerji dengesi
+        near(K(r, 'Hidrolik çap, D_h'), 2 * v['a'] * v['b'] / (v['a'] + v['b']), m=tag)
+        ok(abs(K(r, 'Hidrolik çap, D_h') - 4 * v['a'] * v['b'] / (2 * (v['a'] + v['b']))) < 1e-9, tag + ' D_h = 4A/p')
+    elif i == 'ampul':
+        # Ayrıntılı bağımsız kontrol test_isi2_ref.py dosyasında; burada ışınım terimi ve enerji dengesi
+        Ts = M if v['md'].startswith('Güçten') else K(r, 'Cam yüzey sıcaklığı, T_s'); A = math.pi * (v['D'] / 1000) ** 2
+        near(K(r, 'Işınımla atılan, Q̇_ış'), v['eps'] * 5.67e-8 * A * ((Ts + 273.15) ** 4 - (v['Tsur'] + 273.15) ** 4), m=tag)
+        tot = K(r, 'Taşınımla atılan, Q̇_taş') + K(r, 'Işınımla atılan, Q̇_ış')
+        near(tot, v['P'] * v['fh'] / 100 if v['md'].startswith('Güçten') else M, m=tag)
     else:
         ok(False, 'referans hesabı yazılmamış araç: ' + i)
 
