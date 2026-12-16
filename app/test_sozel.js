@@ -1,0 +1,27 @@
+// Sözel sayfaların yapı testi: şıklar, cevap indisleri, araç bağlantıları, dil kuralları.
+const fs=require('fs');const D=__dirname+'/';const STEAM=JSON.parse(fs.readFileSync(D+'steam.json')),IF97=JSON.parse(fs.readFileSync(D+'if97.json')),R134=JSON.parse(fs.readFileSync(D+'r134a.json'));
+const document={};const localStorage={getItem:()=>null,setItem(){}};
+eval(['lib.js','tools.js','tools2.js','tools3.js','tools4.js','tools5.js','tools6.js','tools7.js','tools8.js','tools9.js','sozel.js'].filter(f=>fs.existsSync(D+f)).map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+`
+let n=0,hata=0;const H=m=>{hata++;console.log('HATA',m)};
+const ids=new Set(),slugs=new Set();
+for(const s of SOZEL){
+ n++;if(ids.has(s.id))H('tekrar id '+s.id);ids.add(s.id);if(slugs.has(s.slug))H('tekrar slug');slugs.add(s.slug);
+ if(!(s.course>=0&&s.course<COURSES.length))H(s.id+' ders yok');
+ for(const k of ['title','desc','intro','name'])if(!s[k])H(s.id+' boş '+k);
+ s.quiz.forEach((q,i)=>{n++;if(q[1].length!==4)H(s.id+' soru '+i+' şık sayısı');if(new Set(q[1]).size!==q[1].length)H(s.id+' soru '+i+' tekrar şık');if(!(q[2]>=0&&q[2]<q[1].length))H(s.id+' soru '+i+' cevap');if(!q[3])H(s.id+' soru '+i+' açıklama yok')});
+ s.open.forEach((q,i)=>{n++;if(!q[0]||!q[1])H(s.id+' açık '+i)});
+ for(const [site,base] of [[true,'../'],[false,'']]){const h=szHTML(s.id,site,base);n++;
+  if(/\\{\\{arac:/.test(h))H(s.id+' çözülmemiş araç bağlantısı');
+  const txt=h.replace(/<[^>]+>/g,' ');
+  if(/YTÜ|Yıldız Teknik/i.test(txt))H(s.id+' okul adı geçiyor');
+  const nd=txt.match(/[^\\w.]\\d+\\.\\d{1,2}(?![\\d.])/g);if(nd)H(s.id+' noktalı ondalık: '+nd.slice(0,3).join(' '));
+  if(h.split('<li data-a').length-1!==s.quiz.length)H(s.id+' soru sayısı html');
+ }
+ // Araç bağlantıları gerçek araçlara gitmeli
+ const all=s.sec.map(x=>x[1]).join('');for(const m of all.matchAll(/\\{\\{arac:([a-z0-9]+)\\|/g)){n++;if(!TOOLS.find(t=>t.id===m[1]))H(s.id+' araç yok: '+m[1])}
+}
+// Enerji sayfası mutlaka olmalı ve doğru derse bağlı olmalı
+const en=szBy('enerji');n++;if(!en||COURSES[en.course]!=='Enerji Sistemlerinde Sürdürülebilirlik')H('enerji sayfası/ders');
+if(en){n++;if(en.quiz.length<30)H('enerji test kısa');const h=szHTML('enerji',true,'../');for(const id of ['yakitemisyon','nukleer','biyogaz','ruzgar','pv','kolektor']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('bağlantı yok '+id)}}
+console.log('sozel: '+n+' kontrol, hata '+hata);if(hata)process.exitCode=1;
+`);
