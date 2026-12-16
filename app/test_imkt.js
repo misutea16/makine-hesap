@@ -12,7 +12,7 @@ const kf=T('kfick').calc({geo:KGEO[2],r1:1.5,r2:1.55,bc:'Doğrudan (kmol/m³)',C
 const kc=T('kfick').calc({geo:KGEO[1],r1:1.25,r2:1.5,Lc:100,bc:'Doğrudan (kmol/m³)',C1:1.85e-4,C2:0,D:2.9e-13,M:1,L:1,Ad:1,S:0,P1:0,P2:0});ok('cyl',kc.main[1],R.cyl);
 const kp=T('kfick').calc({geo:KGEO[0],L:.002,Ad:2,bc:'Çözünürlük ve kısmi basınçtan',S:.00312,P1:7.5,P2:0,D:5.3e-10,M:32,r1:1,r2:2,Lc:1,C1:0,C2:0});ok('plane',kp.main[1],5.3e-10*2*.00312*7.5/.002*32);
 const g=T('kgecici');ok('erfc',g.calc({wi:.15,ws:1.2,D:4.8e-10,x:.5,mod:'Süre verilir, derişim bulunur',t:1,wh:0}).main[1],R.erfc,1e-5);ok('erft',g.calc({wi:.15,ws:1.2,D:4.8e-10,x:.5,mod:'Hedef derişim verilir, süre bulunur',t:1,wh:.6}).main[1],R.erft,1e-5);
-const kb=T('kbuhar').calc({Ti:20,fi:60,To:0,fo:70,A:20,L1:20,P1:23,L2:100,P2:115,L3:0,P3:1,Mk:0});const pi=.6*2339.2,po=.7*611.2,Rt=.02/23e-9+.1/115e-9;ok('vap',K(kb,'Nem geçişi'),20*(pi-po)/Rt,3e-3);
+const kb=T('kbuhar').calc({Ti:20,fi:60,To:0,fo:70,A:20,L1:20,P1:23,L2:100,P2:115,L3:0,P3:1,Mk:0});const pi=.6*2339.2,po=.7*611.2,Rt=.02/23e-12+.1/115e-12;ok('vap',K(kb,'Nem geçişi'),20*(pi-po)/Rt,3e-3);
 const ev=T('kbuharlasma').calc({Ts:30,Ti:25,phi:50,P:101.325,A:.283,h:35});ok('Le',K(ev,'Lewis'),0.87,0.05);n++;if(!(ev.main[1]>0)){e++}
 for(const t of TOOLS.filter(t=>t.course>=8)){const v=Object.fromEntries(t.groups.flatMap(g=>g[1]).map(f=>[f.k,f.d]));const r=t.calc(v);n++;if(r.err||!r.main||!isFinite(r.main[1])){e++;console.log('FAIL default',t.id,r.err)}if(r.draw){n++;if(/NaN|undefined/.test(r.draw(640,260))){e++;console.log('draw',t.id)}}}
 console.log('İMALAT+KÜTLE TEST',n,'hata',e);`);
