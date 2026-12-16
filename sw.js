@@ -1,5 +1,5 @@
 /* Makine Hesap servis çalışanı: sayfalar ağdan, yoksa önbellekten; sürümlü JS önce önbellekten. */
-const SURUM='mh-72b40e8f',ONCE=["/", "/temel.js?v=4c45a50959", "/icerik.js?v=aa9e3d9f25", "/cekirdek.js?v=5098ea90c5", "/kisa.js?v=0d651ecc02", "/manifest.webmanifest", "/ikon-192.png"];
+const SURUM='mh-908f6159',ONCE=["/", "/temel.js?v=4c45a50959", "/icerik.js?v=922e50601b", "/cekirdek.js?v=5098ea90c5", "/kisa.js?v=948603479e", "/manifest.webmanifest", "/ikon-192.png"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(SURUM).then(c=>c.addAll(ONCE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('mh-')&&k!==SURUM).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==location.origin)return;
