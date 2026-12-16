@@ -11,9 +11,9 @@ lib=open(os.path.join(ROOT,'lib.js')).read(); tools=open(os.path.join(ROOT,'tool
 steam=open(os.path.join(ROOT,'steam.json')).read(); if97=open(os.path.join(ROOT,'if97.json')).read(); r134=open(os.path.join(ROOT,'r134a.json')).read()
 
 # araç meta verilerini node ile çıkar (başlık, açıklama, teori html)
-probe="const document={};const localStorage={getItem:()=>null,setItem(){}};const STEAM="+steam+",IF97="+if97+",R134="+r134+";\n"+lib+"\n"+tools+"\nconsole.log(JSON.stringify(TOOLS.map(t=>({id:t.id,slug:t.slug,name:t.name,title:t.title,desc:t.desc,intro:t.intro,theory:t.theory+toolExLinks(t,true,'../'),course:t.course})))+'\\n@@@'+JSON.stringify({tbl:tablesHTML(true,'../'),list:exListHTML(true,'../'),sv:sinavHTML(true,'../'),sz:SOZEL.map(s=>({id:s.id,slug:s.slug,name:s.name,title:s.title,desc:s.desc,course:s.course,html:szHTML(s.id,true,'../')})),ex:exAll().map(x=>({id:x.id,slug:x.slug,title:x.e.t,q:x.e.q,html:exDetailHTML(x.id,true,'../../')}))}))"
+probe="const document={};const localStorage={getItem:()=>null,setItem(){}};const STEAM="+steam+",IF97="+if97+",R134="+r134+";\n"+lib+"\n"+tools+"\nconsole.log(JSON.stringify(TOOLS.map(t=>({id:t.id,slug:t.slug,name:t.name,title:t.title,desc:t.desc,intro:t.intro,theory:t.theory+toolExLinks(t,true,'../'),course:t.course})))+'\\n@@@'+JSON.stringify({tbl:tablesHTML(true,'../'),list:exListHTML(true,'../'),sv:sinavHTML(true,'../'),sz:SOZEL.map(s=>({id:s.id,slug:s.slug,name:s.name,title:s.title,desc:s.desc,course:s.course,html:szHTML(s.id,true,'../')})),ex:exAll().map(x=>({id:x.id,slug:x.slug,title:x.e.t,q:x.e.q,html:exDetailHTML(x.id,true,'../../')}))})+'\\n@@@'+JSON.stringify({tools:TOOLS.map(t=>({id:t.id,slug:t.slug,name:t.name,title:t.title,desc:t.desc,course:t.course,icon:t.icon,groups:[]})),sz:SOZEL.map(s=>({id:s.id,slug:s.slug,name:s.name,course:s.course,quiz:{length:s.quiz.length}})),nEx:exAll().length,nSv:exAll().filter(x=>x.e.lv).length}))"
 open('/tmp/probe.js','w').write(probe)
-_out=subprocess.run(['node','/tmp/probe.js'],capture_output=True,text=True,check=True).stdout.split('\n@@@');META=json.loads(_out[0]);EXD=json.loads(_out[1])
+_out=subprocess.run(['node','/tmp/probe.js'],capture_output=True,text=True,check=True).stdout.split('\n@@@');META=json.loads(_out[0]);EXD=json.loads(_out[1]);HOME=json.loads(_out[2])
 
 _em=CFG.get('email','');CONTACT=(f'<a href="mailto:{html.escape(_em)}">{html.escape(_em)}</a>' if _em and 'ornek.com' not in _em else '<a href="https://github.com/misutea16/makine-hesap/issues">GitHub sayfamız</a> (yeni bir “issue” açarak)')
 def navhtml(site,base):
@@ -29,9 +29,9 @@ def navhtml(site,base):
     return f'<a href="{base}">Ana sayfa</a>{dd}<a href="{base}ornekler/">Örnek sorular</a><a href="{base}sinavlar/">Sınavlar</a><a href="{base}tablolar/">Tablolar</a>'
 FONTS='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">'
 
-def page(title, desc, body_main, *, site, base, start, canonical=None, theory='', search_meta=False, extra_head='', js_on=False, content=True):
+def page(title, desc, body_main, *, site, base, start, canonical=None, theory='', search_meta=False, extra_head='', js_on=False, content=True, light=False):
     cfg=f"const SITE={'true' if site else 'false'},BASE={json.dumps(base)},START={json.dumps(start)},ADSLOT='';"
-    if site and (body_main is None or js_on): js_tag=f'<script>{cfg}</script>'+''.join(f'<script src="{base}{n}?v={JSV[n]}"></script>' for n in (['temel.js','icerik.js','cekirdek.js'] if content else ['temel.js','kisa.js','cekirdek.js']))
+    if site and (body_main is None or js_on): js_tag=f'<script>{cfg}</script>'+''.join(f'<script src="{base}{n}?v={JSV[n]}"></script>' for n in (['ana.js','cekirdek.js'] if light else ['temel.js','icerik.js','cekirdek.js'] if content else ['temel.js','kisa.js','cekirdek.js']))
     elif body_main is None or js_on: js_tag='<script>'+f"{{\n{cfg}\nconst STEAM={steam},IF97={if97},R134={r134};\n{lib}\n{tools}\n{core}\n}}"+'</script>'
     else: js_tag=''
     head=[f'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>']
@@ -84,6 +84,11 @@ PARTS={
  'kisa.js':"/* Araç sayfaları için hafif içerik dizini (menü bağlantıları) */\n"
    f"const SOZEL={_szi};const szBy=id=>SOZEL.find(s=>s.id===id);function szHref(s,site,base){{return site?`${{base}}${{s.slug}}/`:'#sz-'+s.id}}\n"
    "const exListHref=(site,base)=>site?`${base}ornekler/`:'#ornekler';const sinavHref=(site,base)=>site?`${base}sinavlar/`:'#sinavlar';const EX={};const exAll=()=>[];const toolExLinks=()=>'';\n",
+ 'ana.js':"/* Ana sayfa için hafif paket: hesap kodu ve içerik yok, yalnızca araç kartları ve sayılar */\n"
+   f"const STEAM={{}},IF97={{}},R134={{}};\nwindow.MH_FB={json.dumps(CFG.get('feedback',''))};\n{lib}\n"
+   +'\n'.join(re.findall(r'^const (?:COURSES|YEARS|PYEAR)=.*$',open(os.path.join(ROOT,'tools.js')).read(),re.M))+'\n'
+   f"const TOOLS={json.dumps(HOME['tools'],ensure_ascii=False)};\nconst SOZEL={json.dumps(HOME['sz'],ensure_ascii=False)};const szBy=id=>SOZEL.find(s=>s.id===id);function szHref(s,site,base){{return site?`${{base}}${{s.slug}}/`:'#sz-'+s.id}}\n"
+   f"const exListHref=(site,base)=>site?`${{base}}ornekler/`:'#ornekler';const sinavHref=(site,base)=>site?`${{base}}sinavlar/`:'#sinavlar';const EX={{}};const exAll=()=>Array.from({{length:{HOME['nEx']}}},(_,i)=>({{e:{{lv:i<{HOME['nSv']}}}}}));const toolExLinks=()=>'';\n",
  'cekirdek.js':core+'\n'}
 JSV={n:hashlib.md5(c.encode()).hexdigest()[:10] for n,c in PARTS.items()}
 out=os.path.join(ROOT,'dist'); shutil.rmtree(out,ignore_errors=True); os.makedirs(out)
@@ -116,7 +121,7 @@ def related(t):
     if not rs: return ''
     return '<h2>İlgili hesap araçları</h2><ul class="exlinks">'+''.join(f'<li><a href="../{r["slug"]}/">{html.escape(r["title"])}</a></li>' for r in rs)+'</ul>'
 ld=lambda d: '<script type="application/ld+json">'+json.dumps(d,ensure_ascii=False)+'</script>'
-w('index.html',page('Makine Hesap: Makine Mühendisliği Hesap Araçları','Boru akışı, ısı değiştirici, buhar tablosu, kiriş, kesit, mil ve cıvata hesapları. Türkçe, adım adım çözümlü ve ücretsiz.','<main id="app"><section class="home"><h1>Makine mühendisliği hesapları, adım adım</h1><p class="lead">Ders kitabındaki formüllerle çalışan, sonucu ve çözüm adımlarını Türkçe gösteren ücretsiz hesap araçları.</p><ul>'+''.join(f'<li><a href="./{t["slug"]}/">{html.escape(t["title"])}</a></li>' for t in META)+'</ul></section></main>',site=True,base='./',start=None,canonical=DOMAIN+'/',js_on=True,extra_head=ld({"@context":"https://schema.org","@type":"WebSite","name":"Makine Hesap","alternateName":["makinehesap.com","Makinehesap"],"url":DOMAIN+'/',"inLanguage":"tr"})))
+w('index.html',page('Makine Hesap: Makine Mühendisliği Hesap Araçları','Boru akışı, ısı değiştirici, buhar tablosu, kiriş, kesit, mil ve cıvata hesapları. Türkçe, adım adım çözümlü ve ücretsiz.','<main id="app"><section class="home"><h1>Makine mühendisliği hesapları, adım adım</h1><p class="lead">Ders kitabındaki formüllerle çalışan, sonucu ve çözüm adımlarını Türkçe gösteren ücretsiz hesap araçları.</p><ul>'+''.join(f'<li><a href="./{t["slug"]}/">{html.escape(t["title"])}</a></li>' for t in META)+'</ul></section></main>',site=True,base='./',start=None,canonical=DOMAIN+'/',js_on=True,light=True,extra_head=ld({"@context":"https://schema.org","@type":"WebSite","name":"Makine Hesap","alternateName":["makinehesap.com","Makinehesap"],"url":DOMAIN+'/',"inLanguage":"tr"})))
 for t in META:
     url=f"{DOMAIN}/{t['slug']}/"
     w(f"{t['slug']}/index.html",page(seo_title(t['title']),tool_desc(t),f'<main id="app"><div class="ttl"><h1>{html.escape(t["title"])}</h1><p>{html.escape(t["intro"])}</p></div></main>',site=True,base='../',start=t['id'],canonical=url,theory=t['theory']+related(t),js_on=True,content=False,
@@ -145,5 +150,5 @@ w('manifest.webmanifest',json.dumps({"name":"Makine Hesap","short_name":"Makine 
   "icons":[{"src":"/ikon-192.png","sizes":"192x192","type":"image/png"},{"src":"/ikon-512.png","sizes":"512x512","type":"image/png"},{"src":"/ikon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},ensure_ascii=False))
 for n in ('ikon-192.png','ikon-512.png'): shutil.copy(os.path.join(ROOT,n),os.path.join(S,n))
 SWV=hashlib.md5(''.join(JSV.values()).encode()).hexdigest()[:8]
-w('sw.js',open(os.path.join(ROOT,'sw.js')).read().replace('__SURUM__',SWV).replace('__ONBELLEK__',json.dumps(['/','/temel.js?v='+JSV['temel.js'],'/icerik.js?v='+JSV['icerik.js'],'/cekirdek.js?v='+JSV['cekirdek.js'],'/kisa.js?v='+JSV['kisa.js'],'/manifest.webmanifest','/ikon-192.png'])))
+w('sw.js',open(os.path.join(ROOT,'sw.js')).read().replace('__SURUM__',SWV).replace('__ONBELLEK__',json.dumps(['/','/ana.js?v='+JSV['ana.js'],'/cekirdek.js?v='+JSV['cekirdek.js'],'/manifest.webmanifest','/ikon-192.png'])))
 print('ok', len(META),'araç;', sum(len(f) for _,_,f in os.walk(S)),'dosya')
