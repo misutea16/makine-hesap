@@ -23,5 +23,8 @@ for(const s of SOZEL){
 // Enerji sayfası mutlaka olmalı ve doğru derse bağlı olmalı
 const en=szBy('enerji');n++;if(!en||COURSES[en.course]!=='Enerji Sistemlerinde Sürdürülebilirlik')H('enerji sayfası/ders');
 if(en){n++;if(en.quiz.length<30)H('enerji test kısa');const h=szHTML('enerji',true,'../');for(const id of ['yakitemisyon','nukleer','biyogaz','ruzgar','pv','kolektor']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('bağlantı yok '+id)}}
+// İmalat sayfası: doğru ders, yeterli soru, hesap araçlarına bağlantı
+const im=szBy('imalat');n++;if(!im||COURSES[im.course]!=='İmalat Yöntemleri')H('imalat sayfası/ders');
+if(im){n++;if(im.quiz.length<40)H('imalat test kısa');n++;if(im.open.length<10)H('imalat açık uçlu kısa');const h=szHTML('imalat',true,'../');for(const id of ['dokum','talasli','arkkaynak','yigma']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('imalat bağlantı yok '+id)}}
 console.log('sozel: '+n+' kontrol, hata '+hata);if(hata)process.exitCode=1;
 `);
