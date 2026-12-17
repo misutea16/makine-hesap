@@ -29,5 +29,8 @@ if(im){n++;if(im.quiz.length<40)H('imalat test kısa');n++;if(im.open.length<10)
 // Malzeme Bilimi sayfası
 const mz=szBy('malzeme');n++;if(!mz||COURSES[mz.course]!=='Malzeme Bilimi')H('malzeme sayfası/ders');
 if(mz){n++;if(mz.quiz.length<40)H('malzeme test kısa');const h=szHTML('malzeme',true,'../');for(const id of ['cekme','fec','kgecici']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('malzeme bağlantı yok '+id)}}
+// Ölçme Tekniği sayfası
+const ol=szBy('olcme');n++;if(!ol||COURSES[ol.course]!=='Ölçme Tekniği')H('ölçme sayfası/ders');
+if(ol){n++;if(ol.quiz.length<40)H('ölçme test kısa');const h=szHTML('olcme',true,'../');for(const id of ['olcumseri','belirsizlik','normal','tolerans','puruz','manometre']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('ölçme bağlantı yok '+id)}}
 console.log('sozel: '+n+' kontrol, hata '+hata);if(hata)process.exitCode=1;
 `);
