@@ -6605,6 +6605,7 @@ sec:[
 <tr><td>ASA</td><td>tok ve rijit, hava, yaşlanma ve sararmaya çok dayanıklı</td><td>dış mekân parçaları, profiller</td></tr>
 </tbody></table>`],
 ['Motorlar ve soğutma sistemi',`
+<p class="note">Bu bölüm ders sunularında yer almıyor; motorlar ve soğutma konusunu tamamlamak için genel bilgiyle yazıldı. Sınava çalışırken önce sunulardaki konulara ağırlık ver.</p>
 <p><b>Motorların sınıflandırılması.</b> Ateşleme şekline göre <b>benzinli (Otto, buji ile ateşlemeli)</b> ve <b>dizel (sıkıştırma ile ateşlemeli)</b>; çevrime göre <b>dört zamanlı</b> ve <b>iki zamanlı</b>; silindir dizilişine göre <b>sıra, V ve boksör</b> (karşılıklı, ör. VW Beetle); soğutmaya göre <b>sıvı</b> ve <b>hava soğutmalı</b>; hava beslemesine göre <b>atmosferik</b> ve <b>aşırı doldurmalı (turbo)</b>.</p>
 <p><b>Dört zaman.</b> Emme (piston aşağı, silindire karışım/hava dolar), sıkıştırma (piston yukarı, valfler kapalı), iş/genişleme (yanma pistonu iter, tek iş zamanı), egzoz (piston yukarı, yanmış gazlar dışarı). Bir çevrim krank milinin iki turunda tamamlanır.</p>${FIG_ZAMAN}
 <table class="tbl"><thead><tr><th></th><th>Benzinli (Otto)</th><th>Dizel</th></tr></thead><tbody>
@@ -6623,7 +6624,7 @@ sec:[
 <li><b>Sıvı soğutma:</b> silindir bloğu ve kapaktaki su ceketlerinde dolaşan soğutma sıvısı ısıyı <b>radyatöre</b> taşır. Elemanları: <b>su pompası</b> (sıvıyı dolaştırır), <b>termostat</b> (motor soğukken kapalı kalıp sıvıyı radyatöre göndermez, motorun çabuk ısınmasını sağlar; çalışma sıcaklığında açılır), <b>radyatör</b> (sıvıdan havaya ısı geçişi), <b>fan</b> (araç yavaşken veya dururken hava akışı sağlar), <b>genleşme kabı ve basınçlı kapak</b> (basınç kaynama noktasını yükseltir), <b>antifriz</b> (donmayı ve korozyonu önler), kalorifer peteği (kabin ısıtması).</li>
 </ul>${FIG_SOGUTMA}`],
 ['Motor yapısı, temel terimler ve yardımcı sistemler',`
-<p class="note">Bu bölüm ders sunularında ayrıntılı yer almadığı için motorlar konusunu tamamlamak amacıyla genel içten yanmalı motor bilgisiyle eklendi.</p>
+<p class="note">Bu bölüm de ders sunularında yer almıyor; motorlar konusunu tamamlamak için genel içten yanmalı motor bilgisiyle yazıldı.</p>
 <p><b>Ana parçalar.</b> <b>Silindir bloğu</b> silindirleri ve su ceketlerini taşır; üstünü <b>silindir kapağı</b> kapatır (supaplar, buji veya enjektör, eksantrik mili burada). <b>Piston</b> yanma basıncını alır; üzerindeki <b>segmanlar</b> sızdırmazlığı sağlar ve yağı sıyırır. Piston, <b>piston pimi</b> ve <b>biyel kolu</b> ile <b>krank miline</b> bağlanır; doğrusal hareket burada dönme hareketine çevrilir. <b>Volan</b> krank milindeki hız dalgalanmasını azaltır. <b>Eksantrik (kam) mili</b> supapları açıp kapatır ve krank milinden yarı devirle (2:1) triger kayışı/zinciriyle döndürülür. Altta yağ deposu olan <b>karter</b> bulunur.</p>
 ${SZF('Silindirde temel terimler: ÜÖN, AÖN, kurs ve hacimler',
 sR(250,20,120,170,'none','var(--ink)',0,2.5)+sR(254,24,112,34,'var(--l2)','none',0,0)+sT(310,46,'V_c (yanma odası)','middle')+sR(256,130,108,40,'var(--l1)','var(--co)',3)+sL(310,170,310,215,'var(--co)',3)+sC(310,225,10,'var(--l1)','var(--co)')+
