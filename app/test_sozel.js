@@ -32,5 +32,8 @@ if(mz){n++;if(mz.quiz.length<40)H('malzeme test kısa');const h=szHTML('malzeme'
 // Ölçme Tekniği sayfası
 const ol=szBy('olcme');n++;if(!ol||COURSES[ol.course]!=='Ölçme Tekniği')H('ölçme sayfası/ders');
 if(ol){n++;if(ol.quiz.length<40)H('ölçme test kısa');const h=szHTML('olcme',true,'../');for(const id of ['olcumseri','belirsizlik','normal','tolerans','puruz','manometre']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('ölçme bağlantı yok '+id)}}
+// İSG sayfası
+const ig=szBy('isg');n++;if(!ig||COURSES[ig.course]!=='İş Sağlığı ve Güvenliği')H('isg sayfası/ders');
+if(ig){n++;if(ig.quiz.length<40)H('isg test kısa');const h=szHTML('isg',true,'../');for(const id of ['finekinney','gurultu']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('isg bağlantı yok '+id)}}
 console.log('sozel: '+n+' kontrol, hata '+hata);if(hata)process.exitCode=1;
 `);
