@@ -35,5 +35,8 @@ if(ol){n++;if(ol.quiz.length<40)H('ölçme test kısa');const h=szHTML('olcme',t
 // İSG sayfası
 const ig=szBy('isg');n++;if(!ig||COURSES[ig.course]!=='İş Sağlığı ve Güvenliği')H('isg sayfası/ders');
 if(ig){n++;if(ig.quiz.length<40)H('isg test kısa');const h=szHTML('isg',true,'../');for(const id of ['finekinney','gurultu']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('isg bağlantı yok '+id)}}
+// Endüstriyel Malzemeler sayfası
+const em=szBy('endmal');n++;if(!em||COURSES[em.course]!=='Endüstriyel Malzemeler'||PYEAR(em.course)!==1)H('endmal sayfası/ders');
+if(em){n++;if(em.quiz.length<40)H('endmal test kısa')}
 console.log('sozel: '+n+' kontrol, hata '+hata);if(hata)process.exitCode=1;
 `);
