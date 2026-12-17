@@ -26,5 +26,8 @@ if(en){n++;if(en.quiz.length<30)H('enerji test kısa');const h=szHTML('enerji',t
 // İmalat sayfası: doğru ders, yeterli soru, hesap araçlarına bağlantı
 const im=szBy('imalat');n++;if(!im||COURSES[im.course]!=='İmalat Yöntemleri')H('imalat sayfası/ders');
 if(im){n++;if(im.quiz.length<40)H('imalat test kısa');n++;if(im.open.length<10)H('imalat açık uçlu kısa');const h=szHTML('imalat',true,'../');for(const id of ['dokum','talasli','arkkaynak','yigma']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('imalat bağlantı yok '+id)}}
+// Malzeme Bilimi sayfası
+const mz=szBy('malzeme');n++;if(!mz||COURSES[mz.course]!=='Malzeme Bilimi')H('malzeme sayfası/ders');
+if(mz){n++;if(mz.quiz.length<40)H('malzeme test kısa');const h=szHTML('malzeme',true,'../');for(const id of ['cekme','fec','kgecici']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('malzeme bağlantı yok '+id)}}
 console.log('sozel: '+n+' kontrol, hata '+hata);if(hata)process.exitCode=1;
 `);
