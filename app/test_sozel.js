@@ -53,5 +53,14 @@ if(tb){n++;if(tb.quiz.length<40)H('turbo test kısa');const h=szHTML('turbo',tru
 // Otomatik Kontrol sayfası
 const ok_=szBy('kontrol');n++;if(!ok_||COURSES[ok_.course]!=='Otomatik Kontrol')H('kontrol sayfası/ders');
 if(ok_){n++;if(ok_.quiz.length<40)H('kontrol test kısa');const h=szHTML('kontrol',true,'../');for(const id of ['ikinciderece','routh','kalicihata','pid']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('kontrol bağlantı yok '+id)}}
+// Termodinamik sayfası
+const tm=szBy('termo');n++;if(!tm||COURSES[tm.course]!=='Termodinamik')H('termo sayfası/ders');
+if(tm){n++;if(tm.quiz.length<40)H('termo test kısa');const h=szHTML('termo',true,'../');for(const id of ['buhar','kapalisis','politropik','akisli','cevrim','rankine','rejen','sogutma','psiko']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('termo bağlantı yok '+id)}}
+// Isı Transferi sayfası
+const it=szBy('isitr');n++;if(!it||COURSES[it.course]!=='Isı Transferi')H('isitr sayfası/ders');
+if(it){n++;if(it.quiz.length<40)H('isitr test kısa');const h=szHTML('isitr',true,'../');for(const id of ['duvar','isiuretim','kanatcik','toplu','tekterim','sinirtabaka','tasinim','borudemeti','borutasinim','kanaltasinim','dogaltasinim','isinim','isi']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('isitr bağlantı yok '+id)}}
+// Akışkanlar Mekaniği sayfası
+const ak=szBy('akiskan');n++;if(!ak||COURSES[ak.course]!=='Akışkanlar Mekaniği')H('akiskan sayfası/ders');
+if(ak){n++;if(ak.quiz.length<40)H('akiskan test kısa');const h=szHTML('akiskan',true,'../');for(const id of ['manometre','kapak','akim','venturi','boru','dirsek','sinirtabaka','surukleme','sikistirilabilir','acikkanal']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('akiskan bağlantı yok '+id)}}
 console.log('sozel: '+n+' kontrol, hata '+hata);if(hata)process.exitCode=1;
 `);
