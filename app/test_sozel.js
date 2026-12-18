@@ -47,5 +47,11 @@ if(iy){n++;if(iy.quiz.length<40)H('iym test kısa');const h=szHTML('iym',true,'.
 // Yenilenebilir Enerji sayfası
 const ye=szBy('yenile');n++;if(!ye||COURSES[ye.course]!=='Yenilenebilir Enerji')H('yenile sayfası/ders');
 if(ye){n++;if(ye.quiz.length<40)H('yenile test kısa');const h=szHTML('yenile',true,'../');for(const id of ['pv','ruzgar','kolektor','pelton']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('yenile bağlantı yok '+id)}}
+// Turbo Makineler sayfası
+const tb=szBy('turbo');n++;if(!tb||COURSES[tb.course]!=='Turbo Makineler')H('turbo sayfası/ders');
+if(tb){n++;if(tb.quiz.length<40)H('turbo test kısa');const h=szHTML('turbo',true,'../');for(const id of ['pompaeuler','pompayasa','ozgulhiz','calisma','pelton','akisli']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('turbo bağlantı yok '+id)}}
+// Otomatik Kontrol sayfası
+const ok_=szBy('kontrol');n++;if(!ok_||COURSES[ok_.course]!=='Otomatik Kontrol')H('kontrol sayfası/ders');
+if(ok_){n++;if(ok_.quiz.length<40)H('kontrol test kısa');const h=szHTML('kontrol',true,'../');for(const id of ['ikinciderece','routh','kalicihata','pid']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('kontrol bağlantı yok '+id)}}
 console.log('sozel: '+n+' kontrol, hata '+hata);if(hata)process.exitCode=1;
 `);
