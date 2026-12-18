@@ -38,5 +38,14 @@ if(ig){n++;if(ig.quiz.length<40)H('isg test kısa');const h=szHTML('isg',true,'.
 // Endüstriyel Malzemeler sayfası
 const em=szBy('endmal');n++;if(!em||COURSES[em.course]!=='Endüstriyel Malzemeler'||PYEAR(em.course)!==1)H('endmal sayfası/ders');
 if(em){n++;if(em.quiz.length<40)H('endmal test kısa')}
+// Soğutma Tekniği sayfası
+const sg=szBy('sogutma');n++;if(!sg||COURSES[sg.course]!=='Soğutma Tekniği')H('soğutma sayfası/ders');
+if(sg){n++;if(sg.quiz.length<40)H('soğutma test kısa');const h=szHTML('sogutma',true,'../');for(const id of ['ikikademe','sogukoda','gazsogutma']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('soğutma bağlantı yok '+id)}}
+// İçten Yanmalı Motorlar sayfası
+const iy=szBy('iym');n++;if(!iy||COURSES[iy.course]!=='İçten Yanmalı Motorlar')H('iym sayfası/ders');
+if(iy){n++;if(iy.quiz.length<40)H('iym test kısa');const h=szHTML('iym',true,'../');for(const id of ['cevrim','motorperf']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('iym bağlantı yok '+id)}}
+// Yenilenebilir Enerji sayfası
+const ye=szBy('yenile');n++;if(!ye||COURSES[ye.course]!=='Yenilenebilir Enerji')H('yenile sayfası/ders');
+if(ye){n++;if(ye.quiz.length<40)H('yenile test kısa');const h=szHTML('yenile',true,'../');for(const id of ['pv','ruzgar','kolektor','pelton']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('yenile bağlantı yok '+id)}}
 console.log('sozel: '+n+' kontrol, hata '+hata);if(hata)process.exitCode=1;
 `);
