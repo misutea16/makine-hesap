@@ -3328,6 +3328,355 @@ open:[
 });
 /* @@kutle sonu */
 
+/* @@statik başı */
+/* Statik Konu Özeti ve Sözel Test */
+SOZEL.push({
+id:"statik",course:13,slug:"statik-konu-ozeti-sozel-test",name:'Konu özeti ve sözel test',
+title:"Statik Konu Özeti ve Sözel Test",
+desc:"Statik dersi için konu özeti: kuvvetin iletilebilirliği, moment ve Varignon teoremi, kuvvet çifti, denge ve serbest cisim diyagramı, mesnet tepkileri, iki ve üç kuvvet elemanı, ağırlık merkezi, Pappus teoremleri, atalet momenti, kafes sistemler, sürtünme, kama ve vida, halat sürtünmesi, kablolar ve sanal iş. Çoktan seçmeli test ve açık uçlu sınav soruları.",
+intro:"Statik sınavlarında hesap sorularının yanında kavram soruları da gelir: kuvvet çiftinin neden serbest vektör olduğu, mesnet tepkileri, iki kuvvet elemanı, sıfır kuvvet çubukları, statik ve kinetik sürtünme, kendi kendini kilitleme gibi. Bu sayfada bu konuları kısa bir özet hâlinde topladık; sonunda kendini deneyebileceğin çoktan seçmeli bir test ve açık uçlu sorular var. Hesaplar için ilgili araçlara bağlantı verdik.",
+sec:[
+["Temel kavramlar ve kuvvet sistemleri",`
+<p class="note">Bu sayfa ders sunularına değil, genel statik bilgisine dayanır. Hocanın gösterimi farklı olabilir; kendi ders notlarınla karşılaştır.</p>
+<p><b>Statik</b>, dengedeki (durgun ya da sabit hızla hareket eden) cisimleri inceler. Temel kabuller: cisimler <b>rijittir</b> (şekil değiştirmeleri ihmal edilir), Newton yasaları geçerlidir. <b>Skaler</b> büyüklüklerin yalnız şiddeti (kütle, uzunluk, zaman), <b>vektörel</b> büyüklüklerin şiddeti ve yönü vardır (kuvvet, moment, hız).</p>
+<ul>
+<li><b>Kuvvetin iletilebilirliği:</b> Rijit cisme etkiyen bir kuvvet, etki çizgisi boyunca kaydırılabilir; dış etkisi değişmez. Bu yüzden kuvvet rijit cisimde <b>kayan vektördür</b>. İç kuvvetler ve şekil değiştirme incelenirken bu ilke kullanılamaz.</li>
+<li><b>Paralelkenar kuralı:</b> İki kuvvetin bileşkesi, bu kuvvetlerle kurulan paralelkenarın köşegenidir; kuvvetler bileşenlerine ayrılarak toplanır.</li>
+<li><b>Newton'un üçüncü yasası:</b> Etki-tepki kuvvetleri eşit, zıt yönlü ve aynı doğrultudadır; serbest cisim diyagramlarında birbirine bağlı parçalara zıt yönde gösterilir.</li>
+</ul>
+<p><b>Moment.</b> Bir kuvvetin bir nokta etrafında döndürme etkisidir: M = r × F; şiddeti kuvvet ile noktadan etki çizgisine dik uzaklığın çarpımıdır. Etki çizgisi noktadan geçen kuvvetin o noktaya göre momenti sıfırdır. <b>Varignon teoremi:</b> bileşkenin momenti, bileşenlerin momentlerinin toplamına eşittir.</p>
+<p><b>Kuvvet çifti.</b> Eşit, zıt yönlü ve paralel iki kuvvetin oluşturduğu sistemdir; bileşke kuvveti sıfırdır, yalnız moment oluşturur. Çift momenti M = F·d her noktaya göre aynıdır; bu yüzden <b>serbest vektördür</b>. Bir kuvvet, başka bir noktaya taşınırken yanına bir kuvvet çifti eklenerek eşdeğer <b>kuvvet-kuvvet çifti sistemine</b> dönüştürülür. Her kuvvet sistemi bir noktada tek bir kuvvete ve bir kuvvet çiftine indirgenebilir; uzayda en basit hâl <b>vida (wrench)</b> sistemidir. Hesap için {{arac:bileske|kuvvet bileşkesi ve moment aracını}} kullanabilirsin.</p>`],
+["Denge ve serbest cisim diyagramı",`
+<p>Rijit cisim dengedeyse ΣF = 0 ve ΣM = 0'dır. Düzlemde üç (ΣF<sub>x</sub>, ΣF<sub>y</sub>, ΣM), uzayda altı denge denklemi vardır.</p>
+<p><b>Serbest cisim diyagramı (SCD)</b>, cismin çevresinden ayrılıp üzerine etkiyen <b>bütün dış kuvvetlerin</b> (yükler, ağırlık, mesnet tepkileri) gösterildiği çizimdir; doğru bir SCD çözümün yarısıdır. Bilinmeyen tepkilerin yönü rastgele seçilir; sonuç negatif çıkarsa gerçek yön tersidir.</p>
+<table class="tbl"><thead><tr><th>Mesnet (düzlem)</th><th>Tepki</th></tr></thead><tbody>
+<tr><td>Kablo, ip, iki kuvvet çubuğu</td><td>Bir kuvvet, eleman doğrultusunda (kablo yalnız çekme)</td></tr>
+<tr><td>Kayar mesnet, makara, düz yüzey (sürtünmesiz)</td><td>Bir kuvvet, yüzeye dik</td></tr>
+<tr><td>Sabit mafsal (pim)</td><td>İki kuvvet bileşeni</td></tr>
+<tr><td>Ankastre (sabit) mesnet</td><td>İki kuvvet bileşeni ve bir moment</td></tr>
+</tbody></table>
+<ul>
+<li><b>İki kuvvet elemanı:</b> Yalnız iki noktadan kuvvet alan (ağırlığı ihmal edilen) elemanda kuvvetler eşit, zıt yönlü ve iki noktayı birleştiren doğru üzerindedir.</li>
+<li><b>Üç kuvvet elemanı:</b> Dengedeki üç kuvvet ya aynı noktadan geçer (kesişen) ya da birbirine paraleldir.</li>
+<li><b>Statikçe belirlilik:</b> Bilinmeyen sayısı denge denklemi sayısına eşitse ve mesnetler uygun yerleştirilmişse sistem izostatiktir. Fazlaysa <b>hiperstatiktir</b> (çözüm için şekil değiştirmeler gerekir, mukavemette çözülür); azsa ya da mesnetler uygunsuzsa (tüm tepkiler paralel ya da tek noktadan geçiyorsa) sistem <b>yetersiz bağlı</b> ve hareketlidir.</li>
+</ul>
+<p>Uzayda denge için {{arac:kuvvet3b|uzay kuvvet sistemi aracını}} ve {{arac:kablo3b|uzayda kablo dengesi aracını}} kullanabilirsin.</p>`],
+["Ağırlık merkezi ve atalet momenti",`
+<p><b>Ağırlık merkezi</b>, cismin toplam ağırlığının etkidiği kabul edilen noktadır. Homojen cisimlerde <b>kütle merkezi</b> ve hacmin <b>geometrik merkezi (sentroid)</b> ile çakışır. Bileşik şekillerde x̄ = ΣA<sub>i</sub>·x̄<sub>i</sub>/ΣA<sub>i</sub>; delikler negatif alan olarak çıkarılır. Simetri ekseni varsa ağırlık merkezi bu eksen üzerindedir.</p>
+<p><b>Pappus–Guldinus teoremleri:</b> Bir eğrinin bir eksen etrafında döndürülmesiyle oluşan yüzeyin alanı, eğri uzunluğu ile ağırlık merkezinin aldığı yolun çarpımıdır; bir düzlem alanın döndürülmesiyle oluşan hacim, alan ile ağırlık merkezinin aldığı yolun çarpımıdır.</p>
+<p><b>Yayılı yükler.</b> Bir kiriş üzerindeki yayılı yük, yük diyagramının alanına eşit ve bu alanın ağırlık merkezinden geçen tek bir kuvvetle değiştirilebilir (dış tepkiler için). Üçgen yükte bileşke, üçgenin büyük ucundan boyun üçte biri uzaklıktadır.</p>
+<p><b>Alan atalet momenti</b> I = ∫y²·dA; kesitin eğilmeye ve burkulmaya karşı direncini gösterir ve malzeme eksenden uzaklaştıkça hızla büyür. <b>Paralel eksen (Steiner) teoremi:</b> I = I<sub>G</sub> + A·d²; bu yüzden en küçük atalet momenti ağırlık merkezinden geçen eksene göredir. Polar atalet momenti J = I<sub>x</sub> + I<sub>y</sub>. Kütle atalet momenti ise dönme hareketine karşı direncin ölçüsüdür ve dinamikte kullanılır.</p>`],
+["Kafes sistemler, çerçeveler ve makineler",`
+<p><b>Kafes sistem</b>, uçlarından birbirine bağlı düz çubuklardan oluşur. Kabuller: çubuklar uçlarından sürtünmesiz mafsallarla bağlıdır, yükler yalnız düğüm noktalarına etkir, çubuk ağırlıkları ihmal edilir. Bu durumda her çubuk bir <b>iki kuvvet elemanıdır</b> ve yalnız çekme ya da basma taşır. Basit kafes üçgenlerden kurulur; düzlemde statikçe belirli bir kafeste <b>m = 2j − 3</b> (m çubuk, j düğüm sayısı) ilişkisi sağlanır.</p>
+<ul>
+<li><b>Düğüm noktaları yöntemi:</b> Her düğüm için ΣF<sub>x</sub> = 0 ve ΣF<sub>y</sub> = 0 yazılır; en fazla iki bilinmeyenin olduğu düğümden başlanır. Bütün çubuk kuvvetleri bulunacaksa uygundur.</li>
+<li><b>Kesim (Ritter) yöntemi:</b> Kafes, bilinmeyen kuvveti istenen çubuktan geçen (en fazla üç bilinmeyenli) bir kesimle ikiye ayrılır ve parçalardan birine üç denge denklemi uygulanır. Yalnız birkaç çubuğun kuvveti isteniyorsa hızlıdır; moment noktası iki bilinmeyenin kesişimi seçilir.</li>
+<li><b>Sıfır kuvvet çubukları:</b> Yüksüz bir düğümde yalnız iki eğik çubuk birleşiyorsa ikisi de sıfır kuvvetlidir; yüksüz bir düğümde üç çubuktan ikisi aynı doğrultudaysa üçüncü sıfır kuvvetlidir. Bu çubuklar kafesin kararlılığı ve yük değişimleri için gereklidir.</li>
+</ul>
+<p>Hesap için {{arac:kafes|kafes sistem aracını}} kullanabilirsin.</p>
+<p><b>Çerçeveler ve makineler</b> en az bir çok kuvvet elemanı (iki noktadan fazla kuvvet alan ya da eğilen eleman) içerir. Çerçeveler yük taşır, makineler (pense, kriko, kaldıraçlar) kuvveti iletir ve değiştirir. Çözümde yapı parçalarına ayrılır; ortak mafsallarda etki-tepki kuvvetleri zıt yönde gösterilir.</p>`],
+["Sürtünme",`
+<p><b>Kuru (Coulomb) sürtünme</b> temas yüzeyleri arasında kaymaya karşı koyan teğetsel kuvvettir. Cisim kaymıyorken sürtünme kuvveti dengeyi sağlayacak kadardır ve en çok <b>F<sub>maks</sub> = μ<sub>s</sub>·N</b> olabilir; kayma başladıktan sonra <b>F<sub>k</sub> = μ<sub>k</sub>·N</b> olur ve genellikle μ<sub>k</sub> &lt; μ<sub>s</sub>'dir. Sürtünme kuvveti normal kuvvetle orantılıdır, temas alanından yaklaşık bağımsızdır.</p>
+<ul>
+<li><b>Sürtünme açısı</b> tanφ<sub>s</sub> = μ<sub>s</sub>; eğik düzlemde cismin kendiliğinden kaymaya başladığı açı (yığılma açısı) bu açıya eşittir.</li>
+<li>Problemlerde önce denge varsayılıp gereken sürtünme kuvveti bulunur ve μ<sub>s</sub>·N ile karşılaştırılır. Cisim kayma ya da devrilme sınırındaysa iki olasılık ayrı ayrı denenir; küçük kuvvet gerektiren gerçekleşir.</li>
+<li><b>Kamalar:</b> Küçük bir kuvvetle büyük yükleri kaldırmak ya da konumlandırmak için kullanılır; sürtünme açısı kama açısından büyükse kama <b>kendi kendini kilitler</b>.</li>
+<li><b>Vidalar:</b> Kare dişli vidada yük kaldırma momenti M = W·r·tan(φ<sub>s</sub> + θ); helis açısı θ sürtünme açısından küçükse vida kendi kendini kilitler (kriko yük altında geri dönmez).</li>
+</ul>
+<p><b>Kayış ve halat sürtünmesi.</b> Silindirik bir yüzeye sarılı halatta T<sub>2</sub>/T<sub>1</sub> = e<sup>μβ</sup>; β sarılma açısıdır (radyan). Gerilme oranı sarılma açısıyla üstel olarak arttığı için babaya birkaç tur sarılan halatla küçük bir kuvvetle büyük bir gemiyi tutmak mümkündür. Hesaplar için {{arac:surtunme|eğik düzlemde sürtünme aracını}} ve {{arac:halat|halat ve kayış sürtünmesi aracını}} kullanabilirsin.</p>`],
+["İç kuvvetler, kablolar ve sanal iş",`
+<p><b>İç kuvvetler.</b> Bir kirişi hayali bir kesimle ayırdığımızda kesitte normal kuvvet, kesme kuvveti ve eğilme momenti ortaya çıkar. Yayılı yük, kesme kuvveti ve moment arasında dV/dx = −w ve dM/dx = V ilişkileri vardır; kesme kuvvetinin sıfır olduğu yerde moment en büyüktür.</p>
+<p><b>Kablolar.</b> Kablolar esnektir, yalnız çekme taşır ve eğilmeye direnmez. Tekil yükler altında kablo düz parçalardan oluşur. Yatay doğrultuda düzgün yayılı yük altında (asma köprü) kablo <b>parabol</b>, kendi ağırlığı altında (elektrik hattı) <b>zincir eğrisi (katener)</b> biçimini alır. Kablodaki gerilmenin yatay bileşeni her yerde sabittir; en büyük gerilme en yüksek mesnette, en küçüğü en alçak noktadadır. Sehim azaldıkça kablo gerilmesi hızla artar.</p>
+<p><b>Sanal iş ilkesi.</b> Dengedeki bir sisteme bağlarla uyumlu sonsuz küçük (sanal) bir yer değiştirme verildiğinde dış kuvvetlerin yaptığı toplam sanal iş sıfırdır: δU = 0. Sürtünmesiz bağlı sistemlerde (makas krikolar, mekanizmalar) mesnet ve iç kuvvetleri hesaplamadan denge konumunu ya da gereken kuvveti bulmayı sağlar. <b>Kararlılık</b>: potansiyel enerji denge konumunda en küçükse (d²V/dq² &gt; 0) denge kararlı, en büyükse kararsızdır.</p>`]
+],
+quiz:[
+["Statikte cisimler için temel kabul nedir?",["Cisimlerin rijit olduğu", "Cisimlerin akışkan olduğu", "Kuvvetlerin sıfır olduğu", "Cisimlerin sürekli ivmelendiği"],0,"Şekil değiştirmeler ihmal edilir."],
+["Kuvvetin iletilebilirliği ilkesi neyi ifade eder?",["Rijit cisme etkiyen kuvvetin etki çizgisi boyunca kaydırılabileceğini", "Kuvvetin her yere taşınabileceğini", "Kuvvetin şiddetinin değiştirilebileceğini", "İç kuvvetlerin ihmal edilebileceğini"],0,"Bu yüzden kuvvet rijit cisimde kayan vektördür."],
+["Aşağıdakilerden hangisi vektörel büyüklüktür?",["Moment", "Kütle", "Zaman", "Uzunluk"],0,"Şiddeti ve yönü vardır."],
+["Etki çizgisi bir noktadan geçen kuvvetin o noktaya göre momenti nedir?",["Sıfır", "Kuvvete eşit", "Sonsuz", "Kuvvet çarpı cismin boyu"],0,"Dik uzaklık sıfırdır."],
+["Varignon teoremi neyi söyler?",["Bileşkenin momentinin bileşenlerin momentleri toplamına eşit olduğunu", "Momentin her noktada sıfır olduğunu", "Kuvvet çiftinin bileşkesinin sıfır olmadığını", "Sürtünmenin alandan bağımsız olduğunu"],0,"Moment hesabını bileşenlerle yapmayı sağlar."],
+["Kuvvet çifti neden serbest vektördür?",["Momenti her noktaya göre aynı olduğu için", "Bileşke kuvveti sıfır olmadığı için", "Yalnız bir noktada etkidiği için", "Şiddeti sıfır olduğu için"],0,"M = F·d, noktadan bağımsızdır."],
+["Bir kuvveti başka bir noktaya taşırken eşdeğerliği korumak için ne eklenir?",["Bir kuvvet çifti", "Bir ikinci kuvvet", "Sürtünme kuvveti", "Hiçbir şey"],0,"Kuvvet-kuvvet çifti sistemi."],
+["Düzlemde rijit cismin dengesi için kaç bağımsız denklem vardır?",["3", "2", "6", "1"],0,"Uzayda 6."],
+["Serbest cisim diyagramında hangi kuvvetler gösterilir?",["Cisme etkiyen bütün dış kuvvetler", "Yalnız iç kuvvetler", "Yalnız ağırlık", "Yalnız bilinen yükler"],0,"Mesnet tepkileri dahil."],
+["Sabit mafsal (pim) mesnet düzlemde kaç tepki bileşeni verir?",["2 kuvvet", "1 kuvvet", "2 kuvvet ve 1 moment", "Hiç"],0,"Ankastre mesnet ayrıca moment verir."],
+["Ankastre mesnet düzlemde hangi tepkileri verir?",["İki kuvvet bileşeni ve bir moment", "Yalnız bir kuvvet", "Yalnız moment", "İki kuvvet bileşeni"],0,"Dönmeyi de engeller."],
+["Sürtünmesiz düz yüzeyin tepkisi nasıldır?",["Yüzeye dik tek kuvvet", "Yüzeye paralel tek kuvvet", "İki kuvvet ve moment", "Sıfır"],0,"Makara ve kayar mesnet de böyledir."],
+["Kablonun tepkisi için hangisi doğrudur?",["Kablo doğrultusunda ve yalnız çekmedir", "Basma da taşıyabilir", "Moment taşır", "Her yönde olabilir"],0,"Kablo esnektir."],
+["İki kuvvet elemanında kuvvetler için hangisi doğrudur?",["Eşit, zıt yönlü ve iki uç noktayı birleştiren doğru üzerindedir", "Birbirine diktir", "Aynı yönlüdür", "Her zaman sıfırdır"],0,"Kafes çubukları iki kuvvet elemanıdır."],
+["Dengedeki üç kuvvet elemanında kuvvetler için hangisi doğrudur?",["Ya aynı noktadan geçer ya da paraleldir", "Her zaman birbirine diktir", "Hepsi eşit şiddettedir", "Hiçbiri doğru değildir"],0,"Moment dengesi bunu gerektirir."],
+["Bilinmeyen tepki sayısı denge denklemlerinden fazla olan sisteme ne denir?",["Hiperstatik (statikçe belirsiz)", "İzostatik", "Yetersiz bağlı", "Mekanizma"],0,"Çözüm için şekil değiştirmeler gerekir."],
+["Tüm mesnet tepkileri paralel olan bir kiriş için hangisi doğrudur?",["Tepkilere dik yükler altında yetersiz bağlıdır", "Her zaman hiperstatiktir", "Her zaman dengededir", "Ankastredir"],0,"O doğrultudaki kuvveti dengeleyemez."],
+["Bileşik bir şekilde delikler ağırlık merkezi hesabında nasıl alınır?",["Negatif alan olarak", "Pozitif alan olarak", "İhmal edilir", "Alanın iki katı olarak"],0,"x̄ = ΣAi·x̄i/ΣAi."],
+["Simetri ekseni olan bir şeklin ağırlık merkezi nerededir?",["Simetri ekseni üzerinde", "Şeklin dışında", "En uzun kenarda", "Her zaman orijinde"],0,"İki simetri ekseni varsa kesişim noktasındadır."],
+["Pappus-Guldinus teoremine göre bir alanın eksen etrafında döndürülmesiyle oluşan hacim nedir?",["Alan çarpı ağırlık merkezinin aldığı yol", "Alanın karesi", "Çevre çarpı yükseklik", "Alan çarpı eksen uzunluğu"],0,"V = θ·ȳ·A."],
+["Üçgen yayılı yükün bileşkesi nerede etkir?",["Büyük uçtan boyun üçte biri uzaklıkta", "Tam ortada", "Küçük uçtan üçte bir uzaklıkta", "Büyük uçta"],0,"Üçgenin ağırlık merkezinden geçer."],
+["Paralel eksen (Steiner) teoremi hangisidir?",["I = IG + A·d²", "I = IG − A·d²", "I = A·d", "I = IG·A"],0,"En küçük I ağırlık merkezinden geçen eksene göredir."],
+["Alan atalet momenti neyin ölçüsüdür?",["Kesitin eğilme ve burkulmaya karşı direncinin", "Kesitin ağırlığının", "Dönme hareketine karşı direncin (kütle)", "Sürtünmenin"],0,"Malzeme eksenden uzaklaştıkça hızla büyür."],
+["Kafes sistem kabullerine göre çubuklar ne taşır?",["Yalnız çekme ya da basma", "Eğilme momenti", "Burulma", "Kesme kuvveti"],0,"Yükler yalnız düğümlere etkir, mafsallar sürtünmesizdir."],
+["Düzlemde statikçe belirli basit bir kafeste çubuk ve düğüm sayıları arasındaki ilişki nedir?",["m = 2j − 3", "m = j", "m = 3j − 2", "m = 2j + 3"],0,"Üçgenlerden kurulan kafes."],
+["Kesim (Ritter) yöntemi ne zaman daha uygundur?",["Yalnız birkaç çubuğun kuvveti isteniyorsa", "Tüm çubuk kuvvetleri isteniyorsa", "Kafes uzaysal ise", "Yükler çubuklara etkiyorsa"],0,"Kesim en fazla üç bilinmeyenli olmalıdır."],
+["Yüksüz bir düğümde yalnız iki eğik (aynı doğrultuda olmayan) çubuk birleşiyorsa bu çubukların kuvveti nedir?",["İkisi de sıfır", "Eşit ve çekme", "Eşit ve basma", "Biri sıfır diğeri değil"],0,"Sıfır kuvvet çubukları."],
+["Sıfır kuvvet çubukları neden kafeste bırakılır?",["Kararlılık ve farklı yükleme durumları için", "Ağırlığı artırmak için", "Hiçbir gerekçesi yoktur", "Sürtünmeyi azaltmak için"],0,"Ayrıca basma çubuklarının burkulma boyunu kısaltır."],
+["Cisim kaymıyorken statik sürtünme kuvveti için hangisi doğrudur?",["Dengeyi sağlayacak kadardır ve en çok μs·N olabilir", "Her zaman μs·N'ye eşittir", "Sıfırdır", "Her zaman μk·N'dir"],0,"Kayma sınırında μs·N'ye ulaşır."],
+["Kinetik ve statik sürtünme katsayıları arasındaki ilişki genellikle nasıldır?",["μk < μs", "μk > μs", "μk = μs", "μk = 0"],0,"Harekete başlamak sürdürmekten zordur."],
+["Kuru sürtünme kuvveti neye yaklaşık olarak bağlı değildir?",["Temas alanına", "Normal kuvvete", "Yüzeylerin cinsine", "Sürtünme katsayısına"],0,"F = μ·N."],
+["Eğik düzlemde cismin kendiliğinden kaymaya başladığı açı neye eşittir?",["Sürtünme açısına (tanφ = μs)", "45°'ye", "Sürtünme katsayısına", "90°'ye"],0,"Yığılma açısı da denir."],
+["Bir cisme yatay kuvvet uygulandığında kayma mı devrilme mi olacağı nasıl belirlenir?",["İki durum ayrı ayrı denenir; küçük kuvvet gerektiren gerçekleşir", "Her zaman kayar", "Her zaman devrilir", "Ağırlık merkezi bilinmeden belirlenebilir"],0,"Kuvvetin uygulandığı yükseklik ve taban genişliği önemlidir."],
+["Bir kama ne zaman kendi kendini kilitler?",["Sürtünme açısı kama açısından büyük olduğunda", "Kama açısı 90° olduğunda", "Sürtünme sıfır olduğunda", "Kama çok ağır olduğunda"],0,"Kuvvet kaldırılsa da kama yerinden çıkmaz."],
+["Kare dişli bir vidalı krikonun yük altında geri dönmemesinin koşulu nedir?",["Helis açısının sürtünme açısından küçük olması", "Helis açısının sürtünme açısından büyük olması", "Sürtünmenin sıfır olması", "Vidanın çok uzun olması"],0,"Kendi kendini kilitleme."],
+["Silindire sarılı halatta gerilme oranı sarılma açısıyla nasıl değişir?",["Üstel olarak artar", "Doğrusal artar", "Azalır", "Değişmez"],0,"T2/T1 = e^(μβ)."],
+["Yatayda düzgün yayılı yük taşıyan kablo hangi biçimi alır?",["Parabol", "Zincir eğrisi (katener)", "Çember", "Düz çizgi"],0,"Kendi ağırlığı altında katener olur."],
+["Kablodaki gerilme için hangisi doğrudur?",["Yatay bileşeni her yerde sabittir, en büyük gerilme en yüksek mesnettedir", "Her yerde aynıdır", "En büyük gerilme en alçak noktadadır", "Kablo basma taşır"],0,"Sehim azaldıkça gerilme artar."],
+["Sanal iş ilkesi neyi ifade eder?",["Dengedeki sistemde bağlarla uyumlu sanal yer değiştirmede toplam sanal işin sıfır olduğunu", "İşin her zaman pozitif olduğunu", "Sürtünme işinin sıfır olduğunu", "Kinetik enerjinin korunduğunu"],0,"Sürtünmesiz bağlı sistemlerde iç kuvvetleri hesaplamadan çözüm sağlar."],
+["Potansiyel enerjinin denge konumunda en küçük olması neyi gösterir?",["Kararlı denge", "Kararsız denge", "Nötr denge", "Denge olmadığını"],0,"d²V/dq² > 0."],
+],
+open:[
+["Kuvvet, moment ve kuvvet çiftini tanımlayınız; bir kuvvetin kuvvet-kuvvet çifti sistemine indirgenmesini açıklayınız.","Kuvvet: şiddet, yön, etki noktası/çizgisi; rijit cisimde kayan vektör (iletilebilirlik). Moment: M = r × F, döndürme etkisi, şiddeti F·d. Varignon: bileşenlerin momentleri toplamı. Kuvvet çifti: eşit, zıt, paralel iki kuvvet; bileşke kuvvet sıfır, M = F·d her noktada aynı (serbest vektör). İndirgeme: A'daki F, B noktasına aynı şiddet ve yönde taşınır ve M = rBA × F kuvvet çifti eklenir. Her sistem bir noktada R ve MR'ye indirgenir; R ⊥ MR ise tek kuvvete, değilse vidaya indirgenir."],
+["Serbest cisim diyagramının çizim adımlarını ve düzlem mesnet tepkilerini açıklayınız.","Cisim çevresinden ayrılır; tüm bilinen yükler (ağırlık ağırlık merkezinde, yayılı yük bileşkesiyle), mesnet ve temas tepkileri gösterilir; iç kuvvetler gösterilmez; koordinat ve boyutlar eklenir; bilinmeyen yönler varsayılır. Tepkiler: kablo/iki kuvvet çubuğu (eleman doğrultusunda 1), makara/kayar/sürtünmesiz yüzey (yüzeye dik 1), pim (2 kuvvet), ankastre (2 kuvvet + 1 moment), sürtünmeli yüzey (normal + sürtünme)."],
+["Statikçe belirli, belirsiz (hiperstatik) ve yetersiz bağlı sistemleri açıklayınız.","Belirli: bilinmeyen sayısı = bağımsız denge denklemi sayısı, mesnetler uygun → tüm tepkiler bulunur. Hiperstatik: bilinmeyen fazla; denge yetmez, şekil değiştirme uygunluğu gerekir (mukavemet). Yetersiz bağlı: bilinmeyen az, ya da sayı yeterli ama mesnetler uygunsuz (tüm tepkiler paralel ya da tek noktadan geçiyor) → bazı yüklerde hareket eder (kısmi bağlı, uygunsuz bağlı)."],
+["Kafes sistemlerin kabullerini ve çözüm yöntemlerini (düğüm noktaları ve kesim) açıklayınız.","Kabuller: düz çubuklar, uçlarda sürtünmesiz mafsal, yükler düğümlerde, ağırlık ihmal → her çubuk iki kuvvet elemanı (çekme/basma). Basit kafes üçgenlerden; m = 2j − 3. Düğüm noktaları: önce mesnet tepkileri, sonra en fazla iki bilinmeyenli düğümden başlayarak ΣFx = ΣFy = 0; tüm çubuklar için uygun, hata birikebilir. Kesim (Ritter): en fazla üç bilinmeyenli kesim, parçaya üç denge denklemi; moment noktası iki bilinmeyenin kesişiminde; istenen çubuğa doğrudan ulaşılır. Sıfır kuvvet çubukları önceden belirlenerek çözüm kısaltılır."],
+["Kuru sürtünmeyi açıklayınız; statik ve kinetik sürtünme ile kayma-devrilme problemlerini tartışınız.","Coulomb sürtünmesi: temas yüzeylerinde kaymaya karşı teğetsel kuvvet. Kaymıyorken F ≤ μsN (dengeyi sağlayacak kadar), kayma sınırında F = μsN, kayarken F = μkN (μk < μs); normal kuvvetle orantılı, alandan yaklaşık bağımsız. Sürtünme açısı tanφs = μs. Problemlerde: denge varsayılıp F bulunur ve μsN ile karşılaştırılır; kayma sınırı varsayılıp çözülür. Kayma-devrilme: kayma için P = μsW, devrilme için moment dengesi (N tabanın ucunda); küçük olan gerçekleşir."],
+["Kama, vida ve halat sürtünmesini açıklayınız; kendi kendini kilitleme koşullarını yazınız.","Kama: küçük kuvvetle büyük yük kaldırma/konumlandırma; sürtünmeli tüm yüzeylerde SCD; sürtünme açısı ≥ kama açısı ise kendini kilitler. Kare dişli vida: dişin açılmış hâli eğik düzlem; kaldırma M = W r tan(θ + φs), indirme M = W r tan(φs − θ); θ < φs ise kendini kilitler (kriko). Halat/kayış: T2/T1 = e^(μβ), β radyan; sarılma açısıyla üstel artış (baba, kayış frenleri, kasnaklar); kayma sınırında μs, kayarken μk."],
+["Kablolarda tekil ve yayılı yük durumlarını açıklayınız.","Kablo esnek, yalnız çekme, eğilmesiz. Tekil yükler: düz parçalar, her düğümde kuvvet dengesi; bir sehim biliniyorsa çözülür. Yatayda düzgün yayılı yük (asma köprü, tabliyeye göre): parabol y = wx²/(2T0), T0 sabit yatay bileşen. Kablo boyunca düzgün yük (kendi ağırlığı): katener y = (T0/w)(cosh(wx/T0) − 1). Her durumda yatay bileşen sabit; en büyük gerilme en yüksek mesnette. Sehim küçüldükçe gerilme büyür; küçük sehim oranında parabol katenere iyi yaklaşır."],
+]
+});
+/* @@statik sonu */
+
+/* @@dinamik başı */
+/* Dinamik Konu Özeti ve Sözel Test */
+SOZEL.push({
+id:"dinamik",course:18,slug:"dinamik-konu-ozeti-sozel-test",name:'Konu özeti ve sözel test',
+title:"Dinamik Konu Özeti ve Sözel Test",
+desc:"Dinamik dersi için konu özeti: parçacık kinematiği, eğik atış, normal-teğetsel ve kutupsal koordinatlar, bağıl ve bağlı hareket, Newton yasası, iş-enerji ve enerjinin korunumu, impuls-momentum, çarpışma ve geri sıçrama katsayısı, açısal momentum, rijit cisim kinematiği, ani dönme merkezi, kütle atalet momenti ve rijit cisim kinetiği. Çoktan seçmeli test ve açık uçlu sınav soruları.",
+intro:"Dinamik sınavlarında hesap sorularının yanında kavram soruları da gelir: normal ve teğetsel ivmenin anlamı, iş yapmayan kuvvetler, korunumlu kuvvetler, geri sıçrama katsayısı, ani dönme merkezi, yuvarlanan cisimlerin yarışı, hangi yöntemin ne zaman seçileceği gibi. Bu sayfada bu konuları kısa bir özet hâlinde topladık; sonunda kendini deneyebileceğin çoktan seçmeli bir test ve açık uçlu sorular var. Hesaplar için ilgili araçlara bağlantı verdik.",
+sec:[
+["Parçacık kinematiği",`
+<p class="note">Bu sayfa ders sunularına değil, genel dinamik bilgisine dayanır. Hocanın gösterimi farklı olabilir; kendi ders notlarınla karşılaştır.</p>
+<p><b>Kinematik</b> hareketi, onu doğuran kuvvetlere bakmadan inceler; <b>kinetik</b> ise kuvvetlerle hareket arasındaki ilişkiyi inceler. Hız v = dx/dt, ivme a = dv/dt = v·dv/dx. Sabit ivmeli doğrusal harekette v = v<sub>0</sub> + a·t, x = x<sub>0</sub> + v<sub>0</sub>·t + a·t²/2, v² = v<sub>0</sub>² + 2a·(x − x<sub>0</sub>). Bu bağıntılar ivme sabit değilse kullanılamaz; ivme zamana, hıza ya da konuma bağlıysa integral alınır.</p>
+<p><b>Eğrisel hareket koordinatları.</b></p>
+<ul>
+<li><b>Kartezyen (x-y):</b> Bileşenler birbirinden bağımsızdır; eğik atış için uygundur. Hava direnci ihmal edilirse yatayda hız sabit, düşeyde ivme g'dir; yörünge paraboldür; 45°'de en uzun menzil elde edilir (aynı yükseklikte iniş).</li>
+<li><b>Normal-teğetsel (n-t):</b> Yörünge biliniyorsa uygundur. Teğetsel ivme a<sub>t</sub> = dv/dt hızın şiddetinin değişimini, normal ivme a<sub>n</sub> = v²/ρ hızın yönünün değişimini gösterir ve eğrilik merkezine yönelir. Sabit hızla dönen bir araçta da ivme vardır.</li>
+<li><b>Kutupsal (r-θ):</b> Dönen kollar ve radar takibi için uygundur. a<sub>r</sub> = r̈ − r·θ̇², a<sub>θ</sub> = r·θ̈ + 2·ṙ·θ̇; son terim Coriolis ivmesidir.</li>
+</ul>
+<p><b>Bağıl hareket.</b> v<sub>B</sub> = v<sub>A</sub> + v<sub>B/A</sub>; ötelenen eksen takımlarında ivmeler de aynı biçimde toplanır. <b>Bağlı hareket</b> (makara sistemleri) problemlerinde ip boyunun sabit olması konumlar, hızlar ve ivmeler arasında ilişki verir.</p>`],
+["Parçacık kinetiği: Newton yasası",`
+<p><b>Newton'un ikinci yasası</b> ΣF = m·a; eylemsiz (Newton) bir referans sisteminde geçerlidir. Çözümde serbest cisim diyagramı ile birlikte bir <b>kinetik diyagram</b> (m·a vektörü) çizilir ve bileşenler eşitlenir.</p>
+<ul>
+<li><b>Kütle ve ağırlık:</b> Kütle maddenin eylemsizliğinin ölçüsüdür ve yere göre değişmez; ağırlık W = m·g yerçekimi kuvvetidir.</li>
+<li><b>Sürtünmeli hareket:</b> Kayan cisimde kinetik sürtünme F = μ<sub>k</sub>·N hareket yönünün tersinedir.</li>
+<li><b>Dairesel hareket:</b> Normal doğrultuda ΣF<sub>n</sub> = m·v²/ρ gerekir; bu net kuvvet merkeze yönelir (merkezcil kuvvet). Virajda bu kuvveti sürtünme ya da yol eğimi sağlar; eğimli virajda belirli bir hızda sürtünmeye hiç gerek kalmaz.</li>
+<li><b>Merkezî kuvvet hareketi:</b> Gezegen ve uydu hareketlerinde kuvvet hep bir merkeze yöneldiği için açısal momentum korunur; uydular bu yüzden yörüngenin yakın noktasında daha hızlı hareket eder.</li>
+</ul>`],
+["İş-enerji yöntemi",`
+<p><b>İş-enerji ilkesi:</b> T<sub>1</sub> + ΣU<sub>1→2</sub> = T<sub>2</sub>; kinetik enerji T = m·v²/2. Kuvvetleri hızlarla ve yer değiştirmelerle doğrudan ilişkilendirir; ivmenin hesaplanmasına gerek bırakmaz. İş skalerdir; ancak kuvvetin yer değiştirme doğrultusundaki bileşeni iş yapar.</p>
+<ul>
+<li>İş yapmayan kuvvetler: hareket doğrultusuna dik kuvvetler (normal kuvvet), sabit bir noktaya bağlı kuvvetler, kaymadan yuvarlanan tekerleğin temas noktasındaki sürtünme kuvveti.</li>
+<li><b>Ağırlığın işi</b> −W·Δy, <b>yayın işi</b> −k·(x<sub>2</sub>² − x<sub>1</sub>²)/2; ikisi de yoldan bağımsızdır.</li>
+<li><b>Korunumlu kuvvetler</b> (ağırlık, yay kuvveti) için potansiyel enerji tanımlanır; yalnız bunlar iş yapıyorsa mekanik enerji korunur: T<sub>1</sub> + V<sub>1</sub> = T<sub>2</sub> + V<sub>2</sub>. Sürtünme korunumsuzdur; yaptığı iş yola bağlıdır ve mekanik enerjiyi ısıya çevirir.</li>
+<li><b>Güç</b> P = F·v, işin yapılma hızıdır; <b>verim</b> çıkış gücü/giriş gücüdür ve her zaman 1'den küçüktür.</li>
+</ul>
+<p>Hesap için {{arac:isenerji|iş-enerji yöntemi aracını}} kullanabilirsin.</p>`],
+["İmpuls-momentum ve çarpışma",`
+<p><b>Lineer impuls ve momentum ilkesi:</b> m·v<sub>1</sub> + Σ∫F·dt = m·v<sub>2</sub>. Kuvvetleri zaman ve hızla ilişkilendirir; çarpışma, darbe ve kısa süreli büyük kuvvetler için uygundur. Darbe sırasında ağırlık gibi sınırlı kuvvetlerin impulsu ihmal edilebilir (impulsif olmayan kuvvetler).</p>
+<p><b>Momentumun korunumu.</b> Bir parçacık sistemine dışarıdan net impuls etkimiyorsa sistemin toplam momentumu korunur. Çarpışmalarda, patlamalarda ve top atışında (geri tepme) kullanılır; bu durumda kinetik enerji genellikle korunmaz.</p>
+<p><b>Çarpışma (darbe).</b> <b>Geri sıçrama katsayısı</b> e, çarpışma sonrası ayrılma hızının çarpışma öncesi yaklaşma hızına oranıdır (çarpışma doğrultusundaki bileşenlerle).</p>
+<table class="tbl"><thead><tr><th>Çarpışma</th><th>e</th><th>Kinetik enerji</th></tr></thead><tbody>
+<tr><td>Tam esnek</td><td>1</td><td>Korunur</td></tr>
+<tr><td>Kısmen esnek (gerçek çarpışmalar)</td><td>0 &lt; e &lt; 1</td><td>Bir kısmı kaybolur</td></tr>
+<tr><td>Tam plastik</td><td>0</td><td>En büyük kayıp; cisimler birlikte hareket eder</td></tr>
+</tbody></table>
+<p><b>Eğik merkezî çarpışmada</b> çarpışma doğrultusunda (temas normali) momentum korunumu ve e bağıntısı, teğet doğrultuda ise sürtünme yoksa her cismin kendi hız bileşeninin değişmediği kullanılır. Kütleleri eşit iki bilyenin tam esnek merkezî çarpışmasında bilyeler hızlarını değiş tokuş eder. Hesap için {{arac:darbe2d|eğik merkezi darbe aracını}} kullanabilirsin.</p>
+<p><b>Açısal momentum.</b> H<sub>O</sub> = r × m·v; ΣM<sub>O</sub> = dH<sub>O</sub>/dt. Bir noktaya göre net moment sıfırsa o noktaya göre açısal momentum korunur (merkezî kuvvet hareketi, kollarını kapatarak hızlanan buz patencisi).</p>`],
+["Rijit cisim kinematiği",`
+<p>Rijit cismin düzlemsel hareketi üç türlüdür: <b>öteleme</b> (cisim üzerindeki her doğru kendine paralel kalır; doğrusal ya da eğrisel), <b>sabit eksen etrafında dönme</b> ve <b>genel düzlemsel hareket</b> (öteleme + dönme).</p>
+<ul>
+<li>Sabit eksen etrafında dönmede bir noktanın hızı v = ω·r, teğetsel ivmesi α·r, normal ivmesi ω²·r'dir.</li>
+<li>Genel düzlemsel harekette <b>bağıl hız</b> v<sub>B</sub> = v<sub>A</sub> + ω × r<sub>B/A</sub>; bağıl ivme a<sub>B</sub> = a<sub>A</sub> + α × r<sub>B/A</sub> − ω²·r<sub>B/A</sub>.</li>
+<li><b>Ani dönme merkezi:</b> Cismin o anda hızı sıfır olan noktasıdır; cisim o an bu nokta etrafında dönüyor gibidir. Hızı sıfırdır ama ivmesi genellikle sıfır değildir.</li>
+<li><b>Kaymadan yuvarlanma:</b> Temas noktası ani dönme merkezidir; merkezin hızı v<sub>G</sub> = ω·r, ivmesi a<sub>G</sub> = α·r. Tekerleğin en üst noktası merkezin iki katı hızla hareket eder.</li>
+<li>Dönen bir eksen takımına göre hareket eden noktalarda <b>Coriolis ivmesi</b> 2·ω × v<sub>bağıl</sub> ortaya çıkar.</li>
+</ul>`],
+["Rijit cisim kinetiği",`
+<p>Düzlemsel hareket denklemleri: ΣF<sub>x</sub> = m·a<sub>Gx</sub>, ΣF<sub>y</sub> = m·a<sub>Gy</sub>, ΣM<sub>G</sub> = I<sub>G</sub>·α. Ağırlık merkezinden farklı bir P noktasına göre moment alınırsa sağ taraf kinetik momentlerin (m·a<sub>G</sub> ve I<sub>G</sub>·α) toplamı olur; sabit eksen etrafında dönmede doğrudan ΣM<sub>O</sub> = I<sub>O</sub>·α yazılabilir.</p>
+<p><b>Kütle atalet momenti</b> I = ∫r²·dm, cismin dönme hareketine karşı direncidir; kütle eksenden uzaklaştıkça büyür. Paralel eksen teoremi I = I<sub>G</sub> + m·d²; <b>atalet yarıçapı</b> k = √(I/m). İnce çubuk (merkez) m·L²/12, uçtan m·L²/3; dolu silindir ve disk m·r²/2; ince halka m·r²; dolu küre 2m·r²/5.</p>
+<p><b>Rijit cisimde enerji ve impuls.</b> Kinetik enerji T = m·v<sub>G</sub>²/2 + I<sub>G</sub>·ω²/2 (öteleme + dönme). Aynı yükseklikten kaymadan yuvarlanan cisimlerden atalet momenti küçük olanlar (dolu küre) daha hızlı iner; çünkü potansiyel enerjinin daha az kısmı dönmeye gider. Hesap için {{arac:yuvarlanma|eğik düzlemde yuvarlanma aracını}} kullanabilirsin. Açısal impuls-momentum ilkesi I<sub>G</sub>·ω<sub>1</sub> + Σ∫M<sub>G</sub>·dt = I<sub>G</sub>·ω<sub>2</sub>; dönen cisimlerin çarpışmasında ve eksantrik darbelerde (vurma merkezi) kullanılır.</p>
+<p><b>Yöntem seçimi.</b> İvme ya da kuvvet soruluyorsa Newton–Euler denklemleri; hız ile yer değiştirme arasındaki ilişki soruluyorsa iş-enerji; hız ile zaman arasındaki ilişki ya da çarpışma varsa impuls-momentum yöntemi en kısa yoldur.</p>`]
+],
+quiz:[
+["Kinematik ile kinetik arasındaki fark nedir?",["Kinematik hareketi kuvvetlere bakmadan, kinetik kuvvetlerle birlikte inceler", "Kinematik yalnız rijit cisimleri inceler", "Kinetik yalnız durgun cisimleri inceler", "Aralarında fark yoktur"],0,"Kinetik Newton yasalarını kullanır."],
+["v² = v0² + 2a(x − x0) bağıntısı ne zaman kullanılabilir?",["İvme sabitken", "Her zaman", "İvme zamana bağlıyken", "Yalnız dairesel harekette"],0,"Değişken ivmede integral alınır."],
+["İvme konuma bağlı verilmişse hız nasıl bulunur?",["a = v·dv/dx bağıntısı integre edilerek", "v = a·t ile", "Hız sabit alınarak", "Bulunamaz"],0,"v dv = a dx."],
+["Hava direnci ihmal edilen eğik atışta yatay hız bileşeni için hangisi doğrudur?",["Sabit kalır", "Düzgün artar", "g ile azalır", "Sıfırdır"],0,"Yatayda ivme yoktur."],
+["Aynı yükseklikte inişli eğik atışta en uzun menzil hangi atış açısında elde edilir?",["45°", "30°", "60°", "90°"],0,"Hava direnci ihmal edilirse."],
+["Normal ivme (an = v²/ρ) neyi gösterir?",["Hızın yönünün değişimini", "Hızın şiddetinin değişimini", "Konumun değişimini", "Kuvvetin değişimini"],0,"Eğrilik merkezine yönelir."],
+["Sabit hızla virajı dönen bir aracın ivmesi için hangisi doğrudur?",["Teğetsel ivmesi sıfır, normal ivmesi vardır", "İvmesi sıfırdır", "Yalnız teğetsel ivmesi vardır", "İvmesi g'ye eşittir"],0,"Yön değiştiği için ivme vardır."],
+["Kutupsal koordinatlarda 2ṙθ̇ terimi hangi ivmedir?",["Coriolis ivmesi", "Merkezcil ivme", "Teğetsel ivme", "Yerçekimi ivmesi"],0,"Dönen bir kol üzerinde radyal harekette ortaya çıkar."],
+["Bağlı hareket (makara) problemlerinde temel kısıt nedir?",["İp boyunun sabit olması", "Hızların eşit olması", "İvmelerin sıfır olması", "Makaraların kütlesiz olması"],0,"Konumlar arasındaki ilişki türetilerek hızlar ve ivmeler bulunur."],
+["Newton'un ikinci yasası hangi referans sisteminde geçerlidir?",["Eylemsiz (ivmesiz) referans sisteminde", "Dönen referans sisteminde", "Her referans sisteminde", "Yalnız Dünya'nın merkezinde"],0,"İvmeli sistemde ek (hayali) kuvvetler gerekir."],
+["Kütle ile ağırlık arasındaki fark nedir?",["Kütle eylemsizliğin ölçüsüdür ve yere göre değişmez; ağırlık yerçekimi kuvvetidir", "İkisi aynıdır", "Ağırlık değişmez, kütle değişir", "Kütle bir kuvvettir"],0,"W = m·g."],
+["Dairesel harekette cismi yörüngede tutan net kuvvet nereye yönelir?",["Eğrilik merkezine", "Teğet doğrultuya", "Merkezden dışarı", "Yukarı"],0,"ΣFn = m·v²/ρ."],
+["Eğimli bir virajda belirli bir hızda sürtünmeye neden gerek kalmaz?",["Normal kuvvetin yatay bileşeni gereken merkezcil kuvveti sağladığı için", "Araç hafiflediği için", "Yerçekimi sıfırlandığı için", "Hız sıfır olduğu için"],0,"tanθ = v²/(gρ)."],
+["Bir uydu yörüngesinin yakın noktasında neden daha hızlıdır?",["Merkezî kuvvet hareketinde açısal momentum korunduğu için", "Yerçekimi sıfır olduğu için", "Motoru çalıştığı için", "Kütlesi azaldığı için"],0,"r·v sabit kalır."],
+["Aşağıdaki kuvvetlerden hangisi iş yapmaz?",["Kaymadan yuvarlanan tekerleğin temas noktasındaki sürtünme kuvveti", "Kayan bloğa etkiyen kinetik sürtünme", "Düşen cismin ağırlığı", "Sıkışan yayın kuvveti"],0,"Temas noktası o an hareketsizdir."],
+["Hareket doğrultusuna dik etkiyen bir kuvvetin yaptığı iş nedir?",["Sıfır", "En büyük", "Kuvvet çarpı yol", "Negatif ve sonsuz"],0,"Normal kuvvet bu yüzden iş yapmaz."],
+["Korunumlu kuvvetlerin işi için hangisi doğrudur?",["Yoldan bağımsızdır, yalnız ilk ve son konuma bağlıdır", "Yola bağlıdır", "Her zaman sıfırdır", "Her zaman negatiftir"],0,"Ağırlık ve yay kuvveti korunumludur."],
+["Mekanik enerji ne zaman korunur?",["Yalnız korunumlu kuvvetler iş yapıyorsa", "Sürtünme varsa", "Her zaman", "Hiçbir zaman"],0,"Sürtünme mekanik enerjiyi ısıya çevirir."],
+["Güç nasıl tanımlanır?",["İşin yapılma hızı (P = F·v)", "Kuvvet çarpı yol", "Kütle çarpı ivme", "Momentumun değişimi"],0,"Birimi W'dır."],
+["İş-enerji yöntemi hangi tür problemler için en uygundur?",["Kuvvet, hız ve yer değiştirme arasındaki ilişki sorulduğunda", "Zaman sorulduğunda", "Çarpışmalarda", "Yalnız statik problemlerde"],0,"İvme hesabına gerek kalmaz."],
+["İmpuls-momentum yöntemi hangi tür problemler için en uygundur?",["Kuvvet, hız ve zaman arasındaki ilişki sorulduğunda ve çarpışmalarda", "Yer değiştirme sorulduğunda", "Yay problemlerinde her zaman", "Statik dengede"],0,"Darbe kuvvetleri kısa sürede büyük impuls oluşturur."],
+["Bir sistemin toplam momentumu ne zaman korunur?",["Sisteme dışarıdan net impuls etkimiyorsa", "Kinetik enerji korunuyorsa", "Sürtünme varsa", "Her zaman"],0,"İç kuvvetler momentumu değiştirmez."],
+["Top atışında topun geri tepmesi hangi ilkeyle açıklanır?",["Momentumun korunumu", "Enerjinin korunumu tek başına", "Sürtünme yasası", "Hooke yasası"],0,"Mermi ileri, top geri hareket eder."],
+["Tam plastik çarpışmada geri sıçrama katsayısı kaçtır?",["0", "1", "0,5", "Sonsuz"],0,"Cisimler çarpışmadan sonra birlikte hareket eder."],
+["Tam esnek çarpışmada hangisi doğrudur?",["Kinetik enerji korunur ve e = 1'dir", "Cisimler yapışır", "Momentum korunmaz", "e = 0'dır"],0,"Gerçek çarpışmalarda 0 < e < 1."],
+["Çarpışmalarda kinetik enerji için genellikle ne söylenebilir?",["Korunmaz; bir kısmı ısı, ses ve şekil değiştirmeye gider", "Her zaman korunur", "Her zaman artar", "Momentuma eşittir"],0,"Yalnız tam esnek çarpışmada korunur."],
+["Eşit kütleli iki bilyenin tam esnek merkezî çarpışmasında (biri durgun) ne olur?",["Bilyeler hızlarını değiş tokuş eder", "İkisi de durur", "Birlikte hareket ederler", "Gelen bilye geri sıçrar"],0,"Gelen bilye durur, duran bilye aynı hızla gider."],
+["Sürtünmesiz eğik merkezî çarpışmada teğet doğrultudaki hız bileşenleri için hangisi doğrudur?",["Her cismin kendi teğet hız bileşeni değişmez", "Teğet bileşenler sıfırlanır", "Teğet bileşenler değiş tokuş edilir", "Teğet bileşenler e ile çarpılır"],0,"Teğet doğrultuda impuls yoktur."],
+["Buz patencisi kollarını kapatınca neden hızlanır?",["Açısal momentum korunurken atalet momenti azaldığı için", "Kinetik enerji korunduğu için", "Sürtünme arttığı için", "Kütlesi azaldığı için"],0,"I·ω sabit."],
+["Rijit cismin ötelenmesinde hangisi doğrudur?",["Cisim üzerindeki her doğru kendine paralel kalır", "Cisim sabit eksen etrafında döner", "Bütün noktaların hızı sıfırdır", "Açısal hız sıfırdan farklıdır"],0,"Eğrisel öteleme de olabilir (dönme dolabı kabini)."],
+["Ani dönme merkezi için hangisi doğrudur?",["Hızı o anda sıfırdır ama ivmesi genellikle sıfır değildir", "İvmesi her zaman sıfırdır", "Her zaman cismin ağırlık merkezidir", "Sabit bir noktadır"],0,"Zamanla yer değiştirir."],
+["Kaymadan yuvarlanan tekerleğin en üst noktasının hızı merkezin hızının kaç katıdır?",["2", "1", "0", "0,5"],0,"Temas noktası ani dönme merkezidir."],
+["Kaymadan yuvarlanmada tekerlek merkezinin hızı ile açısal hız arasındaki ilişki nedir?",["vG = ω·r", "vG = ω/r", "vG = ω·r²", "vG = 0"],0,"aG = α·r."],
+["Kütle atalet momenti neyin ölçüsüdür?",["Dönme hareketine karşı direncin", "Kesitin eğilme direncinin", "Kütlenin yerçekimi kuvvetinin", "Hızın"],0,"I = ∫r²dm."],
+["İnce bir çubuğun ucundan geçen eksene göre kütle atalet momenti hangisidir?",["m·L²/3", "m·L²/12", "m·L²/2", "m·L²"],0,"Merkezden geçen eksene göre m·L²/12."],
+["Kütle ve yarıçapı aynı olan ince halka ile dolu diskten hangisinin atalet momenti büyüktür?",["İnce halka", "Dolu disk", "Eşittir", "Karşılaştırılamaz"],0,"Halkada kütle eksenden en uzaktadır: m·r² > m·r²/2."],
+["Aynı eğik düzlemden kaymadan yuvarlanan dolu küre, dolu silindir ve ince halkadan hangisi en önce iner?",["Dolu küre", "Dolu silindir", "İnce halka", "Hepsi aynı anda"],0,"Atalet momenti oranı küçük olan daha az enerjiyi dönmeye ayırır."],
+["Genel düzlemsel harekette rijit cismin kinetik enerjisi nedir?",["m·vG²/2 + IG·ω²/2", "m·vG²/2", "IG·ω²/2", "m·g·h"],0,"Öteleme + dönme."],
+["Sabit eksen etrafında dönen bir cisim için hangi moment denklemi yazılabilir?",["ΣMO = IO·α", "ΣMO = m·aG", "ΣMO = 0", "ΣMO = IG·ω²"],0,"O dönme eksenidir."],
+["Atalet yarıçapı nasıl tanımlanır?",["k = √(I/m)", "k = I·m", "k = I/m²", "k = m/I"],0,"Kütlenin toplandığı kabul edilen eşdeğer uzaklık."],
+],
+open:[
+["Eğrisel harekette normal-teğetsel ve kutupsal koordinatları açıklayınız; ivme bileşenlerinin fiziksel anlamını belirtiniz.","n-t: yörünge biliniyorsa; at = dv/dt (hızın şiddeti değişimi, teğet doğrultu), an = v²/ρ (yön değişimi, eğrilik merkezine). Sabit hızlı dairesel harekette yalnız an. Kutupsal: r-θ, dönen kollar, radar; vr = ṙ, vθ = rθ̇; ar = r̈ − rθ̇² (radyal ivme − merkezcil), aθ = rθ̈ + 2ṙθ̇ (açısal ivme + Coriolis). Kartezyen bileşenler bağımsız (eğik atış)."],
+["Newton'un ikinci yasasını parçacık ve rijit cisim için yazınız; serbest cisim ve kinetik diyagramın kullanımını açıklayınız.","Parçacık: ΣF = m·a, eylemsiz referansta. Rijit cisim (düzlem): ΣFx = m aGx, ΣFy = m aGy, ΣMG = IG α (ya da ΣMP = Σ(MK)P). SCD: tüm dış kuvvetler; kinetik diyagram: m·aG ve IG·α; ikisi eşdeğer. Moment noktası bilinmeyen kuvvetlerin kesişimi seçilerek denklem sayısı azaltılır. Kinematik ilişkilerle (kaymadan yuvarlanma aG = αr, ip kısıtı) bilinmeyen sayısı denklemlere eşitlenir."],
+["İş-enerji ilkesini ve mekanik enerjinin korunumunu açıklayınız; korunumlu ve korunumsuz kuvvetlere örnek veriniz.","T1 + ΣU1→2 = T2; T = mv²/2 (rijitte + IGω²/2). İş: U = ∫F·dr; dik kuvvetler, sabit noktadaki kuvvetler, kaymadan yuvarlanmada sürtünme iş yapmaz. Korunumlu (iş yoldan bağımsız, V tanımlı): ağırlık Vg = Wy, yay Ve = kx²/2. Yalnız bunlar iş yaparsa T1 + V1 = T2 + V2. Korunumsuz: kinetik sürtünme, hava direnci, motor kuvveti; T1 + V1 + Ukorunumsuz = T2 + V2. Güç P = F·v, verim < 1."],
+["Çarpışmayı açıklayınız; geri sıçrama katsayısını ve çarpışma türlerini tartışınız.","Kısa sürede büyük impulsif kuvvetler; deformasyon ve geri dönüş evreleri; sistemde momentum korunur (dış impuls yok). e = ayrılma hızı / yaklaşma hızı (çarpışma doğrultusunda) = geri dönüş impulsu / deformasyon impulsu. e = 1 tam esnek (KE korunur), 0 < e < 1 kısmen esnek, e = 0 tam plastik (birlikte hareket, en büyük KE kaybı). Merkezî çarpışma: iki denklem (momentum, e). Eğik: normal doğrultuda momentum + e, teğette her cismin hızı değişmez (sürtünmesiz)."],
+["Rijit cismin düzlemsel hareket türlerini açıklayınız; ani dönme merkezinin bulunmasını ve kullanımını anlatınız.","Öteleme (doğrusal, eğrisel): tüm noktalar aynı hız ve ivme. Sabit eksen etrafında dönme: v = ωr, at = αr, an = ω²r. Genel düzlemsel: vB = vA + ω × rB/A. Ani merkez: iki noktanın hız doğrultularına çizilen dikmelerin kesişimi; paralel ve eşit olmayan hızlarda uçları birleştiren doğrunun dikme ile kesişimi; yuvarlanmada temas noktası; öteleme anında sonsuzda (ω = 0). Hız v = ω·(ani merkeze uzaklık); ivme için kullanılamaz."],
+["Kütle atalet momentini tanımlayınız; yuvarlanan cisimlerin eğik düzlemden iniş yarışını açıklayınız.","I = ∫r²dm; dönmeye karşı direnç; eksene ve kütle dağılımına bağlı; I = IG + md²; k = √(I/m). Kaymadan yuvarlanmada mgh = mv²/2 + Iω²/2, ω = v/r → v = √(2gh/(1 + I/mr²)); kütle ve yarıçaptan bağımsız, yalnız I/mr² oranına bağlı. Küre 2/5 < silindir 1/2 < halka 1: önce küre, sonra silindir, en son halka iner. Sürtünmesiz kayan cisim hepsinden önce iner (dönmeye enerji gitmez)."],
+["Dinamik problemlerinde Newton-Euler, iş-enerji ve impuls-momentum yöntemlerinin hangi durumlarda tercih edildiğini açıklayınız.","Newton-Euler: anlık ivmeler ve kuvvetler (mafsal tepkileri, sürtünme kuvveti, kayma/yuvarlanma kontrolü); her konumda yazılır. İş-enerji: iki konum arasında hız-yer değiştirme ilişkisi; skaler, ivme ve iş yapmayan kuvvetler gerekmez; yaylar, yerçekimi. İmpuls-momentum: hız-zaman ilişkisi, değişken kuvvetin zaman integrali, çarpışma ve darbe, momentum/açısal momentum korunumu. Çoğu problemde birleştirilir (çarpışma öncesi enerji, çarpışmada momentum, sonra enerji)."],
+]
+});
+/* @@dinamik sonu */
+
+/* @@elek başı */
+/* Elektrik-Elektronik Konu Özeti ve Sözel Test */
+SOZEL.push({
+id:"elektrik",course:23,slug:"elektrik-elektronik-konu-ozeti-sozel-test",name:'Konu özeti ve sözel test',
+title:"Elektrik-Elektronik Konu Özeti ve Sözel Test",
+desc:"Elektrik-Elektronik dersi için konu özeti: Ohm ve Kirchhoff yasaları, Thevenin eşdeğeri, kondansatör ve bobin, RC ve RL devreleri, alternatif akım, empedans ve rezonans, güç faktörü ve kompanzasyon, üç fazlı sistemler, transformatörler, DC ve asenkron motorlar, diyot, transistör, op-amp ve elektrik güvenliği. Çoktan seçmeli test ve açık uçlu sınav soruları.",
+intro:"Elektrik-Elektronik sınavlarında hesap sorularının yanında kavram soruları da gelir: kondansatör ve bobinin davranışı, güç faktörünün önemi, yıldız-üçgen bağlantı, transformatörün neden yalnız AC ile çalıştığı, asenkron motorda kayma, diyot ve transistörün görevi gibi. Bu sayfada bu konuları kısa bir özet hâlinde topladık; sonunda kendini deneyebileceğin çoktan seçmeli bir test ve açık uçlu sorular var. Hesaplar için ilgili araçlara bağlantı verdik.",
+sec:[
+["Temel büyüklükler ve devre yasaları",`
+<p class="note">Bu sayfa ders sunularına değil, genel elektrik-elektronik bilgisine dayanır. Hocanın kapsamı farklı olabilir; kendi ders notlarınla karşılaştır.</p>
+<p><b>Akım</b> (I, amper) yük akış hızıdır; <b>gerilim</b> (V, volt) birim yük başına enerji farkıdır; <b>güç</b> P = V·I'dır. Geleneksel akım yönü pozitif yüklerin hareket yönü kabul edilir (elektronların tersi).</p>
+<ul>
+<li><b>Ohm yasası:</b> V = I·R. Direnç R = ρ·L/A; iletken boyu uzadıkça artar, kesit büyüdükçe azalır; metallerde sıcaklıkla artar. Dirençte harcanan güç P = I²·R = V²/R ısıya dönüşür (Joule ısınması).</li>
+<li><b>Kirchhoff akım yasası (KAY):</b> Bir düğüme giren akımların toplamı çıkanların toplamına eşittir (yükün korunumu).</li>
+<li><b>Kirchhoff gerilim yasası (KGY):</b> Kapalı bir çevre boyunca gerilimlerin cebirsel toplamı sıfırdır (enerjinin korunumu).</li>
+<li><b>Seri dirençler</b> toplanır, aynı akım geçer, gerilim dirençlerle orantılı paylaşılır (gerilim bölücü). <b>Paralel dirençlerde</b> 1/R<sub>eş</sub> = Σ1/R<sub>i</sub>; gerilim aynıdır, akım dirençle ters orantılı paylaşılır (akım bölücü); eşdeğer direnç en küçük dirençten de küçüktür.</li>
+</ul>
+<p><b>Devre çözüm yöntemleri:</b> düğüm gerilimleri ve çevre (göz) akımları yöntemleri, süperpozisyon (yalnız doğrusal devrelerde; gerilim kaynakları kısa devre, akım kaynakları açık devre yapılır), <b>Thevenin</b> (bir gerilim kaynağı ve seri direnç) ve <b>Norton</b> (bir akım kaynağı ve paralel direnç) eşdeğerleri. <b>En büyük güç aktarımı</b> yük direnci Thevenin direncine eşit olduğunda olur; bu durumda verim %50'dir.</p>
+<p><b>Ölçme.</b> Ampermetre devreye seri bağlanır ve iç direnci çok küçüktür; voltmetre paralel bağlanır ve iç direnci çok büyüktür. Ampermetrenin paralel bağlanması kısa devreye yol açar.</p>`],
+["Kondansatör, bobin ve geçici olaylar",`
+<table class="tbl"><thead><tr><th>Eleman</th><th>Bağıntı</th><th>Depoladığı enerji</th><th>DC kalıcı durumda</th></tr></thead><tbody>
+<tr><td>Kondansatör (C)</td><td>i = C·dv/dt</td><td>C·V²/2 (elektrik alanı)</td><td>Açık devre</td></tr>
+<tr><td>Bobin (L)</td><td>v = L·di/dt</td><td>L·I²/2 (manyetik alan)</td><td>Kısa devre</td></tr>
+</tbody></table>
+<ul>
+<li>Kondansatör geriliminin, bobin akımının <b>ani olarak değişemeyeceği</b> unutulmamalıdır. Endüktif bir devre aniden açılırsa büyük gerilim sıçraması oluşur (anahtarlarda ark, röle bobinlerinde serbest geçiş diyodu).</li>
+<li>Kondansatörler paralel bağlanınca kapasiteler toplanır, seri bağlanınca dirençlerin paralel bağlantısı gibi birleşir; bobinler dirençler gibi birleşir.</li>
+<li><b>Birinci mertebe devreler:</b> RC devresinde zaman sabiti τ = R·C, RL devresinde τ = L/R. Cevap üstel olarak değişir; τ sürede değişimin %63'ü, yaklaşık 5τ sürede tamamı gerçekleşmiş sayılır.</li>
+</ul>`],
+["Alternatif akım devreleri",`
+<p>Sinüsoidal gerilim v(t) = V<sub>m</sub>·sin(ωt); <b>etkin (rms) değer</b> V<sub>m</sub>/√2'dir. Şebekedeki 230 V değeri etkin değerdir; tepe değeri yaklaşık 325 V'tur. Etkin değer, aynı dirençte aynı ortalama gücü veren doğru akım değeridir.</p>
+<ul>
+<li><b>Fazör gösterimi:</b> Sinüsoidal büyüklükler genlik ve faz açısıyla karmaşık sayı olarak yazılır; diferansiyel denklemler cebirsel denklemlere dönüşür.</li>
+<li><b>Empedans</b> Z = R + jX. Bobinin reaktansı X<sub>L</sub> = ωL frekansla artar; kondansatörün reaktansı X<sub>C</sub> = 1/(ωC) frekansla azalır. Saf dirençte akım ve gerilim aynı fazdadır; saf bobinde akım gerilimden 90° <b>geride</b>, saf kondansatörde 90° <b>ileridedir</b>.</li>
+<li><b>Rezonans:</b> Seri RLC devresinde X<sub>L</sub> = X<sub>C</sub> olduğunda (ω<sub>0</sub> = 1/√(LC)) empedans yalnız R'ye iner, akım en büyük olur ve devre saf dirençli davranır. Paralel RLC devresinde rezonansta empedans en büyüktür. Radyo alıcılarında istasyon seçme ve filtreler bu ilkeye dayanır.</li>
+</ul>
+<p><b>AC güç.</b> Aktif güç P = V·I·cosφ (W) gerçek iş yapan güçtür; reaktif güç Q = V·I·sinφ (VAr) kaynak ile bobin ve kondansatörler arasında gidip gelir; görünür güç S = V·I (VA), S² = P² + Q². <b>Güç faktörü</b> cosφ = P/S'dir. Güç faktörü düşük olunca aynı aktif güç için daha büyük akım çekilir; hatlarda kayıp ve gerilim düşümü artar, kablo ve transformatörler büyür. Endüktif yükler (motorlar, floresan balastları) güç faktörünü düşürür; bunlara paralel <b>kondansatör bağlanarak kompanzasyon</b> yapılır. Hesap için {{arac:rlc|AC RLC devresi aracını}} kullanabilirsin.</p>`],
+["Üç fazlı sistemler ve transformatörler",`
+<p>Üç fazlı sistemde aralarında 120° faz farkı bulunan üç gerilim kullanılır. Aynı gücü tek fazlıya göre <b>daha az iletken malzemesiyle</b> iletir, dengeli yükte toplam anlık güç sabittir (motorlarda titreşimsiz tork) ve kendiliğinden döner manyetik alan oluşturarak motorların kolayca çalışmasını sağlar.</p>
+<ul>
+<li><b>Yıldız (Y) bağlantıda</b> hat gerilimi faz geriliminin √3 katı (400 V = √3 × 230 V), hat akımı faz akımına eşittir; nötr iletkeni bulunabilir.</li>
+<li><b>Üçgen (Δ) bağlantıda</b> hat gerilimi faz gerilimine, hat akımı faz akımının √3 katına eşittir.</li>
+<li>Dengeli üç fazlı yükte güç P = √3·V<sub>hat</sub>·I<sub>hat</sub>·cosφ'dir.</li>
+</ul>
+<p>Hesap için {{arac:ucfaz|üç fazlı güç ve kompanzasyon aracını}} kullanabilirsin.</p>
+<p><b>Transformatör</b> ortak bir manyetik çekirdek üzerindeki iki sargı aracılığıyla alternatif gerilimi yükseltir ya da düşürür; <b>yalnız AC'de çalışır</b>. İdeal transformatörde V<sub>1</sub>/V<sub>2</sub> = N<sub>1</sub>/N<sub>2</sub> = I<sub>2</sub>/I<sub>1</sub>; güç korunur. Enerji iletiminde gerilim yükseltilir; aynı güç daha küçük akımla taşındığı için hattaki I²R kayıpları azalır. Gerçek transformatörde kayıplar <b>bakır kayıpları</b> (sargı dirençlerinde, yükle değişir) ve <b>demir kayıpları</b> (çekirdekte histerezis ve girdap akımları, yükten bağımsız) olarak ayrılır. Girdap akımlarını azaltmak için çekirdek ince, birbirinden yalıtılmış saclardan yapılır.</p>`],
+["Elektrik makineleri",`
+<p><b>Temel ilkeler.</b> Manyetik alan içindeki akım taşıyan iletkene kuvvet etkir (F = B·I·L; motor ilkesi). Manyetik alan içinde hareket eden iletkende ya da değişen manyetik akı içindeki sargıda gerilim indüklenir (Faraday yasası; jeneratör ilkesi). <b>Lenz yasası</b>: indüklenen akım, kendisini oluşturan değişime karşı koyacak yöndedir.</p>
+<ul>
+<li><b>DC motorlar:</b> Komütatör ve fırçalarla rotor akımının yönü değiştirilerek tek yönlü tork elde edilir. Seri uyarmalı motor yüksek kalkış torku verir (marş motorları, eski tramvaylar) ama boşta aşırı hızlanabilir; şönt motor hızı yaklaşık sabittir. Hız, armatür gerilimiyle kolayca ayarlanır.</li>
+<li><b>Asenkron (indüksiyon) motor:</b> Stator sargıları <b>döner manyetik alan</b> oluşturur; bu alan rotor çubuklarında akım indükler ve tork doğar. Senkron hız n<sub>s</sub> = 120·f/p (p kutup sayısı); rotor bu hızın biraz altında döner. <b>Kayma</b> s = (n<sub>s</sub> − n)/n<sub>s</sub>; tork için kayma gereklidir, rotor senkron hızda dönerse bağıl hareket ve indüklenen akım olmaz. Sağlam, ucuz ve bakımı az olduğu için endüstride en yaygın motordur. Kalkışta yüksek akım çeker; yıldız-üçgen yol verme, yumuşak yol verici ya da frekans konvertörü kullanılır. Hız, <b>frekans değiştirerek</b> (sürücü, inverter) ayarlanır; dönüş yönü iki faz yer değiştirilerek değiştirilir.</li>
+<li><b>Senkron makineler:</b> Rotor senkron hızda döner; santrallerdeki alternatörler senkron makinedir. Senkron motorlar uyarma akımı ayarlanarak reaktif güç üretebilir.</li>
+<li><b>Adım (step) ve servo motorlar:</b> Konum kontrolü gerektiren uygulamalarda (3B yazıcı, CNC, robot) kullanılır.</li>
+</ul>
+<p>Hesap için {{arac:asenkron|asenkron motor aracını}} kullanabilirsin.</p>`],
+["Yarı iletkenler, elektronik ve güvenlik",`
+<p><b>Yarı iletkenler</b> (silisyum, germanyum) iletkenlikleri katkılama ile ayarlanabilen malzemelerdir. Fazla elektronlu katkı n tipi, eksik elektronlu (boşluklu) katkı p tipi yarı iletken verir.</p>
+<ul>
+<li><b>Diyot</b> (p-n eklemi) akımı yalnız bir yönde geçirir; ileri yönde silisyumda yaklaşık 0,7 V gerilim düşümü olur. AC'yi DC'ye çeviren <b>doğrultucularda</b> kullanılır; köprü doğrultucu her iki yarım dalgayı da kullanır, çıkıştaki dalgalanma kondansatörle süzülür. <b>Zener diyot</b> ters yönde belirli bir gerilimde iletime geçerek gerilim sabitler; <b>LED</b> ışık yayar.</li>
+<li><b>Transistör</b> (BJT, MOSFET) küçük bir giriş sinyaliyle büyük bir akımı kontrol eder; <b>yükselteç</b> ya da <b>anahtar</b> olarak kullanılır. Güç elektroniğinde (motor sürücüleri, inverterler) MOSFET ve IGBT'ler hızlı anahtarlama yapar.</li>
+<li><b>İşlemsel yükselteç (op-amp)</b> çok yüksek kazançlı bir yükselteçtir; geri beslemeyle eviren ve evirmeyen yükselteç, toplayıcı, integral alıcı ve karşılaştırıcı devreleri kurulur. Sensör sinyallerinin yükseltilmesinde kullanılır.</li>
+<li><b>Sayısal elektronik:</b> 0 ve 1 düzeyleriyle çalışır; VE, VEYA, DEĞİL gibi mantık kapıları, flip-floplar ve mikrodenetleyiciler. Analog sensör sinyalleri ADC ile sayısala çevrilir; örnekleme frekansı sinyaldeki en yüksek frekansın en az iki katı olmalıdır (Nyquist).</li>
+</ul>
+<p><b>Elektrik güvenliği.</b> İnsan vücudu için tehlikeli olan akımdır; yaklaşık 30 mA'in üzerindeki akımlar kalp ritmini bozabilir. <b>Topraklama</b>, cihaz gövdesine kaçan akımı toprağa ileterek dokunma gerilimini düşürür; <b>kaçak akım rölesi</b> (30 mA) giden ve dönen akım arasındaki farkı algılayıp devreyi keser. <b>Sigorta ve otomatik sigortalar</b> aşırı akım ve kısa devreye karşı iletkenleri korur; insanı elektrik çarpmasına karşı korumazlar.</p>`]
+],
+quiz:[
+["Geleneksel akım yönü nasıl kabul edilir?",["Pozitif yüklerin hareket yönü (elektronların tersi)", "Elektronların hareket yönü", "Her zaman soldan sağa", "Gerilimin azaldığı yönün tersi"],0,"Elektronlar akım yönünün tersine hareket eder."],
+["Bir iletkenin boyu iki katına çıkarılırsa direnci nasıl değişir?",["İki katına çıkar", "Yarıya iner", "Değişmez", "Dört katına çıkar"],0,"R = ρL/A."],
+["Kirchhoff akım yasası hangi korunum ilkesine dayanır?",["Yükün korunumu", "Enerjinin korunumu", "Momentumun korunumu", "Kütlenin korunumu"],0,"Gerilim yasası enerjinin korunumuna dayanır."],
+["Paralel bağlı dirençlerin eşdeğer direnci için hangisi doğrudur?",["En küçük dirençten de küçüktür", "En büyük dirençten büyüktür", "Dirençlerin toplamına eşittir", "Her zaman sıfırdır"],0,"1/Reş = Σ1/Ri."],
+["Seri bağlı dirençlerde hangisi her dirençte aynıdır?",["Akım", "Gerilim", "Güç", "Direnç"],0,"Paralel dirençlerde gerilim aynıdır."],
+["Süperpozisyon yönteminde etkisi incelenmeyen gerilim kaynakları ne yapılır?",["Kısa devre", "Açık devre", "İki katına çıkarılır", "Akım kaynağına çevrilir"],0,"Akım kaynakları açık devre yapılır."],
+["En büyük güç aktarımı ne zaman olur?",["Yük direnci Thevenin direncine eşit olduğunda", "Yük direnci sıfır olduğunda", "Yük direnci sonsuz olduğunda", "Kaynak gerilimi sıfır olduğunda"],0,"Bu durumda verim %50'dir."],
+["Ampermetre devreye nasıl bağlanır?",["Seri, iç direnci çok küçük", "Paralel, iç direnci çok büyük", "Seri, iç direnci çok büyük", "Paralel, iç direnci çok küçük"],0,"Voltmetre paralel ve yüksek dirençlidir."],
+["DC kalıcı durumda kondansatör nasıl davranır?",["Açık devre", "Kısa devre", "Direnç", "Gerilim kaynağı her zaman"],0,"Bobin ise kısa devre gibi davranır."],
+["Ani olarak değişemeyen büyüklükler hangileridir?",["Kondansatör gerilimi ve bobin akımı", "Kondansatör akımı ve bobin gerilimi", "Direnç akımı", "Kaynak gerilimi"],0,"Depolanan enerji ani değişemez."],
+["Endüktif bir devre aniden açıldığında ne olur?",["Büyük bir gerilim sıçraması oluşur", "Akım hemen sıfıra iner ve hiçbir şey olmaz", "Kondansatör dolar", "Direnç sıfırlanır"],0,"v = L·di/dt; serbest geçiş diyodu bu yüzden kullanılır."],
+["RC devresinin zaman sabiti nedir?",["R·C", "R/C", "C/R", "1/(R·C)"],0,"RL devresinde L/R."],
+["Birinci mertebe devrede yaklaşık kaç zaman sabiti sonra kalıcı duruma ulaşılmış sayılır?",["5", "1", "0,5", "100"],0,"Bir zaman sabitinde değişimin %63'ü tamamlanır."],
+["Şebekedeki 230 V değeri nedir?",["Etkin (rms) değer", "Tepe değeri", "Ortalama değer", "Tepeden tepeye değer"],0,"Tepe değeri yaklaşık 325 V'tur."],
+["Bobinin reaktansı frekans artınca nasıl değişir?",["Artar", "Azalır", "Değişmez", "Sıfır olur"],0,"XL = ωL."],
+["Kondansatörün reaktansı frekans artınca nasıl değişir?",["Azalır", "Artar", "Değişmez", "Sonsuz olur"],0,"XC = 1/(ωC)."],
+["Saf bobinde akım ile gerilim arasındaki faz ilişkisi nedir?",["Akım gerilimden 90° geridedir", "Akım gerilimden 90° ileridedir", "Aynı fazdadır", "180° fark vardır"],0,"Saf kondansatörde akım 90° ileridedir."],
+["Seri RLC devresinde rezonansta ne olur?",["Empedans yalnız R'ye iner ve akım en büyük olur", "Akım sıfır olur", "Empedans sonsuz olur", "Devre saf endüktif olur"],0,"ω0 = 1/√(LC)."],
+["Aktif gücün birimi nedir?",["W", "VAr", "VA", "J/s²"],0,"Reaktif güç VAr, görünür güç VA."],
+["Güç faktörü düşük olunca ne olur?",["Aynı aktif güç için daha büyük akım çekilir ve kayıplar artar", "Kayıplar azalır", "Aktif güç artar", "Gerilim yükselir"],0,"Kablolar ve transformatörler büyür."],
+["Endüktif yüklerin güç faktörü nasıl düzeltilir?",["Paralel kondansatör bağlanarak", "Seri direnç bağlanarak", "Bobin eklenerek", "Gerilim düşürülerek"],0,"Kompanzasyon."],
+["Yıldız bağlantıda hat gerilimi ile faz gerilimi arasındaki ilişki nedir?",["Hat gerilimi faz geriliminin √3 katıdır", "Eşittir", "Faz gerilimi hat geriliminin √3 katıdır", "Hat gerilimi faz geriliminin 3 katıdır"],0,"400 V = √3 × 230 V."],
+["Üçgen bağlantıda hangisi doğrudur?",["Hat akımı faz akımının √3 katıdır", "Hat gerilimi faz geriliminin √3 katıdır", "Hat akımı faz akımına eşittir", "Nötr iletkeni gereklidir"],0,"Hat gerilimi faz gerilimine eşittir."],
+["Dengeli üç fazlı yükün aktif gücü hangisidir?",["√3·Vhat·Ihat·cosφ", "3·Vhat·Ihat", "Vhat·Ihat", "√3·Vhat·Ihat·sinφ"],0,"Faz değerleriyle 3·Vfaz·Ifaz·cosφ."],
+["Üç fazlı sistemlerin bir üstünlüğü hangisidir?",["Aynı gücü daha az iletken malzemesiyle iletmesi", "Yalnız DC ile çalışması", "Hiç kayıp olmaması", "Motor gerektirmemesi"],0,"Ayrıca döner alan oluşturur."],
+["Transformatör neden yalnız alternatif akımla çalışır?",["Gerilim indüklenmesi için değişen manyetik akı gerektiği için", "DC'de sargılar eridiği için", "Çekirdek yalnız AC'yi iletebildiği için", "DC'nin frekansı çok yüksek olduğu için"],0,"Faraday yasası."],
+["İdeal transformatörde sarım oranı N1/N2 = 10 ise ikincil akım birincil akımın kaç katıdır?",["10", "0,1", "1", "100"],0,"V1/V2 = N1/N2 = I2/I1."],
+["Enerji iletiminde gerilimin yükseltilmesinin nedeni nedir?",["Aynı güç daha küçük akımla taşınarak hat kayıplarının azaltılması", "Akımı artırmak", "Frekansı düşürmek", "Güç faktörünü sıfırlamak"],0,"Kayıp I²R."],
+["Transformatörde yükten bağımsız olan kayıp hangisidir?",["Demir (çekirdek) kayıpları", "Bakır kayıpları", "Sargı direnci kayıpları", "Hiçbiri"],0,"Bakır kayıpları akımın karesiyle değişir."],
+["Transformatör çekirdeğinin ince yalıtılmış saclardan yapılmasının nedeni nedir?",["Girdap akımı kayıplarını azaltmak", "Ağırlığı artırmak", "Bakır kaybını artırmak", "Manyetik alanı yok etmek"],0,"Saclar girdap akımlarının yolunu keser."],
+["Lenz yasası neyi ifade eder?",["İndüklenen akımın kendisini oluşturan değişime karşı koyduğunu", "Akımın dirençle orantılı olduğunu", "Gücün gerilimle orantılı olduğunu", "Yükün korunduğunu"],0,"Enerjinin korunumunun sonucudur."],
+["Asenkron motorda tork oluşması için neden kayma gereklidir?",["Rotor senkron hızda dönerse rotorda akım indüklenmez", "Sürtünmeyi azaltmak için", "Statoru soğutmak için", "Frekansı artırmak için"],0,"Bağıl hareket olmazsa akı değişimi olmaz."],
+["50 Hz şebekede 4 kutuplu asenkron motorun senkron hızı kaçtır?",["1500 d/d", "3000 d/d", "1000 d/d", "750 d/d"],0,"ns = 120f/p."],
+["Üç fazlı asenkron motorun dönüş yönü nasıl değiştirilir?",["İki fazın yeri değiştirilerek", "Frekans iki katına çıkarılarak", "Nötr çıkarılarak", "Gerilim düşürülerek"],0,"Döner alanın yönü değişir."],
+["Asenkron motorun hızını ayarlamak için en yaygın yöntem hangisidir?",["Frekans konvertörüyle (sürücü) frekansı değiştirmek", "Rotor çubuklarını kesmek", "Stator sargılarını sökmek", "Güç faktörünü değiştirmek"],0,"Senkron hız frekansla orantılıdır."],
+["Yüksek kalkış torku gerektiren marş motorlarında hangi DC motor kullanılır?",["Seri uyarmalı", "Şönt uyarmalı", "Senkron", "Adım motoru"],0,"Boşta aşırı hızlanabilir."],
+["Diyotun temel görevi nedir?",["Akımı yalnız bir yönde geçirmek", "Gerilimi yükseltmek", "Enerji depolamak", "Frekansı artırmak"],0,"Doğrultucularda kullanılır."],
+["Zener diyot ne amaçla kullanılır?",["Gerilim sabitlemek", "Işık yaymak", "Akımı yükseltmek", "AC üretmek"],0,"Ters yönde belirli bir gerilimde iletime geçer."],
+["Transistörün iki temel kullanımı nedir?",["Yükselteç ve anahtar", "Kondansatör ve bobin", "Sigorta ve röle", "Transformatör ve motor"],0,"Küçük sinyalle büyük akımı kontrol eder."],
+["Kaçak akım rölesi neyi algılayarak devreyi keser?",["Giden ve dönen akım arasındaki farkı", "Gerilim yükselmesini", "Frekans değişimini", "Sıcaklık artışını"],0,"İnsanı elektrik çarpmasına karşı korur; sigortalar iletkenleri korur."],
+],
+open:[
+["Ohm ve Kirchhoff yasalarını açıklayınız; seri ve paralel bağlantıları karşılaştırınız.","Ohm: V = IR, R = ρL/A. KAY: düğümde giren akımlar = çıkan (yük korunumu). KGY: kapalı çevrede gerilimlerin toplamı sıfır (enerji korunumu). Seri: aynı akım, Reş = ΣR, gerilim bölücü, bir eleman koparsa devre kesilir. Paralel: aynı gerilim, 1/Reş = Σ1/R, akım bölücü, Reş en küçükten küçük, elemanlar bağımsız çalışır (ev tesisatı). Güç P = VI = I²R = V²/R."],
+["Kondansatör ve bobinin davranışını karşılaştırınız; RC devresinin dolma-boşalma olayını açıklayınız.","Kondansatör: i = C dv/dt, enerji CV²/2 elektrik alanda, DC kalıcıda açık devre, gerilimi ani değişmez, XC = 1/ωC (yüksek frekansı geçirir), akım 90° ileride. Bobin: v = L di/dt, enerji LI²/2 manyetik alanda, DC kalıcıda kısa devre, akımı ani değişmez, XL = ωL (alçak frekansı geçirir), akım 90° geride. RC dolma: vC = V(1 − e^(−t/RC)); boşalma vC = V0 e^(−t/RC); τ = RC'de %63, 5τ'da tamamlanır."],
+["Alternatif akımda aktif, reaktif ve görünür gücü tanımlayınız; güç faktörünün önemini ve kompanzasyonu açıklayınız.","P = VI cosφ (W, iş yapan), Q = VI sinφ (VAr, kaynak ile L/C arasında salınan), S = VI (VA), S² = P² + Q², güç üçgeni. cosφ = P/S. Düşük güç faktörü: aynı P için büyük akım, hat kayıpları (I²R) ve gerilim düşümü artar, kablo-trafo kapasitesi boşa harcanır, dağıtım şirketleri reaktif enerji cezası uygular. Endüktif yüklere paralel kondansatör: QC = P(tanφ1 − tanφ2), kondansatörün reaktif gücü bobininkini karşılar; aşırı kompanzasyondan kaçınılır."],
+["Üç fazlı sistemlerin üstünlüklerini yazınız; yıldız ve üçgen bağlantıları karşılaştırınız.","Üstünlükler: aynı güç için daha az iletken, dengeli yükte sabit anlık güç (titreşimsiz tork), döner alan (asenkron motor kendiliğinden kalkar), iki gerilim düzeyi (230/400 V). Yıldız: Vhat = √3 Vfaz, Ihat = Ifaz, nötr mevcut, dengesiz yükler beslenebilir. Üçgen: Vhat = Vfaz, Ihat = √3 Ifaz, nötr yok. Güç her iki bağlantıda P = √3 Vhat Ihat cosφ. Yıldız-üçgen yol vermede kalkış akımı ve torku üçte birine iner."],
+["Transformatörün çalışma ilkesini, ideal transformatör bağıntılarını ve kayıplarını açıklayınız.","Birincil sargıdaki AC çekirdekte değişken akı oluşturur; akı ikincil sargıda gerilim indükler (Faraday); DC'de akı değişmez, çalışmaz. İdeal: V1/V2 = N1/N2 = I2/I1, S1 = S2, empedans dönüşümü Z1 = (N1/N2)² Z2. Kayıplar: bakır (I²R, yükle değişir), demir (histerezis + girdap, yükten bağımsız, sac çekirdek ve silisli çelikle azaltılır), kaçak akı. Verim çok yüksektir (%95–99); en yüksek verim bakır kaybı = demir kaybı iken."],
+["Asenkron motorun çalışma ilkesini açıklayınız; kayma, senkron hız ve yol verme yöntemlerini belirtiniz.","Üç fazlı stator sargıları döner manyetik alan oluşturur, ns = 120f/p. Alan rotor çubuklarını keser, gerilim ve akım indüklenir; akım taşıyan iletkene etkiyen kuvvet tork üretir; rotor alanı izler ama yakalayamaz. Kayma s = (ns − n)/ns (tam yükte %2–6); s = 0'da tork yok. Sincap kafesli: sağlam, ucuz, bakımsız. Kalkış akımı 5–7 kat: doğrudan, yıldız-üçgen, yumuşak yol verici, frekans konvertörü. Hız ayarı frekansla; yön iki faz değiştirilerek."],
+["Diyot, transistör ve işlemsel yükseltecin görevlerini ve kullanım alanlarını açıklayınız.","Diyot: p-n eklemi, tek yönlü iletim, ileri yönde ≈ 0,7 V (Si); yarım ve tam dalga (köprü) doğrultucu, kondansatörle süzme, serbest geçiş diyodu, zener ile gerilim sabitleme, LED. Transistör (BJT akım kontrollü, MOSFET gerilim kontrollü): yükselteç (aktif bölge), anahtar (kesim-doyum), güç elektroniği (PWM motor sürücü, inverter, IGBT). Op-amp: çok yüksek kazanç ve giriş direnci; negatif geri beslemeyle eviren (−Rf/Ri), evirmeyen (1 + Rf/Ri), toplayıcı, integral/türev alıcı, karşılaştırıcı; sensör sinyal koşullandırma, aktif filtreler."],
+]
+});
+/* @@elek sonu */
+
 const szBy=id=>SOZEL.find(s=>s.id===id);
 function szHref(s,site,base){return site?`${base}${s.slug}/`:'#sz-'+s.id}
 function szHTML(id,site,base){const s=szBy(id);if(!s)return '';const e=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');

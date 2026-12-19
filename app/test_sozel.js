@@ -77,5 +77,14 @@ if(me){n++;if(me.quiz.length<40)H('makel test kısa');const h=szHTML('makel',tru
 // Kütle Transferi sayfası
 const kt=szBy('kutle');n++;if(!kt||COURSES[kt.course]!=='Kütle Transferi')H('kutle sayfası/ders');
 if(kt){n++;if(kt.quiz.length<40)H('kutle test kısa');const h=szHTML('kutle',true,'../');for(const id of ['kfick','kbuhar','kgecici','kbuharlasma']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('kutle bağlantı yok '+id)}}
+// Statik sayfası
+const st=szBy('statik');n++;if(!st||COURSES[st.course]!=='Statik')H('statik sayfası/ders');
+if(st){n++;if(st.quiz.length<40)H('statik test kısa');const h=szHTML('statik',true,'../');for(const id of ['bileske','kuvvet3b','kablo3b','kafes','surtunme','halat']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('statik bağlantı yok '+id)}}
+// Dinamik sayfası
+const dn=szBy('dinamik');n++;if(!dn||COURSES[dn.course]!=='Dinamik')H('dinamik sayfası/ders');
+if(dn){n++;if(dn.quiz.length<40)H('dinamik test kısa');const h=szHTML('dinamik',true,'../');for(const id of ['isenerji','darbe2d','yuvarlanma']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('dinamik bağlantı yok '+id)}}
+// Elektrik-Elektronik sayfası
+const el=szBy('elektrik');n++;if(!el||COURSES[el.course]!=='Elektrik-Elektronik')H('elektrik sayfası/ders');
+if(el){n++;if(el.quiz.length<40)H('elektrik test kısa');const h=szHTML('elektrik',true,'../');for(const id of ['rlc','ucfaz','asenkron']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('elektrik bağlantı yok '+id)}}
 console.log('sozel: '+n+' kontrol, hata '+hata);if(hata)process.exitCode=1;
 `);
