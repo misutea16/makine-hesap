@@ -41,7 +41,7 @@ def page(title, desc, body_main, *, site, base, start, canonical=None, theory=''
         head.append(f'<link rel="canonical" href="{canonical}"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{canonical}"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Makine Hesap">')
     head.append(FONTS); head.append(extra_head)
     if site: head.append('<script>try{var mt=localStorage.getItem("mh_tema");if(mt)document.documentElement.style.colorScheme=mt}catch(e){}</script>'
-        f'<meta name="theme-color" content="#1240e0"><link rel="manifest" href="{base}manifest.webmanifest"><link rel="icon" href="{base}ikon-192.png" type="image/png"><link rel="apple-touch-icon" href="{base}ikon-192.png">')
+        f'<meta name="theme-color" content="#1240e0"><link rel="manifest" href="{base}manifest.webmanifest"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="{base}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{base}ikon-180.png">')
     if CFG.get('adsense'): head.append(f'<meta name="google-adsense-account" content="{CFG["adsense"]}">'+(
         '<script>window.MH_ADS=function(){if(window._mhads)return;window._mhads=1;var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";'
         f's.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={CFG["adsense"]}";document.head.appendChild(s)}};'
@@ -57,7 +57,7 @@ def page(title, desc, body_main, *, site, base, start, canonical=None, theory=''
 {''.join(head)}{GC if site else ''}
 </head>
 <body>
-<header class="top"><div class="brandrow"><a class="brand" href="{nav_home}">Makine Hesap</a><span>Makine mühendisliği hesapları, adım adım çözümle</span>{'<button class="tema" id="tema" type="button" aria-label="Açık/koyu tema" title="Açık/koyu tema">◐</button>' if site else ''}<button class="mnu" id="mnu" type="button" aria-expanded="false" aria-controls="tabs">☰ Menü</button></div><nav class="tabs" id="tabs" aria-label="Araçlar">{navhtml(site,base)}</nav></header>
+<header class="top"><div class="brandrow"><a class="brand" href="{nav_home}"><svg class="logo" viewBox="0 0 192 192" aria-hidden="true" focusable="false"><rect width="192" height="192" rx="40" fill="#fff" fill-opacity=".14"/><path d="M42 138V54h18l36 44 36-44h18v84h-20V88l-34 40-34-40v50z" fill="#fff"/><rect x="42" y="150" width="108" height="10" rx="5" fill="#ff6a2b"/></svg>Makine Hesap</a><span>Makine mühendisliği hesapları, adım adım çözümle</span>{'<button class="tema" id="tema" type="button" aria-label="Açık/koyu tema" title="Açık/koyu tema">◐</button>' if site else ''}<button class="mnu" id="mnu" type="button" aria-expanded="false" aria-controls="tabs">☰ Menü</button></div><nav class="tabs" id="tabs" aria-label="Araçlar">{navhtml(site,base)}</nav></header>
 {main}
 {th}
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span>{foot_links}</span></div></footer>
@@ -147,8 +147,8 @@ w('ads.txt','google.com, '+CFG['adsense'].replace('ca-','')+', DIRECT, f08c47fec
 if CFG.get('cname'): w('CNAME',CFG['cname']+'\n')
 w('.nojekyll','')
 w('manifest.webmanifest',json.dumps({"name":"Makine Hesap","short_name":"Makine Hesap","description":"Makine mühendisliği hesapları, adım adım çözümle","lang":"tr","start_url":"/","scope":"/","display":"standalone","background_color":"#ffffff","theme_color":"#1240e0",
-  "icons":[{"src":"/ikon-192.png","sizes":"192x192","type":"image/png"},{"src":"/ikon-512.png","sizes":"512x512","type":"image/png"},{"src":"/ikon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},ensure_ascii=False))
-for n in ('ikon-192.png','ikon-512.png'): shutil.copy(os.path.join(ROOT,n),os.path.join(S,n))
+  "icons":[{"src":"/ikon-192.png","sizes":"192x192","type":"image/png"},{"src":"/ikon-512.png","sizes":"512x512","type":"image/png"},{"src":"/ikon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},ensure_ascii=False))
+for n in ('ikon-48.png','ikon-180.png','ikon-192.png','ikon-512.png','ikon-maskable-512.png','favicon.ico','favicon.svg'): shutil.copy(os.path.join(ROOT,n),os.path.join(S,n))
 SWV=hashlib.md5(''.join(JSV.values()).encode()).hexdigest()[:8]
 w('sw.js',open(os.path.join(ROOT,'sw.js')).read().replace('__SURUM__',SWV).replace('__ONBELLEK__',json.dumps(['/','/ana.js?v='+JSV['ana.js'],'/cekirdek.js?v='+JSV['cekirdek.js'],'/manifest.webmanifest','/ikon-192.png'])))
 print('ok', len(META),'araç;', sum(len(f) for _,_,f in os.walk(S)),'dosya')
