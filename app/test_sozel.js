@@ -68,5 +68,14 @@ if(tt){n++;if(tt.quiz.length<40)H('titresim test kısa');const h=szHTML('titresi
 // Makine Dinamiği sayfası
 const md=szBy('mdinamik');n++;if(!md||COURSES[md.course]!=='Makine Dinamiği')H('mdinamik sayfası/ders');
 if(md){n++;if(md.quiz.length<40)H('mdinamik test kısa');const h=szHTML('mdinamik',true,'../');for(const id of ['krankbiyel','volan','balans']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('mdinamik bağlantı yok '+id)}}
+// Mukavemet sayfası
+const mk=szBy('mukavemet');n++;if(!mk||COURSES[mk.course]!=='Mukavemet')H('mukavemet sayfası/ders');
+if(mk){n++;if(mk.quiz.length<40)H('mukavemet test kısa');const h=szHTML('mukavemet',true,'../');for(const id of ['eksenel','isilgerilme','pimbag','burulma','kesit','kiris','mohr','bilesik','kap','burkulma']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('mukavemet bağlantı yok '+id)}}
+// Makine Elemanları sayfası
+const me=szBy('makel');n++;if(!me||COURSES[me.course]!=='Makine Elemanları')H('makel sayfası/ders');
+if(me){n++;if(me.quiz.length<40)H('makel test kısa');const h=szHTML('makel',true,'../');for(const id of ['mil','milyor','kama','civata','kaynak','kaynakek','yay','rulman','kaymali','disli','helisel','kayis','zincir','kavrama']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('makel bağlantı yok '+id)}}
+// Kütle Transferi sayfası
+const kt=szBy('kutle');n++;if(!kt||COURSES[kt.course]!=='Kütle Transferi')H('kutle sayfası/ders');
+if(kt){n++;if(kt.quiz.length<40)H('kutle test kısa');const h=szHTML('kutle',true,'../');for(const id of ['kfick','kbuhar','kgecici','kbuharlasma']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('kutle bağlantı yok '+id)}}
 console.log('sozel: '+n+' kontrol, hata '+hata);if(hata)process.exitCode=1;
 `);
