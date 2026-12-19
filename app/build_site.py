@@ -41,7 +41,7 @@ def page(title, desc, body_main, *, site, base, start, canonical=None, theory=''
         head.append(f'<link rel="canonical" href="{canonical}"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{canonical}"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Makine Hesap">')
     head.append(FONTS); head.append(extra_head)
     if site: head.append('<script>try{var mt=localStorage.getItem("mh_tema");if(mt)document.documentElement.style.colorScheme=mt}catch(e){}</script>'
-        f'<meta name="theme-color" content="#1240e0"><link rel="manifest" href="{base}manifest.webmanifest"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="{base}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{base}ikon-180.png">')
+        f'<meta name="theme-color" content="#1240e0"><link rel="manifest" href="{base}manifest.webmanifest"><link rel="icon" href="{base}favicon.ico" sizes="48x48"><link rel="icon" href="{base}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{base}ikon-180.png">')
     if CFG.get('adsense'): head.append(f'<meta name="google-adsense-account" content="{CFG["adsense"]}">'+(
         '<script>window.MH_ADS=function(){if(window._mhads)return;window._mhads=1;var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";'
         f's.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={CFG["adsense"]}";document.head.appendChild(s)}};'
