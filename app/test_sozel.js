@@ -86,5 +86,11 @@ if(dn){n++;if(dn.quiz.length<40)H('dinamik test kısa');const h=szHTML('dinamik'
 // Elektrik-Elektronik sayfası
 const el=szBy('elektrik');n++;if(!el||COURSES[el.course]!=='Elektrik-Elektronik')H('elektrik sayfası/ders');
 if(el){n++;if(el.quiz.length<40)H('elektrik test kısa');const h=szHTML('elektrik',true,'../');for(const id of ['rlc','ucfaz','asenkron']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('elektrik bağlantı yok '+id)}}
+// Sonlu Elemanlar sayfası
+const se=szBy('sonluelem');n++;if(!se||COURSES[se.course]!=='Sonlu Elemanlar')H('sonluelem sayfası/ders');
+if(se){n++;if(se.quiz.length<40)H('sonluelem test kısa');const h=szHTML('sonluelem',true,'../');for(const id of ['fem1d','fem2d']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('sonluelem bağlantı yok '+id)}}
+// Mühendislik Ekonomisi sayfası
+const ek=szBy('muhekonomi');n++;if(!ek||COURSES[ek.course]!=='Mühendislik Ekonomisi')H('muhekonomi sayfası/ders');
+if(ek){n++;if(ek.quiz.length<40)H('muhekonomi test kısa');const h=szHTML('muhekonomi',true,'../');for(const id of ['ekoran','ekfaktor','ekkredi','eknakit']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('muhekonomi bağlantı yok '+id)}}
 console.log('sozel: '+n+' kontrol, hata '+hata);if(hata)process.exitCode=1;
 `);
