@@ -2749,6 +2749,233 @@ open:[
 });
 /* @@akis sonu */
 
+/* @@titresim başı */
+/* Mekanik Titreşimler Konu Özeti ve Sözel Test */
+SOZEL.push({
+id:"titresim",course:27,slug:"mekanik-titresimler-konu-ozeti-sozel-test",name:'Konu özeti ve sözel test',
+title:"Mekanik Titreşimler Konu Özeti ve Sözel Test",
+desc:"Mekanik Titreşimler dersi için konu özeti: serbestlik derecesi ve eşdeğer yay, serbest ve sönümlü titreşim, logaritmik azalma, zorlanmış titreşim ve rezonans, dönen dengesizlik ve kritik hız, titreşim yalıtımı ve ölçme cihazları, çok serbestlik dereceli sistemler, dinamik yutucu, sürekli sistemler ve Rayleigh yöntemi. Çoktan seçmeli test ve açık uçlu sınav soruları.",
+intro:"Mekanik Titreşimler sınavlarında hesap sorularının yanında kavram soruları da gelir: sönüm oranının hareketi nasıl değiştirdiği, rezonans, titreşim yalıtımının koşulu, ivmeölçer ve vibrometrenin çalışma bölgesi, mod şekli ve dinamik yutucu gibi. Bu sayfada bu konuları kısa bir özet hâlinde topladık; sonunda kendini deneyebileceğin çoktan seçmeli bir test ve açık uçlu sorular var. Hesaplar için ilgili araçlara bağlantı verdik.",
+sec:[
+["Temel kavramlar ve modelleme",`
+<p class="note">Bu sayfa ders sunularına değil, genel mekanik titreşimler bilgisine dayanır. Hocanın gösterimi farklı olabilir; kendi ders notlarınla karşılaştır.</p>
+<p><b>Titreşim</b>, bir sistemin denge konumu etrafındaki tekrarlı hareketidir. Bir titreşim sisteminde enerji <b>potansiyel enerji</b> (yay, esneklik) ile <b>kinetik enerji</b> (kütle, atalet) arasında gidip gelir; <b>sönümleyici</b> ise enerjiyi ısıya çevirerek harcar.</p>
+<ul>
+<li><b>Serbest titreşim:</b> Başlangıçta bir yer değiştirme ya da hız verildikten sonra dış kuvvet olmadan oluşan titreşim; sistem kendi doğal frekansında titreşir.</li>
+<li><b>Zorlanmış titreşim:</b> Sürekli bir dış kuvvet ya da taban hareketi altında oluşur; kalıcı durumda sistem zorlama frekansında titreşir.</li>
+<li><b>Sönümsüz ve sönümlü:</b> Sönüm ihmal edilirse enerji korunur; gerçek sistemlerde her zaman bir miktar sönüm vardır.</li>
+<li><b>Doğrusal ve doğrusal olmayan:</b> Küçük genliklerde çoğu sistem doğrusal kabul edilir; büyük genlikli sarkaç doğrusal değildir.</li>
+<li><b>Belirli (deterministik) ve rastgele:</b> Uyarının değeri her an biliniyorsa belirli; yol pürüzlülüğü, deprem, rüzgâr gibi uyarılar rastgeledir ve istatistikle incelenir.</li>
+</ul>
+<p><b>Serbestlik derecesi</b>, sistemin konumunu her an tanımlamak için gereken bağımsız koordinat sayısıdır. Ayrık (kütle-yay) modellerin sonlu, sürekli sistemlerin (kiriş, tel, mil) sonsuz serbestlik derecesi vardır.</p>
+<p><b>Eşdeğer yay katsayısı.</b> Paralel yaylarda k<sub>eş</sub> = k<sub>1</sub> + k<sub>2</sub>; seri yaylarda 1/k<sub>eş</sub> = 1/k<sub>1</sub> + 1/k<sub>2</sub>. Eksenel çubuk için k = E·A/L, ankastre kirişin ucunda k = 3E·I/L³, basit mesnetli kirişin ortasında k = 48E·I/L³, burulmada k<sub>t</sub> = G·J/L.</p>`],
+["Tek serbestlik dereceli serbest titreşim",`
+<p><b>Sönümsüz sistem.</b> Hareket denklemi m·ẍ + k·x = 0; çözüm basit harmonik harekettir. <b>Doğal frekans</b> ω<sub>n</sub> = √(k/m) (rad/s), f<sub>n</sub> = ω<sub>n</sub>/2π (Hz), periyot τ = 1/f<sub>n</sub>. Genlik ve faz başlangıç koşullarına bağlıdır; doğal frekans bağlı değildir.</p>
+<p>Düşey asılı kütlede yerçekimi yalnız <b>statik denge konumunu</b> değiştirir; hareket statik denge konumundan ölçülürse denklemde yer almaz. Bu yüzden ω<sub>n</sub> = √(g/δ<sub>st</sub>) yazılabilir (δ<sub>st</sub> statik çökme).</p>
+<p><b>Enerji yöntemi (Rayleigh).</b> Sönümsüz sistemde T + U = sabit; d(T + U)/dt = 0 hareket denklemini verir. En büyük kinetik enerjinin en büyük potansiyel enerjiye eşitlenmesiyle doğal frekans doğrudan bulunur. Yay kütlesi ihmal edilemiyorsa kütleye yay kütlesinin üçte biri eklenir.</p>
+<p><b>Viskoz sönümlü sistem.</b> m·ẍ + c·ẋ + k·x = 0. <b>Kritik sönüm katsayısı</b> c<sub>c</sub> = 2·√(k·m) = 2m·ω<sub>n</sub>, <b>sönüm oranı</b> ζ = c/c<sub>c</sub>.</p>
+<table class="tbl"><thead><tr><th>Durum</th><th>Hareket</th></tr></thead><tbody>
+<tr><td>ζ &lt; 1 (az sönümlü)</td><td>Genliği üstel azalan salınım; sönümlü doğal frekans ω<sub>d</sub> = ω<sub>n</sub>·√(1 − ζ²)</td></tr>
+<tr><td>ζ = 1 (kritik sönümlü)</td><td>Salınım yok; denge konumuna en hızlı dönüş</td></tr>
+<tr><td>ζ &gt; 1 (aşırı sönümlü)</td><td>Salınım yok; yavaş dönüş</td></tr>
+</tbody></table>
+<p><b>Logaritmik azalma.</b> Art arda iki tepe genliğinin oranının doğal logaritması δ = ln(x<sub>1</sub>/x<sub>2</sub>) = 2πζ/√(1 − ζ²) ≈ 2πζ (küçük ζ). Deneysel olarak sönüm oranını bulmanın en kolay yoludur. <b>Coulomb (kuru sürtünme) sönümünde</b> ise genlik her yarım çevrimde sabit miktarda, yani <b>doğrusal</b> azalır ve kütle denge konumundan farklı bir yerde durabilir. Hesap için {{arac:serbest|sönümlü serbest titreşim aracını}} kullanabilirsin.</p>`],
+["Harmonik zorlanmış titreşim ve rezonans",`
+<p>m·ẍ + c·ẋ + k·x = F<sub>0</sub>·sin(ωt). Çözüm, sönümle zamanla kaybolan <b>geçici (homojen)</b> kısım ve zorlama frekansında süren <b>kalıcı (özel)</b> kısımdan oluşur. Frekans oranı r = ω/ω<sub>n</sub>.</p>
+<p><b>Büyütme faktörü</b> M = X/δ<sub>st</sub> = 1/√((1 − r²)² + (2ζr)²), δ<sub>st</sub> = F<sub>0</sub>/k.</p>
+<ul>
+<li><b>r ≪ 1:</b> M ≈ 1; yay kuvveti baskındır, hareket kuvvetle aynı fazdadır.</li>
+<li><b>r ≈ 1 (rezonans):</b> Genlik en büyük değerine ulaşır ve yalnız sönümle sınırlanır (M ≈ 1/2ζ); faz açısı 90°'dir. Sönümsüz sistemde genlik zamanla sınırsız büyür.</li>
+<li><b>r ≫ 1:</b> M → 0; atalet baskındır, hareket kuvvete göre 180° ters fazdadır.</li>
+</ul>
+<p>Sönüm arttıkça rezonans tepesi küçülür ve en büyük genliğin olduğu frekans biraz sola kayar (r = √(1 − 2ζ²)). <b>Yarım güç noktaları</b> arasındaki frekans aralığından sönüm bulunabilir: ζ ≈ (ω<sub>2</sub> − ω<sub>1</sub>)/(2ω<sub>n</sub>); kalite faktörü Q = 1/2ζ.</p>
+<p><b>Dönen dengesizlik.</b> Dengesiz kütle m<sub>0</sub>, eksantriklik e ile dönerse zorlama kuvveti m<sub>0</sub>·e·ω² olur ve frekansın karesiyle büyür. Genlik çok yüksek frekansta m<sub>0</sub>e/m değerine yaklaşır. <b>Kritik hız (whirling)</b>: dönen milin dönme hızı yanal doğal frekansına eşit olduğunda mil büyük sehimler yapar; makineler kritik hızdan uzakta çalıştırılır ya da bu hızdan hızla geçilir.</p>`],
+["Titreşim yalıtımı ve ölçme",`
+<p><b>Geçirgenlik (iletkenlik) oranı</b> T<sub>r</sub>, tabana iletilen kuvvetin uygulanan kuvvete (ya da taban hareketinde kütle hareketinin taban hareketine) oranıdır: T<sub>r</sub> = √(1 + (2ζr)²)/√((1 − r²)² + (2ζr)²).</p>
+<ul>
+<li>Tüm sönüm değerleri için eğriler <b>r = √2</b>'de T<sub>r</sub> = 1 noktasından geçer.</li>
+<li><b>Yalıtım yalnız r &gt; √2 olduğunda</b> sağlanır (T<sub>r</sub> &lt; 1). Bunun için yalıtıcının doğal frekansı düşük olmalı; yani yumuşak yay ya da ağır bir taban kütlesi kullanılır.</li>
+<li>r &gt; √2 bölgesinde <b>sönümün artması yalıtımı kötüleştirir</b>; ama makine çalışmaya başlarken ve dururken rezonanstan geçtiği için bir miktar sönüm gereklidir.</li>
+</ul>
+<p><b>Titreşim ölçme cihazları.</b> Sismik cihazda küçük bir kütle yay ve sönümleyiciyle gövdeye bağlıdır. <b>Vibrometre (yer değiştirme ölçer)</b> düşük doğal frekanslıdır ve r ≫ 1'de çalışır; kütle neredeyse sabit kaldığı için bağıl hareket taban hareketine eşit olur. <b>İvmeölçer</b> yüksek doğal frekanslıdır ve r ≪ 1'de çalışır; bağıl hareket taban ivmesiyle orantılıdır. İvmeölçerler küçük ve hafif oldukları için en yaygın kullanılan cihazlardır; ζ ≈ 0,7 seçilerek kullanılabilir frekans aralığı genişletilir. Hesap için {{arac:zorlanmis|zorlanmış titreşim ve izolasyon aracını}} kullanabilirsin.</p>`],
+["İki ve çok serbestlik dereceli sistemler",`
+<p>n serbestlik dereceli sistemin <b>n doğal frekansı</b> ve her birine karşılık gelen bir <b>mod şekli</b> vardır. Hareket denklemi matris biçiminde [M]{ẍ} + [K]{x} = {0} yazılır; doğal frekanslar <b>det([K] − ω²[M]) = 0</b> frekans denkleminden bulunur.</p>
+<ul>
+<li><b>Mod şekli:</b> Sistem bir doğal frekansta titreşirken kütlelerin genlikleri arasındaki sabit orandır. Birinci modda kütleler genellikle aynı yönde, ikinci modda ters yönde hareket eder; ters fazlı hareketin olduğu, hiç hareket etmeyen noktaya <b>düğüm</b> denir.</li>
+<li><b>Ortogonallik:</b> Farklı mod şekilleri kütle ve direngenlik matrislerine göre ortogonaldir; bu sayede denklemler <b>modal analizle</b> birbirinden bağımsız tek serbestlik dereceli denklemlere ayrılabilir.</li>
+<li>Genel serbest titreşim, modların başlangıç koşullarına göre belirlenen bir toplamıdır; başlangıç koşulları yalnız bir mod şekline uyuyorsa sistem yalnız o modda titreşir.</li>
+<li><b>Bağlaşım (coupling):</b> Denklemlerin birbirine bağlı olması seçilen koordinatlara bağlıdır; uygun (asal) koordinatlarda bağlaşım ortadan kalkar.</li>
+</ul>
+<p><b>Dinamik titreşim yutucu (absorber).</b> Ana sisteme takılan küçük bir kütle-yay sistemi, doğal frekansı zorlama frekansına eşit seçilirse (√(k<sub>2</sub>/m<sub>2</sub>) = ω) ana kütlenin titreşimini sıfırlar; yutucu kütle zorlama kuvvetini dengeleyen kuvveti üretir. Sakıncası, rezonansın tek bir tepe yerine yutucu frekansının iki yanındaki iki yeni doğal frekansta ortaya çıkmasıdır; bu yüzden sabit frekanslı makinelerde kullanılır. Hesaplar için {{arac:ikisd|iki serbestlik dereceli sistem aracını}} ve {{arac:burultit|burulma titreşimi aracını}} kullanabilirsin.</p>`],
+["Sürekli sistemler ve yaklaşık yöntemler",`
+<p>Gergin tel, eksenel titreşen çubuk, burulan mil ve eğilen kiriş gibi sürekli sistemlerin sonsuz sayıda doğal frekansı vardır. Doğal frekanslar ve mod şekilleri <b>sınır koşullarına</b> (ankastre, serbest, basit mesnet) bağlıdır.</p>
+<ul>
+<li><b>Gergin tel:</b> Dalga hızı c = √(T/ρ<sub>L</sub>); iki ucu bağlı telde f<sub>n</sub> = n·c/(2L). Gerginlik artınca frekans artar; gitar telinin akordu böyle yapılır.</li>
+<li><b>Eksenel çubuk ve burulan mil:</b> Dalga hızları sırasıyla √(E/ρ) ve √(G/ρ)'dur.</li>
+<li><b>Eğilen kiriş (Euler–Bernoulli):</b> Doğal frekanslar √(EI/(ρA·L⁴)) ile orantılıdır; kiriş boyu iki katına çıkarsa doğal frekans dörtte birine iner.</li>
+</ul>
+<p><b>Yaklaşık yöntemler.</b> <b>Rayleigh yöntemi</b>, varsayılan bir mod şekliyle temel doğal frekansı bulur; sonuç her zaman <b>gerçek değere eşit ya da büyüktür</b> (üst sınır). Statik çökme eğrisi iyi bir varsayımdır. <b>Dunkerley formülü</b> 1/ω<sub>1</sub>² ≈ Σ1/ω<sub>i</sub>² ise temel frekans için alt sınır verir. Rayleigh–Ritz, Holzer (burulma sistemleri) ve sonlu elemanlar yöntemleri daha çok mod ve karmaşık geometriler için kullanılır.</p>
+<p><b>Titreşim kontrolü.</b> Doğal frekansı zorlama frekansından uzaklaştırmak (direngenlik veya kütle değiştirmek), dengesizliği gidermek (balans), sönüm eklemek, yalıtıcı kullanmak ve dinamik yutucu takmak başlıca yöntemlerdir.</p>`]
+],
+quiz:[
+["Titreşen bir sistemde enerji hangi iki biçim arasında gidip gelir?",["Potansiyel ve kinetik enerji", "Isı ve iş", "Kimyasal ve elektrik enerjisi", "İç enerji ve entalpi"],0,"Sönümleyici enerjiyi ısıya çevirerek harcar."],
+["Serbest titreşimde sistem hangi frekansta titreşir?",["Kendi doğal frekansında", "Zorlama frekansında", "Her zaman 1 Hz'de", "Başlangıç hızına eşit frekansta"],0,"Zorlanmış titreşimin kalıcı kısmı zorlama frekansındadır."],
+["Serbestlik derecesi neyi ifade eder?",["Sistemin konumunu tanımlamak için gereken bağımsız koordinat sayısını", "Sistemdeki yay sayısını", "Doğal frekansın değerini", "Sönüm oranını"],0,"Sürekli sistemlerin sonsuz serbestlik derecesi vardır."],
+["İki yay seri bağlanırsa eşdeğer yay katsayısı için hangisi doğrudur?",["1/k_eş = 1/k1 + 1/k2", "k_eş = k1 + k2", "k_eş = k1·k2", "k_eş = k1 − k2"],0,"Seri bağlantı en yumuşak yaydan da yumuşaktır."],
+["Ucunda yük olan ankastre kirişin eşdeğer yay katsayısı hangisidir?",["3EI/L³", "48EI/L³", "EA/L", "GJ/L"],0,"Basit mesnetli kirişin ortasında 48EI/L³."],
+["Sönümsüz tek serbestlik dereceli sistemin doğal frekansı (rad/s) hangisidir?",["√(k/m)", "k/m", "√(m/k)", "2π·k/m"],0,"fn = ωn/2π Hz."],
+["Kütle dört katına çıkarılırsa doğal frekans nasıl değişir?",["Yarıya iner", "Dört katına çıkar", "İki katına çıkar", "Değişmez"],0,"ωn ∝ 1/√m."],
+["Doğal frekans neye bağlı değildir?",["Başlangıç koşullarına", "Kütleye", "Yay katsayısına", "Sistemin geometrisine"],0,"Genlik ve faz başlangıç koşullarına bağlıdır."],
+["Düşey asılı bir kütle-yay sisteminde yerçekiminin etkisi nedir?",["Yalnız statik denge konumunu değiştirir", "Doğal frekansı iki katına çıkarır", "Sönüm oluşturur", "Hareketi engeller"],0,"Hareket statik dengeden ölçülürse denklemde görünmez; ωn = √(g/δst)."],
+["Yay kütlesi ihmal edilemiyorsa yaklaşık olarak ne yapılır?",["Kütleye yay kütlesinin üçte biri eklenir", "Yay kütlesinin tamamı eklenir", "Yay katsayısı iki katına çıkarılır", "Yay kütlesi çıkarılır"],0,"Rayleigh yöntemiyle elde edilir."],
+["Kritik sönüm katsayısı hangisidir?",["2√(km)", "√(km)", "k/m", "2m/k"],0,"cc = 2mωn."],
+["Sönüm oranı ζ < 1 olan sistemin serbest hareketi nasıldır?",["Genliği üstel azalan salınım", "Salınımsız yavaş dönüş", "Sabit genlikli salınım", "Üstel büyüyen hareket"],0,"Az sönümlü durum."],
+["Salınım yapmadan denge konumuna en hızlı dönen sistem hangisidir?",["Kritik sönümlü", "Aşırı sönümlü", "Sönümsüz", "Az sönümlü"],0,"ζ = 1."],
+["Sönümlü doğal frekans ile sönümsüz doğal frekans arasındaki ilişki nedir?",["ωd = ωn·√(1 − ζ²)", "ωd = ωn·(1 + ζ)", "ωd = ωn/ζ", "ωd = ωn"],0,"Sönüm frekansı biraz düşürür."],
+["Logaritmik azalma ne amaçla kullanılır?",["Deneysel olarak sönüm oranını bulmak için", "Yay katsayısını bulmak için", "Kütleyi ölçmek için", "Zorlama kuvvetini bulmak için"],0,"δ = ln(x1/x2) ≈ 2πζ."],
+["Coulomb (kuru sürtünme) sönümünde genlik nasıl azalır?",["Her yarım çevrimde sabit miktarda, doğrusal olarak", "Üstel olarak", "Hiç azalmaz", "Frekansla orantılı olarak"],0,"Viskoz sönümde azalma üsteldir."],
+["Zorlanmış titreşimde geçici kısma ne olur?",["Sönüm nedeniyle zamanla kaybolur", "Sürekli büyür", "Kalıcı kısma eşittir", "Zorlama frekansında sürer"],0,"Kalıcı kısım zorlama frekansında devam eder."],
+["Rezonans ne zaman oluşur?",["Zorlama frekansı doğal frekansa eşit olduğunda", "Zorlama frekansı sıfır olduğunda", "Sönüm çok büyük olduğunda", "Kütle sıfır olduğunda"],0,"r = ω/ωn = 1."],
+["Rezonansta en büyük genliği sınırlayan nedir?",["Sönüm", "Kütle", "Yay katsayısı", "Zorlama frekansı"],0,"M ≈ 1/(2ζ)."],
+["Rezonansta kuvvet ile yer değiştirme arasındaki faz açısı kaçtır?",["90°", "0°", "180°", "45°"],0,"Sönüm değerinden bağımsız olarak r = 1'de faz 90°'dir."],
+["Frekans oranı r ≫ 1 iken büyütme faktörü nasıl davranır?",["Sıfıra yaklaşır, hareket kuvvete göre ters fazdadır", "1'e yaklaşır", "Sonsuza gider", "Sönüme eşit olur"],0,"Atalet baskındır."],
+["Sönüm arttıkça rezonans eğrisinin tepesi nasıl değişir?",["Küçülür ve biraz düşük frekansa kayar", "Büyür", "Değişmez", "Yüksek frekansa kayar"],0,"En büyük genlik r = √(1 − 2ζ²)'de."],
+["Dönen dengesizlikten doğan zorlama kuvveti dönme hızıyla nasıl değişir?",["Hızın karesiyle artar", "Hızla doğrusal artar", "Hızdan bağımsızdır", "Hızla azalır"],0,"F = m0·e·ω²."],
+["Dönen milin kritik hızı (whirling) nedir?",["Dönme hızının milin yanal doğal frekansına eşit olduğu hız", "Milin kırıldığı hız", "Motorun en yüksek devri", "Ses hızı"],0,"Bu hızda mil büyük sehim yapar."],
+["Titreşim yalıtımı hangi frekans oranında sağlanır?",["r > √2", "r < 1", "r = 1", "r < √2"],0,"Tr < 1 yalnız r > √2'de."],
+["r > √2 bölgesinde sönümün artırılması iletkenlik oranını nasıl etkiler?",["Artırır, yani yalıtımı kötüleştirir", "Azaltır", "Etkilemez", "Sıfırlar"],0,"Ama rezonanstan geçerken sönüm gereklidir."],
+["İyi bir titreşim yalıtımı için yalıtıcı nasıl seçilmelidir?",["Doğal frekansı zorlama frekansından çok düşük olacak şekilde yumuşak", "Çok sert", "Doğal frekansı zorlama frekansına eşit", "Sönümü çok yüksek"],0,"Yumuşak yay veya ağır taban kütlesi."],
+["İvmeölçer hangi frekans bölgesinde çalışır?",["r ≪ 1 (doğal frekansı ölçülen frekanstan çok yüksek)", "r ≫ 1", "r = 1", "r = √2"],0,"Bağıl hareket taban ivmesiyle orantılıdır."],
+["Vibrometre (yer değiştirme ölçer) için hangisi doğrudur?",["Düşük doğal frekanslıdır ve r ≫ 1'de çalışır", "Yüksek doğal frekanslıdır", "Rezonansta çalışır", "Yalnız sönümsüz sistemlerde kullanılır"],0,"Kütle neredeyse sabit kalır."],
+["n serbestlik dereceli bir sistemin kaç doğal frekansı vardır?",["n", "1", "2n", "Sonsuz"],0,"Her birine bir mod şekli karşılık gelir."],
+["Çok serbestlik dereceli sistemin doğal frekansları nasıl bulunur?",["det([K] − ω²[M]) = 0 denkleminden", "Kütlelerin toplamından", "Yalnız en büyük yay katsayısından", "Logaritmik azalmadan"],0,"Frekans (karakteristik) denklemi."],
+["Mod şekli neyi gösterir?",["Sistem bir doğal frekansta titreşirken genlikler arasındaki sabit oranı", "Genliklerin mutlak değerlerini", "Sönüm oranını", "Zorlama kuvvetini"],0,"Mutlak genlik başlangıç koşullarına bağlıdır."],
+["Mod şekillerinin ortogonalliği ne sağlar?",["Denklemlerin modal analizle bağımsız denklemlere ayrılmasını", "Sönümün sıfır olmasını", "Doğal frekansların eşit olmasını", "Rezonansın önlenmesini"],0,"Kütle ve direngenlik matrislerine göre ortogonaldir."],
+["İki kütleli sistemin ikinci modunda kütleler genellikle nasıl hareket eder?",["Ters yönde", "Aynı yönde", "Hiç hareket etmez", "Yalnız biri hareket eder"],0,"Arada hareketsiz bir düğüm noktası oluşur."],
+["Dinamik titreşim yutucu ana kütlenin titreşimini ne zaman sıfırlar?",["Yutucunun doğal frekansı zorlama frekansına eşit olduğunda", "Yutucu kütlesi ana kütleye eşit olduğunda", "Sönüm çok büyük olduğunda", "Zorlama frekansı sıfır olduğunda"],0,"√(k2/m2) = ω."],
+["Dinamik yutucunun sakıncası nedir?",["Yutucu frekansının iki yanında iki yeni rezonans frekansı oluşması", "Ana kütleyi ağırlaştırmaması", "Her frekansta çalışması", "Sönüm gerektirmemesi"],0,"Bu yüzden sabit frekanslı makinelerde kullanılır."],
+["İki ucu bağlı gergin telin gerginliği artırılırsa doğal frekans nasıl değişir?",["Artar", "Azalır", "Değişmez", "Sıfır olur"],0,"c = √(T/ρL), fn = nc/2L."],
+["Basit mesnetli bir kirişin boyu iki katına çıkarılırsa temel doğal frekansı nasıl değişir?",["Dörtte birine iner", "Yarıya iner", "İki katına çıkar", "Değişmez"],0,"ω ∝ 1/L²."],
+["Rayleigh yöntemiyle bulunan temel doğal frekans için hangisi doğrudur?",["Gerçek değere eşit ya da ondan büyüktür", "Her zaman gerçek değerden küçüktür", "Her zaman tam doğrudur", "Sıfırdır"],0,"Üst sınır verir; Dunkerley alt sınır verir."],
+["Aşağıdakilerden hangisi titreşimi azaltma yöntemi değildir?",["Doğal frekansı zorlama frekansına eşitlemek", "Dönen parçaları balans etmek", "Sönüm eklemek", "Yalıtıcı kullanmak"],0,"Bu rezonansa yol açar."],
+],
+open:[
+["Titreşimleri sınıflandırınız; serbest ve zorlanmış titreşim arasındaki farkı açıklayınız.","Serbest (başlangıç koşuluyla başlar, doğal frekansta) ve zorlanmış (sürekli dış uyarı, kalıcı durumda zorlama frekansında); sönümsüz ve sönümlü; doğrusal ve doğrusal olmayan; deterministik ve rastgele; ayrık ve sürekli sistemler. Zorlanmışta zorlama frekansı doğal frekansa eşit olunca rezonans oluşur; serbestte genlik başlangıç koşullarına bağlıdır, zorlanmışta kuvvet genliği, frekans oranı ve sönüme."],
+["Tek serbestlik dereceli sönümlü sistemin hareket denklemini yazınız; sönüm oranına göre hareket türlerini açıklayınız.","mẍ + cẋ + kx = 0; ωn = √(k/m), cc = 2√(km), ζ = c/cc. ζ < 1: x = X e^(−ζωn t) sin(ωd t + φ), ωd = ωn√(1−ζ²), üstel azalan salınım. ζ = 1: x = (A + Bt)e^(−ωn t), salınımsız en hızlı dönüş. ζ > 1: iki üstel terim, salınımsız yavaş dönüş. Logaritmik azalma δ = ln(x1/x2) = 2πζ/√(1−ζ²) ile ζ deneysel bulunur."],
+["Harmonik zorlanmış titreşimde büyütme faktörünü ve faz açısını frekans oranına göre tartışınız.","M = 1/√((1−r²)² + (2ζr)²), tanφ = 2ζr/(1−r²). r ≪ 1: M ≈ 1, φ ≈ 0, yay baskın. r = 1: rezonans, M = 1/2ζ (sönümsüzde sonsuz), φ = 90°, sönüm baskın. r ≫ 1: M → 0, φ → 180°, atalet baskın. Sönüm arttıkça tepe küçülür ve r = √(1−2ζ²)'ye kayar. Yarım güç noktaları ile ζ ≈ Δω/2ωn."],
+["Titreşim yalıtımını açıklayınız; iletkenlik oranının frekans oranı ve sönümle değişimini tartışınız.","Tr = iletilen kuvvet / uygulanan kuvvet (ya da kütle/taban hareketi) = √(1+(2ζr)²)/√((1−r²)²+(2ζr)²). Bütün eğriler r = √2'de Tr = 1'den geçer. r < √2: Tr > 1, yükseltme; r > √2: Tr < 1, yalıtım. Yalıtım için yalıtıcının doğal frekansı düşük (yumuşak yay, ağır taban). r > √2'de sönüm Tr'yi artırır; ama başlangıç-duruşta rezonanstan geçerken sönüm gereklidir; uygun bir orta değer seçilir."],
+["Titreşim ölçme cihazlarının (vibrometre ve ivmeölçer) çalışma ilkesini açıklayınız.","Sismik cihaz: gövdeye yay ve sönümleyiciyle bağlı kütle; kütle ile gövdenin bağıl hareketi Z ölçülür; Z/Y = r²/√((1−r²)²+(2ζr)²). Vibrometre: düşük ωn, r ≫ 1, Z ≈ Y; büyük ve ağırdır. İvmeölçer: yüksek ωn, r ≪ 1, Z ≈ ω²Y/ωn² = ivme/ωn²; küçük, hafif, yaygın; ζ ≈ 0,7 ile doğrusal aralık genişler. Hız ölçerler (velometre) de benzer ilkeyle çalışır."],
+["İki serbestlik dereceli sistemde doğal frekansları, mod şekillerini ve düğüm noktasını açıklayınız.","[M]{ẍ} + [K]{x} = 0; x = X sin ωt varsayımıyla ([K] − ω²[M]){X} = 0; önemsiz olmayan çözüm için det = 0 → iki doğal frekans. Her frekans için genlik oranı (mod şekli) bulunur: birinci mod kütleler aynı fazda, ikinci mod ters fazda; ters fazlı modda hareketsiz nokta düğümdür. Genel çözüm iki modun toplamı; katsayılar başlangıç koşullarından. Modlar ortogonaldir; modal koordinatlarla denklemler ayrışır."],
+["Dinamik titreşim yutucunun çalışma ilkesini açıklayınız; üstün ve sakıncalı yönlerini belirtiniz.","Ana sisteme (m1, k1) küçük bir m2-k2 eklenir. √(k2/m2) = ω seçilirse ana kütlenin genliği X1 = 0 olur; yutucu kütle −F0/k2 genlikle hareket ederek yay kuvvetiyle zorlama kuvvetini dengeler. Üstün: basit, enerji harcamaz, sabit frekansta tam etkili. Sakınca: iki yeni doğal frekans oluşur (birinin altında, birinin üstünde), frekans değişirse ya da kalkış-duruşta büyük genlik; yutucuya sönüm eklemek geniş bantta etkiyi artırır ama tam sıfırlamayı kaldırır."],
+["Sürekli sistemlerde doğal frekansları ve Rayleigh yöntemini açıklayınız.","Tel, çubuk, mil ve kirişin sonsuz doğal frekansı ve mod şekli vardır; sınır koşullarına bağlıdır. Tel: fn = n·√(T/ρL)/(2L); eksenel çubuk √(E/ρ), burulma √(G/ρ) dalga hızıyla; kiriş ω ∝ √(EI/ρAL⁴). Rayleigh: sönümsüz sistemde en büyük kinetik enerji = en büyük potansiyel enerji; varsayılan bir mod şekliyle (ör. statik çökme eğrisi) temel frekans bulunur; sonuç üst sınırdır, mod şekli doğruya ne kadar yakınsa o kadar doğrudur. Dunkerley alt sınır, Rayleigh-Ritz ve sonlu elemanlar daha çok mod için."],
+]
+});
+/* @@titresim sonu */
+
+/* @@mdin başı */
+/* Makine Dinamiği Konu Özeti ve Sözel Test */
+SOZEL.push({
+id:"mdinamik",course:26,slug:"makine-dinamigi-konu-ozeti-sozel-test",name:'Konu özeti ve sözel test',
+title:"Makine Dinamiği Konu Özeti ve Sözel Test",
+desc:"Makine Dinamiği dersi için konu özeti: kinematik çiftler ve serbestlik derecesi, Grashof kuralı, hız ve ivme analizi, ani dönme merkezleri ve Coriolis ivmesi, krank-biyel mekanizması, dinamik kuvvet analizi, volan ve hız düzgünsüzlüğü, statik ve dinamik balans, pistonlu motor balansı, kamlar, dişli dizileri ve jiroskopik etki. Çoktan seçmeli test ve açık uçlu sınav soruları.",
+intro:"Makine Dinamiği sınavlarında hesap sorularının yanında kavram soruları da gelir: Grashof kuralı, ani dönme merkezleri, Coriolis ivmesi, volanın görevi, statik ve dinamik balans farkı, motorlarda birincil ve ikincil kuvvetler gibi. Bu sayfada bu konuları kısa bir özet hâlinde topladık; sonunda kendini deneyebileceğin çoktan seçmeli bir test ve açık uçlu sorular var. Hesaplar için ilgili araçlara bağlantı verdik.",
+sec:[
+["Mekanizmalar: temel kavramlar ve serbestlik derecesi",`
+<p class="note">Bu sayfa ders sunularına değil, genel makine dinamiği bilgisine dayanır. Hocanın gösterimi ve kapsamı farklı olabilir; kendi ders notlarınla karşılaştır.</p>
+<p><b>Mekanizma</b>, hareketi ve kuvveti istenen biçimde ileten, birbirine mafsallarla bağlı rijit uzuvlar topluluğudur; uzuvlardan biri sabit (gövde) kabul edilir. <b>Makine</b> ise enerji dönüştürüp iş yapan mekanizmalar bütünüdür. Uzuvları birbirine bağlayan eleman çiftlerine <b>kinematik çift (mafsal)</b> denir.</p>
+<ul>
+<li><b>Alt çiftler</b> yüzey temaslıdır: döner mafsal (pim), kayar mafsal (prizmatik), vida, silindirik, küresel ve düzlemsel çiftler. Döner ve kayar mafsal 1 serbestlik derecesi bırakır.</li>
+<li><b>Üst çiftler</b> nokta ya da çizgi temaslıdır: kam-izleyici, dişli dişleri, kayarak yuvarlanan teker; düzlemde 2 serbestlik derecesi bırakır.</li>
+</ul>
+<p><b>Serbestlik derecesi (Grübler–Kutzbach).</b> Düzlem mekanizmada F = 3(n − 1) − 2j<sub>1</sub> − j<sub>2</sub>; n uzuv sayısı (gövde dâhil), j<sub>1</sub> tek serbestlikli (alt) çiftler, j<sub>2</sub> iki serbestlikli (üst) çiftlerdir. F = 1 ise mekanizma tek bir girişle tam belirlenir; F = 0 ise yapı (kafes), F &lt; 0 ise hiperstatik yapıdır. Formül geometriye bakmadığı için bazı özel ölçülerde yanıltıcı sonuç verebilir (ör. paralel uzuvlu mekanizmalar).</p>
+<p><b>Dört çubuk mekanizması ve Grashof kuralı.</b> En kısa uzuv s, en uzun l, diğerleri p ve q ise <b>s + l ≤ p + q</b> koşulu sağlandığında en az bir uzuv tam tur dönebilir. Bu durumda en kısa uzuv krank (gövdeye komşuysa) olarak krank-sarkaç, gövde olarak çift krank, karşısındaki uzuv gövde olarak çift sarkaç mekanizması elde edilir. Koşul sağlanmıyorsa hiçbir uzuv tam tur atamaz (üç sarkaç). <b>Ölü konumlarda</b> giriş uzvu ile biyel aynı doğrultuya gelir; mekanizma çıkış tarafından sürülürse kilitlenir. <b>İletim açısı</b> biyel ile çıkış uzvu arasındaki açıdır; 40°'nin altına düşmesi istenmez.</p>`],
+["Kinematik analiz: hız ve ivme",`
+<p><b>Konum analizi</b> vektör döngü denklemleriyle yapılır; dört çubukta her giriş açısı için iki çözüm (açık ve çapraz montaj) vardır.</p>
+<p><b>Hız analizi.</b> Rijit bir uzuv üzerindeki iki noktanın bağıl hızı, aralarındaki doğruya diktir: V<sub>B</sub> = V<sub>A</sub> + ω × r<sub>B/A</sub>. Hız çokgenleri, analitik yöntem ya da <b>ani dönme merkezleri</b> kullanılır. Bir uzvun ani dönme merkezinde o an hızı sıfırdır; n uzuvlu mekanizmada n(n − 1)/2 ani merkez vardır. <b>Kennedy teoremi</b>: birbirine göre hareket eden üç uzvun üç ani merkezi aynı doğru üzerindedir.</p>
+<p><b>İvme analizi.</b> Rijit uzuv üzerinde bağıl ivmenin iki bileşeni vardır: uzva doğru yönelen <b>normal (merkezcil)</b> bileşen ω²·r ve uzva dik <b>teğetsel</b> bileşen α·r. Dönen bir uzuv üzerinde kayan bir noktanın ivmesinde ayrıca <b>Coriolis ivmesi</b> 2·ω·V<sub>bağıl</sub> bulunur; kayar mafsallı mekanizmalarda (ör. kızaklı mekanizmalar) mutlaka hesaba katılmalıdır.</p>
+<p><b>Krank-biyel mekanizması.</b> İçten yanmalı motorların ve kompresörlerin temelidir. Piston hızı ve ivmesi yaklaşık olarak x ≈ r·(1 − cosθ) + (r²/4l)·(1 − cos2θ) ifadesinin türevleriyle bulunur; λ = r/l biyel oranıdır. Biyel sonsuz uzunsa hareket basit harmoniktir; gerçek biyelde ivmede ikinci harmonik (2θ) terimi ortaya çıkar. Hesap için {{arac:krankbiyel|krank-biyel mekanizması aracını}} kullanabilirsin.</p>`],
+["Kuvvet analizi",`
+<p><b>Statik kuvvet analizi</b> atalet kuvvetlerinin dış yüklere göre küçük olduğu yavaş makinelerde yapılır; her uzuv için ΣF = 0 ve ΣM = 0 yazılır. İki kuvvet uzvunda kuvvetler uzuv ekseni boyunca, eşit ve zıt yönlüdür; üç kuvvet uzvunda kuvvetlerin doğrultuları tek noktada kesişir.</p>
+<p><b>Dinamik kuvvet analizi.</b> Hızlı makinelerde atalet kuvvetleri belirleyicidir. <b>D'Alembert ilkesi</b>: her uzva −m·a<sub>G</sub> atalet kuvveti ve −I<sub>G</sub>·α atalet momenti eklenerek dinamik problem statik denge problemi gibi çözülür. Böylece mafsal kuvvetleri ve giriş uzvunu sürmek için gereken tork bulunur. <b>Sanal iş yöntemi</b>, mafsal kuvvetlerini hesaplamadan giriş torkunu doğrudan verir: Σ(F·V + T·ω) = 0.</p>
+<p><b>Sürtünme.</b> Mafsallarda sürtünme dairesi, kayar çiftlerde sürtünme açısı ile hesaba katılır; sürtünme gereken giriş torkunu artırır ve mekanik verimi düşürür.</p>`],
+["Volan ve hız düzgünsüzlüğü",`
+<p>Pistonlu makinelerde motorun ürettiği tork bir çevrim boyunca büyük dalgalanmalar gösterir, oysa yük torku genellikle yaklaşık sabittir. Tork fazlası olduğunda hız artar, eksiği olduğunda azalır. <b>Volan</b>, büyük atalet momentiyle bu enerji farkını depolayıp geri vererek hız dalgalanmasını sınırlar; ortalama gücü artırmaz, yalnız hızı düzgünleştirir.</p>
+<ul>
+<li><b>Hız düzgünsüzlük derecesi</b> C<sub>s</sub> = (ω<sub>maks</sub> − ω<sub>min</sub>)/ω<sub>ort</sub>.</li>
+<li><b>En büyük enerji dalgalanması</b> ΔE, tork-açı diyagramında ortalama torkun üstünde ve altında kalan alanlardan bulunur.</li>
+<li>Gereken atalet momenti I = ΔE/(C<sub>s</sub>·ω<sub>ort</sub>²). Daha düzgün hız (küçük C<sub>s</sub>) ve daha düşük devir daha büyük volan gerektirir.</li>
+<li>Aynı kütleyle en büyük atalet momenti için kütle çevreye toplanır (jant tipi volan); janttaki çevresel gerilme hızın karesiyle arttığı için volanın çevresel hızı malzeme dayanımıyla sınırlıdır.</li>
+<li>Silindir sayısı arttıkça tork dalgalanması azalır ve gereken volan küçülür.</li>
+</ul>
+<p>Volan, çevrim içindeki hız dalgalanmasını; <b>regülatör (governor)</b> ise yük değişimine göre yakıt beslemesini ayarlayarak ortalama hızı kontrol eder. Hesap için {{arac:volan|volan boyutlandırma aracını}} kullanabilirsin.</p>`],
+["Balans (dengeleme)",`
+<p><b>Dönen kütlelerin balansı.</b> Dengesiz kütleler dönerken yataklara dönme hızının karesiyle büyüyen merkezkaç kuvvetleri iletir; bu titreşim, gürültü ve yatak hasarına yol açar.</p>
+<ul>
+<li><b>Statik balans:</b> Toplam merkezkaç kuvvetinin sıfır olmasıdır (Σm·r = 0); ağırlık merkezi dönme ekseni üzerindedir ve rotor her konumda durabilir. İnce diskler için yeterlidir.</li>
+<li><b>Dinamik balans:</b> Hem kuvvetlerin hem de momentlerin sıfır olmasıdır (Σm·r = 0 ve Σm·r·l = 0). Uzun rotorlarda farklı düzlemlerdeki kütleler statik balanslı olsa bile bir moment (kuvvet çifti) oluşturabilir. Herhangi bir dengesizlik, seçilen <b>iki düzleme</b> eklenen iki kütleyle tamamen giderilebilir.</li>
+<li>Dinamik balans statik balansı içerir; tersi doğru değildir.</li>
+</ul>
+<p><b>Pistonlu makinelerin balansı.</b> Piston ve biyelin öteleme yapan kütlesinin atalet kuvveti <b>birincil</b> (cosθ, krank hızında) ve <b>ikincil</b> (λ·cos2θ, krank hızının iki katında) bileşenlerden oluşur. Tek silindirde krank karşı ağırlığı birincil kuvvetin yalnız bir kısmını dengeleyebilir; fazlası dik yönde yeni bir dengesizlik oluşturur. Çok silindirli motorlarda krank dizilişi uygun seçilerek kuvvetler ve momentler dengelenir: sıra tipi altı silindirli motorda birincil ve ikincil kuvvetler ve momentler tamamen dengelidir; sıra tipi dört silindirlide ise ikincil kuvvetler dengelenmez ve bunun için ters yönde krankın iki katı hızla dönen <b>balans milleri</b> (Lanchester) kullanılır. Hesap için {{arac:balans|dönen kütlelerin balansı aracını}} kullanabilirsin.</p>`],
+["Kamlar, dişli dizileri ve jiroskopik etki",`
+<p><b>Kam mekanizmaları.</b> Kam, döner hareketi izleyicide istenen bir öteleme ya da salınım hareketine çevirir. İzleyici türleri: bıçak ağızlı, makaralı, düz tabanlı (mantar) ve küresel tabanlı. İzleyici hareket eğrileri: sabit hız (uçlarda sonsuz ivme, darbe), basit harmonik, sabit ivme (parabolik) ve sikloidal (ivme sürekli, sarsıntı en az). Yüksek hızlarda ivmenin ve sarsıntının (jerk) sürekli olması istenir. <b>Basınç açısı</b> izleyicinin hareket yönü ile kam-izleyici temas normali arasındaki açıdır; büyük olursa izleyicide yanal kuvvet ve sıkışma oluşur (genellikle 30°'nin altında tutulur); kam temel dairesi büyütülerek azaltılır.</p>
+<p><b>Dişli dizileri.</b> Basit dişli dizisinde ara dişliler çevrim oranını değiştirmez, yalnız dönme yönünü değiştirir. Bileşik dizide aynı mile bağlı iki dişli büyük çevrim oranları sağlar. <b>Planet (episiklik) dişli dizilerinde</b> bazı dişli eksenleri de döner; küçük hacimde büyük çevrim oranı verir, otomatik şanzımanlarda ve diferansiyellerde kullanılır; çözümleme <b>Willis</b> (tablo) yöntemiyle, kol sabitmiş gibi düşünülerek yapılır.</p>
+<p><b>Jiroskopik etki.</b> Açısal momentumu H = I·ω olan bir rotorun dönme ekseni Ω hızıyla döndürülürse (presesyon) <b>jiroskopik moment</b> M = I·ω·Ω gerekir. Bu moment gemilerde, uçaklarda, motosikletlerde ve virajdaki araçlarda tekerlek ve motorların yataklarına ek yükler getirir; ayrıca jiroskoplarla yön ölçümü ve dengeleme yapılır.</p>`]
+],
+quiz:[
+["Mekanizmada uzuvları birbirine bağlayan elemanlara ne denir?",["Kinematik çift (mafsal)", "Volan", "Regülatör", "Balans kütlesi"],0,"Alt ve üst çiftler olarak ayrılır."],
+["Aşağıdakilerden hangisi üst çifttir?",["Kam ile izleyicisi", "Pim mafsal", "Kayar mafsal", "Vida çifti"],0,"Üst çiftler nokta ya da çizgi temaslıdır."],
+["Düzlem mekanizmada bir döner mafsal kaç serbestlik derecesi bırakır?",["1", "2", "3", "0"],0,"İki serbestliği kısıtlar."],
+["Grübler-Kutzbach formülü hangisidir?",["F = 3(n − 1) − 2j1 − j2", "F = 6n − j1", "F = n − j", "F = 3n + 2j1"],0,"n gövde dâhil uzuv sayısıdır."],
+["Serbestlik derecesi sıfır çıkan bir uzuv grubu nedir?",["Yapı (kafes)", "Tek girişli mekanizma", "İki girişli mekanizma", "Planet dişli"],0,"Hareket edemez."],
+["Grashof koşulu hangisidir (s en kısa, l en uzun uzuv)?",["s + l ≤ p + q", "s + l > p + q", "s = l", "p + q = 0"],0,"Koşul sağlanırsa en az bir uzuv tam tur döner."],
+["Grashof koşulunu sağlayan dört çubukta en kısa uzuv gövde yapılırsa ne elde edilir?",["Çift krank mekanizması", "Krank-sarkaç", "Çift sarkaç", "Yapı"],0,"Gövdeye komşu en kısa uzuv krank-sarkaç verir."],
+["İletim açısı için hangisi doğrudur?",["Çok küçük olması kuvvet iletimini kötüleştirir", "Her zaman 0° olmalıdır", "Hızı belirler", "Serbestlik derecesine eşittir"],0,"Genellikle 40°'nin altına düşmesi istenmez."],
+["Mekanizmanın ölü konumunda ne olur?",["Giriş uzvu ile biyel aynı doğrultuya gelir", "Tüm hızlar sonsuz olur", "Mekanizma parçalanır", "Serbestlik derecesi 3 olur"],0,"Çıkıştan sürülürse kilitlenir."],
+["Rijit bir uzuv üzerindeki iki noktanın bağıl hızının doğrultusu nedir?",["İki noktayı birleştiren doğruya dik", "İki noktayı birleştiren doğru boyunca", "Her zaman yatay", "Her zaman düşey"],0,"VB/A = ω × rB/A."],
+["Bir uzvun ani dönme merkezinde o anki hızı nedir?",["Sıfır", "En büyük", "Ses hızı", "Açısal hıza eşit"],0,"Uzuv o an bu nokta etrafında dönüyor gibidir."],
+["6 uzuvlu bir mekanizmada kaç ani dönme merkezi vardır?",["15", "6", "12", "30"],0,"n(n − 1)/2."],
+["Kennedy teoremi neyi söyler?",["Birbirine göre hareket eden üç uzvun ani merkezleri aynı doğru üzerindedir", "Ani merkez sayısı uzuv sayısına eşittir", "Hız her zaman sabittir", "İvme sıfırdır"],0,"Görünmeyen ani merkezlerin bulunmasında kullanılır."],
+["Sabit açısal hızla dönen bir uzuv üzerindeki noktanın ivmesi için hangisi doğrudur?",["Yalnız merkeze yönelen normal bileşen vardır", "Yalnız teğetsel bileşen vardır", "İvme sıfırdır", "Coriolis ivmesi vardır"],0,"α = 0 ise teğetsel bileşen yoktur."],
+["Coriolis ivmesi ne zaman ortaya çıkar?",["Dönen bir uzuv üzerinde nokta bağıl olarak kaydığında", "Uzuv yalnız ötelendiğinde", "Mekanizma durduğunda", "Yalnız dişlilerde"],0,"Büyüklüğü 2ωV_bağıl."],
+["Biyeli sonsuz uzun kabul edilen krank-biyel mekanizmasında pistonun hareketi nasıldır?",["Basit harmonik", "Sabit hızlı", "Sabit ivmeli", "Rastgele"],0,"Gerçek biyelde ikinci harmonik terim eklenir."],
+["Krank-biyel mekanizmasında piston ivmesindeki ikinci harmonik terim neden kaynaklanır?",["Biyelin sonlu uzunluğundan", "Krank yarıçapının sıfır olmasından", "Sürtünmeden", "Volandan"],0,"λ = r/l ile orantılıdır."],
+["İki kuvvet uzvunda kuvvetler için hangisi doğrudur?",["Uzuv ekseni boyunca, eşit ve zıt yönlüdür", "Birbirine diktir", "Aynı yönlüdür", "Sıfırdır"],0,"Üç kuvvet uzvunda kuvvet doğrultuları tek noktada kesişir."],
+["D'Alembert ilkesine göre dinamik analiz nasıl yapılır?",["Atalet kuvvetleri ve momentleri eklenerek statik denge problemi gibi", "Kütleler ihmal edilerek", "Yalnız hızlar kullanılarak", "Sürtünme sıfır alınarak"],0,"−m·aG ve −IG·α eklenir."],
+["Mafsal kuvvetlerini hesaplamadan giriş torkunu doğrudan veren yöntem hangisidir?",["Sanal iş yöntemi", "Grübler formülü", "Grashof kuralı", "Willis yöntemi"],0,"Σ(F·V + T·ω) = 0."],
+["Volanın görevi nedir?",["Bir çevrim içindeki hız dalgalanmasını azaltmak", "Ortalama gücü artırmak", "Ortalama hızı yük değişimine göre ayarlamak", "Motoru soğutmak"],0,"Ortalama hızı regülatör kontrol eder."],
+["Hız düzgünsüzlük derecesi nasıl tanımlanır?",["(ωmaks − ωmin)/ωort", "ωmaks/ωmin", "ωort/ωmaks", "ωmaks + ωmin"],0,"Küçük değer daha düzgün hız demektir."],
+["Gereken volan atalet momenti hangisidir?",["I = ΔE/(Cs·ωort²)", "I = ΔE·Cs·ωort²", "I = Cs/ΔE", "I = ΔE/ωort"],0,"Daha düşük devir daha büyük volan gerektirir."],
+["Aynı kütleyle en büyük atalet momentini veren volan tasarımı hangisidir?",["Kütlenin çevreye toplandığı jant tipi", "Dolu ince disk", "Kütlenin merkeze toplandığı", "Küre"],0,"I ∝ m·r²."],
+["Volanın çevresel hızını sınırlayan nedir?",["Janttaki çevresel gerilmenin hızın karesiyle artması", "Hava direnci tek başına", "Yağlama", "Volanın rengi"],0,"Malzeme dayanımı sınır koyar."],
+["Silindir sayısı arttıkça gereken volan nasıl değişir?",["Küçülür", "Büyür", "Değişmez", "Sonsuz olur"],0,"Tork dalgalanması azalır."],
+["Statik balans için koşul nedir?",["Σm·r = 0", "Σm·r·l = 0 yalnız", "Σm = 0", "Σr = 0"],0,"Ağırlık merkezi dönme ekseni üzerindedir."],
+["Dinamik balans için gereken koşul nedir?",["Hem kuvvetlerin hem momentlerin toplamının sıfır olması", "Yalnız kuvvetlerin sıfır olması", "Yalnız momentlerin sıfır olması", "Kütlelerin eşit olması"],0,"Σm·r = 0 ve Σm·r·l = 0."],
+["Statik balanslı uzun bir rotor neden yine titreşebilir?",["Farklı düzlemlerdeki kütleler bir kuvvet çifti (moment) oluşturabildiği için", "Ağırlık merkezi eksen dışında olduğu için", "Kütlesi çok küçük olduğu için", "Dönme hızı sıfır olduğu için"],0,"Dinamik dengesizlik."],
+["Herhangi bir rotor dengesizliği en az kaç düzleme kütle eklenerek giderilebilir?",["2", "1", "3", "4"],0,"İki düzlemli balans."],
+["İnce bir disk için hangi balans yeterlidir?",["Statik balans", "Dinamik balans gereklidir", "Hiç balans gerekmez", "Üç düzlemli balans"],0,"Kütleler tek düzlemdedir."],
+["Pistonlu makinede ikincil atalet kuvveti hangi frekanstadır?",["Krank hızının iki katı", "Krank hızında", "Krank hızının yarısı", "Sabit"],0,"λ·cos2θ terimi."],
+["Tek silindirli motorda krank karşı ağırlığıyla birincil kuvvetin tamamı neden dengelenemez?",["Karşı ağırlık dönen bir kuvvet üretirken birincil kuvvet yalnız piston ekseninde etkidiği için", "Karşı ağırlık çok hafif olduğu için", "Biyel sonsuz uzun olduğu için", "Krank dönmediği için"],0,"Fazlası dik yönde yeni bir dengesizlik oluşturur."],
+["Sıra tipi dört silindirli motorda hangisi dengelenmez?",["İkincil kuvvetler", "Birincil kuvvetler", "Birincil momentler", "Dönen kütleler"],0,"Balans milleri (Lanchester) kullanılır."],
+["Birincil ve ikincil kuvvetleri ve momentleri tamamen dengeli olan motor düzeni hangisidir?",["Sıra tipi altı silindirli", "Tek silindirli", "Sıra tipi dört silindirli", "İki silindirli paralel"],0,"Krank dizilişi sayesinde."],
+["Kam izleyicisinde en az sarsıntıyı (jerk) veren hareket eğrisi hangisidir?",["Sikloidal", "Sabit hız", "Sabit ivme", "Basit harmonik"],0,"Sabit hızda uçlarda sonsuz ivme (darbe) oluşur."],
+["Kamda basınç açısını azaltmak için ne yapılır?",["Temel daire büyütülür", "Kam hızı artırılır", "İzleyici ağırlaştırılır", "Yay sertleştirilir"],0,"Büyük basınç açısı yanal kuvvet ve sıkışma yapar."],
+["Basit dişli dizisindeki ara dişlinin etkisi nedir?",["Çevrim oranını değiştirmez, yalnız dönme yönünü değiştirir", "Çevrim oranını iki katına çıkarır", "Hızı sıfırlar", "Torku artırır"],0,"Ara dişlinin diş sayısı orandan düşer."],
+["Planet dişli dizilerinin üstünlüğü nedir?",["Küçük hacimde büyük çevrim oranı sağlaması", "Hiç dişli kullanmaması", "Her zaman tek oranlı olması", "Yağlama gerektirmemesi"],0,"Otomatik şanzıman ve diferansiyellerde kullanılır."],
+["Jiroskopik momentin büyüklüğü hangisidir?",["I·ω·Ω", "I·ω²", "m·g·r", "I·α"],0,"ω rotorun dönme, Ω presesyon hızıdır."],
+],
+open:[
+["Kinematik çiftleri sınıflandırınız; düzlem mekanizmalar için Grübler-Kutzbach formülünü açıklayınız.","Alt çiftler (yüzey temaslı): döner, kayar, vida, silindirik, küresel, düzlemsel. Üst çiftler (nokta/çizgi): kam-izleyici, dişli dişi, yuvarlanma-kayma. Düzlemde F = 3(n − 1) − 2j1 − j2: her serbest uzvun 3 serbestliği, alt çift 2, üst çift 1 kısıt getirir. F = 1 tek girişli mekanizma, F = 0 yapı, F < 0 hiperstatik. Özel geometrilerde (paralelkenar, fazla kısıtlar) formül yanılabilir."],
+["Grashof kuralını açıklayınız; dört çubuk mekanizmasının ters çevrimlerini (inversiyon) yazınız.","s + l ≤ p + q ise en az bir uzuv tam tur döner (Grashof). En kısa uzva komşu uzuv gövde: krank-sarkaç; en kısa uzuv gövde: çift krank; en kısanın karşısı gövde: çift sarkaç (biyel tam döner). s + l > p + q: hiçbir uzuv tam tur atamaz, üç sarkaç. s + l = p + q: değişim noktası, uzuvlar aynı doğruya gelebilir, belirsiz konum."],
+["Ani dönme merkezini tanımlayınız; Kennedy teoremini ve hız analizinde kullanımını açıklayınız.","Ani dönme merkezi: iki uzvun o an aynı hıza sahip olduğu ortak nokta; bir uzuv gövdeye göre o an bu nokta etrafında dönüyor gibidir. Sayısı n(n−1)/2. Pim mafsalı doğrudan ani merkezdir; kayar mafsalın ani merkezi kayma doğrultusuna dik sonsuzdadır; yuvarlanma temas noktasıdır. Kennedy: birbirine göre hareket eden üç uzvun üç ani merkezi bir doğru üzerindedir; bilinmeyen merkezler bulunur. Hız: V = ω·r (ani merkeze uzaklık); hızlar ani merkezler kullanılarak bir uzuvdan diğerine aktarılır."],
+["Rijit uzuvlarda ivme bileşenlerini ve Coriolis ivmesini açıklayınız.","aB = aA + α × rB/A − ω² rB/A: teğetsel bileşen α·r (uzva dik), normal bileşen ω²·r (A'ya doğru). Dönen bir kılavuz üzerinde kayan noktada: a = a_kılavuzdaki çakışık nokta + a_bağıl + 2ω × V_bağıl. Coriolis ivmesi 2ωV_bağıl, bağıl hıza dik ve ω yönünde 90° çevrilmiş doğrultudadır; kayar mafsallı dönen uzuvlarda (kızaklı mekanizmalar, Whitworth) ihmal edilemez."],
+["Volanın görevini açıklayınız; volan boyutlandırmasında kullanılan bağıntıları yazınız.","Pistonlu makinelerde motor torku çevrim içinde dalgalanır, yük torku sabittir; fazla enerji hızı artırır, eksik azaltır. Volan büyük atalet momentiyle enerjiyi depolayıp vererek hız dalgalanmasını sınırlar; ortalama hızı ayarlamaz (regülatörün işi), gücü artırmaz. ΔE = tork-açı diyagramında ortalamanın üstünde/altında kalan alanlardan en büyük dalgalanma; ΔE = I·ωort²·Cs, Cs = (ωmaks − ωmin)/ωort. Kütle janta toplanır; çevresel hız gerilme ile sınırlıdır (σ ≈ ρV²)."],
+["Statik ve dinamik balansı karşılaştırınız; iki düzlemli balansı açıklayınız.","Statik balans: Σm·r = 0, ağırlık merkezi eksen üzerinde; rotor her konumda durur; tek düzlemli ince diskler için yeterli. Dinamik balans: ayrıca Σm·r·l = 0; uzun rotorlarda farklı düzlemlerdeki kütleler statik dengeli olsa bile kuvvet çifti yaratır. Dinamik balans statik balansı içerir. İki düzlemli balans: herhangi bir dengesizlik iki seçilmiş düzleme (A, B) konan iki kütleyle giderilir; önce bir düzleme göre moment denklemiyle diğer düzlemdeki kütle, sonra kuvvet denklemiyle ilk düzlemdeki kütle bulunur. Balans makinelerinde yataktaki titreşim ölçülerek yapılır."],
+["Pistonlu motorlarda birincil ve ikincil kuvvetleri açıklayınız; çok silindirli motorlarda balansı tartışınız.","Öteleme yapan kütlenin atalet kuvveti F ≈ m r ω²(cosθ + λ cos2θ): birincil krank hızında, ikincil iki katı hızda. Dönen kütleler karşı ağırlıkla tam dengelenir; öteleme kuvveti yalnız kısmen (yön sorunu). Çok silindirde kranklar açılı yerleştirilerek kuvvet ve momentler toplanır: sıra 4 silindirli birincil kuvvet ve momentler dengeli, ikincil kuvvetler dengesiz → Lanchester balans milleri (2ω hızında ters dönen); sıra 6 tamamen dengeli; V motorlarda açıya göre değişir."],
+["Kam mekanizmalarında izleyici türlerini, hareket eğrilerini ve basınç açısını açıklayınız.","İzleyiciler: bıçak ağızlı (aşınma çok), makaralı (sürtünme az, yaygın), düz tabanlı (mantar, kompakt, otomobil sübapları), küresel tabanlı; öteleme veya salınım yapan. Hareket eğrileri: sabit hız (uçlarda sonsuz ivme, darbe, yalnız düşük hız), basit harmonik (uçlarda ivme süreksiz), sabit ivme/parabolik (sarsıntı sonsuz), sikloidal (ivme sürekli, yüksek hız için en iyi). Basınç açısı: izleyici hareket doğrultusu ile ortak normal arasındaki açı; büyükse yanal kuvvet, sıkışma; ≈ 30° ile sınırlı; temel daireyi büyütmek ya da kaçıklık vermek azaltır."],
+]
+});
+/* @@mdin sonu */
+
 const szBy=id=>SOZEL.find(s=>s.id===id);
 function szHref(s,site,base){return site?`${base}${s.slug}/`:'#sz-'+s.id}
 function szHTML(id,site,base){const s=szBy(id);if(!s)return '';const e=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');

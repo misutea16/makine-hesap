@@ -62,5 +62,11 @@ if(it){n++;if(it.quiz.length<40)H('isitr test kısa');const h=szHTML('isitr',tru
 // Akışkanlar Mekaniği sayfası
 const ak=szBy('akiskan');n++;if(!ak||COURSES[ak.course]!=='Akışkanlar Mekaniği')H('akiskan sayfası/ders');
 if(ak){n++;if(ak.quiz.length<40)H('akiskan test kısa');const h=szHTML('akiskan',true,'../');for(const id of ['manometre','kapak','akim','venturi','boru','dirsek','sinirtabaka','surukleme','sikistirilabilir','acikkanal']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('akiskan bağlantı yok '+id)}}
+// Mekanik Titreşimler sayfası
+const tt=szBy('titresim');n++;if(!tt||COURSES[tt.course]!=='Mekanik Titreşimler')H('titresim sayfası/ders');
+if(tt){n++;if(tt.quiz.length<40)H('titresim test kısa');const h=szHTML('titresim',true,'../');for(const id of ['serbest','zorlanmis','ikisd','burultit']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('titresim bağlantı yok '+id)}}
+// Makine Dinamiği sayfası
+const md=szBy('mdinamik');n++;if(!md||COURSES[md.course]!=='Makine Dinamiği')H('mdinamik sayfası/ders');
+if(md){n++;if(md.quiz.length<40)H('mdinamik test kısa');const h=szHTML('mdinamik',true,'../');for(const id of ['krankbiyel','volan','balans']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('mdinamik bağlantı yok '+id)}}
 console.log('sozel: '+n+' kontrol, hata '+hata);if(hata)process.exitCode=1;
 `);
