@@ -6127,6 +6127,358 @@ open:[
 });
 /* @@mdin sonu */
 
+/* @@muk başı */
+/* Mukavemet Konu Özeti ve Sözel Test */
+SOZEL.push({
+id:"mukavemet",course:3,slug:"mukavemet-konu-ozeti-sozel-test",name:'Konu özeti ve sözel test',
+title:"Mukavemet Konu Özeti ve Sözel Test",
+desc:"Mukavemet dersi için konu özeti: gerilme ve şekil değiştirme, çekme diyagramı, sünek ve gevrek malzemeler, eksenel yük, hiperstatik problemler ve ısıl gerilme, gerilme yığılması, burulma, eğilme ve kesme gerilmesi, sehim, Mohr çemberi, hasar kriterleri, basınçlı kaplar ve burkulma. Çoktan seçmeli test ve açık uçlu sınav soruları.",
+intro:"Mukavemet sınavlarında hesap sorularının yanında kavram soruları da gelir: sünek ve gevrek davranış, Poisson oranı, ısıl gerilme, içi boş milin üstünlüğü, tarafsız eksen, asal gerilmeler, Tresca ve von Mises farkı, burkulma gibi. Bu sayfada bu konuları kısa bir özet hâlinde topladık; sonunda kendini deneyebileceğin çoktan seçmeli bir test ve açık uçlu sorular var. Hesaplar için ilgili araçlara bağlantı verdik.",
+sec:[
+["Gerilme, şekil değiştirme ve malzeme davranışı",`
+<p class="note">Bu sayfa ders sunularına değil, genel mukavemet bilgisine dayanır. Hocanın gösterimi farklı olabilir; kendi ders notlarınla karşılaştır.</p>
+<p><b>Gerilme</b>, bir kesitteki iç kuvvetin birim alana düşen yoğunluğudur. Kesite dik olan <b>normal gerilme</b> (σ), kesit düzleminde olan <b>kayma gerilmesi</b> (τ) adını alır. <b>Şekil değiştirme (birim uzama)</b> ε = δ/L boyutsuzdur; <b>kayma şekil değiştirmesi</b> γ başlangıçta dik olan iki doğru arasındaki açı değişimidir.</p>
+<p><b>Gerilme-şekil değiştirme diyagramı</b> (çekme deneyi): orantı sınırına kadar doğrusal bölge (<b>Hooke yasası</b> σ = E·ε, τ = G·γ), elastik sınır, <b>akma</b> (kalıcı şekil değiştirmenin başlaması), pekleşme, <b>çekme dayanımı</b> (en yüksek mühendislik gerilmesi), boyun verme ve kopma. Akma noktası belirgin olmayan malzemelerde akma gerilmesi <b>%0,2 kalıcı uzama</b> yöntemiyle belirlenir.</p>
+<ul>
+<li><b>Sünek malzemeler</b> (yumuşak çelik, alüminyum) kopmadan önce büyük plastik şekil değiştirme yapar; uyarı verir, enerji yutar.</li>
+<li><b>Gevrek malzemeler</b> (dökme demir, cam, beton) çok az şekil değiştirmeyle kopar; basma dayanımları çekme dayanımından çok yüksektir.</li>
+<li><b>Poisson oranı</b> ν = −ε<sub>enine</sub>/ε<sub>boyuna</sub>; metallerde yaklaşık 0,25–0,35, en çok 0,5 (hacmi değişmeyen malzeme). İzotrop malzemede E = 2G(1 + ν).</li>
+<li><b>Tokluk</b> kırılmaya kadar yutulan enerji (diyagramın altındaki tüm alan), <b>rezilyans</b> elastik sınıra kadar yutulan enerjidir.</li>
+</ul>
+<p><b>Emniyet katsayısı</b> n = sınır gerilme / izin verilen gerilme. Malzeme özelliklerindeki dağılım, yük tahminindeki belirsizlik, hesap yöntemlerindeki yaklaşıklıklar ve hasarın sonuçları bu katsayıyı belirler. <b>Saint-Venant ilkesi</b>: yükün uygulandığı bölgeden kesit boyutu kadar uzakta gerilme dağılımı yükün uygulanış biçiminden bağımsızdır.</p>`],
+["Eksenel yükleme ve ısıl gerilme",`
+<p>Eksenel yüklü bir çubukta σ = F/A ve uzama δ = F·L/(E·A). Kademeli ya da farklı malzemeli çubuklarda uzamalar parçaların toplamıdır. Hesap için {{arac:eksenel|eksenel yüklü kademeli çubuk aracını}} kullanabilirsin.</p>
+<p><b>Hiperstatik (statikçe belirsiz) problemler.</b> Bilinmeyen tepki sayısı denge denklemlerinden fazlaysa ek denklemler <b>şekil değiştirme uygunluğu</b> (geometrik süreklilik) koşullarından yazılır; örneğin iki ucu ankastre çubuğun toplam uzaması sıfırdır. Bu problemlerde kuvvet dağılımı parçaların rijitliğine (E·A/L) bağlıdır; rijit parça yükün büyük kısmını taşır.</p>
+<p><b>Isıl gerilme.</b> Serbest çubuk ısınınca δ<sub>T</sub> = α·ΔT·L kadar uzar ve gerilme oluşmaz. Uzaması engellenirse gerilme oluşur: iki ucu ankastre çubukta σ = −E·α·ΔT (ısınmada basma). Isıl gerilme çubuk boyuna ve kesitine bağlı değildir. Raylarda, köprülerde ve borularda genleşme boşlukları bu yüzden bırakılır. Hesap için {{arac:isilgerilme|ısıl gerilme aracını}} kullanabilirsin.</p>
+<p><b>Gerilme yığılması.</b> Delik, çentik, kademe ve kama yuvası gibi geometrik süreksizliklerde yerel gerilme nominal gerilmeden büyüktür: σ<sub>maks</sub> = K<sub>t</sub>·σ<sub>nom</sub>. Gevrek malzemelerde ve yorulmada çok önemlidir; sünek malzemede statik yükte yerel akma gerilmeyi yeniden dağıtır. Keskin köşeler yerine yarıçaplı geçişler kullanılarak azaltılır.</p>
+<p><b>Pimli bağlantılar.</b> Pim kesmeye (tek ya da çift kesme), levha ezilmeye (yatak basıncı σ<sub>b</sub> = F/(d·t)) ve delikli kesitte çekmeye göre kontrol edilir. Hesap için {{arac:pimbag|pimli bağlantı aracını}} kullanabilirsin.</p>`],
+["Burulma",`
+<p>Dairesel kesitli mil T torku altında burulduğunda kayma gerilmesi merkezde sıfır, dış yüzeyde en büyüktür ve yarıçapla doğrusal artar: <b>τ = T·r/J</b>; burulma açısı <b>φ = T·L/(G·J)</b>. Dolu milde J = π·d⁴/32, içi boş milde J = π·(D⁴ − d⁴)/32.</p>
+<ul>
+<li>Merkeze yakın malzeme az gerilme taşıdığı için <b>içi boş miller</b> aynı ağırlıkta daha fazla tork iletir; bu yüzden taşıt ve uçak millerinde tercih edilir.</li>
+<li>Güç iletiminde P = T·ω; aynı güçte devir arttıkça tork ve gereken mil çapı küçülür.</li>
+<li>Sünek malzemeler burulmada en büyük kayma gerilmesinin olduğu <b>enine düzlemde</b> (eksene dik) kırılır; gevrek malzemeler en büyük çekme gerilmesinin olduğu <b>45°'lik helis</b> yüzeyinde kırılır (tebeşir deneyi).</li>
+<li>Dairesel olmayan kesitlerde kesitler düzlem kalmaz (çarpılma); ince cidarlı kapalı kesitlerde kayma akısı q = T/(2·A<sub>m</sub>) sabittir.</li>
+</ul>
+<p>Hesap için {{arac:burulma|burulma aracını}} kullanabilirsin.</p>`],
+["Kirişlerde eğilme ve sehim",`
+<p><b>Kesme kuvveti ve eğilme momenti diyagramları.</b> Yayılı yük q, kesme kuvveti V ve eğilme momenti M arasında dV/dx = −q ve dM/dx = V ilişkisi vardır. Bu yüzden <b>kesme kuvvetinin sıfır olduğu yerde eğilme momenti en büyüktür</b>; tekil yük altında V diyagramı sıçrar, M diyagramında kırılma olur; tekil moment M diyagramında sıçrama yapar.</p>
+<p><b>Eğilme gerilmesi.</b> Saf eğilmede düzlem kesitler düzlem kalır; gerilme tarafsız eksenden uzaklıkla doğrusal değişir: <b>σ = M·y/I</b>. Tarafsız eksende normal gerilme sıfırdır; bir tarafta çekme, diğer tarafta basma oluşur. <b>Kesit modülü</b> W = I/c; aynı alanda büyük I için malzeme tarafsız eksenden uzağa yerleştirilir (I profili). I profilinde gövde kesme kuvvetini, başlıklar eğilme momentini taşır. Hesap için {{arac:kesit|kesit özellikleri aracını}} kullanabilirsin.</p>
+<p><b>Kesme gerilmesi.</b> τ = V·Q/(I·b). Dikdörtgen kesitte dağılım paraboliktir; en büyük değer tarafsız eksendedir ve ortalamanın 1,5 katıdır; üst ve alt yüzeyde sıfırdır.</p>
+<p><b>Sehim.</b> Elastik eğri denklemi E·I·y″ = M(x). Sehim E·I (eğilme rijitliği) ile ters orantılıdır ve açıklığın üst kuvvetleriyle hızla büyür; örneğin ucuna tekil yük etkiyen ankastre kirişte δ = F·L³/(3E·I), düzgün yayılı yüklü basit kirişte δ = 5q·L⁴/(384E·I). Yöntemler: çift integrasyon, süperpozisyon, moment-alan, eşlenik kiriş ve enerji (Castigliano) yöntemleri. Hesap için {{arac:kiris|kiriş analizi aracını}} kullanabilirsin.</p>`],
+["Gerilme dönüşümü, Mohr çemberi ve hasar kriterleri",`
+<p>Bir noktadaki gerilmeler seçilen eksenlere göre değişir. <b>Asal gerilmeler</b>, kayma gerilmesinin sıfır olduğu düzlemlerdeki normal gerilmelerdir; en büyük ve en küçük normal gerilmeyi verirler: σ<sub>1,2</sub> = (σ<sub>x</sub> + σ<sub>y</sub>)/2 ± √(((σ<sub>x</sub> − σ<sub>y</sub>)/2)² + τ<sub>xy</sub>²).</p>
+<ul>
+<li>Asal düzlemler birbirine diktir; en büyük kayma gerilmesi düzlemleri asal düzlemlerle <b>45°</b> açı yapar ve τ<sub>maks</sub> = (σ<sub>1</sub> − σ<sub>2</sub>)/2 olur (düzlem gerilmede mutlak en büyük kayma için üçüncü asal gerilme σ<sub>3</sub> = 0 da dikkate alınmalıdır).</li>
+<li><b>Mohr çemberinde</b> merkez ortalama normal gerilme, yarıçap en büyük düzlem içi kayma gerilmesidir; eleman üzerinde θ kadar dönme çemberde 2θ kadar dönmeye karşılık gelir.</li>
+<li>Herhangi iki dik düzlemdeki normal gerilmelerin toplamı sabittir (gerilme değişmezi).</li>
+</ul>
+<p>Hesap için {{arac:mohr|Mohr çemberi aracını}} kullanabilirsin.</p>
+<p><b>Hasar (akma ve kırılma) kriterleri.</b></p>
+<table class="tbl"><thead><tr><th>Kriter</th><th>Malzeme</th><th>Hasar koşulu</th></tr></thead><tbody>
+<tr><td>Tresca (en büyük kayma gerilmesi)</td><td>Sünek</td><td>τ<sub>maks</sub> = σ<sub>Y</sub>/2; daha tutucudur</td></tr>
+<tr><td>von Mises (biçim değiştirme enerjisi)</td><td>Sünek</td><td>σ<sub>eş</sub> = √(σ<sub>1</sub>² − σ<sub>1</sub>σ<sub>2</sub> + σ<sub>2</sub>²) = σ<sub>Y</sub>; deneylerle en uyumlu</td></tr>
+<tr><td>Rankine (en büyük normal gerilme)</td><td>Gevrek</td><td>σ<sub>1</sub> = σ<sub>çekme dayanımı</sub></td></tr>
+<tr><td>Mohr–Coulomb</td><td>Gevrek, çekme ve basma dayanımı farklı</td><td>Çekme ve basma dayanımlarını birlikte kullanır</td></tr>
+</tbody></table>
+<p>Saf kaymada Tresca τ<sub>Y</sub> = 0,5σ<sub>Y</sub>, von Mises τ<sub>Y</sub> = 0,577σ<sub>Y</sub> verir.</p>`],
+["Birleşik yükleme, basınçlı kaplar ve burkulma",`
+<p><b>Birleşik yükleme.</b> Doğrusal elastik bölgede eksenel, eğilme ve burulma gerilmeleri <b>süperpozisyonla</b> toplanır. Eksantrik eksenel yükte σ = F/A ± M·y/I. Eğilme ve burulmanın birlikte etkidiği millerde kritik nokta yüzeydedir ve eşdeğer gerilme hasar kriteriyle hesaplanır. Hesap için {{arac:bilesik|birleşik yükleme aracını}} kullanabilirsin.</p>
+<p><b>İnce cidarlı basınçlı kaplar</b> (t/r ≤ 0,1). Silindirde <b>çevresel gerilme</b> σ<sub>θ</sub> = p·r/t, <b>boyuna gerilme</b> σ<sub>x</sub> = p·r/(2t); çevresel gerilme iki kat büyüktür. Bu yüzden aşırı basınçta silindirik kaplar boyuna doğrultuda yarılır; sosis pişerken boyuna çatlaması da bundandır. Kürede gerilme her yönde p·r/(2t)'dir; aynı basınç ve yarıçapta küre silindirin yarı cidar kalınlığıyla yeterlidir. Hesap için {{arac:kap|basınçlı kap aracını}} kullanabilirsin.</p>
+<p><b>Burkulma.</b> Narin basma elemanları dayanım sınırına ulaşmadan yanal olarak aniden eğilip göçebilir; bu bir <b>kararlılık</b> sorunudur. Euler kritik yükü <b>P<sub>kr</sub> = π²·E·I/(L<sub>e</sub>)²</b>; burkulma en küçük atalet momentinin ekseni etrafında olur.</p>
+<ul>
+<li>Etkili boy L<sub>e</sub> = K·L: iki ucu mafsallı K = 1, bir ucu ankastre diğeri serbest K = 2, iki ucu ankastre K = 0,5, bir ucu ankastre diğeri mafsallı K ≈ 0,7.</li>
+<li><b>Narinlik oranı</b> L<sub>e</sub>/r (r = √(I/A)) büyükse Euler bağıntısı geçerlidir; kısa kolonlarda ezilme, ara kolonlarda Johnson parabolü gibi ampirik bağıntılar kullanılır.</li>
+<li>Kritik yük malzemenin dayanımına değil <b>elastisite modülüne</b> bağlıdır; bu yüzden yüksek dayanımlı çelik narin kolonda burkulmayı geciktirmez.</li>
+</ul>
+<p>Hesap için {{arac:burkulma|burkulma aracını}} kullanabilirsin.</p>`]
+],
+quiz:[
+["Kesit düzleminde etkiyen gerilmeye ne denir?",["Kayma gerilmesi", "Normal gerilme", "Asal gerilme", "Isıl gerilme"],0,"Kesite dik olan normal gerilmedir."],
+["Hooke yasası hangi bölgede geçerlidir?",["Orantı sınırına kadar doğrusal elastik bölgede", "Akmadan sonra", "Boyun vermede", "Kopma anında"],0,"σ = E·ε."],
+["Belirgin akma noktası olmayan malzemelerde akma gerilmesi nasıl belirlenir?",["%0,2 kalıcı uzama yöntemiyle", "Kopma gerilmesinin yarısı alınarak", "Elastisite modülünden", "Sertlikten"],0,"Eğriye elastik doğruya paralel bir doğru çizilir."],
+["Mühendislik gerilme-şekil değiştirme diyagramındaki en yüksek gerilmeye ne denir?",["Çekme dayanımı", "Akma gerilmesi", "Orantı sınırı", "Kopma gerilmesi"],0,"Bu noktadan sonra boyun verme başlar."],
+["Gevrek malzemeler için hangisi doğrudur?",["Çok az şekil değiştirmeyle kopar ve basma dayanımları çekmeden yüksektir", "Kopmadan önce büyük plastik şekil değiştirme yapar", "Tokluğu çok yüksektir", "Boyun verir"],0,"Dökme demir, cam, beton."],
+["Poisson oranının üst sınırı kaçtır?",["0,5", "1", "0,3", "2"],0,"Hacmi değişmeyen (sıkıştırılamaz) malzeme."],
+["İzotrop malzemede E, G ve ν arasındaki ilişki hangisidir?",["E = 2G(1 + ν)", "G = 2E(1 + ν)", "E = G·ν", "E = G/(1 − ν)"],0,"Bağımsız elastik sabit sayısı ikidir."],
+["Tokluk nasıl tanımlanır?",["Kırılmaya kadar birim hacimde yutulan enerji", "Elastik sınıra kadar yutulan enerji", "Elastisite modülü", "Akma gerilmesi"],0,"Elastik sınıra kadar olanı rezilyanstır."],
+["Saint-Venant ilkesi neyi ifade eder?",["Yükten yeterince uzakta gerilme dağılımının yükün uygulanış biçiminden bağımsız olduğunu", "Gerilmenin her yerde sıfır olduğunu", "Isıl gerilmenin boydan bağımsız olduğunu", "Burkulmanın kararlılık sorunu olduğunu"],0,"Uzaklık yaklaşık kesit boyutu kadardır."],
+["Eksenel yüklü çubuğun uzaması hangisidir?",["F·L/(E·A)", "F·A/(E·L)", "E·A/(F·L)", "F/(E·A)"],0,"Rijitlik E·A/L'dir."],
+["Hiperstatik problemlerde ek denklemler nereden elde edilir?",["Şekil değiştirme uygunluğu (geometrik süreklilik) koşullarından", "Yalnız denge denklemlerinden", "Malzeme yoğunluğundan", "Emniyet katsayısından"],0,"Örneğin iki ucu ankastre çubuğun toplam uzaması sıfırdır."],
+["İki ucu ankastre bir çubuk ısıtılırsa ne olur?",["Basma gerilmesi oluşur", "Çekme gerilmesi oluşur", "Gerilme oluşmaz", "Çubuk uzar ve gerilme sıfır kalır"],0,"σ = −E·α·ΔT."],
+["Engellenmiş ısıl gerilme neye bağlı değildir?",["Çubuğun boyuna ve kesit alanına", "Elastisite modülüne", "Isıl genleşme katsayısına", "Sıcaklık farkına"],0,"σ = E·α·ΔT."],
+["Gerilme yığılması için hangisi doğrudur?",["Delik ve çentik gibi geometrik süreksizliklerde yerel gerilme artar", "Yalnız ısıl yüklerde oluşur", "Gerilmeyi azaltır", "Yalnız sünek malzemelerde önemlidir"],0,"σmaks = Kt·σnom; yorulma ve gevrek malzemede kritik."],
+["Pimli bağlantıda levha deliğinin kenarındaki ezilme gerilmesi nasıl hesaplanır?",["F/(d·t)", "F/(π·d²/4)", "F·d/t", "F/(2·A)"],0,"Pim kesmesi ayrıca kontrol edilir."],
+["Burulan dairesel milde kayma gerilmesi nerede en büyüktür?",["Dış yüzeyde", "Merkezde", "Yarıçapın ortasında", "Her yerde eşittir"],0,"τ = T·r/J, yarıçapla doğrusal artar."],
+["İçi boş millerin dolu millere üstünlüğü nedir?",["Aynı ağırlıkta daha fazla tork iletmeleri", "Daha ucuz olmaları", "Hiç burulmamaları", "Daha küçük çaplı olmaları"],0,"Merkeze yakın malzeme az gerilme taşır."],
+["Aynı güçte milin devri artırılırsa gereken mil çapı nasıl değişir?",["Küçülür", "Büyür", "Değişmez", "Sıfır olur"],0,"T = P/ω azalır."],
+["Gevrek bir mil (ör. tebeşir) burulmada nasıl kırılır?",["Eksenle 45° açı yapan helis yüzeyde", "Eksene dik düzlemde", "Eksen boyunca", "Hiç kırılmaz"],0,"En büyük çekme gerilmesi 45°'dedir."],
+["Burulma açısı hangi bağıntıyla bulunur?",["T·L/(G·J)", "T·J/(G·L)", "G·J/(T·L)", "T/(E·I)"],0,"G·J burulma rijitliğidir."],
+["Kirişte kesme kuvvetinin sıfır olduğu kesitte ne olur?",["Eğilme momenti en büyük (ya da en küçük) değerini alır", "Moment sıfırdır", "Sehim sıfırdır", "Yayılı yük sıfırdır"],0,"dM/dx = V."],
+["Tekil yük etkiyen kesitte kesme kuvveti diyagramında ne görülür?",["Sıçrama", "Kırılma yok, düzgün eğri", "Parabol", "Sıfır değer"],0,"Tekil moment ise moment diyagramında sıçrama yapar."],
+["Eğilmede tarafsız eksende normal gerilme nedir?",["Sıfır", "En büyük", "Ortalama değer", "Çekme dayanımı"],0,"σ = M·y/I, y = 0."],
+["I profillerinin eğilmede verimli olmasının nedeni nedir?",["Malzemenin tarafsız eksenden uzakta toplanması", "Kesitin dolu olması", "Malzemenin merkezde toplanması", "Ağır olması"],0,"Atalet momenti büyür."],
+["Dikdörtgen kesitli kirişte kesme gerilmesi nerede en büyüktür?",["Tarafsız eksende", "Üst yüzeyde", "Alt yüzeyde", "Her yerde eşittir"],0,"Ortalama değerin 1,5 katıdır."],
+["Ucuna tekil yük etkiyen ankastre kirişin boyu iki katına çıkarılırsa uç sehimi nasıl değişir?",["8 katına çıkar", "2 katına çıkar", "4 katına çıkar", "Değişmez"],0,"δ = FL³/(3EI)."],
+["Kirişin sehimini azaltmak için hangisi etkilidir?",["Eğilme rijitliğini (E·I) artırmak", "Açıklığı uzatmak", "Akma gerilmesi yüksek ama E'si aynı malzeme kullanmak", "Yükü artırmak"],0,"Sehim dayanıma değil rijitliğe bağlıdır."],
+["Asal gerilmelerin etkidiği düzlemlerde kayma gerilmesi nedir?",["Sıfır", "En büyük", "Normal gerilmeye eşit", "Sonsuz"],0,"Asal düzlemler birbirine diktir."],
+["En büyük kayma gerilmesi düzlemleri asal düzlemlerle kaç derece açı yapar?",["45°", "90°", "30°", "0°"],0,"Mohr çemberinde 90°'ye karşılık gelir."],
+["Mohr çemberinde eleman üzerinde θ kadar dönme çemberde kaç derece dönmeye karşılık gelir?",["2θ", "θ", "θ/2", "4θ"],0,"Çemberin merkezi ortalama normal gerilmedir."],
+["Mohr çemberinin yarıçapı neyi verir?",["En büyük düzlem içi kayma gerilmesini", "Ortalama normal gerilmeyi", "Asal gerilmelerin toplamını", "Elastisite modülünü"],0,"R = √(((σx − σy)/2)² + τxy²)."],
+["Sünek malzemeler için deneylerle en uyumlu akma kriteri hangisidir?",["von Mises (biçim değiştirme enerjisi)", "Rankine (en büyük normal gerilme)", "Mohr-Coulomb", "En büyük şekil değiştirme"],0,"Tresca biraz daha tutucudur."],
+["Gevrek malzemeler için hangi hasar kriteri kullanılır?",["En büyük normal gerilme (Rankine) ya da Mohr-Coulomb", "Tresca", "von Mises", "Euler"],0,"Gevrek malzemeler çekme gerilmesiyle kırılır."],
+["Saf kaymada von Mises kriterine göre kayma akma gerilmesi nedir?",["0,577·σY", "0,5·σY", "σY", "2·σY"],0,"Tresca 0,5·σY verir."],
+["İnce cidarlı silindirik basınçlı kapta çevresel gerilme boyuna gerilmenin kaç katıdır?",["2", "1", "0,5", "4"],0,"σθ = pr/t, σx = pr/2t."],
+["Aşırı basınçta silindirik bir kap nasıl yarılır?",["Boyuna doğrultuda (eksene paralel çatlak)", "Çevresel doğrultuda", "Kapaklarından ayrılarak her zaman", "Hiç yarılmaz"],0,"Çatlağı açan çevresel gerilme büyüktür."],
+["Aynı basınç ve yarıçapta küresel kabın silindirik kaba göre üstünlüğü nedir?",["Yarı cidar kalınlığıyla yeterli olması", "Daha kolay üretilmesi", "Daha fazla gerilme taşıması", "Hiç gerilme oluşmaması"],0,"Kürede gerilme pr/2t'dir."],
+["Euler kritik burkulma yükü neye bağlı değildir?",["Malzemenin akma dayanımına", "Elastisite modülüne", "Atalet momentine", "Etkili boya"],0,"Pkr = π²EI/Le²."],
+["Bir ucu ankastre diğer ucu serbest kolonun etkili boy katsayısı (K) kaçtır?",["2", "1", "0,5", "0,7"],0,"İki ucu ankastrede 0,5."],
+["Dikdörtgen kesitli narin bir kolon hangi eksen etrafında burkulur?",["Atalet momentinin en küçük olduğu eksen", "Atalet momentinin en büyük olduğu eksen", "Boyuna eksen", "Rastgele bir eksen"],0,"Kritik yük en küçük I ile hesaplanır."],
+["Kolonun boyu iki katına çıkarılırsa Euler kritik yükü nasıl değişir?",["Dörtte birine iner", "Yarıya iner", "İki katına çıkar", "Değişmez"],0,"Pkr ∝ 1/L²."],
+],
+open:[
+["Çekme deneyinden elde edilen gerilme-şekil değiştirme diyagramını çizerek karakteristik noktaları açıklayınız; sünek ve gevrek malzemeleri karşılaştırınız.","Orantı sınırı (Hooke, σ = Eε), elastik sınır, akma (üst/alt akma, belirgin değilse %0,2 yöntemi), pekleşme, çekme dayanımı (en yüksek mühendislik gerilmesi), boyun verme, kopma. Gerçek gerilme diyagramı boyun vermeden sonra yükselmeye devam eder. Sünek: büyük plastik şekil değiştirme (kopma uzaması > %5), boyun verme, yüksek tokluk, uyarı verir (yumuşak çelik, Al). Gevrek: az şekil değiştirme, ani kopma, basma dayanımı çekmeden çok yüksek (dökme demir, cam, beton). Tokluk tüm alan, rezilyans elastik bölgenin alanı."],
+["Hiperstatik eksenel yük problemlerinin çözüm yolunu açıklayınız; ısıl gerilmeyi örnekle anlatınız.","Bilinmeyen sayısı denge denklemlerinden fazla. Adımlar: denge denklemleri; şekil değiştirme uygunluğu (ör. toplam uzama sıfır, iki çubuğun uzamaları eşit); kuvvet-uzama bağıntısı δ = FL/EA (+ αΔTL). Isıl gerilme: serbest çubuk δT = αΔTL uzar, gerilmesizdir. İki ucu ankastre çubukta δT + δF = 0 → F = −EAαΔT, σ = −EαΔT (ısınmada basma); boy ve kesitten bağımsız. Raylarda, köprülerde, borularda genleşme boşluğu ve kompansatörler kullanılır."],
+["Dairesel kesitli millerde burulmayı açıklayınız; içi boş milin üstünlüğünü ve kırılma biçimlerini belirtiniz.","Kabuller: kesitler düzlem ve dairesel kalır, yarıçaplar düz kalır, doğrusal elastik. τ = Tr/J, φ = TL/(GJ); J dolu πd⁴/32, boş π(D⁴ − d⁴)/32. Gerilme merkezde sıfır, yüzeyde en büyük; merkezdeki malzeme az çalışır, içi boş mil aynı ağırlıkta daha büyük tork taşır, daha rijittir. P = Tω. Sünek malzeme en büyük kaymanın olduğu enine düzlemde kırılır; gevrek malzeme 45° helis yüzeyde (en büyük çekme) kırılır."],
+["Kirişlerde kesme kuvveti ve eğilme momenti arasındaki ilişkileri ve diyagram çizim kurallarını açıklayınız.","dV/dx = −q, dM/dx = V. Yük yoksa V sabit, M doğrusal; düzgün yayılı yükte V doğrusal, M parabol; tekil kuvvette V'de sıçrama, M'de kırılma; tekil momentte M'de sıçrama. V = 0 olan kesitte M ekstremum. İki kesit arasındaki M farkı V diyagramının alanına, V farkı yük alanına eşittir. Serbest uçta ve mafsalda (yük yoksa) M = 0. İşaret kabulü tutarlı olmalı."],
+["Eğilme gerilmesi bağıntısını kabulleriyle birlikte açıklayınız; kesit seçiminde dikkat edilecek noktaları yazınız.","Kabuller: kesitler düzlem kalır ve eksene dik kalır, doğrusal elastik, homojen, izotrop, simetri düzleminde yük, E çekme-basmada aynı. Şekil değiştirme tarafsız eksenden uzaklıkla doğrusal; σ = My/I, en büyük σ = M/W, W = I/c. Tarafsız eksen ağırlık merkezinden geçer. Kesit seçimi: aynı alanda büyük I ve W (malzeme eksenden uzakta: I, kutu profil), gevrek malzemede çekme tarafı kritik (T kesit yerleşimi), kesme için gövde yeterli, yerel burkulma ve yanal burkulmaya dikkat."],
+["Düzlem gerilme hâlinde asal gerilmeleri ve en büyük kayma gerilmesini açıklayınız; Mohr çemberinin çizimini anlatınız.","σ1,2 = (σx + σy)/2 ± √(((σx − σy)/2)² + τxy²); tan2θp = 2τxy/(σx − σy); asal düzlemlerde τ = 0, birbirine dik. τmaks,düzlem içi = (σ1 − σ2)/2, asal düzlemlerle 45°, bu düzlemlerde σ = ortalama. Mutlak en büyük kayma için σ3 = 0 da dikkate alınır. Mohr: eksenler σ ve τ; X(σx, τxy) ve Y(σy, −τxy) noktaları, merkez ortalama gerilme, yarıçap R; asal gerilmeler σ eksenini kestiği noktalar; elemanda θ dönme çemberde 2θ."],
+["Sünek ve gevrek malzemeler için hasar kriterlerini karşılaştırınız.","Sünek: Tresca (en büyük kayma gerilmesi) τmaks = σY/2, altıgen sınır, tutucu; von Mises (biçim değiştirme enerjisi) σeş = √(σ1² − σ1σ2 + σ2²) = σY, elips, deneylere en uygun; saf kaymada Tresca 0,5σY, von Mises 0,577σY. Gevrek: Rankine (en büyük normal gerilme) |σ| = dayanım, kare sınır; Mohr-Coulomb (çekme ve basma dayanımları farklı) ve değiştirilmiş Mohr. Hidrostatik gerilme sünek malzemede akmaya yol açmaz."],
+["İnce cidarlı basınçlı kaplarda gerilmeleri çıkarınız; silindirik ve küresel kapları karşılaştırınız.","t/r ≤ 0,1, gerilme kalınlık boyunca düzgün kabul edilir. Silindir: boyuna kesitte denge p·2r·L = 2σθ·t·L → σθ = pr/t; enine kesitte p·πr² = σx·2πr·t → σx = pr/2t; σθ = 2σx, boyuna çatlak; radyal gerilme ihmal (iç yüzeyde −p). Küre: σ = pr/2t her yönde; aynı p ve r'de yarı kalınlık, malzeme tasarrufu ama üretimi zor. Kaynak dikişlerinin verimi, kapak bağlantısındaki gerilme yığılmaları dikkate alınır."],
+["Burkulma olayını açıklayınız; Euler bağıntısını, uç koşullarını ve geçerlilik sınırını belirtiniz.","Narin basma elemanlarında dayanımdan önce kararlılık kaybı: kritik yükte yanal sehim kendiliğinden büyür. Pkr = π²EI/Le², σkr = π²E/(Le/r)², r = √(I/A). Le = KL: mafsallı-mafsallı 1, ankastre-serbest 2, ankastre-ankastre 0,5, ankastre-mafsallı ≈ 0,7. En küçük I'nın ekseni etrafında burkulur. Euler yalnız σkr orantı sınırının altında (narinlik oranı büyük) geçerli; kısa kolonlarda ezilme, ara kolonlarda Johnson/Tetmajer. Kritik yük E'ye bağlı, dayanıma değil; kesit eksenden uzaklaştırılarak (boru) iyileştirilir."],
+]
+});
+/* @@muk sonu */
+
+/* @@makel başı */
+/* Makine Elemanları Konu Özeti ve Sözel Test */
+SOZEL.push({
+id:"makel",course:4,slug:"makine-elemanlari-konu-ozeti-sozel-test",name:'Konu özeti ve sözel test',
+title:"Makine Elemanları Konu Özeti ve Sözel Test",
+desc:"Makine Elemanları dersi için konu özeti: tasarım esasları, yorulma, Wöhler eğrisi ve Goodman doğrusu, miller, kamalar, cıvata ön gerilmesi, kaynaklı bağlantılar, yaylar, rulmanlar ve kaymalı yataklar, dişliler, kayış, zincir, kavrama ve frenler. Çoktan seçmeli test ve açık uçlu sınav soruları.",
+intro:"Makine Elemanları sınavlarında hesap sorularının yanında kavram soruları da gelir: yorulma kırılmasının görünüşü, sürekli mukavemeti etkileyen faktörler, cıvata ön gerilmesinin yararı, rulman ömrü, hidrodinamik yağlama, dişlide alttan kesilme, kayış ve zincirin karşılaştırılması gibi. Bu sayfada bu konuları kısa bir özet hâlinde topladık; sonunda kendini deneyebileceğin çoktan seçmeli bir test ve açık uçlu sorular var. Hesaplar için ilgili araçlara bağlantı verdik.",
+sec:[
+["Tasarım esasları ve yorulma",`
+<p class="note">Bu sayfa ders sunularına değil, genel makine elemanları bilgisine dayanır. Hocanın gösterimi ve kullandığı standartlar farklı olabilir; kendi ders notlarınla karşılaştır.</p>
+<p><b>Tasarım süreci</b> ihtiyacın belirlenmesi, problemin tanımı, sentez (çözüm üretme), analiz ve optimizasyon, değerlendirme ve sunumdan oluşur; adımlar arasında sık sık geri dönülür. Bir eleman <b>dayanım</b> (akma, kırılma, yorulma), <b>rijitlik</b> (sehim, burulma açısı), aşınma, korozyon, titreşim ve maliyet açısından değerlendirilir. <b>Standartlaştırma</b> ve <b>tolerans-alıştırma</b> seçimi parçaların değiştirilebilirliğini sağlar.</p>
+<p><b>Statik yükte</b> sünek malzemelerde akma gerilmesine göre von Mises veya Tresca, gevrek malzemelerde kopma dayanımına göre Mohr–Coulomb gibi kriterler kullanılır.</p>
+<p><b>Yorulma.</b> Tekrarlı (değişken) gerilmeler altında parça, statik dayanımının çok altındaki gerilmelerde kırılabilir. Kırılma yüzeyinde çatlağın ilerlediği <b>pürüzsüz (istiridye kabuğu, beach mark) bölge</b> ve son anda ani kopan <b>pürüzlü bölge</b> görülür. Çatlak genellikle yüzeydeki gerilme yığılması noktalarından başlar.</p>
+<ul>
+<li><b>Wöhler (S-N) eğrisi:</b> Gerilme genliği ile kırılmaya kadar çevrim sayısı arasındaki ilişki. Çeliklerde yaklaşık 10⁶–10⁷ çevrimden sonra eğri yataylaşır; bu gerilme <b>sürekli mukavemet (yorulma sınırı)</b> olarak alınır. Alüminyum gibi demir dışı metallerde belirgin bir sınır yoktur.</li>
+<li>Deney çubuğunun sürekli mukavemeti gerçek parçaya <b>düzeltme faktörleriyle</b> aktarılır: yüzey kalitesi, boyut, yükleme türü, sıcaklık, güvenilirlik ve diğer etkiler. Yüzey ne kadar pürüzlüyse ve parça ne kadar büyükse sürekli mukavemet o kadar düşer.</li>
+<li><b>Çentik etkisi:</b> Yorulmada etkin gerilme yığılma faktörü K<sub>f</sub> = 1 + q·(K<sub>t</sub> − 1); q çentik duyarlılığıdır.</li>
+<li><b>Ortalama gerilmenin etkisi:</b> Gerilme ortalama σ<sub>m</sub> ve genlik σ<sub>a</sub> bileşenleriyle tanımlanır. Çekme yönündeki ortalama gerilme yorulma ömrünü azaltır. Güvenli bölge <b>Goodman</b> (σ<sub>a</sub>/S<sub>e</sub> + σ<sub>m</sub>/S<sub>ut</sub> = 1/n), Soderberg (daha tutucu) veya Gerber (parabolik) doğrularıyla belirlenir.</li>
+<li>Yorulma dayanımını artırma: keskin köşelerden kaçınmak, yüzeyi parlatmak, <b>bilyeli dövme (shot peening)</b>, yüzey sertleştirme ve haddeleme ile yüzeyde basma artık gerilmesi oluşturmak.</li>
+</ul>`],
+["Miller, kamalar ve bağlantılar",`
+<p><b>Miller</b> tork iletir ve üzerindeki dişli, kasnak gibi elemanları taşır; genellikle eğilme ve burulmaya birlikte maruz kalır. Dönen milde eğilme gerilmesi her turda yön değiştirir (tam değişken), burulma gerilmesi ise sabit kalabilir. Bu yüzden mil yorulmaya göre boyutlandırılır ve kademe geçişlerinde, kama yuvalarında ve segman kanallarında gerilme yığılması dikkate alınır. Mil ayrıca sehime (dişli kavraması ve yatak açısı için) ve kritik hıza göre de kontrol edilir. Hesaplar için {{arac:mil|mil aracını}} ve {{arac:milyor|mil yorulma aracını}} kullanabilirsin.</p>
+<p><b>Kamalar.</b> Göbek ile mil arasında torku iletir. Paralel (uygu) kama ezilmeye ve kesmeye göre kontrol edilir; boyu bu hesapla bulunur. Kama, mil ve göbekten daha zayıf seçilerek aşırı yükte <b>sigorta</b> gibi davranması sağlanabilir. Kama yerine <b>kamalı (frezeli) miller</b> eksenel kaymaya izin vererek daha büyük tork iletir; sıkı geçme ve sıkma bağlantılar ise kamasız sürtünme bağlantılarıdır. Hesap için {{arac:kama|kama aracını}} kullanabilirsin.</p>
+<p><b>Cıvatalı bağlantılar.</b> Cıvata <b>ön gerilmeyle</b> sıkılır; bu sayede birleşen parçalar basılır. Dış çekme yükünün yalnız bir kısmı cıvataya gelir, kalanı parçalardaki basmayı azaltır; bu pay cıvata ve parça rijitliklerinin oranına (yük faktörü C) bağlıdır. Yeterli ön gerilme sızdırmazlık sağlar, parçaların ayrılmasını önler ve cıvatanın yorulma gerilme genliğini küçültür. Kayma yükü taşıyan bağlantılarda yük parçalar arasındaki sürtünmeyle taşınabilir. Gevşemeye karşı kontra somun, yaylı rondela, emniyet pimi ya da sıvı kilit kullanılır. Hesap için {{arac:civata|cıvata ön gerilme aracını}} kullanabilirsin.</p>
+<p><b>Kaynaklı bağlantılar.</b> Alın kaynağı ve köşe kaynağı en yaygın türlerdir; köşe kaynağı <b>boğaz kesitinde</b> (a ≈ 0,707·h) kaymaya göre hesaplanır. Eksantrik yüklü kaynakta kayma gerilmesi doğrudan kayma ile burulmadan doğan ikincil kaymanın vektörel toplamıdır. Kaynak dikişi yorulmada zayıf bir bölgedir. Hesaplar için {{arac:kaynak|kaynak aracını}} ve {{arac:kaynakek|eksantrik kaynak aracını}} kullanabilirsin.</p>`],
+["Yaylar",`
+<p>Yaylar enerji depolar, kuvvet uygular, titreşim ve darbeleri sönümler, ölçüm yapar. Türleri: helisel basma, çekme ve burulma yayları; yaprak yaylar; disk (Belleville) yaylar; spiral yaylar.</p>
+<ul>
+<li>Helisel basma yayında tel esas olarak <b>burulmaya</b> çalışır. En büyük kayma gerilmesi τ = K·8F·D/(π·d³); K (Wahl faktörü) eğrilik ve doğrudan kayma etkisini düzeltir.</li>
+<li><b>Yay indeksi</b> C = D/d; genellikle 4–12 arasında seçilir. Küçük C'de yay sarılması zor ve gerilme yüksektir, büyük C'de yay dolaşmaya ve burkulmaya eğilimlidir.</li>
+<li><b>Yay katsayısı</b> k = G·d⁴/(8·D³·N); tel çapının dördüncü kuvvetiyle artar, sargı çapının küpüyle ve aktif sarım sayısıyla azalır.</li>
+<li>Uzun basma yayları burkulabilir; serbest boy/ortalama çap oranı sınırlandırılır ya da yay bir kılavuz içine konur. Yüksek hızda yayın doğal frekansı zorlama frekansına yaklaşırsa <b>dalgalanma (surge)</b> olur.</li>
+</ul>
+<p>Hesap için {{arac:yay|helisel yay aracını}} kullanabilirsin.</p>`],
+["Yataklar",`
+<p><b>Yuvarlanmalı yataklar (rulmanlar).</b> Yük, bilye ya da makaralar üzerinden iletilir; ilk harekette sürtünme düşüktür, standarttır, bakımı kolaydır ve kolayca değiştirilir. Bilyeli rulmanlar yüksek hızda, makaralı rulmanlar yüksek yükte üstündür; konik makaralı rulmanlar eksenel ve radyal yükü birlikte taşır.</p>
+<ul>
+<li><b>Ömür:</b> L<sub>10</sub> = (C/P)<sup>a</sup> milyon devir; a bilyeli rulmanda 3, makaralıda 10/3'tür. C dinamik yük sayısı, P eşdeğer dinamik yüktür (P = X·F<sub>r</sub> + Y·F<sub>a</sub>). L<sub>10</sub>, aynı rulmanların <b>%90'ının</b> ulaştığı ömürdür.</li>
+<li>Yük iki katına çıkarsa bilyeli rulmanın ömrü sekizde birine iner.</li>
+<li>Durgun ya da çok yavaş dönen yataklar statik yük sayısı C<sub>0</sub>'a göre seçilir.</li>
+</ul>
+<p>Hesap için {{arac:rulman|rulman ömrü aracını}} kullanabilirsin.</p>
+<p><b>Kaymalı yataklar.</b> Mil ile yatak arasında bir yağ filmi bulunur. <b>Hidrodinamik yağlamada</b> mil dönerken kama şeklindeki yağ filminde basınç oluşur ve yükü taşır; mil ile yatak birbirine değmez. Kalkış ve duruşta film oluşmadığı için sınır yağlama ve aşınma olur. <b>Stribeck eğrisi</b> sürtünme katsayısını μ·N/P parametresine göre gösterir: sınır, karışık ve tam film bölgeleri. Kaymalı yataklar sessizdir, darbe ve titreşimi iyi sönümler, çok yüksek hızlara ve yüklere uygundur ve az yer kaplar; ama kalkış sürtünmesi yüksektir ve yağlama sistemi gerektirir. Hesap için {{arac:kaymali|kaymalı yatak aracını}} kullanabilirsin.</p>`],
+["Dişliler",`
+<p>Dişliler hareketi ve gücü sabit çevrim oranıyla, kaymadan iletir. Türleri: paralel miller için <b>düz</b> ve <b>helisel</b>, kesişen miller için <b>konik</b>, kesişmeyen dik miller için <b>sonsuz vida</b> dişlileri.</p>
+<ul>
+<li><b>Ana kanun:</b> Çevrim oranının sabit kalması için dişlerin temas noktasındaki ortak normal her an aynı noktadan (yuvarlanma noktası) geçmelidir. <b>Evolvent profil</b> bu koşulu sağlar ve eksenler arası mesafedeki küçük değişimlere duyarsızdır.</li>
+<li><b>Modül</b> m = d/z; birbirini kavrayan dişlilerin modülü ve kavrama açısı aynı olmalıdır. Çevrim oranı i = z<sub>2</sub>/z<sub>1</sub> = d<sub>2</sub>/d<sub>1</sub> = n<sub>1</sub>/n<sub>2</sub>.</li>
+<li><b>Alttan kesilme (undercut):</b> Diş sayısı çok küçük olursa (20° kavrama açılı standart dişte yaklaşık 17'nin altında) kesici takım diş tabanını oyar ve dişi zayıflatır; profil kaydırmayla önlenir.</li>
+<li><b>Kavrama oranı</b> aynı anda kavrama hâlindeki ortalama diş çifti sayısıdır; 1'den büyük olmalıdır (genellikle 1,2'den büyük). Büyük kavrama oranı sessiz ve düzgün çalışma sağlar.</li>
+<li><b>Dayanım:</b> Diş tabanında eğilme (Lewis, AGMA) ve diş yüzeyinde temas (Hertz) gerilmesi kontrol edilir; yüzey hasarı <b>çukurcuklanma (pitting)</b> olarak görülür. Dinamik etkiler hız faktörüyle hesaba katılır.</li>
+<li><b>Helisel dişliler</b> dişlerin kademeli kavraması sayesinde daha sessiz çalışır ve daha fazla yük taşır, ama eksenel kuvvet oluşturur; çift helisel (balık sırtı) dişliler bu kuvveti dengeler. <b>Sonsuz vida</b> tek kademede çok büyük çevrim oranı verir, kayma nedeniyle verimi düşüktür ve uygun açılarda kendi kendini kilitler.</li>
+</ul>
+<p>Hesaplar için {{arac:disli|düz dişli aracını}} ve {{arac:helisel|helisel dişli aracını}} kullanabilirsin.</p>`],
+["Kayış, zincir, kavrama ve frenler",`
+<p><b>Kayış-kasnak.</b> Güç sürtünmeyle iletilir. Eksenler arası uzaklık büyük olabilir; sessizdir, darbeleri sönümler, aşırı yükte kayarak sistemi korur ve yağlama gerektirmez. Kayma nedeniyle çevrim oranı tam sabit değildir (dişli kayış hariç). Gergin ve gevşek kol kuvvetleri arasında <b>Euler–Eytelwein</b> bağıntısı geçerlidir: F<sub>1</sub>/F<sub>2</sub> = e<sup>μθ</sup>; iletilen güç (F<sub>1</sub> − F<sub>2</sub>)·V'dir. Sarılma açısı ve sürtünme katsayısı arttıkça iletilebilen güç artar; V kayışlarda kama etkisi eşdeğer sürtünmeyi büyütür. Yüksek hızda merkezkaç kuvveti kayışın kasnağa bastırma kuvvetini azaltır. Hesap için {{arac:kayis|kayış-kasnak aracını}} kullanabilirsin.</p>
+<p><b>Zincir mekanizmaları.</b> Kaymasız çalışır, ortalama çevrim oranı sabittir, kayışa göre daha büyük yük taşır ve ön gerilme gerektirmez; ama yağlama ister ve gürültülüdür. Zincir dişli etrafında çokgen biçiminde sarıldığı için hız periyodik olarak dalgalanır (<b>çokgen etkisi</b>); küçük dişlinin diş sayısı arttıkça bu etki azalır. Aşınmayı eşit dağıtmak için baklalı zincirde çift sayıda bakla, dişlilerde tek ya da asal diş sayıları tercih edilir. Hesap için {{arac:zincir|zincir mekanizması aracını}} kullanabilirsin.</p>
+<p><b>Sürtünmeli kavramalar ve frenler.</b> Kavrama iki mili gerektiğinde birbirine bağlar; fren hareketi durdurur ya da yavaşlatır. Disk kavramalarda tork <b>düzgün aşınma</b> ya da <b>düzgün basınç</b> kabulüyle hesaplanır; yeni kavrama düzgün basınca, alıştırılmış kavrama düzgün aşınmaya yakındır ve düzgün aşınma kabulü daha tutucu (küçük) tork verir. Çok diskli kavramalar küçük çapta büyük tork iletir. Kavrama ve frenlerde sürtünme enerjisi ısıya dönüşür; sıcaklık artışı sürtünme katsayısını düşürüp performansı azaltır (fren solması), bu yüzden ısı atımı tasarımın önemli bir parçasıdır. Hesap için {{arac:kavrama|sürtünmeli kavrama aracını}} kullanabilirsin.</p>`]
+],
+quiz:[
+["Yorulma kırılmasının özelliği nedir?",["Tekrarlı gerilmeler altında statik dayanımın altındaki gerilmelerde olması", "Yalnız çok yüksek statik yükte olması", "Yalnız yüksek sıcaklıkta olması", "Kırılmadan önce büyük plastik şekil değiştirme olması"],0,"Ani ve uyarısız olabilir."],
+["Yorulma kırılma yüzeyinde hangi bölgeler görülür?",["Çatlak ilerlemesinin pürüzsüz bölgesi ve son anda kopan pürüzlü bölge", "Yalnız boyun verme bölgesi", "Yalnız pürüzlü bölge", "Erimiş bölge"],0,"Pürüzsüz bölgede istiridye kabuğu (beach mark) izleri vardır."],
+["Yorulma çatlakları genellikle nereden başlar?",["Yüzeydeki gerilme yığılması noktalarından", "Parçanın tam merkezinden", "Tarafsız eksenden", "Her yerden eşit olasılıkla"],0,"Çentikler, çizikler, kademe geçişleri."],
+["Çeliklerde Wöhler eğrisinin yataylaştığı gerilmeye ne denir?",["Sürekli mukavemet (yorulma sınırı)", "Akma gerilmesi", "Çekme dayanımı", "Orantı sınırı"],0,"Yaklaşık 10⁶–10⁷ çevrimden sonra."],
+["Alüminyum alaşımlarının yorulma davranışı için hangisi doğrudur?",["Belirgin bir yorulma sınırı yoktur", "Yorulma sınırı çelikten yüksektir", "Hiç yorulmazlar", "Yorulma sınırı çekme dayanımına eşittir"],0,"Belirli bir çevrim sayısındaki yorulma dayanımı kullanılır."],
+["Aşağıdakilerden hangisi sürekli mukavemeti düşürür?",["Pürüzlü yüzey", "Parlatılmış yüzey", "Bilyeli dövme", "Yüzey sertleştirme"],0,"Diğerleri yorulma dayanımını artırır."],
+["Parça boyutu büyüdükçe sürekli mukavemet nasıl değişir?",["Azalır", "Artar", "Değişmez", "Sıfır olur"],0,"Boyut faktörü 1'den küçüktür."],
+["Bilyeli dövmenin (shot peening) yorulma dayanımını artırmasının nedeni nedir?",["Yüzeyde basma artık gerilmesi oluşturması", "Yüzeyi pürüzlendirmesi", "Malzemeyi yumuşatması", "Çekme artık gerilmesi oluşturması"],0,"Basma gerilmesi çatlak oluşumunu ve ilerlemesini zorlaştırır."],
+["Çentik duyarlılığı q = 0 ise yorulma gerilme yığılma faktörü Kf kaçtır?",["1", "Kt", "0", "Sonsuz"],0,"Kf = 1 + q(Kt − 1)."],
+["Çekme yönündeki ortalama gerilme yorulma ömrünü nasıl etkiler?",["Azaltır", "Artırır", "Etkilemez", "Sonsuz yapar"],0,"Goodman doğrusu bu etkiyi hesaba katar."],
+["Goodman doğrusu hangi iki değeri birleştirir?",["Sürekli mukavemet (genlik ekseni) ile çekme dayanımını (ortalama ekseni)", "Akma gerilmesi ile elastisite modülünü", "Çekme dayanımı ile basma dayanımını", "Sertlik ile tokluğu"],0,"Soderberg ortalama eksende akma gerilmesini kullanır, daha tutucudur."],
+["Dönen bir milde eğilme gerilmesi nasıl değişir?",["Her turda yön değiştirir (tam değişken)", "Sabit kalır", "Sıfırdır", "Yalnız artar"],0,"Mil bu yüzden yorulmaya göre boyutlandırılır."],
+["Kamaların mil ve göbekten daha zayıf seçilmesinin bir nedeni nedir?",["Aşırı yükte sigorta gibi davranıp daha pahalı parçaları korumak", "Daha fazla tork iletmek", "Mili rijitleştirmek", "Ağırlığı artırmak"],0,"Kama ucuz ve kolay değiştirilir."],
+["Paralel kama hangi gerilmelere göre kontrol edilir?",["Ezilme ve kesme", "Yalnız burkulma", "Isıl gerilme", "Yalnız eğilme"],0,"Kama boyu bu hesaptan bulunur."],
+["Cıvatalı bağlantıda ön gerilmenin yararı hangisidir?",["Cıvatanın yorulma gerilme genliğini küçültmesi", "Cıvatayı hafifletmesi", "Parçaların ayrılmasını kolaylaştırması", "Dış yükün tamamını cıvataya aktarması"],0,"Ayrıca sızdırmazlık sağlar ve parçaların ayrılmasını önler."],
+["Ön gerilmeli cıvatalı bağlantıya dış çekme yükü uygulandığında ne olur?",["Yükün yalnız bir kısmı cıvataya gelir, kalanı parçalardaki basmayı azaltır", "Yükün tamamı cıvataya gelir", "Cıvata kuvveti azalır", "Parçalar hemen ayrılır"],0,"Pay rijitlik oranına (C) bağlıdır."],
+["Aşağıdakilerden hangisi cıvata gevşemesini önleme yöntemi değildir?",["Ön gerilmeyi azaltmak", "Kontra somun kullanmak", "Yaylı rondela kullanmak", "Sıvı kilit kullanmak"],0,"Yeterli ön gerilme gevşemeyi zorlaştırır."],
+["Köşe kaynağı hangi kesitte hesaplanır?",["Boğaz kesitinde (a ≈ 0,707·h)", "Kaynak bacağının tamamında", "Ana metalin kesitinde", "Hiç hesaplanmaz"],0,"Kayma gerilmesine göre."],
+["Eksantrik yüklü kaynakta toplam kayma gerilmesi nasıl bulunur?",["Doğrudan kayma ile burulmadan doğan ikincil kaymanın vektörel toplamıyla", "Yalnız doğrudan kaymayla", "Yalnız eğilmeyle", "Gerilmelerin farkıyla"],0,"En büyük değer kaynağın ağırlık merkezinden en uzak noktadadır."],
+["Helisel basma yayında tel esas olarak hangi zorlanmaya çalışır?",["Burulma", "Çekme", "Basma", "Eğilme"],0,"Wahl faktörü eğrilik ve doğrudan kaymayı düzeltir."],
+["Helisel yayda tel çapı iki katına çıkarılırsa (diğerleri sabit) yay katsayısı nasıl değişir?",["16 katına çıkar", "2 katına çıkar", "4 katına çıkar", "8 katına çıkar"],0,"k = Gd⁴/(8D³N)."],
+["Yay indeksi çok büyük seçilirse ne sorunu olur?",["Yay dolaşmaya ve burkulmaya eğilimli olur", "Yay sarılması imkânsızlaşır", "Gerilme sonsuz olur", "Yay katsayısı sonsuz olur"],0,"Küçük indekste ise sarma zorlaşır ve gerilme artar."],
+["Yüksek hızda çalışan sübap yaylarında görülen dalgalanma (surge) nedir?",["Yayın doğal frekansının zorlama frekansına yaklaşmasıyla oluşan rezonans", "Yayın kopması", "Yayın ısınması", "Yayın paslanması"],0,"Doğal frekans yeterince yüksek seçilmelidir."],
+["Rulmanlarda L10 ömrü neyi ifade eder?",["Aynı rulmanların %90'ının ulaştığı ömrü", "Rulmanların %10'unun ulaştığı ömrü", "Ortalama ömrü", "En uzun ömrü"],0,"Yani %10'u bu süreden önce hasar görebilir."],
+["Bilyeli rulmanda yük iki katına çıkarsa ömür nasıl değişir?",["Sekizde birine iner", "Yarıya iner", "Dörtte birine iner", "Değişmez"],0,"L10 = (C/P)³."],
+["Makaralı rulman ömür bağıntısındaki üs kaçtır?",["10/3", "3", "2", "1"],0,"Bilyelide 3."],
+["Hem radyal hem büyük eksenel yükü birlikte taşımaya uygun rulman hangisidir?",["Konik makaralı rulman", "Silindirik makaralı rulman", "İğne makaralı rulman", "Eksenel yük taşımayan düz kaymalı burç"],0,"Tekerlek göbeklerinde yaygındır."],
+["Hidrodinamik yağlamada yükü taşıyan nedir?",["Mil dönerken kama biçimli yağ filminde oluşan basınç", "Dışarıdan pompalanan basınçlı yağ", "Mil ile yatak arasındaki metal teması", "Bilyeler"],0,"Dışarıdan basınçlı yağ hidrostatik yağlamadır."],
+["Kaymalı yataklarda aşınma en çok ne zaman olur?",["Kalkış ve duruşta", "Sabit yüksek hızda", "Yağ filmi tam oluştuğunda", "Hiç olmaz"],0,"Film oluşmadığı için sınır yağlama olur."],
+["Kaymalı yatakların rulmanlara göre üstünlüğü hangisidir?",["Darbe ve titreşimi iyi sönümlemeleri ve sessiz olmaları", "Kalkış sürtünmelerinin düşük olması", "Yağlama gerektirmemeleri", "Standart ve hazır olmaları"],0,"Rulmanlar ilk harekette düşük sürtünmelidir."],
+["Dişlilerde ana kanun (temel kavrama yasası) neyi gerektirir?",["Temas noktasındaki ortak normalin her an aynı noktadan geçmesini", "Diş sayılarının eşit olmasını", "Dişlilerin aynı malzemeden olmasını", "Eksen mesafesinin sıfır olmasını"],0,"Böylece çevrim oranı sabit kalır."],
+["Evolvent diş profilinin üstünlüğü nedir?",["Eksenler arası mesafedeki küçük değişimlere duyarsız olması", "Hiç aşınmaması", "Yağlama gerektirmemesi", "Her modülle kavrayabilmesi"],0,"Üretimi de kolaydır."],
+["Birbirini kavrayan iki dişlide hangisi aynı olmalıdır?",["Modül ve kavrama açısı", "Diş sayısı", "Taksimat dairesi çapı", "Malzeme"],0,"Diş sayıları ve çaplar çevrim oranına göre farklıdır."],
+["20° kavrama açılı standart düz dişlide alttan kesilme yaklaşık hangi diş sayısının altında olur?",["17", "40", "5", "100"],0,"Profil kaydırmayla önlenir."],
+["Kavrama oranı için hangisi doğrudur?",["1'den büyük olmalıdır", "Her zaman 0'dır", "1'den küçük olmalıdır", "Diş sayısına eşittir"],0,"Aynı anda ortalama kavrayan diş çifti sayısıdır."],
+["Dişli yüzeyindeki çukurcuklanma (pitting) hangi gerilmeden kaynaklanır?",["Temas (Hertz) gerilmesi", "Diş tabanındaki eğilme gerilmesi", "Isıl gerilme", "Burulma gerilmesi"],0,"Yüzey yorulmasıdır."],
+["Helisel dişlilerin düz dişlilere göre sakıncası nedir?",["Eksenel kuvvet oluşturması", "Gürültülü çalışması", "Daha az yük taşıması", "Çevrim oranının değişken olması"],0,"Çift helisel dişlilerle dengelenir."],
+["Sonsuz vida mekanizması için hangisi doğrudur?",["Tek kademede büyük çevrim oranı verir ama verimi düşüktür", "Verimi her zaman %99'dur", "Yalnız paralel millerde kullanılır", "Hiç kendi kendini kilitlemez"],0,"Kayma sürtünmesi yüksektir."],
+["Kayışlı mekanizmada gergin ve gevşek kol kuvvetleri arasındaki ilişki hangisidir?",["F1/F2 = e^(μθ)", "F1 = F2", "F1/F2 = μθ", "F1 − F2 = μθ"],0,"Euler-Eytelwein bağıntısı."],
+["Zincir mekanizmasında çokgen etkisi nasıl azaltılır?",["Küçük dişlinin diş sayısını artırarak", "Zinciri gevşeterek", "Diş sayısını azaltarak", "Yağlamayı keserek"],0,"Hız dalgalanması küçülür."],
+["Disk kavramalarda düzgün aşınma kabulü için hangisi doğrudur?",["Alıştırılmış kavramaya uygundur ve daha tutucu (küçük) tork verir", "Yalnız yeni kavramaya uygundur", "Daha büyük tork verir", "Sürtünmeyi sıfır kabul eder"],0,"Yeni kavrama düzgün basınca yakındır."],
+],
+open:[
+["Yorulma olayını açıklayınız; sürekli mukavemeti etkileyen faktörleri ve yorulma dayanımını artırma yollarını yazınız.","Tekrarlı gerilme altında, statik dayanımın altında, çatlak oluşumu (genellikle yüzeyde, gerilme yığılmasında), çatlak ilerlemesi (pürüzsüz, beach mark) ve ani kopma (pürüzlü). Wöhler eğrisi; çeliklerde 10⁶–10⁷ çevrimde sürekli mukavemet. Düzeltme faktörleri: yüzey, boyut, yükleme türü, sıcaklık, güvenilirlik, diğer (korozyon, artık gerilme); çentik Kf = 1 + q(Kt − 1); ortalama gerilme (Goodman, Soderberg, Gerber). Artırma: yarıçaplı geçişler, parlatma, bilyeli dövme, yüzey sertleştirme, haddeleme ile basma artık gerilmesi, korozyondan korunma."],
+["Miller nasıl boyutlandırılır? Mil tasarımında dikkat edilecek noktaları yazınız.","Yükler: eğilme (dönen milde tam değişken), burulma (genelde sabit), eksenel. Statik dayanım (von Mises/Tresca) ve yorulma (Goodman ile eşdeğer gerilme, kademe ve kama yuvası Kf'leri) kontrolü. Rijitlik: dişli ve yataklarda sehim ve eğim sınırları, burulma açısı. Kritik hız (çalışma hızından uzak). Kademeler yatak ve göbeklerin eksenel konumlanması için, geçişlerde yarıçap; malzeme ve yüzey işlemi; montaj ve standart elemanlar (rulman, kama) ile uyum."],
+["Ön gerilmeli cıvatalı bağlantıyı açıklayınız; dış yükün cıvata ve parçalar arasında paylaşımını belirtiniz.","Sıkma ile cıvata Fi kadar çekilir, parçalar Fi kadar basılır. Dış yük P: cıvata kuvveti Fb = Fi + C·P, parça kuvveti Fm = Fi − (1 − C)·P; C = kb/(kb + km) (cıvata genelde parçalardan esnek, C küçük). Fm > 0 olduğu sürece ayrılma yok; ayrılmada cıvata tüm yükü taşır. Yararları: sızdırmazlık, ayrılmama, cıvatada küçük gerilme genliği (yorulma), sürtünmeyle kayma yükü taşıma. Ön gerilme genelde ispat yükünün %75–90'ı; gevşemeye karşı önlemler."],
+["Yuvarlanmalı ve kaymalı yatakları karşılaştırınız.","Rulman: düşük kalkış sürtünmesi, standart, kolay değişim, az yağlama, eksenel ve radyal yük; ama sınırlı ömür (yorulma), gürültü, darbelere duyarlı, büyük radyal boyut, çok yüksek hız ve yükte sınırlı. Kaymalı: hidrodinamik filmde sürtünme ve aşınma çok az, sessiz, darbe sönümler, çok yüksek hız ve yük, küçük radyal boyut, uzun ömür, bölünebilir; ama kalkış-duruşta sınır yağlama ve aşınma, yağlama sistemi gerektirir, yüksek kalkış sürtünmesi. Rulmanlarda L10 = (C/P)^a, kaymalı yatakta Sommerfeld sayısı ve Stribeck eğrisi."],
+["Dişlilerde ana kanunu, evolvent profili, alttan kesilmeyi ve kavrama oranını açıklayınız.","Ana kanun: sabit çevrim oranı için temas noktasındaki ortak normal yuvarlanma noktasından geçmeli. Evolvent: bu koşulu sağlar, kavrama doğrusu düz ve sabit açılı, eksen mesafesi değişimine duyarsız, kolay üretilir. Alttan kesilme: küçük diş sayısında (20°'de z < 17) takım diş tabanını oyar, diş zayıflar, kavrama oranı düşer; profil kaydırma, büyük kavrama açısı ile önlenir. Kavrama oranı = kavrama uzunluğu / taban taksimatı; > 1 (tercihen > 1,2); büyük olunca sessiz, düzgün, yük paylaşımı iyi."],
+["Kayış ve zincir mekanizmalarını karşılaştırınız.","Kayış: sürtünmeyle iletim, büyük eksen mesafesi, sessiz, darbe sönümler, aşırı yükte kayarak korur, yağlamasız, ucuz; ama kayma (çevrim oranı tam sabit değil, dişli kayış hariç), ön gerilme ve yatak yükü, ısı ve yağa duyarlı, ömür kısa. F1/F2 = e^(μθ); P = (F1 − F2)V. Zincir: kaymasız, ortalama oran sabit, büyük kuvvet, küçük ön gerilme, sıcaklığa dayanıklı, birden fazla mili sürebilir; ama yağlama gerekli, gürültü, çokgen etkisi (hız dalgalanması), aşınma ile uzama, paralel mil şartı."],
+["Sürtünmeli kavramalarda tork hesabını (düzgün basınç ve düzgün aşınma) ve ısıl sorunları açıklayınız.","Disk kavrama: halkasal yüzeyde basınç p(r). Düzgün basınç: p sabit, T = (2/3)μF(ro³ − ri³)/(ro² − ri²); yeni kavrama. Düzgün aşınma: p·r sabit (aşınma p·V ile orantılı), en büyük basınç iç yarıçapta, T = μF(ro + ri)/2; alıştırılmış kavrama, daha küçük tork (tutucu). Çok diskte tork yüzey sayısıyla çarpılır. Kavrama sırasında kayma enerjisi ısıya dönüşür; sıcaklık artışı μ'yü düşürür (solma), balata aşınması; yeterli kütle, yüzey ve soğutma gerekir."],
+]
+});
+/* @@makel sonu */
+
+/* @@kutle başı */
+/* Kütle Transferi Konu Özeti ve Sözel Test */
+SOZEL.push({
+id:"kutle",course:9,slug:"kutle-transferi-konu-ozeti-sozel-test",name:'Konu özeti ve sözel test',
+title:"Kütle Transferi Konu Özeti ve Sözel Test",
+desc:"Kütle Transferi dersi için konu özeti: derişim tanımları, ara yüzey koşulları ve Henry yasası, Fick yasası ve yayınım katsayısı, ısı-kütle benzetimi, gaz sızması, su buharı göçü ve buhar kesici, zamana bağlı yayınım, Stefan akışı, kütle taşınımı, Schmidt, Sherwood ve Lewis sayıları, buharlaşmalı soğutma. Çoktan seçmeli test ve açık uçlu sınav soruları.",
+intro:"Kütle Transferi sınavlarında hesap sorularının yanında kavram soruları da gelir: Fick yasasının ısı iletimine benzerliği, yayınım katsayısını etkileyen faktörler, buhar kesicinin nereye konduğu, Stefan akışı, Schmidt ve Lewis sayılarının anlamı, buharlaşmalı soğutma gibi. Bu sayfada bu konuları kısa bir özet hâlinde topladık; sonunda kendini deneyebileceğin çoktan seçmeli bir test ve açık uçlu sorular var. Hesaplar için ilgili araçlara bağlantı verdik.",
+sec:[
+["Kütle transferinin temelleri",`
+<p class="note">Bu sayfa ders sunularına değil, genel kütle transferi bilgisine dayanır. Hocanın gösterimi farklı olabilir; kendi ders notlarınla karşılaştır.</p>
+<p><b>Kütle transferi</b>, bir karışımda bir bileşenin <b>derişim farkı</b> nedeniyle yüksek derişimli bölgeden düşük derişimli bölgeye hareketidir; ısı transferinde sıcaklık farkı neyse burada derişim farkı odur. Bir akışkanın topluca hareket etmesi (pompayla taşınması) kütle transferi sayılmaz; kütle transferi karışım içindeki bir bileşenin diğerlerine göre bağıl hareketidir.</p>
+<ul>
+<li><b>Kütle yayınımı (difüzyon):</b> Moleküllerin rastgele hareketiyle olur; ısı iletiminin karşılığıdır. Gazlarda hızlı, sıvılarda daha yavaş, katılarda çok yavaştır.</li>
+<li><b>Kütle taşınımı:</b> Yüzey ile hareket eden bir akışkan arasında yayınım ve akışkan hareketinin birlikte etkisiyle olur; ısı taşınımının karşılığıdır.</li>
+<li>Kütle transferinde ışınımın bir karşılığı yoktur.</li>
+</ul>
+<p><b>Derişimin ifadesi.</b> Kütle bazında yoğunluk ρ<sub>i</sub> ve <b>kütle kesri</b> w<sub>i</sub> = ρ<sub>i</sub>/ρ; mol bazında molar derişim C<sub>i</sub> ve <b>mol kesri</b> y<sub>i</sub> = C<sub>i</sub>/C. İdeal gaz karışımlarında mol kesri <b>basınç kesrine</b> eşittir: y<sub>i</sub> = P<sub>i</sub>/P. Kesirlerin toplamı 1'dir.</p>
+<p><b>Ara yüzeyde sınır koşulları.</b> Faz ara yüzeyinde derişim genellikle süreksizdir. Sıvı-gaz ara yüzeyinde buhar tarafındaki kısmi basınç, sıvının o sıcaklıktaki doyma basıncına eşittir (su yüzeyindeki havada P<sub>v</sub> = P<sub>doyma</sub>(T)). Az çözünen gazlar için <b>Henry yasası</b> (y<sub>i,sıvı</sub> = P<sub>i,gaz</sub>/H), gazın katıda çözünmesi için <b>çözünürlük (solubility)</b> kullanılır. Henry sabiti sıcaklıkla arttığı için gazların sıvılardaki çözünürlüğü sıcaklıkla azalır; ılık gazlı içecek bu yüzden çabuk gazını kaybeder.</p>`],
+["Fick yasası ve sürekli yayınım",`
+<p><b>Fick yasası:</b> j<sub>A</sub> = −ρ·D<sub>AB</sub>·dw<sub>A</sub>/dx (kütle bazında) ya da J<sub>A</sub> = −C·D<sub>AB</sub>·dy<sub>A</sub>/dx (mol bazında). Eksi işaret, akının derişimin azaldığı yönde olduğunu gösterir. <b>D<sub>AB</sub></b> ikili yayınım katsayısıdır (m²/s); ısıl yayınım ve kinematik viskoziteyle aynı birimdedir.</p>
+<ul>
+<li>Gazlarda D sıcaklıkla artar (yaklaşık T<sup>3/2</sup>) ve basınçla ters orantılıdır.</li>
+<li>Katılardaki yayınım katsayısı sıcaklıkla üstel olarak artar (Arrhenius biçiminde); sementasyon ve nitrasyon gibi yüzey sertleştirme işlemleri bu yüzden yüksek sıcaklıkta yapılır.</li>
+<li>Büyüklük sırası kabaca: gazlarda 10<sup>−5</sup>, sıvılarda 10<sup>−9</sup>, katılarda 10<sup>−14</sup> m²/s ve daha düşük.</li>
+</ul>
+<p><b>Isı-kütle benzetimi.</b> Seyreltik karışımlarda ve durgun ortamda kütle yayınımı denklemleri ısı iletimi denklemleriyle aynı biçimdedir: sıcaklık ↔ derişim, k ↔ ρD, ısıl yayınım α ↔ D. Bu sayede düz duvar, silindir ve küre için ısıl direnç ifadeleri kütle transferine aynen uygulanır: düz duvar için ṁ = ρ·D·A·(w<sub>A,1</sub> − w<sub>A,2</sub>)/L, direnç L/(ρ·D·A).</p>
+<p><b>Gazın katı duvardan sızması.</b> Bir gazın bir katı ya da zar (membran) içinden geçişi, ara yüzeydeki derişimin çözünürlükle bulunmasıyla hesaplanır. <b>Geçirgenlik (permeability)</b>, çözünürlük ile yayınım katsayısının çarpımıdır. Hidrojen tankları, plastik ambalajlar ve lastikler için önemlidir. Hesap için {{arac:kfick|sürekli kütle yayınımı aracını}} kullanabilirsin.</p>`],
+["Su buharı göçü ve yoğuşma",`
+<p>Bina duvarları ve yalıtım malzemeleri içinden su buharı, kısmi basıncın yüksek olduğu sıcak ve nemli iç taraftan soğuk dış tarafa doğru yayınır. Duvar içinde bir noktadaki buhar basıncı o noktadaki sıcaklığa karşılık gelen doyma basıncını aşarsa buhar <b>yoğuşur</b>. Islanan yalıtım malzemesinin ısı iletim katsayısı artar, malzeme çürür, küf ve korozyon oluşur.</p>
+<ul>
+<li>Bu yüzden yalıtımın <b>sıcak (iç) tarafına buhar kesici (buhar bariyeri)</b> konur; soğuk tarafa konursa buharı içeride hapsedip yoğuşmayı artırır.</li>
+<li>Buhar geçişi, ısıl dirence benzer biçimde <b>buhar geçirgenliği (permeans)</b> ile hesaplanır: ṁ<sub>v</sub> = (P<sub>v,1</sub> − P<sub>v,2</sub>)/R<sub>v,toplam</sub>; katmanların buhar dirençleri seri toplanır.</li>
+<li>Bağıl nem φ = P<sub>v</sub>/P<sub>doyma</sub>(T); hava soğudukça aynı buhar basıncında bağıl nem artar ve çiğ noktasında yoğuşma başlar. Soğuk içecek kutusunun dışında su damlacıklarının oluşması bundandır.</li>
+</ul>
+<p>Hesap için {{arac:kbuhar|su buharı göçü aracını}} kullanabilirsin.</p>`],
+["Zamana bağlı yayınım",`
+<p>Katının yüzey derişimi aniden değiştirildiğinde bileşen içeri doğru yavaşça yayınır. Katılarda D çok küçük olduğu için yayınım uzun süre yüzeye yakın ince bir bölgeyle sınırlı kalır; bu yüzden çoğu problem <b>yarı sonsuz ortam</b> olarak çözülür:</p>
+<p>(w<sub>A</sub>(x,t) − w<sub>A,i</sub>)/(w<sub>A,s</sub> − w<sub>A,i</sub>) = erfc(x/(2·√(D·t)))</p>
+<ul>
+<li>Bu ifade, yüzey sıcaklığı aniden değiştirilen yarı sonsuz cisimdeki ısı iletimi çözümünün aynısıdır (α yerine D).</li>
+<li><b>Yayınım derinliği</b> yaklaşık √(D·t) ile orantılıdır; belirli bir derinliğe ulaşmak için gereken süre derinliğin karesiyle artar. Derinliği iki katına çıkarmak dört kat süre ister.</li>
+<li>Uygulamalar: çeliğin sementasyonu (karbon yayınımı) ve nitrasyonu, yarı iletkenlere katkı maddesi yayınımı, gıdaların kurutulması ve tuzlanması.</li>
+<li>Kütle transferi Biot sayısı küçükse ısı transferindeki toplu kapasite yaklaşımına benzer bir yaklaşım kullanılabilir; ancak katılarda D çok küçük olduğundan bu durum nadirdir.</li>
+</ul>
+<p>Hesap için {{arac:kgecici|zamana bağlı yayınım aracını}} kullanabilirsin.</p>`],
+["Hareketli ortamda yayınım ve Stefan akışı",`
+<p>Kütle transferi yayınımla birlikte akışkanın toplu hareketine de yol açabilir. Toplam akı, yayınım akısı ile karışımın toplu hareketiyle taşınan akının toplamıdır: ṁ<sub>A</sub> = w<sub>A</sub>·ṁ + j<sub>A</sub>.</p>
+<p><b>Stefan akışı.</b> Bir kabın dibindeki sıvının buharlaşarak hareketsiz bir gaz tabakası içinden yukarı yayındığı durumda, gaz (örneğin hava) sıvıda çözünmediği için net olarak hareket etmez; buna karşın havanın kendi derişim farkıyla aşağı doğru yayınımı, karışımın yukarı doğru toplu hareketiyle dengelenir. Bu toplu hareket buharın taşınmasını artırır; buharlaşan bileşenin derişimi yüksek olduğunda Fick yasasının tek başına verdiği değerden çok daha büyük bir akı oluşur. Seyreltik karışımlarda toplu hareket ihmal edilebilir.</p>
+<p><b>Eş-molar karşı yayınım.</b> İki bileşen eşit mol akılarıyla zıt yönlerde yayınıyorsa (örneğin sabit basınç ve sıcaklıktaki iki gaz haznesinin bir boruyla bağlanması) net molar akış sıfırdır ve akı Fick yasasıyla doğrudan hesaplanır.</p>`],
+["Kütle taşınımı ve ısı-kütle benzeşimi",`
+<p><b>Kütle taşınım katsayısı</b> h<sub>kütle</sub> (m/s), ısı taşınım katsayısının karşılığıdır: ṁ = h<sub>kütle</sub>·ρ·A·(w<sub>A,s</sub> − w<sub>A,∞</sub>). Bir yüzeyden kütle taşınımı, yüzeye bitişik akışkan katmanında yayınımla olur.</p>
+<table class="tbl"><thead><tr><th>Isı transferi</th><th>Kütle transferi</th></tr></thead><tbody>
+<tr><td>Prandtl Pr = ν/α</td><td>Schmidt Sc = ν/D<sub>AB</sub></td></tr>
+<tr><td>Nusselt Nu = h·L/k</td><td>Sherwood Sh = h<sub>kütle</sub>·L/D<sub>AB</sub></td></tr>
+<tr><td>Isıl sınır tabaka</td><td>Derişim sınır tabakası</td></tr>
+<tr><td>Grashof (sıcaklık farkıyla yoğunluk farkı)</td><td>Grashof (derişim farkıyla yoğunluk farkı)</td></tr>
+</tbody></table>
+<p><b>Lewis sayısı</b> Le = α/D<sub>AB</sub> = Sc/Pr, ısıl ve derişim sınır tabakalarının göreli kalınlığını belirler; hava-su buharı karışımında Le ≈ 1'dir.</p>
+<p><b>Isı-kütle benzeşimi (Chilton–Colburn).</b> Aynı geometri ve akış koşullarında Nu = f(Re, Pr) bağıntısı biliniyorsa, Pr yerine Sc ve Nu yerine Sh yazılarak kütle transferi bağıntısı elde edilir: h<sub>ısı</sub>/h<sub>kütle</sub> = ρ·c<sub>p</sub>·Le<sup>2/3</sup>. Bu sayede ısı transferi deneyleri kütle transferi için (ya da tersi, naftalin süblimleşme deneyleri gibi) kullanılabilir.</p>
+<p><b>Buharlaşmalı soğutma.</b> Bir sıvı yüzeyinden buharlaşma, buharlaşma gizli ısısını sıvıdan çekerek yüzeyi soğutur. Kalıcı durumda havadan taşınımla gelen ısı, buharlaşmanın gerektirdiği gizli ısıya eşit olur. Testi ve çömlek kaplarda suyun serin kalması, terlemenin vücudu soğutması, soğutma kuleleri ve ıslak termometre bu ilkeye dayanır. Kuru hava ve rüzgâr buharlaşmayı ve soğumayı artırır. Hesap için {{arac:kbuharlasma|buharlaşma aracını}} kullanabilirsin.</p>`]
+],
+quiz:[
+["Kütle transferinin itici gücü nedir?",["Derişim farkı", "Sıcaklık farkı tek başına", "Yükseklik farkı", "Hız farkı"],0,"Isı transferinde sıcaklık farkının karşılığıdır."],
+["Aşağıdakilerden hangisi kütle transferi değildir?",["Suyun bir boruda pompayla taşınması", "Odaya sıkılan parfümün kokusunun yayılması", "Islak çamaşırın kuruması", "Şekerin çayda çözünüp dağılması"],0,"Topluca akış kütle transferi sayılmaz."],
+["Isı transferindeki hangi mekanizmanın kütle transferinde karşılığı yoktur?",["Işınım", "İletim", "Taşınım", "Hiçbiri; hepsinin karşılığı vardır"],0,"İletimin karşılığı yayınım, taşınımın karşılığı kütle taşınımıdır."],
+["İdeal gaz karışımında bir bileşenin mol kesri neye eşittir?",["Kısmi basıncının toplam basınca oranına", "Kütle kesrine", "Yoğunluğuna", "Sıcaklığına"],0,"yi = Pi/P."],
+["Su yüzeyine bitişik havadaki su buharının kısmi basıncı neye eşittir?",["Suyun o sıcaklıktaki doyma basıncına", "Atmosfer basıncına", "Sıfıra", "Havanın kısmi basıncına"],0,"Ara yüzeyde faz dengesi vardır."],
+["Henry yasası hangi durum için kullanılır?",["Az çözünen gazların sıvıdaki derişimi", "Katıların erimesi", "Işınımla ısı geçişi", "Sıvıların kaynaması"],0,"yi,sıvı = Pi,gaz/H."],
+["Gazların sıvılardaki çözünürlüğü sıcaklık artınca nasıl değişir?",["Azalır", "Artar", "Değişmez", "Önce artar sonra sabit kalır"],0,"Henry sabiti sıcaklıkla artar."],
+["Fick yasasındaki eksi işaretin anlamı nedir?",["Akının derişimin azaldığı yönde olması", "Akının derişimin arttığı yönde olması", "Yayınım katsayısının negatif olması", "Kütlenin yok olması"],0,"Fourier yasasındaki eksi işaretle aynı anlamdadır."],
+["Kütle yayınım katsayısının birimi nedir?",["m²/s", "kg/s", "W/m·K", "m/s"],0,"Isıl yayınım ve kinematik viskoziteyle aynıdır."],
+["Yayınım katsayısı hangi ortamda en büyüktür?",["Gazlarda", "Sıvılarda", "Katılarda", "Hepsinde eşittir"],0,"Gazlarda yaklaşık 10⁻⁵ m²/s."],
+["Gazlarda yayınım katsayısı basınç artınca nasıl değişir?",["Azalır (basınçla ters orantılı)", "Artar", "Değişmez", "Basıncın karesiyle artar"],0,"Sıcaklıkla ise yaklaşık T^(3/2) ile artar."],
+["Sementasyonun yüksek sıcaklıkta yapılmasının nedeni nedir?",["Katıda yayınım katsayısının sıcaklıkla üstel olarak artması", "Karbonun buharlaşması", "Çeliğin erimesi gerekmesi", "Henry sabitinin azalması"],0,"Arrhenius türü bağıntı."],
+["Isı-kütle benzetiminde ısı iletim katsayısının (k) karşılığı nedir?",["ρ·D", "D/ρ", "cp", "h"],0,"Sıcaklık ↔ derişim, α ↔ D."],
+["Düz bir duvardan sürekli kütle yayınımında duvarın kütle yayınım direnci hangisidir?",["L/(ρ·D·A)", "ρ·D·A/L", "1/(h·A)", "D/L"],0,"Isıl dirençteki L/(kA)'nın karşılığı."],
+["Geçirgenlik (permeability) neyin çarpımıdır?",["Çözünürlük ile yayınım katsayısının", "Yoğunluk ile hızın", "Basınç ile sıcaklığın", "Henry sabiti ile basıncın"],0,"Gazın zar ya da katıdan sızmasında kullanılır."],
+["Duvar yalıtımında buhar kesici nereye konmalıdır?",["Sıcak ve nemli (iç) tarafa", "Soğuk (dış) tarafa", "Yalıtımın tam ortasına", "Hiç konmamalıdır"],0,"Soğuk tarafta buharı içeride hapseder."],
+["Duvar içinde yoğuşma ne zaman olur?",["Buhar basıncı o noktadaki sıcaklığın doyma basıncını aştığında", "Sıcaklık arttığında", "Bağıl nem sıfır olduğunda", "Duvar kuru olduğunda"],0,"Çiğ noktasına ulaşılır."],
+["Islanan yalıtım malzemesinde ne olur?",["Isı iletim katsayısı artar, yalıtım kötüleşir", "Yalıtım iyileşir", "Isı iletim katsayısı sıfır olur", "Hiçbir şey olmaz"],0,"Ayrıca küf, çürüme ve korozyon oluşur."],
+["Soğuk içecek kutusunun dış yüzeyinde su damlaları oluşmasının nedeni nedir?",["Yüzeye yakın havanın çiğ noktasının altına soğuması", "Kutudan su sızması", "Kutunun ısınması", "Havanın kurumasının artması"],0,"Havadaki su buharı yoğuşur."],
+["Yarı sonsuz ortamda zamana bağlı yayınım çözümü hangi fonksiyonu içerir?",["Tamamlayıcı hata fonksiyonu erfc", "Sinüs", "Logaritma", "Bessel fonksiyonu"],0,"Yarı sonsuz cisimde ısı iletimi çözümünün aynısıdır."],
+["Yayınım derinliği zamanla nasıl artar?",["√(D·t) ile orantılı", "Zamanla doğrusal", "Zamanın karesiyle", "Değişmez"],0,"Derinliği iki katına çıkarmak dört kat süre ister."],
+["Katılardaki yayınım problemleri neden çoğunlukla yarı sonsuz ortam olarak çözülür?",["Yayınım katsayısı çok küçük olduğu için bileşen uzun süre yüzeye yakın kalır", "Katılar sonsuz büyük olduğu için", "Derişim her yerde aynı olduğu için", "Yüzey derişimi sıfır olduğu için"],0,"Sementasyon derinliği genellikle milimetre mertebesindedir."],
+["Toplam kütle akısı hangi iki bileşenden oluşur?",["Yayınım akısı ve toplu hareketle taşınan akı", "Işınım ve iletim", "Isı ve iş", "Basınç ve sürtünme"],0,"ṁA = wA·ṁ + jA."],
+["Stefan akışında durgun gazın (ör. havanın) net hareketi nedir?",["Sıfırdır", "Buharla aynı yönde ve eşittir", "Her zaman aşağı doğrudur", "Sonsuzdur"],0,"Havanın yayınımı toplu hareketle dengelenir."],
+["Stefan akışının buharlaşma hızına etkisi nedir?",["Buharın taşınmasını artırır", "Buharlaşmayı durdurur", "Hiç etkisi yoktur", "Buharlaşmayı yarıya indirir"],0,"Buhar derişimi yüksekken etki büyüktür."],
+["Seyreltik karışımlarda toplu hareket için ne yapılabilir?",["İhmal edilebilir", "Mutlaka hesaba katılmalıdır", "Yayınım akısının iki katı alınır", "Isı transferiyle değiştirilir"],0,"Fick yasası tek başına yeterlidir."],
+["Eş-molar karşı yayınımda net molar akış nedir?",["Sıfır", "Bileşen A'nın akısının iki katı", "Sonsuz", "Toplam basınca eşit"],0,"İki bileşen eşit mol akısıyla zıt yönde yayınır."],
+["Prandtl sayısının kütle transferindeki karşılığı hangisidir?",["Schmidt sayısı", "Sherwood sayısı", "Lewis sayısı", "Biot sayısı"],0,"Sc = ν/D."],
+["Nusselt sayısının kütle transferindeki karşılığı hangisidir?",["Sherwood sayısı", "Schmidt sayısı", "Reynolds sayısı", "Grashof sayısı"],0,"Sh = h_kütle·L/D."],
+["Lewis sayısı nasıl tanımlanır?",["α/D = Sc/Pr", "ν/D", "ν/α", "hL/k"],0,"Isıl ve derişim sınır tabakalarının göreli kalınlığını belirler."],
+["Hava-su buharı karışımında Lewis sayısı yaklaşık kaçtır?",["1", "100", "0,01", "1000"],0,"Bu yüzden ısıl ve derişim sınır tabakaları yaklaşık aynı kalınlıktadır."],
+["Kütle taşınım katsayısının birimi nedir?",["m/s", "W/m²·K", "m²/s", "kg/m³"],0,"ṁ = h_kütle·ρ·A·Δw."],
+["Isı-kütle benzeşimi (Chilton-Colburn) ne sağlar?",["Aynı geometri ve akışta ısı transferi bağıntısından kütle transferi bağıntısını elde etmeyi", "Işınımın hesaplanmasını", "Basınç kaybının bulunmasını", "Yayınım katsayısının ölçülmesini"],0,"Pr yerine Sc, Nu yerine Sh yazılır."],
+["Naftalin süblimleşme deneyleri ne amaçla kullanılır?",["Kütle transferi ölçümünden benzeşimle ısı transfer katsayısını bulmak için", "Naftalinin erime noktasını bulmak için", "Havanın viskozitesini ölçmek için", "Işınım yayma oranını ölçmek için"],0,"Ölçülmesi zor ısı transferi dağılımları kütle kaybından bulunur."],
+["Kütle transferinde doğal taşınımı ne oluşturur?",["Derişim farkından doğan yoğunluk farkı", "Fan", "Pompa", "Elektrik alanı"],0,"Sıcaklık farkıyla birlikte de etkili olabilir."],
+["Buharlaşmalı soğutmada yüzey neden soğur?",["Buharlaşma gizli ısısını sıvıdan çektiği için", "Havanın sıcaklığı düştüğü için", "Işınım arttığı için", "Basınç arttığı için"],0,"Testi, terleme ve soğutma kuleleri bu ilkeye dayanır."],
+["Kalıcı durumdaki buharlaşmalı soğutmada enerji dengesi nasıldır?",["Havadan taşınımla gelen ısı buharlaşmanın gizli ısısına eşittir", "Işınım sıfırdır ve sıcaklık artar", "Buharlaşma durur", "Sıvı sıcaklığı hava sıcaklığına eşittir"],0,"Işınım varsa o da dengeye katılır."],
+["Kuru ve rüzgârlı havada buharlaşmalı soğutma nasıl etkilenir?",["Artar", "Azalır", "Değişmez", "Durur"],0,"Kütle transferi itici gücü ve taşınım katsayısı büyür."],
+["Islak termometre sıcaklığı neden kuru termometre sıcaklığından düşüktür (doymamış havada)?",["Fitilden buharlaşan su termometreyi soğuttuğu için", "Islak termometrenin camı farklı olduğu için", "Havanın basıncı farklı olduğu için", "Işınım nedeniyle"],0,"Hava doymuşsa iki sıcaklık eşittir."],
+["Yayınım sınır tabakası ile ilgili hangisi doğrudur?",["Derişimin yüzeydeki değerden serbest akış değerine değiştiği ince bölgedir", "Hızın sıfır olduğu bölgedir", "Sıcaklığın sabit olduğu bölgedir", "Yalnız katılarda oluşur"],0,"Kalınlığı Schmidt sayısına bağlıdır."],
+],
+open:[
+["Kütle transferini tanımlayınız; mekanizmalarını ısı transferi mekanizmalarıyla karşılaştırınız.","Karışımda bir bileşenin derişim farkı nedeniyle yüksek derişimden düşüğe hareketi; topluca akış değildir. Yayınım (molekül hareketi) ↔ iletim, Fick j = −ρD dw/dx ↔ Fourier. Kütle taşınımı (yüzey-hareketli akışkan) ↔ ısı taşınımı, ṁ = h_kütle ρ A Δw ↔ Newton. Işınımın karşılığı yok. Benzer boyutsuz sayılar: Sc ↔ Pr, Sh ↔ Nu. Farklar: ara yüzeyde derişim süreksiz olabilir (Henry, çözünürlük, doyma basıncı); kütle transferi toplu hareket doğurabilir (Stefan akışı)."],
+["Fick yasasını açıklayınız; yayınım katsayısını etkileyen faktörleri belirtiniz.","jA = −ρDAB dwA/dx, JA = −C DAB dyA/dx; akı derişim gradyeniyle orantılı, azalan yönde. DAB ikili yayınım katsayısı (m²/s), bileşen çiftine, sıcaklığa, basınca ve ortamın fazına bağlı. Gazlar: ≈ 10⁻⁵, T^(3/2) ile artar, 1/P ile azalır. Sıvılar: ≈ 10⁻⁹, sıcaklıkla artar, viskoziteyle azalır. Katılar: çok küçük, D = D0 exp(−E/RT), sıcaklıkla üstel artar; kristal yapı ve kusurlara bağlı."],
+["Ara yüzeylerdeki derişim sınır koşullarını açıklayınız.","Ara yüzeyde derişim genellikle süreksizdir; faz dengesi kullanılır. Sıvı-gaz: buharın kısmi basıncı sıvının doyma basıncına eşit (Pv = Psat(T)), yv = Psat/P (Raoult, ideal çözelti). Az çözünen gaz-sıvı: Henry yasası yi,sıvı = Pi/H, H sıcaklıkla artar → çözünürlük düşer. Gaz-katı: çözünürlük S, Ci,katı = S·Pi. Sıcaklık ara yüzeyde süreklidir, derişim değildir."],
+["Bina duvarlarında su buharı göçünü ve yoğuşmayı açıklayınız; buhar kesicinin yerini gerekçesiyle belirtiniz.","Kış koşulunda iç taraf sıcak ve nemli, buhar basıncı yüksek; buhar dışa doğru yayınır: ṁv = ΔPv/Rv,top (permeans ile seri dirençler). Duvar içinde sıcaklık dışa doğru düşer; bir noktada Pv > Psat(T) olursa yoğuşma, buzlanma. Sonuç: yalıtımın k'sı artar, küf, çürüme, korozyon, boya kabarması. Buhar kesici sıcak (iç) tarafa: buhar duvara girmeden kesilir; soğuk tarafa konursa buharı içeride hapseder. Havalandırma ve dış tarafta buhar geçirgen malzeme ile kuruma sağlanır."],
+["Zamana bağlı kütle yayınımını açıklayınız; sementasyon örneğini veriniz.","Yüzey derişimi aniden değişen yarı sonsuz ortamda (wA − wA,i)/(wA,s − wA,i) = erfc(x/(2√(Dt))); ısı iletimindeki çözümle aynı (α → D). Katılarda D çok küçük olduğundan yarı sonsuz yaklaşım çoğu zaman geçerli. Yayınım derinliği ∝ √(Dt); derinlik iki katına → süre dört katına. Sementasyon: düşük karbonlu çelik karbonca zengin ortamda (900–950 °C) tutulur; karbon yüzeyden içeri yayınır; istenen derinlikte belirli karbon oranı için süre hesaplanır; sıcaklık D'yi üstel artırdığı için süreyi kısaltır; sonra su verme ile sert yüzey, tok çekirdek."],
+["Stefan akışını açıklayınız; Fick yasasının tek başına yeterli olmadığı durumu belirtiniz.","Kabın dibindeki sıvı buharlaşıp durgun hava tabakasından yukarı yayınıyor; hava sıvıda çözünmediği için net hızı sıfır. Havanın derişim gradyeniyle aşağı yayınımı, karışımın yukarı doğru toplu hareketiyle dengelenir. Toplam buhar akısı = yayınım + toplu hareket: ṄA = C DAB A ln((1 − yA,L)/(1 − yA,0))/L. Buhar derişimi yüksekse (yüksek sıcaklık) toplu hareket büyük, Fick yasası akıyı düşük tahmin eder. Seyreltik durumda ln terimi yaklaşık Fick'e iner."],
+["Kütle taşınımında boyutsuz sayıları ve ısı-kütle benzeşimini açıklayınız; buharlaşmalı soğutmayı örnekleyiniz.","Sc = ν/D (momentum/kütle yayınımı), Sh = h_kütle L/D (taşınım/yayınım), Le = α/D = Sc/Pr (hava-su buharında ≈ 1). Aynı geometri ve akış için Nu = C Re^m Pr^n biliniyorsa Sh = C Re^m Sc^n; Chilton-Colburn: h_ısı/h_kütle = ρ cp Le^(2/3). Buharlaşmalı soğutma: yüzeyden buharlaşan sıvı gizli ısıyı çeker; kalıcı durumda h(T∞ − Ts) = h_kütle ρ (ρv,s − ρv,∞)/ρ · hfg; kuru ve rüzgârlı havada soğuma artar; testi, terleme, soğutma kulesi, ıslak termometre."],
+]
+});
+/* @@kutle sonu */
+
 const szBy=id=>SOZEL.find(s=>s.id===id);
 function szHref(s,site,base){return site?`${base}${s.slug}/`:'#sz-'+s.id}
 function szHTML(id,site,base){const s=szBy(id);if(!s)return '';const e=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
