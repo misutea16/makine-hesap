@@ -10131,6 +10131,251 @@ open:[
 });
 /* @@elek sonu */
 
+/* @@sey başı */
+/* Sonlu Elemanlar Konu Özeti ve Sözel Test */
+SOZEL.push({
+id:"sonluelem",course:22,slug:"sonlu-elemanlar-konu-ozeti-sozel-test",name:'Konu özeti ve sözel test',
+title:"Sonlu Elemanlar Konu Özeti ve Sözel Test",
+desc:"Sonlu Elemanlar dersi için konu özeti: yöntemin adımları, çubuk ve kafes elemanlar, rijitlik matrisi ve birleştirme, kiriş, düzlem ve katı elemanlar, izoparametrik eleman, şekil fonksiyonları, potansiyel enerji ve Galerkin yöntemi, sınır koşulları, simetri, ağ yakınsaması, doğrulama, ısı, modal ve doğrusal olmayan analizler. Çoktan seçmeli test ve açık uçlu sınav soruları.",
+intro:"Sonlu Elemanlar sınavlarında hesap sorularının yanında kavram soruları da gelir: rijitlik matrisinin özellikleri, şekil fonksiyonlarının koşulları, düzlem gerilme ve düzlem şekil değiştirme farkı, CST elemanının zayıflığı, ağ yakınsaması ve tekil noktalar gibi. Bu sayfada bu konuları kısa bir özet hâlinde topladık; sonunda kendini deneyebileceğin çoktan seçmeli bir test ve açık uçlu sorular var. Hesaplar için ilgili araçlara bağlantı verdik.",
+sec:[
+["Sonlu elemanlar yönteminin temel fikri",`
+<p class="note">Bu sayfa ders sunularına değil, genel sonlu elemanlar bilgisine dayanır. Hocanın gösterimi ve kullandığı program farklı olabilir; kendi ders notlarınla karşılaştır.</p>
+<p><b>Sonlu elemanlar yöntemi (SEY)</b>, analitik çözümü bulunamayan karmaşık geometri, yükleme ve malzeme durumlarında diferansiyel denklemlerin <b>yaklaşık sayısal çözümünü</b> veren bir yöntemdir. Çözüm bölgesi <b>eleman</b> adı verilen küçük parçalara bölünür; elemanlar <b>düğüm</b> noktalarında birbirine bağlanır. Her eleman içinde bilinmeyen alan (yer değiştirme, sıcaklık) düğüm değerleri cinsinden basit fonksiyonlarla yaklaşıklanır.</p>
+<p><b>Genel adımlar:</b></p>
+<ul>
+<li>Bölgenin elemanlara ayrılması (<b>ağ oluşturma, meshing</b>) ve eleman türünün seçilmesi.</li>
+<li>Her eleman için yer değiştirme (yaklaşım) fonksiyonunun seçilmesi.</li>
+<li>Şekil değiştirme-yer değiştirme ve gerilme-şekil değiştirme bağıntılarının tanımlanması.</li>
+<li><b>Eleman rijitlik matrisinin</b> ve eleman yük vektörünün çıkarılması.</li>
+<li>Eleman matrislerinin <b>birleştirilmesi (assembly)</b> ile sistem denklemi [K]{u} = {F} elde edilmesi.</li>
+<li><b>Sınır koşullarının</b> uygulanması ve denklem sisteminin çözülmesi.</li>
+<li>İkincil büyüklüklerin (şekil değiştirme, gerilme, tepki kuvvetleri) hesaplanması ve sonuçların yorumlanması.</li>
+</ul>
+<p><b>Ticari programlarda iş akışı:</b> ön işlem (geometri, malzeme, ağ, yük ve sınır koşulları), çözücü ve son işlem (renk haritaları, grafikler). Çözüm adımı programın işidir; doğru model kurmak ve sonucu sorgulamak mühendisin işidir.</p>`],
+["Çubuk ve kafes elemanlar",`
+<p><b>Çubuk (bar, truss) elemanı</b> yalnız eksenel yük taşır; iki düğümlüdür ve her düğümde bir eksenel serbestlik derecesi vardır. Eleman rijitlik matrisi:</p>
+<p>[k] = (E·A/L)·[[1, −1], [−1, 1]]</p>
+<ul>
+<li>Bu matris <b>simetriktir</b> ve <b>tekildir</b> (determinantı sıfır); sınır koşulu uygulanmadan sistem rijit cisim hareketi yapabileceği için denklemler çözülemez.</li>
+<li>Her satırın toplamı sıfırdır; bu, eleman denge koşulunu gösterir.</li>
+<li>Birleştirmede her eleman matrisinin terimleri, düğüm numaralarına karşılık gelen global satır ve sütunlara eklenir. Sistem matrisi simetrik, genellikle <b>bantlı ve seyrektir</b>; düğüm numaralaması bant genişliğini ve çözüm süresini etkiler.</li>
+</ul>
+<p><b>Düzlem kafes elemanı:</b> Her düğümde iki serbestlik derecesi (u, v) vardır. Yerel eksendeki çubuk matrisi, eleman açısının kosinüs ve sinüsleriyle kurulan <b>dönüşüm matrisiyle</b> global eksene çevrilir: [k]<sub>global</sub> = [T]<sup>T</sup>[k′][T]. Çubuk gerilmesi, global yer değiştirmelerin eleman eksenine izdüşümünden bulunur.</p>
+<p>Hesaplar için {{arac:fem1d|1B çubuk elemanları aracını}} ve {{arac:fem2d|düzlem kafes aracını}} kullanabilirsin.</p>`],
+["Kiriş, düzlem ve katı elemanlar",`
+<p><b>Kiriş elemanı</b> eğilme taşır; iki boyutlu Euler–Bernoulli kiriş elemanında her düğümde <b>sehim ve dönme</b> olmak üzere iki serbestlik derecesi vardır ve yer değiştirme <b>kübik (Hermite)</b> polinomlarla yaklaşıklanır. Çerçeve elemanı buna eksenel serbestlik ekler. Yayılı yükler <b>eşdeğer düğüm kuvvetleri ve momentleriyle</b> düğümlere aktarılır.</p>
+<p><b>Düzlem gerilme ve düzlem şekil değiştirme.</b> İnce levhalarda (kalınlık doğrultusunda gerilme sıfır) <b>düzlem gerilme</b>, kalınlık doğrultusunda çok uzun ve şekil değiştirmesi engellenmiş cisimlerde (baraj, uzun boru, tünel kesiti) <b>düzlem şekil değiştirme</b> kabulü yapılır. Dönel simetrik cisimler (basınçlı kaplar, miller) <b>eksenel simetrik</b> elemanlarla iki boyutlu çözülür; böylece hesap süresi büyük ölçüde azalır.</p>
+<table class="tbl"><thead><tr><th>Eleman</th><th>Özellik</th></tr></thead><tbody>
+<tr><td>Üç düğümlü üçgen (CST)</td><td>Doğrusal yer değiştirme, eleman içinde <b>sabit</b> gerilme ve şekil değiştirme; eğilmede aşırı rijit davranır, ince ağ gerektirir</td></tr>
+<tr><td>Dört düğümlü dörtgen (Q4)</td><td>İki doğrusal yer değiştirme; CST'den daha iyi ama eğilmede kilitlenmeye (shear locking) eğilimli</td></tr>
+<tr><td>Altı düğümlü üçgen, sekiz düğümlü dörtgen</td><td>İkinci derece (kuadratik) elemanlar; eğri kenarları ve gerilme gradyenlerini daha iyi temsil eder</td></tr>
+<tr><td>Dört yüzlü (tet), altı yüzlü (hex) katı elemanlar</td><td>Üç boyutlu modeller; karmaşık geometride tet ile otomatik ağ kolay, doğrusal tet aşırı rijittir, ikinci derece tet tercih edilir</td></tr>
+<tr><td>Kabuk elemanları</td><td>İnce cidarlı yapılarda (sac parçalar, gövdeler) katı elemana göre çok daha az serbestlik derecesiyle doğru sonuç verir</td></tr>
+</tbody></table>
+<p><b>İzoparametrik eleman:</b> Geometri ve yer değiştirme aynı şekil fonksiyonlarıyla tanımlanır; eğri kenarlı elemanlar oluşturulabilir. Eleman matrisleri doğal koordinatlarda <b>Gauss nümerik integrasyonu</b> ile hesaplanır.</p>`],
+["Şekil fonksiyonları ve formülasyon",`
+<p><b>Şekil (interpolasyon) fonksiyonları</b> eleman içindeki değeri düğüm değerlerinden hesaplar: u(x) = ΣN<sub>i</sub>(x)·u<sub>i</sub>. Özellikleri:</p>
+<ul>
+<li>N<sub>i</sub> kendi düğümünde 1, diğer düğümlerde 0 değerini alır.</li>
+<li>Eleman içindeki her noktada şekil fonksiyonlarının toplamı 1'dir; bu, rijit cisim hareketinin gerilme üretmeden temsil edilmesini sağlar.</li>
+<li><b>Uygunluk (süreklilik):</b> Komşu elemanlar arasında yer değiştirme sürekli olmalıdır; boşluk ya da üst üste binme oluşmamalıdır.</li>
+<li><b>Tamlık:</b> Fonksiyonlar rijit cisim hareketini ve sabit şekil değiştirme durumunu temsil edebilmelidir. Uygunluk ve tamlık sağlanırsa ağ inceldikçe çözüm doğru sonuca <b>yakınsar</b>.</li>
+</ul>
+<p><b>Formülasyon yöntemleri.</b> <b>Doğrudan (direkt) yöntem</b> yay benzetimiyle basit elemanlar için kullanılır. <b>Toplam potansiyel enerjinin en küçük değeri ilkesi</b>: dengedeki yapının toplam potansiyel enerjisi (şekil değiştirme enerjisi − dış kuvvetlerin potansiyeli) en küçüktür; türevi sıfıra eşitlenerek eleman denklemleri elde edilir. <b>Ağırlıklı kalanlar yöntemleri</b> (özellikle <b>Galerkin</b>) doğrudan diferansiyel denklemden yola çıkar; potansiyel enerjisi tanımlanamayan problemlerde (ısı iletimi, akışkanlar) de kullanılabilir.</p>
+<p>Yer değiştirme tabanlı SEY'de yer değiştirmeler düğümlerde en doğru, gerilmeler (türev alındığı için) daha az doğrudur. Bu nedenle model gerçeğinden <b>daha rijit</b> davranır ve yer değiştirmeler genellikle olduğundan küçük hesaplanır.</p>`],
+["Sınır koşulları, ağ ve sonuçların doğrulanması",`
+<p><b>Sınır koşulları</b> modelin gerçeği temsil etmesinde en kritik adımdır. Esas (Dirichlet) sınır koşulları yer değiştirmeyi (sıcaklığı) belirler; doğal (Neumann) sınır koşulları kuvvet (ısı akısı) olarak verilir. Yeterli bağ uygulanmazsa rijitlik matrisi tekil kalır ve çözüm yapılamaz; gereğinden fazla bağ ise yapıyı olduğundan rijit gösterir. Sıfırdan farklı yer değiştirme koşulları satır-sütun eleme ya da <b>ceza (penalty) yöntemiyle</b> uygulanır.</p>
+<ul>
+<li><b>Simetri:</b> Geometri, malzeme, yük ve sınır koşulları simetrikse modelin yarısı ya da çeyreği çözülür; simetri düzleminde düzleme dik yer değiştirme ve düzlem dışı dönmeler sıfırlanır.</li>
+<li><b>Tekil noktalar:</b> Tek bir düğüme uygulanan tekil kuvvet ya da keskin iç köşe, teoride sonsuz gerilme verir; ağ inceldikçe bu noktadaki gerilme sürekli artar. Bu değerler gerçek değildir; yük bir alana dağıtılır, köşeye yarıçap verilir.</li>
+</ul>
+<p><b>Ağ.</b> Gerilme gradyeninin yüksek olduğu bölgelerde (delik kenarı, kademe, temas) ağ sıklaştırılır. <b>h-arıtma</b> eleman boyutunu küçültür, <b>p-arıtma</b> polinom derecesini artırır. Elemanlar aşırı çarpık, sivri ya da uzun olmamalıdır (en-boy oranı, çarpıklık kontrolleri).</p>
+<p><b>Ağ bağımsızlığı (yakınsama) çalışması:</b> Ağ adım adım inceltilerek ilgilenilen sonucun (en büyük gerilme, sehim) değişimi izlenir; değişim önemsiz hâle geldiğinde sonucun ağdan bağımsız olduğu kabul edilir.</p>
+<p><b>Doğrulama.</b> Sonuçlar el hesabıyla (kiriş formülleri, basınçlı kap bağıntıları), denge kontrolüyle (tepki kuvvetlerinin toplamı uygulanan yüke eşit mi?), deformasyon şeklinin mantıklılığıyla ve mümkünse deneyle karşılaştırılmalıdır. Renkli bir sonuç görüntüsü, doğru bir sonuç anlamına gelmez; "çöp girerse çöp çıkar".</p>`],
+["Diğer analiz türleri",`
+<ul>
+<li><b>Isı transferi:</b> Bilinmeyen düğüm sıcaklığıdır; iletkenlik matrisi rijitlik matrisinin, ısı yükü kuvvet vektörünün karşılığıdır. Taşınım sınır koşulu hem matrise hem yük vektörüne katkı yapar. Elde edilen sıcaklık alanı ısıl gerilme analizine girdi olarak verilebilir.</li>
+<li><b>Modal (doğal frekans) analizi:</b> ([K] − ω²[M]){φ} = 0 özdeğer problemiyle doğal frekanslar ve mod şekilleri bulunur. <b>Kütle matrisi</b> tutarlı (consistent) ya da toplanmış (lumped) olabilir. Yük gerekmez; bulunan frekanslar rezonans riskini değerlendirmek için çalışma frekanslarıyla karşılaştırılır.</li>
+<li><b>Burkulma (doğrusal kararlılık) analizi:</b> Kritik yük çarpanını ve burkulma şeklini verir.</li>
+<li><b>Geçici (zamana bağlı) analizler:</b> Zaman adımlı integrasyonla (açık ve kapalı yöntemler) çözülür; çarpma ve patlama gibi hızlı olaylarda açık yöntemler kullanılır.</li>
+<li><b>Doğrusal olmayan analizler:</b> Malzeme (plastik şekil değiştirme), geometri (büyük yer değiştirme) ve temas doğrusal olmama kaynaklarıdır; yük adım adım uygulanır ve her adımda Newton–Raphson gibi yinelemelerle denge sağlanır.</li>
+<li><b>Hesaplamalı akışkanlar dinamiği (HAD/CFD)</b> çoğunlukla sonlu hacimler yöntemini kullanır; ağ, sınır koşulu ve yakınsama ilkeleri benzerdir.</li>
+</ul>`]
+],
+quiz:[
+["Sonlu elemanlar yöntemi ne tür bir çözüm verir?",["Yaklaşık sayısal çözüm", "Her zaman kesin analitik çözüm", "Yalnız deneysel sonuç", "Yalnız grafik çözüm"],0,"Ağ inceldikçe gerçek çözüme yaklaşır."],
+["SEY'de çözüm bölgesinin elemanlara ayrılmasına ne denir?",["Ağ oluşturma (meshing)", "Birleştirme", "Son işlem", "İntegrasyon"],0,"Elemanlar düğümlerde birleşir."],
+["Eleman matrislerinin sistem matrisinde toplanmasına ne denir?",["Birleştirme (assembly)", "Ağ oluşturma", "Dönüşüm", "Sınır koşulu uygulama"],0,"Terimler global düğüm numaralarına göre yerleştirilir."],
+["İki düğümlü çubuk elemanının rijitlik matrisi hangisidir?",["(EA/L)·[[1, −1], [−1, 1]]", "(EI/L³)·[[12, 6], [6, 4]]", "(EA/L)·[[1, 1], [1, 1]]", "(GJ/L)·[[1, 0], [0, 1]]"],0,"Her düğümde bir eksenel serbestlik."],
+["Sınır koşulları uygulanmadan önce rijitlik matrisi için hangisi doğrudur?",["Tekildir (determinantı sıfır)", "Birim matristir", "Her zaman köşegendir", "Tersi alınabilir"],0,"Rijit cisim hareketi engellenmemiştir."],
+["Rijitlik matrisinin genel özellikleri hangisidir?",["Simetrik, seyrek ve bantlı", "Simetrik olmayan ve dolu", "Her zaman köşegen", "Negatif köşegen terimli"],0,"Düğüm numaralaması bant genişliğini etkiler."],
+["Düzlem kafes elemanında her düğümde kaç serbestlik derecesi vardır?",["2", "1", "3", "6"],0,"u ve v."],
+["Yerel eksendeki kafes eleman matrisi global eksene nasıl çevrilir?",["Kosinüs ve sinüslerle kurulan dönüşüm matrisiyle", "Matris tersi alınarak", "Elastisite modülü değiştirilerek", "Çevrilmez"],0,"[k]global = [T]ᵀ[k′][T]."],
+["İki boyutlu Euler-Bernoulli kiriş elemanında her düğümde hangi serbestlik dereceleri vardır?",["Sehim ve dönme", "Yalnız eksenel yer değiştirme", "Yalnız dönme", "Sıcaklık"],0,"Kübik Hermite polinomlarıyla."],
+["Kiriş elemanına etkiyen yayılı yük nasıl modele aktarılır?",["Eşdeğer düğüm kuvvetleri ve momentleriyle", "İhmal edilir", "Yalnız orta düğüme tekil kuvvet olarak", "Malzeme özelliğine eklenerek"],0,"Tutarlı yük vektörü."],
+["İnce bir levhada kalınlık doğrultusundaki gerilmenin sıfır alındığı kabul hangisidir?",["Düzlem gerilme", "Düzlem şekil değiştirme", "Eksenel simetri", "Üç boyutlu gerilme"],0,"Kalın ve uzun cisimlerde düzlem şekil değiştirme."],
+["Uzun bir barajın kesiti hangi kabulle modellenir?",["Düzlem şekil değiştirme", "Düzlem gerilme", "Kabuk", "Çubuk"],0,"Kalınlık doğrultusunda şekil değiştirme engellenmiştir."],
+["Dönel simetrik bir basınçlı kabı iki boyutlu çözmek için hangi eleman kullanılır?",["Eksenel simetrik eleman", "Çubuk elemanı", "Kiriş elemanı", "Yay elemanı"],0,"Hesap süresi büyük ölçüde azalır."],
+["Üç düğümlü üçgen (CST) elemanın özelliği nedir?",["Eleman içinde gerilme sabittir", "Gerilme kuadratik değişir", "Eğri kenarlıdır", "Dönme serbestliği vardır"],0,"Eğilmede aşırı rijit davranır."],
+["CST elemanlarıyla eğilme problemi çözerken ne yapılmalıdır?",["Çok ince ağ kullanılmalı ya da yüksek dereceli eleman seçilmelidir", "Ağ kabalaştırılmalıdır", "Sınır koşulları kaldırılmalıdır", "Malzeme rijitleştirilmelidir"],0,"Sabit gerilmeli eleman eğilme gradyenini zor temsil eder."],
+["İnce cidarlı sac bir parça için en verimli eleman türü genellikle hangisidir?",["Kabuk elemanı", "Doğrusal dört yüzlü katı eleman", "Çubuk elemanı", "Yay elemanı"],0,"Az serbestlik derecesiyle doğru sonuç."],
+["İzoparametrik eleman nedir?",["Geometri ve yer değiştirmenin aynı şekil fonksiyonlarıyla tanımlandığı eleman", "Yalnız dikdörtgen eleman", "Tek düğümlü eleman", "Malzemesi izotrop olan eleman"],0,"Eğri kenarlı elemanlar oluşturulabilir."],
+["İzoparametrik elemanların matrisleri genellikle nasıl hesaplanır?",["Gauss nümerik integrasyonu ile", "Analitik integral ile her zaman", "Deneysel olarak", "Hesaplanmaz"],0,"Doğal koordinatlarda."],
+["Şekil fonksiyonu Ni kendi düğümünde ve diğer düğümlerde hangi değerleri alır?",["Kendi düğümünde 1, diğerlerinde 0", "Her yerde 1", "Her yerde 0", "Kendi düğümünde 0, diğerlerinde 1"],0,"Interpolasyon özelliği."],
+["Şekil fonksiyonlarının toplamının her noktada 1 olması neyi sağlar?",["Rijit cisim hareketinin gerilme üretmeden temsil edilmesini", "Gerilmenin sonsuz olmasını", "Matrisin tekil olmamasını", "Ağın kabalaşmasını"],0,"Tamlık koşuluyla ilgilidir."],
+["Yakınsama için şekil fonksiyonlarının sağlaması gereken koşullar hangileridir?",["Uygunluk (süreklilik) ve tamlık", "Yalnız simetri", "Yalnız ortogonallik", "Negatiflik"],0,"Ağ inceldikçe doğru sonuca yaklaşılır."],
+["Toplam potansiyel enerjinin en küçük değeri ilkesine göre denge durumunda ne olur?",["Toplam potansiyel enerji en küçüktür", "Kinetik enerji en büyüktür", "Şekil değiştirme enerjisi sıfırdır", "Dış kuvvetler sıfırdır"],0,"Türevi sıfıra eşitlenerek eleman denklemleri bulunur."],
+["Potansiyel enerjisi tanımlanamayan problemlerde hangi formülasyon kullanılabilir?",["Galerkin (ağırlıklı kalanlar) yöntemi", "Doğrudan yay benzetimi", "Grashof kuralı", "Mohr çemberi"],0,"Doğrudan diferansiyel denklemden yola çıkar."],
+["Yer değiştirme tabanlı SEY'de hangi büyüklük düğümlerde en doğrudur?",["Yer değiştirme", "Gerilme", "Şekil değiştirme", "Tepki kuvveti her zaman"],0,"Gerilmeler türev alınarak bulunduğu için daha az doğrudur."],
+["Yer değiştirme tabanlı SEY modeli gerçek yapıya göre genellikle nasıl davranır?",["Daha rijit; yer değiştirmeler olduğundan küçük çıkar", "Daha esnek", "Aynı", "Her zaman kararsız"],0,"Ağ inceldikçe gerçek değere yaklaşılır."],
+["Yeterli sınır koşulu uygulanmazsa ne olur?",["Rijitlik matrisi tekil kalır, çözüm yapılamaz", "Çözüm daha doğru olur", "Gerilmeler sıfır çıkar", "Ağ kendiliğinden incelir"],0,"Rijit cisim hareketi engellenmelidir."],
+["Esas (Dirichlet) sınır koşulu neyi belirler?",["Yer değiştirmeyi (ya da sıcaklığı)", "Kuvveti", "Isı akısını", "Malzeme özelliğini"],0,"Kuvvet ve akı doğal sınır koşuludur."],
+["Sıfırdan farklı yer değiştirme koşulunu uygulamada kullanılabilecek yöntem hangisidir?",["Ceza (penalty) yöntemi", "Gauss integrasyonu", "Mohr çemberi", "Grashof kuralı"],0,"Satır-sütun eleme de kullanılır."],
+["Simetrik bir modelin yarısı çözülürken simetri düzleminde ne uygulanır?",["Düzleme dik yer değiştirme sıfırlanır", "Tüm yer değiştirmeler serbest bırakılır", "Kuvvet iki katına çıkarılır", "Düzlem ankastre yapılır"],0,"Düzlem dışı dönmeler de sıfırlanır."],
+["Tek bir düğüme uygulanan tekil kuvvetin altında ağ inceltildikçe gerilme nasıl değişir?",["Sürekli artar; bu değer gerçek değildir (tekil nokta)", "Sabit bir değere yakınsar", "Sıfıra iner", "Negatif olur"],0,"Yük bir alana dağıtılmalıdır."],
+["Keskin bir iç köşedeki gerilme için ne yapılmalıdır?",["Köşeye gerçek yarıçap verilmeli ya da bu nokta yorumlanmamalıdır", "En büyük değer tasarım gerilmesi kabul edilmelidir", "Ağ kabalaştırılmalıdır", "Malzeme değiştirilmelidir"],0,"Teoride sonsuz gerilme oluşur."],
+["Ağ nerede sıklaştırılmalıdır?",["Gerilme gradyeninin yüksek olduğu bölgelerde", "Gerilmenin sabit olduğu bölgelerde", "Sınır koşullarından uzakta", "Her yerde eşit sıklıkta olmalıdır"],0,"Delik kenarları, kademeler, temas bölgeleri."],
+["h-arıtma nedir?",["Eleman boyutunun küçültülmesi", "Polinom derecesinin artırılması", "Malzemenin değiştirilmesi", "Yükün azaltılması"],0,"p-arıtma polinom derecesini artırır."],
+["Ağ bağımsızlığı çalışmasının amacı nedir?",["Sonucun ağ inceltildikçe değişmediğini göstermek", "Ağı en kaba hâle getirmek", "Malzeme özelliklerini bulmak", "Sınır koşullarını değiştirmek"],0,"Yakınsama çalışması."],
+["SEY sonuçlarının doğrulanmasında hangisi yapılmaz?",["Renk haritasının güzel görünmesi yeterli kabul edilir", "El hesabıyla karşılaştırma", "Tepki kuvvetlerinin yükle dengesinin kontrolü", "Deformasyon şeklinin mantıklılığının kontrolü"],0,"Çöp girerse çöp çıkar."],
+["Isı iletimi analizinde rijitlik matrisinin karşılığı nedir?",["İletkenlik matrisi", "Kütle matrisi", "Sönüm matrisi", "Dönüşüm matrisi"],0,"Bilinmeyen düğüm sıcaklığıdır."],
+["Modal analiz neyi verir?",["Doğal frekansları ve mod şekillerini", "Gerilmelerin mutlak değerlerini", "Sıcaklık dağılımını", "Temas basıncını"],0,"([K] − ω²[M]){φ} = 0."],
+["Modal analiz için hangi matris rijitlik matrisine ek olarak gereklidir?",["Kütle matrisi", "İletkenlik matrisi", "Dönüşüm matrisi", "Birim matris"],0,"Tutarlı ya da toplanmış olabilir."],
+["Aşağıdakilerden hangisi doğrusal olmama kaynağı değildir?",["Küçük yer değiştirmeli doğrusal elastik malzeme", "Plastik şekil değiştirme", "Büyük yer değiştirme", "Temas"],0,"Doğrusal olmayan analizde yük adım adım uygulanır."],
+["Doğrusal olmayan analizlerde her yük adımında denge nasıl sağlanır?",["Newton-Raphson gibi yinelemelerle", "Tek bir doğrusal çözümle", "Mohr çemberiyle", "Sınır koşulları kaldırılarak"],0,"Yakınsama kontrol edilir."],
+],
+open:[
+["Sonlu elemanlar yönteminin genel çözüm adımlarını açıklayınız.","Ayrıklaştırma (ağ) ve eleman türü seçimi; yer değiştirme fonksiyonu (şekil fonksiyonları); şekil değiştirme-yer değiştirme ({ε} = [B]{d}) ve gerilme-şekil değiştirme ({σ} = [D]{ε}) bağıntıları; eleman rijitlik matrisi [k] = ∫[B]ᵀ[D][B]dV ve yük vektörü (doğrudan, potansiyel enerji veya Galerkin); birleştirme [K]{U} = {F}; sınır koşulları ve çözüm; ikincil büyüklükler (gerilme, tepki); yorum ve doğrulama. Programlarda ön işlem, çözücü, son işlem."],
+["Çubuk elemanının rijitlik matrisini çıkarınız ve özelliklerini belirtiniz.","Doğrusal yer değiştirme u = N1u1 + N2u2, N1 = 1 − x/L, N2 = x/L. ε = (u2 − u1)/L, σ = Eε, F = AEε. f1 = (AE/L)(u1 − u2), f2 = (AE/L)(u2 − u1) → [k] = (AE/L)[[1, −1], [−1, 1]]. Özellikler: simetrik, tekil (rijit cisim hareketi), satır toplamları sıfır (denge), köşegen pozitif. Birleştirmede ortak düğüme gelen terimler toplanır; sınır koşulu ile tekillik kaldırılır."],
+["Şekil fonksiyonlarının özelliklerini ve yakınsama koşullarını açıklayınız.","u = ΣNi ui; Ni kendi düğümünde 1, diğerlerinde 0; ΣNi = 1 (rijit cisim hareketi). Uygunluk: elemanlar arasında yer değiştirme (kirişte eğim de) sürekli, boşluk/üst üste binme yok. Tamlık: rijit cisim hareketi ve sabit şekil değiştirme temsil edilebilmeli. Polinomlar Pascal üçgeninden simetrik seçilir (geometrik izotropi). Bu koşullarla ağ inceldikçe çözüm monoton yakınsar; yer değiştirme tabanlı modelde alt sınırdan (daha rijit)."],
+["Düzlem gerilme, düzlem şekil değiştirme ve eksenel simetri kabullerini örneklerle açıklayınız.","Düzlem gerilme: kalınlık küçük, σz = τxz = τyz = 0; ince levhalar, delikli plaka, disk. Düzlem şekil değiştirme: kalınlık doğrultusunda uzun ve şekil değiştirmesi engellenmiş, εz = 0 (σz ≠ 0); baraj, tünel, uzun boru, istinat duvarı. Eksenel simetri: geometri, yük ve sınır koşulları eksen etrafında simetrik; r-z düzleminde 2B çözüm, çevresel gerilme de bulunur; basınçlı kaplar, miller, volanlar. Uygun kabul hesap yükünü çok azaltır, [D] matrisi farklıdır."],
+["Sonlu eleman modelinde sınır koşullarının ve ağ seçiminin önemini; tekil noktaları açıklayınız.","Sınır koşulları sonucu en çok etkileyen giriştir: yetersizse matris tekil, fazlaysa yapı olduğundan rijit; gerçek mesnetleri (cıvata, temas, esnek bağlantı) temsil etmeli. Simetri ile model küçültülür. Ağ: gradyen bölgelerinde sık, eleman kalitesi (en-boy, çarpıklık), uygun eleman türü ve derecesi (kuadratik tet, kabuk). Tekil noktalar: nokta yükü, keskin iç köşe, nokta mesnet → ağ inceldikçe gerilme sonsuza gider; yük dağıtılır, yarıçap verilir ya da bu bölgeden uzaktaki sonuç kullanılır (Saint-Venant)."],
+["Sonlu eleman sonuçlarının doğrulanması ve ağ yakınsama çalışması nasıl yapılır?","Yakınsama: en az üç ağ (kaba, orta, ince) ile ilgilenilen büyüklük (en büyük gerilme, sehim) izlenir; değişim belirli bir yüzdenin (ör. %2–5) altına inince ağdan bağımsız kabul edilir; tekil noktalarda yakınsamaz. Doğrulama: el hesabı ve kitap çözümleriyle (kiriş, basınçlı kap, Kt tabloları) karşılaştırma; tepki kuvvetleri toplamı = uygulanan yük; deforme şeklin ve birimlerin mantıklılığı; simetrik sonuç; enerji normu hatası; mümkünse deney (gerinim ölçer). Malzeme ve yük girişleri kontrol edilir."],
+["Statik analiz dışındaki sonlu eleman analiz türlerini açıklayınız.","Isı transferi: [Kt]{T} = {Q}, iletim ve taşınım/ışınım sınır koşulları, sürekli veya geçici; sonuç ısıl gerilmeye aktarılır. Modal: ([K] − ω²[M]){φ} = 0, doğal frekans ve mod şekli, rezonans kontrolü, yük gerekmez. Harmonik ve geçici dinamik: zaman adımlı integrasyon (açık: çarpma, kapalı: yavaş dinamik). Burkulma: kritik yük çarpanı. Doğrusal olmayan: malzeme (plastisite), geometri (büyük yer değiştirme), temas; yük adımları ve Newton-Raphson yinelemeleri. Yorulma, CFD (sonlu hacimler) ve çok fizikli analizler."],
+]
+});
+/* @@sey sonu */
+
+/* @@ekonomi başı */
+/* Mühendislik Ekonomisi Konu Özeti ve Sözel Test */
+SOZEL.push({
+id:"muhekonomi",course:7,slug:"muhendislik-ekonomisi-konu-ozeti-sozel-test",name:'Konu özeti ve sözel test',
+title:"Mühendislik Ekonomisi Konu Özeti ve Sözel Test",
+desc:"Mühendislik Ekonomisi dersi için konu özeti: paranın zaman değeri, basit ve bileşik faiz, nominal ve efektif faiz, faiz faktörleri, eşdeğerlik, bugünkü değer, yıllık değer, iç getiri oranı, fayda/maliyet, geri ödeme süresi, amortisman, vergi, enflasyon, başabaş, duyarlılık ve yenileme analizi. Çoktan seçmeli test ve açık uçlu sınav soruları.",
+intro:"Mühendislik Ekonomisi sınavlarında hesap sorularının yanında kavram soruları da gelir: paranın zaman değeri, efektif faiz, faktörlerin birbiriyle ilişkisi, İGO ile karar verirken artımsal analiz, geri ödeme süresinin zayıflığı, batık maliyet, amortismanın vergiye etkisi gibi. Bu sayfada bu konuları kısa bir özet hâlinde topladık; sonunda kendini deneyebileceğin çoktan seçmeli bir test ve açık uçlu sorular var. Hesaplar için ilgili araçlara bağlantı verdik.",
+sec:[
+["Paranın zaman değeri ve faiz",`
+<p class="note">Bu sayfa ders sunularına değil, genel mühendislik ekonomisi bilgisine dayanır. Hocanın gösterimi ve faktör tabloları farklı olabilir; kendi ders notlarınla karşılaştır. Örnekler eğitim amaçlıdır, yatırım önerisi değildir.</p>
+<p><b>Mühendislik ekonomisi</b>, teknik olarak uygulanabilir seçenekler arasından ekonomik açıdan en uygun olanı seçmek için kullanılan yöntemleri inceler. Temel ilke <b>paranın zaman değeridir</b>: bugünkü bir lira, faiz (getiri) kazanabileceği için gelecekteki bir liradan daha değerlidir. Farklı zamanlardaki paralar bu yüzden doğrudan toplanamaz; önce aynı zamana taşınmalıdır.</p>
+<ul>
+<li><b>Basit faiz</b> yalnız anaparaya işler: I = P·i·n.</li>
+<li><b>Bileşik faiz</b> anaparaya ve birikmiş faize işler: F = P·(1 + i)<sup>n</sup>. Mühendislik ekonomisinde aksi belirtilmedikçe bileşik faiz kullanılır.</li>
+<li><b>Nominal ve efektif faiz:</b> Yıllık nominal faiz r, yılda m kez bileşik olarak işletilirse efektif yıllık faiz i<sub>e</sub> = (1 + r/m)<sup>m</sup> − 1 olur; bileşik dönem sayısı arttıkça efektif faiz artar. Sürekli bileşikte i<sub>e</sub> = e<sup>r</sup> − 1.</li>
+<li><b>En küçük çekici getiri oranı (MARR)</b>, bir yatırımın kabul edilebilmesi için sağlaması gereken en düşük getiri oranıdır; sermaye maliyeti, risk ve alternatif yatırım fırsatlarına göre belirlenir.</li>
+</ul>
+<p><b>Nakit akış diyagramı</b>, yatay zaman ekseni üzerinde girişleri yukarı, çıkışları aşağı oklarla gösterir. Genel kabul olarak nakit akışlarının dönem sonlarında gerçekleştiği varsayılır (dönem sonu kabulü). Hesap için {{arac:ekoran|faiz oranı dönüşümü aracını}} kullanabilirsin.</p>`],
+["Faiz faktörleri ve eşdeğerlik",`
+<table class="tbl"><thead><tr><th>Faktör</th><th>Gösterim</th><th>Ne yapar?</th></tr></thead><tbody>
+<tr><td>Tek ödeme bileşik tutar</td><td>(F/P, i, n) = (1 + i)<sup>n</sup></td><td>Bugünkü değeri n dönem sonrasına taşır</td></tr>
+<tr><td>Tek ödeme bugünkü değer</td><td>(P/F, i, n) = 1/(1 + i)<sup>n</sup></td><td>Gelecekteki değeri bugüne indirger (iskonto)</td></tr>
+<tr><td>Eşit seri bugünkü değer</td><td>(P/A, i, n)</td><td>n dönem boyunca eşit ödemelerin bugünkü değeri</td></tr>
+<tr><td>Sermaye geri kazanım</td><td>(A/P, i, n)</td><td>Bugünkü bir tutarı n dönemlik eşit taksitlere çevirir (kredi taksiti)</td></tr>
+<tr><td>Eşit seri bileşik tutar</td><td>(F/A, i, n)</td><td>Eşit ödemelerin n dönem sonundaki birikmiş değeri</td></tr>
+<tr><td>Yedek akçe (batan fon)</td><td>(A/F, i, n)</td><td>Gelecekte gereken bir tutar için her dönem ayrılacak eşit miktar</td></tr>
+<tr><td>Aritmetik gradyan</td><td>(P/G, i, n), (A/G, i, n)</td><td>Her dönem sabit G kadar artan nakit akışları</td></tr>
+<tr><td>Geometrik gradyan</td><td>(P/A<sub>1</sub>, g, i, n)</td><td>Her dönem sabit oranla (g) artan nakit akışları</td></tr>
+</tbody></table>
+<ul>
+<li>Faktörler birbirinin tersidir: (P/F) = 1/(F/P), (A/P) = 1/(P/A), (A/F) = 1/(F/A); ayrıca (A/P) = (A/F) + i.</li>
+<li><b>Eşit seri formüllerinde</b> bugünkü değer ilk ödemeden <b>bir dönem önce</b>, gelecek değer <b>son ödemeyle aynı anda</b> hesaplanır; dönem başı ödemelerde bu kayma dikkate alınmalıdır.</li>
+<li>n sonsuza giderken P = A/i olur (<b>kapitalize maliyet</b>; köprü, baraj gibi çok uzun ömürlü yatırımlar).</li>
+<li><b>Eşdeğerlik:</b> Belirli bir faiz oranında aynı ekonomik değere sahip nakit akışları eşdeğerdir. Eşdeğerlik faiz oranına bağlıdır; bir faiz oranında eşdeğer olan iki akış başka bir oranda eşdeğer olmayabilir.</li>
+</ul>
+<p>Hesaplar için {{arac:ekfaktor|zaman faktörleri aracını}} ve {{arac:ekkredi|kredi ve taksit aracını}} kullanabilirsin.</p>`],
+["Yatırım değerlendirme yöntemleri",`
+<p><b>Bugünkü değer (net bugünkü değer, NBD) yöntemi.</b> Tüm nakit akışları MARR ile bugüne indirgenir ve toplanır. NBD ≥ 0 ise yatırım kabul edilir; birbirini dışlayan seçeneklerden NBD'si en büyük olan seçilir. Seçeneklerin <b>ömürleri farklıysa</b> karşılaştırma ortak bir süre (en küçük ortak kat ya da belirli bir planlama dönemi) üzerinden yapılmalıdır.</p>
+<p><b>Yıllık değer (eşdeğer yıllık maliyet) yöntemi.</b> Nakit akışları eşdeğer yıllık tutara çevrilir. Seçenekler tekrarlanabilir kabul edilirse ömürleri farklı olsa da doğrudan karşılaştırılabilir; bu, yöntemin en önemli üstünlüğüdür. Bir yatırımın sermaye geri kazanım maliyeti CR = P·(A/P, i, n) − S·(A/F, i, n) ile bulunur (S hurda değeri).</p>
+<p><b>Gelecek değer yöntemi</b> bugünkü değerle aynı kararı verir; yalnız referans zamanı farklıdır.</p>
+<p><b>İç getiri oranı (İGO, IRR).</b> Nakit akışlarının bugünkü değerini sıfır yapan faiz oranıdır; deneme-yanılma ve enterpolasyonla bulunur. İGO ≥ MARR ise yatırım kabul edilir. Birbirini dışlayan seçeneklerde en yüksek İGO'lu seçeneği seçmek <b>yanlış sonuç verebilir</b>; doğru yol <b>artımsal (fark) analizdir</b>: seçenekler yatırım tutarına göre sıralanır, iki seçenek arasındaki farkın İGO'su MARR'dan büyükse daha pahalı seçenek seçilir. İşareti birden çok kez değişen nakit akışlarında birden fazla İGO çıkabilir.</p>
+<p><b>Fayda/maliyet (F/M) oranı.</b> Kamu projelerinde faydaların bugünkü (ya da yıllık) değerinin maliyetlerinkine oranıdır; oran ≥ 1 ise proje kabul edilir. Birbirini dışlayan seçenekler arasında yine artımsal F/M analizi yapılır.</p>
+<p><b>Geri ödeme süresi.</b> Yatırımın kendini geri ödediği süredir. Basit ve anlaşılır olduğu için ön eleme ve risk göstergesi olarak kullanılır; ancak basit hâli paranın zaman değerini ve geri ödeme süresinden sonraki nakit akışlarını dikkate almaz, bu yüzden tek başına karar ölçütü olarak kullanılmamalıdır. İndirgenmiş geri ödeme süresi faizi hesaba katar. Hesap için {{arac:eknakit|nakit akışı analizi aracını}} kullanabilirsin.</p>`],
+["Amortisman ve vergiler",`
+<p><b>Amortisman (yıpranma payı)</b>, bir varlığın maliyetinin kullanım ömrü boyunca gider olarak dağıtılmasıdır. Kendisi bir nakit çıkışı değildir; ama vergiye tabi geliri azalttığı için vergiyi ve dolayısıyla nakit akışını etkiler (<b>vergi kalkanı</b>).</p>
+<ul>
+<li><b>Doğrusal (eşit tutarlı) yöntem:</b> Her yıl aynı tutar, D = (B − S)/n.</li>
+<li><b>Azalan bakiyeler yöntemi:</b> Her yıl defter değerinin sabit bir oranı ayrılır; ilk yıllarda amortisman yüksek, sonra azalır. Çift azalan bakiyelerde oran 2/n'dir.</li>
+<li><b>Yılların toplamı yöntemi:</b> Kalan ömür yılların toplamına bölünerek oran bulunur; o da hızlandırılmış bir yöntemdir.</li>
+<li><b>Defter değeri</b> = ilk maliyet − birikmiş amortisman; piyasa değerinden farklı olabilir.</li>
+<li><b>Hızlandırılmış amortisman</b> toplam vergiyi değiştirmez ama vergi ödemelerini ileri yıllara kaydırır; paranın zaman değeri nedeniyle bugünkü değer açısından avantaj sağlar.</li>
+</ul>
+<p><b>Vergi sonrası nakit akışı</b> = vergi öncesi nakit akışı − vergi; vergi = (vergi öncesi nakit akışı − amortisman) × vergi oranı. Kredi faizi de gider olarak yazıldığı için vergiyi azaltır.</p>
+<p><b>Enflasyon.</b> Genel fiyat düzeyinin artmasıyla paranın satın alma gücü düşer. Piyasa (nominal) faiz oranı i, reel faiz oranı i′ ve enflasyon oranı f arasında (1 + i) = (1 + i′)·(1 + f) ilişkisi vardır. Analizde ya tüm nakit akışları <b>cari (nominal) fiyatlarla</b> ve piyasa faiziyle ya da <b>sabit (reel) fiyatlarla</b> ve reel faizle hesaplanmalıdır; ikisi karıştırılmamalıdır.</p>`],
+["Başabaş, duyarlılık ve yenileme analizi",`
+<p><b>Sabit ve değişken maliyetler.</b> Sabit maliyetler (kira, amortisman, yönetim giderleri) üretim miktarından bağımsızdır; değişken maliyetler (hammadde, enerji, doğrudan işçilik) üretimle orantılı artar. <b>Başabaş noktası</b>, toplam gelirin toplam maliyete eşit olduğu üretim miktarıdır: Q<sub>BE</sub> = sabit maliyet / (birim fiyat − birim değişken maliyet). Paydaki fark <b>katkı payıdır</b>; bu noktanın üzerindeki üretim kâr getirir.</p>
+<p><b>Duyarlılık analizi.</b> Tahmin edilen parametrelerin (faiz, ömür, satış miktarı, fiyat, maliyetler) değişiminin kararı nasıl etkilediğini inceler. Kararı en çok değiştiren parametre belirlenir ve tahminlerde ona daha çok özen gösterilir; <b>örümcek diyagramı</b> ile görselleştirilir. Senaryo (iyimser, olası, kötümser) analizi ve olasılıklı (beklenen değer, Monte Carlo) yaklaşımlar riski hesaba katar.</p>
+<p><b>Yenileme (değiştirme) analizi.</b> Mevcut makine (savunan) ile yeni makine (meydan okuyan) karşılaştırılır.</p>
+<ul>
+<li><b>Batık maliyet</b> (geçmişte harcanmış ve geri alınamayan para) karar için önemsizdir ve analize katılmaz. Mevcut makinenin değeri olarak defter değeri değil, bugünkü <b>piyasa değeri</b> alınır.</li>
+<li>Karar, analize dışarıdan bakan bir danışmanın bakış açısıyla verilir: savunanın bugünkü piyasa değeri onu elde tutmanın maliyetidir.</li>
+<li><b>Ekonomik ömür</b>, eşdeğer yıllık toplam maliyetin en küçük olduğu süredir. Yıllar geçtikçe sermaye maliyetinin yıllık payı azalırken işletme ve bakım maliyetleri artar; en uygun süre bu iki eğilimin dengesinde ortaya çıkar.</li>
+</ul>
+<p><b>Ek ilkeler:</b> Yalnız seçenekler arasında <b>farklılık gösteren</b> nakit akışları karar için önemlidir; ortak maliyetler analizden çıkarılabilir. Ekonomik değerlendirme, teknik, çevresel, güvenlik ve sosyal ölçütlerle birlikte ele alınmalıdır.</p>`]
+],
+quiz:[
+["Paranın zaman değeri ilkesi neyi ifade eder?",["Bugünkü bir liranın gelecekteki bir liradan daha değerli olduğunu", "Paranın değerinin hiç değişmediğini", "Gelecekteki paranın her zaman daha değerli olduğunu", "Faizin her zaman sıfır olduğunu"],0,"Bugünkü para faiz kazanabilir."],
+["Farklı zamanlardaki nakit akışları nasıl karşılaştırılır?",["Önce aynı zamana taşınarak", "Doğrudan toplanarak", "Yalnız büyüklüklerine bakılarak", "Karşılaştırılamaz"],0,"Eşdeğerlik ilkesi."],
+["Bileşik faizde faiz neye işler?",["Anaparaya ve birikmiş faize", "Yalnız anaparaya", "Yalnız faize", "Hiçbirine"],0,"F = P(1 + i)^n."],
+["Yıllık nominal faiz aynı kalırken bileşik dönem sayısı artırılırsa efektif faiz nasıl değişir?",["Artar", "Azalır", "Değişmez", "Sıfır olur"],0,"ie = (1 + r/m)^m − 1."],
+["Sürekli bileşikte efektif yıllık faiz hangisidir?",["e^r − 1", "r/m", "(1 + r)^m", "r²"],0,"m sonsuza giderken."],
+["MARR nedir?",["Bir yatırımın kabul edilmesi için gereken en düşük getiri oranı", "En yüksek faiz oranı", "Enflasyon oranı", "Vergi oranı"],0,"Sermaye maliyeti ve riske göre belirlenir."],
+["Nakit akış diyagramında genel kabul nedir?",["Nakit akışları dönem sonlarında gerçekleşir", "Nakit akışları dönem başında gerçekleşir", "Girişler aşağı gösterilir", "Zaman ekseni düşeydir"],0,"Dönem sonu kabulü."],
+["(P/F, i, n) faktörü ne yapar?",["Gelecekteki değeri bugüne indirger", "Bugünkü değeri geleceğe taşır", "Eşit taksite çevirir", "Gradyanı hesaplar"],0,"1/(1 + i)^n."],
+["Bir kredinin eşit yıllık taksitini bulmak için hangi faktör kullanılır?",["(A/P, i, n)", "(P/A, i, n)", "(F/P, i, n)", "(A/G, i, n)"],0,"Sermaye geri kazanım faktörü."],
+["Gelecekte gereken bir tutar için her yıl ayrılacak eşit miktar hangi faktörle bulunur?",["(A/F, i, n)", "(F/A, i, n)", "(P/F, i, n)", "(A/P, i, n)"],0,"Yedek akçe (batan fon) faktörü."],
+["(A/P) ile (A/F) faktörleri arasındaki ilişki nedir?",["(A/P) = (A/F) + i", "(A/P) = (A/F) − i", "(A/P) = (A/F)·i", "(A/P) = 1/(A/F)"],0,"Faktör tablolarında kontrol için kullanılır."],
+["Eşit seri formülünde (P/A) ile bulunan bugünkü değer hangi zamandadır?",["İlk ödemeden bir dönem önce", "İlk ödemeyle aynı anda", "Son ödemeyle aynı anda", "Ortadaki ödemede"],0,"Dönem başı ödemelerde kayma dikkate alınmalıdır."],
+["(F/A) ile bulunan gelecek değer hangi zamandadır?",["Son ödemeyle aynı anda", "Son ödemeden bir dönem sonra", "İlk ödemede", "Bugün"],0,"Eşit seri bileşik tutar."],
+["Her dönem sabit bir miktar artan nakit akışlarında hangi faktör kullanılır?",["Aritmetik gradyan", "Geometrik gradyan", "Tek ödeme", "Sermaye geri kazanım"],0,"Sabit oranla artanlar geometrik gradyandır."],
+["Sonsuz ömürlü bir yatırımın (kapitalize maliyet) bugünkü değeri nasıl bulunur?",["P = A/i", "P = A·i", "P = A·n", "P = A/n"],0,"n → ∞ iken (P/A) → 1/i."],
+["Eşdeğerlik ilkesi için hangisi doğrudur?",["Eşdeğerlik faiz oranına bağlıdır", "Eşdeğerlik faizden bağımsızdır", "İki nakit akışı her oranda eşdeğerdir", "Yalnız basit faizde geçerlidir"],0,"Bir oranda eşdeğer olan akışlar başka bir oranda olmayabilir."],
+["Net bugünkü değer yönteminde bir yatırım ne zaman kabul edilir?",["NBD ≥ 0 olduğunda", "NBD < 0 olduğunda", "NBD yatırım tutarına eşit olduğunda", "Her zaman"],0,"MARR ile hesaplanır."],
+["Ömürleri farklı seçenekler bugünkü değerle nasıl karşılaştırılır?",["Ortak bir çalışma süresi (ör. en küçük ortak kat) üzerinden", "Doğrudan kendi ömürleriyle", "Ömrü kısa olan her zaman seçilir", "Karşılaştırılamaz"],0,"Yıllık değer yöntemi bu sorunu kolaylaştırır."],
+["Yıllık değer yönteminin bugünkü değer yöntemine göre üstünlüğü nedir?",["Tekrarlanabilirlik kabulüyle ömürleri farklı seçenekleri doğrudan karşılaştırabilmesi", "Faiz gerektirmemesi", "Her zaman farklı karar vermesi", "Enflasyonu ortadan kaldırması"],0,"Karar bugünkü değerle aynıdır."],
+["İç getiri oranı nasıl tanımlanır?",["Nakit akışlarının bugünkü değerini sıfır yapan faiz oranı", "MARR'ın iki katı", "Enflasyon oranı", "Vergi sonrası kâr oranı"],0,"Deneme-yanılma ve enterpolasyonla bulunur."],
+["Birbirini dışlayan seçeneklerde en yüksek İGO'lu seçeneği seçmek neden yanlış olabilir?",["Yatırım büyüklükleri farklı olduğundan; doğru yol artımsal analizdir", "İGO hiç hesaplanamadığı için", "İGO her zaman negatif olduğu için", "MARR kullanılmadığı için"],0,"Ek yatırımın getirisi MARR ile karşılaştırılır."],
+["Artımsal İGO analizinde fark yatırımının İGO'su MARR'dan büyükse ne yapılır?",["Daha pahalı seçenek seçilir", "Daha ucuz seçenek seçilir", "İkisi de reddedilir", "Fark yok sayılır"],0,"Ek yatırım kendini yeterince geri öder."],
+["İşareti birden çok kez değişen nakit akışlarında İGO için ne söylenebilir?",["Birden fazla İGO çıkabilir", "İGO her zaman tektir", "İGO hesaplanamaz", "İGO MARR'a eşittir"],0,"Descartes işaret kuralı."],
+["Fayda/maliyet oranı hangi projelerde yaygın kullanılır?",["Kamu projelerinde", "Yalnız kişisel yatırımlarda", "Yalnız hisse senedi analizinde", "Hiçbirinde"],0,"Oran ≥ 1 ise kabul."],
+["Basit geri ödeme süresinin zayıflığı nedir?",["Paranın zaman değerini ve geri ödemeden sonraki nakit akışlarını dikkate almaması", "Hesaplanmasının çok zor olması", "Her zaman sıfır çıkması", "Faiz oranına çok duyarlı olması"],0,"Ön eleme ve risk göstergesi olarak kullanılır."],
+["Amortisman için hangisi doğrudur?",["Nakit çıkışı değildir ama vergiyi azaltarak nakit akışını etkiler", "Her yıl ödenen bir nakit çıkışıdır", "Vergiyi artırır", "Yalnız arsalara uygulanır"],0,"Vergi kalkanı."],
+["Doğrusal amortismanda yıllık amortisman nasıl hesaplanır?",["(B − S)/n", "B·n", "B/S", "(B + S)/n"],0,"B ilk maliyet, S hurda değeri."],
+["Çift azalan bakiyeler yönteminde amortisman oranı nedir?",["2/n", "1/n", "n/2", "n"],0,"Defter değerine uygulanır."],
+["Hızlandırılmış amortismanın avantajı nedir?",["Vergi ödemelerini ileri yıllara kaydırarak bugünkü değer açısından kazanç sağlaması", "Toplam vergiyi sıfırlaması", "Varlığın ömrünü uzatması", "Hurda değerini artırması"],0,"Toplam amortisman değişmez."],
+["Defter değeri nasıl bulunur?",["İlk maliyet − birikmiş amortisman", "Piyasa değeri", "İlk maliyet + amortisman", "Hurda değeri × n"],0,"Piyasa değerinden farklı olabilir."],
+["Vergi hesabında amortisman nasıl kullanılır?",["Vergiye tabi gelirden düşülür", "Gelire eklenir", "Hiç kullanılmaz", "Vergiye eklenir"],0,"Vergi = (vergi öncesi nakit akışı − amortisman) × oran."],
+["Piyasa faizi, reel faiz ve enflasyon arasındaki ilişki hangisidir?",["(1 + i) = (1 + i′)(1 + f)", "i = i′ − f", "i = i′·f", "i′ = i + f"],0,"Küçük oranlarda i ≈ i′ + f."],
+["Sabit (reel) fiyatlarla hesaplanan nakit akışları hangi faiz oranıyla indirgenmelidir?",["Reel faiz oranı", "Piyasa (nominal) faiz oranı", "Enflasyon oranı", "Vergi oranı"],0,"Cari fiyatlarla piyasa faizi kullanılır."],
+["Başabaş noktası nasıl hesaplanır?",["Sabit maliyet / (birim fiyat − birim değişken maliyet)", "Değişken maliyet / sabit maliyet", "Birim fiyat × miktar", "Toplam maliyet / birim fiyat"],0,"Paydaki fark katkı payıdır."],
+["Aşağıdakilerden hangisi genellikle sabit maliyettir?",["Fabrika kirası", "Hammadde", "Ürün başına enerji", "Parça başı işçilik"],0,"Üretim miktarından bağımsızdır."],
+["Duyarlılık analizinin amacı nedir?",["Parametre değişimlerinin kararı nasıl etkilediğini görmek", "Faiz oranını sıfırlamak", "Vergiyi hesaplamak", "Amortismanı bulmak"],0,"Örümcek diyagramıyla gösterilir."],
+["Yenileme analizinde batık maliyet nasıl ele alınır?",["Karar için önemsizdir, analize katılmaz", "Mevcut makinenin maliyetine eklenir", "Yeni makinenin maliyetine eklenir", "İkiye bölünür"],0,"Geçmişte harcanan para geri alınamaz."],
+["Yenileme analizinde mevcut makinenin değeri olarak ne alınır?",["Bugünkü piyasa değeri", "Defter değeri", "İlk satın alma fiyatı", "Sıfır"],0,"Dışarıdan bakan danışman bakış açısı."],
+["Ekonomik ömür nedir?",["Eşdeğer yıllık toplam maliyetin en küçük olduğu süre", "Fiziksel olarak kullanılabilen en uzun süre", "Vergi mevzuatındaki ömür", "Garanti süresi"],0,"Sermaye payı azalırken işletme maliyetleri artar."],
+["Seçenekleri karşılaştırırken hangi nakit akışları önemlidir?",["Seçenekler arasında farklılık gösteren nakit akışları", "Tüm seçeneklerde aynı olan maliyetler", "Yalnız geçmişteki harcamalar", "Yalnız vergiler"],0,"Ortak maliyetler kararı değiştirmez."],
+],
+open:[
+["Paranın zaman değerini açıklayınız; basit ve bileşik faizi, nominal ve efektif faizi karşılaştırınız.","Bugünkü para getiri kazanabileceğinden gelecekteki eşit tutardan değerlidir; farklı zamanlardaki paralar aynı zamana taşınmadan toplanamaz. Basit faiz yalnız anaparaya: I = Pin, F = P(1 + in). Bileşik faiz anapara ve birikmiş faize: F = P(1 + i)^n; uzun sürede fark büyür. Nominal r yıllık beyan edilen oran; dönem faizi r/m; efektif ie = (1 + r/m)^m − 1, sürekli bileşikte e^r − 1. Karşılaştırmalar efektif oranlarla yapılır."],
+["Faiz faktörlerini sınıflandırınız ve aralarındaki ilişkileri yazınız.","Tek ödeme: (F/P) = (1 + i)^n, (P/F) = 1/(1 + i)^n. Eşit seri: (P/A) = ((1 + i)^n − 1)/(i(1 + i)^n), (A/P) tersi (sermaye geri kazanım), (F/A) = ((1 + i)^n − 1)/i, (A/F) tersi (yedek akçe). Gradyan: (P/G), (A/G); geometrik gradyan. İlişkiler: karşılıklı faktörler terstir; (A/P) = (A/F) + i; (P/A) = (P/F)·(F/A). P ilk ödemeden bir dönem önce, F son ödemede. n → ∞: (P/A) → 1/i."],
+["Bugünkü değer, yıllık değer ve iç getiri oranı yöntemlerini karşılaştırınız.","NBD: tüm akışlar MARR ile bugüne; NBD ≥ 0 kabul, en büyük NBD seçilir; farklı ömürlerde ortak süre gerekir. Yıllık değer: eşdeğer yıllık tutar, tekrarlanabilirlik kabulüyle farklı ömürler doğrudan karşılaştırılır; aynı kararı verir. İGO: NBD = 0 yapan oran; İGO ≥ MARR kabul; yeniden yatırımın İGO ile yapıldığı varsayımı; birbirini dışlayan seçeneklerde artımsal analiz gerekir; çok işaret değişiminde birden çok İGO. Üçü doğru uygulanırsa aynı sonucu verir."],
+["Artımsal analiz nedir? Birbirini dışlayan seçeneklerde İGO veya F/M ile karar verirken neden gereklidir?","Seçeneklerin İGO'ları ya da F/M oranları ölçek farkını yansıtmaz: küçük yatırımın yüksek oranı, büyük yatırımın daha büyük toplam kazancını gizleyebilir. Adımlar: seçenekleri ilk yatırıma göre sırala; 'hiçbir şey yapmama' ya da en ucuz kabul edilebilir seçenekle başla; bir sonraki ile fark nakit akışının İGO'sunu (ΔF/ΔM) bul; ΔİGO ≥ MARR (ΔF/ΔM ≥ 1) ise pahalı seçenek savunan olur, değilse mevcut korunur; sona kadar devam. Sonuç NBD yöntemiyle aynıdır."],
+["Amortisman yöntemlerini açıklayınız; amortismanın vergi sonrası nakit akışına etkisini belirtiniz.","Doğrusal: D = (B − S)/n, sabit. Azalan bakiyeler: Dt = d·DDt−1, d = 2/n (çift); ilk yıllarda yüksek, hurda değerinin altına inmemeli, doğrusala geçiş yapılabilir. Yılların toplamı: Dt = (B − S)·(kalan ömür)/(n(n + 1)/2). Amortisman nakit çıkışı değildir; vergiye tabi gelir = gelir − gider − amortisman − faiz; vergi = oran × matrah; vergi sonrası nakit akışı = vergi öncesi − vergi. Amortisman × vergi oranı kadar vergi tasarrufu; hızlandırılmış yöntem bu tasarrufu öne çeker, bugünkü değeri artırır."],
+["Başabaş ve duyarlılık analizlerini açıklayınız.","Başabaş: toplam gelir = toplam maliyet; Q = FC/(p − v); katkı payı p − v; başabaşın üstünde kâr, altında zarar; iki seçenek arasında da (ör. makine seçimi, kirala-satın al) başabaş miktarı bulunur. Duyarlılık: belirsiz parametreler (fiyat, satış, maliyet, faiz, ömür) teker teker ±% değiştirilip NBD/İGO etkisi incelenir; örümcek diyagramında eğimi büyük olan parametre kritik; karar değiştiren eşik değerler bulunur. Senaryo analizi ve olasılıklı yöntemler (beklenen değer, Monte Carlo) riskin sayısallaştırılmasında kullanılır."],
+["Yenileme analizini açıklayınız; batık maliyet ve ekonomik ömür kavramlarını tartışınız.","Savunan (mevcut) ve meydan okuyan (yeni) karşılaştırılır; dışarıdan bakan danışman bakış açısı: savunanın değeri bugünkü piyasa (takas) değeridir, defter değeri değil. Batık maliyet: geçmişte yapılmış geri alınamaz harcama (ödenen fiyat − bugünkü piyasa değeri); kararı etkilemez, analize katılmaz. Ekonomik ömür: eşdeğer yıllık maliyetin (sermaye geri kazanımı + işletme/bakım) en küçük olduğu yıl. Genellikle savunanın kalan ömrüne ait marjinal maliyeti, meydan okuyanın ekonomik ömürdeki en küçük EYM'si ile karşılaştırılır; savunan pahalıya gelince yenilenir."],
+]
+});
+/* @@ekonomi sonu */
+
 const szBy=id=>SOZEL.find(s=>s.id===id);
 function szHref(s,site,base){return site?`${base}${s.slug}/`:'#sz-'+s.id}
 function szHTML(id,site,base){const s=szBy(id);if(!s)return '';const e=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
