@@ -5848,7 +5848,7 @@ open:[
 SOZEL.push({
 id:"akiskan",course:0,slug:"akiskanlar-mekanigi-konu-ozeti-sozel-test",name:'Konu özeti ve sözel test',
 title:"Akışkanlar Mekaniği Konu Özeti ve Sözel Test",
-desc:"Akışkanlar Mekaniği dersi için konu özeti: akışkan özellikleri ve viskozite, hidrostatik ve kaldırma kuvveti, akış kinematiği, Bernoulli, enerji ve momentum denklemleri, boyut analizi ve benzerlik, boru akışı ve kayıplar, sınır tabaka, akış ayrılması, sürüklenme ve kaldırma. Çoktan seçmeli test ve açık uçlu sınav soruları.",
+desc:"Akışkanlar Mekaniği dersi için konu özeti: akışkan özellikleri ve viskozite, hidrostatik ve kaldırma kuvveti, akış kinematiği, Bernoulli, enerji ve momentum denklemleri, boyut analizi ve benzerlik, boru akışı ve kayıplar, sınır tabaka, akış ayrılması, Navier–Stokes, potansiyel akış, yer değiştirme ve momentum kalınlığı. Çoktan seçmeli test ve açık uçlu sınav soruları.",
 intro:"Akışkanlar Mekaniği sınavlarında hesap sorularının yanında kavram soruları da sık gelir: viskozitenin sıcaklıkla değişimi, basınç merkezinin yeri, Bernoulli varsayımları, akım çizgisi ve yörünge farkı, laminer ve türbülanslı akış, akış ayrılması gibi. Bu sayfada bu konuları kısa bir özet hâlinde topladık; sonunda kendini deneyebileceğin çoktan seçmeli bir test ve açık uçlu sorular var. Hesaplar için ilgili araçlara bağlantı verdik.",
 sec:[
 ["Akışkanın tanımı ve özellikleri",`
@@ -5910,7 +5910,82 @@ sec:[
 <p><b>Sınır tabaka.</b> Prandtl'ın yaklaşımına göre viskoz etkiler yüzeye yakın ince bir tabakada önemlidir; dışında akış sürtünmesiz kabul edilebilir. Düz levhada laminer sınır tabaka kalınlığı δ = 4,91x/√Re<sub>x</sub>'tir (hesapta çoğu zaman 5x/√Re<sub>x</sub> diye yuvarlanır); geçiş yaklaşık Re = 5·10<sup>5</sup>'te olur. Hesap için {{arac:sinirtabaka|sınır tabaka aracını}} kullanabilirsin.</p>
 <p><b>Akış ayrılması.</b> Akış yönünde basınç arttığında (ters basınç gradyeni) yüzeye yakın yavaş akışkan duramaz ve geri döner; sınır tabaka yüzeyden ayrılır ve arkada düşük basınçlı bir <b>iz (wake)</b> bölgesi oluşur. Türbülanslı sınır tabaka daha enerjik olduğu için ayrılmaya daha dayanıklıdır; golf toplarının çukurları ayrılmayı geciktirip izi küçültür ve sürüklenmeyi azaltır. Kanat profilinde hücum açısı çok artırılınca ayrılma büyür ve <b>tutunma kaybı (stall)</b> olur.</p>
 <p><b>Sürüklenme ve kaldırma.</b> Sürüklenme kuvveti akış yönünde, kaldırma kuvveti akışa dik etkir: F<sub>D</sub> = C<sub>D</sub>·½ρV²·A, F<sub>L</sub> = C<sub>L</sub>·½ρV²·A. Sürüklenme <b>sürtünme (yüzey)</b> ve <b>basınç (şekil)</b> sürüklenmesinden oluşur. İnce levha akışa paralelken sürüklenme tamamen sürtünmeden, akışa dikken tamamen basınçtan kaynaklanır. Akım çizgisel (aerodinamik) şekiller ayrılmayı geciktirip basınç sürüklenmesini azaltır. Silindir ve kürede belirli bir Re'de sınır tabakanın türbülansa geçmesi C<sub>D</sub>'de ani bir düşüşe yol açar (sürüklenme krizi). Hesap için {{arac:surukleme|sürüklenme kuvveti aracını}} kullanabilirsin.</p>
-<p><b>Sıkıştırılabilir akış ve açık kanallar.</b> Ses altı akışta (Ma &lt; 1) lülede kesit daralınca hız artar; ses üstü akışta (Ma &gt; 1) hızın artması için kesitin genişlemesi gerekir; bu yüzden ses üstü hız için yakınsak-ıraksak (de Laval) lüle kullanılır ve boğazda Ma = 1 olur. Açık kanallarda Froude sayısı akışı sakin (Fr &lt; 1) ve sel (Fr &gt; 1) olarak ayırır; selden sakine geçişte hidrolik sıçrama oluşur. Hesaplar için {{arac:sikistirilabilir|sıkıştırılabilir akış aracını}} ve {{arac:acikkanal|açık kanal aracını}} kullanabilirsin.</p>`]
+<p><b>Sıkıştırılabilir akış ve açık kanallar.</b> Ses altı akışta (Ma &lt; 1) lülede kesit daralınca hız artar; ses üstü akışta (Ma &gt; 1) hızın artması için kesitin genişlemesi gerekir; bu yüzden ses üstü hız için yakınsak-ıraksak (de Laval) lüle kullanılır ve boğazda Ma = 1 olur. Açık kanallarda Froude sayısı akışı sakin (Fr &lt; 1) ve sel (Fr &gt; 1) olarak ayırır; selden sakine geçişte hidrolik sıçrama oluşur. Hesaplar için {{arac:sikistirilabilir|sıkıştırılabilir akış aracını}} ve {{arac:acikkanal|açık kanal aracını}} kullanabilirsin.</p>`],
+["Diferansiyel analiz ve Navier–Stokes denklemi",`
+<p><b>Kontrol hacmi ve diferansiyel analiz.</b> Kontrol hacmi yaklaşımı akışa kara kutu gibi bakar: toplam debiyi ya da kuvveti verir. <b>Diferansiyel analiz</b> ise denklemleri akışın her noktasında çözer, hız ve basınç alanını bütün ayrıntısıyla bulur. Bunun için bütün sınırlarda sınır koşulu gerekir.</p>
+<p><b>Süreklilik denklemi.</b> Kütlenin korunumu ∂ρ/∂t + ∇·(ρV) = 0 olarak yazılır. Sıkıştırılamaz akışta sadeleşir: <b>∂u/∂x + ∂v/∂y + ∂w/∂z = 0</b>. Akış zamanla değişse bile bu biçim geçerlidir.</p>
+<p><b>Cauchy ve Navier–Stokes.</b> Momentumun korunumunun genel biçimi <b>Cauchy denklemidir</b>; gerilme tensörünü içerir ve her akışkan için geçerlidir. Newton tipi, sıkıştırılamaz ve viskozitesi sabit akışkan için gerilmeler hız cinsinden yazılınca <b>Navier–Stokes denklemi</b> elde edilir:</p>
+<p style="text-align:center"><b>ρ[∂V/∂t + (V·∇)V] = −∇P + ρg + μ∇²V</b></p>
+<table class="tbl"><thead><tr><th>Terim</th><th>Anlamı</th></tr></thead><tbody>
+<tr><td>ρ ∂V/∂t</td><td>Yerel ivme; sürekli akışta sıfırdır</td></tr>
+<tr><td>ρ(V·∇)V</td><td>Taşınım ivmesi; denklemi <b>doğrusal olmayan</b> yapan tek terim</td></tr>
+<tr><td>−∇P</td><td>Basınç kuvveti</td></tr>
+<tr><td>ρg</td><td>Yerçekimi</td></tr>
+<tr><td>μ∇²V</td><td>Viskoz kuvvet</td></tr>
+</tbody></table>
+<p>Denklem zamana bağlı, doğrusal olmayan, ikinci mertebeden bir kısmi diferansiyel denklemdir. Bilinmeyen dört tanedir (u, v, w, P), Navier–Stokes üç bileşen verir; dördüncü denklem <b>sürekliliktir</b>.</p>
+<p><b>Sınır koşulları.</b></p>
+<ul>
+<li><b>Kaymama:</b> duvara değen akışkanın hızı duvarın hızına eşittir.</li>
+<li><b>Ara yüzey:</b> iki akışkanın hızları ve kayma gerilmeleri eşittir.</li>
+<li><b>Serbest yüzey:</b> havanın viskozitesi çok küçük olduğundan sıvı yüzeyinde kayma gerilmesi yaklaşık sıfırdır.</li>
+<li><b>Simetri:</b> simetri ekseninde hız gradyeni sıfırdır (boru ekseninde du/dr = 0).</li>
+</ul>
+<p><b>Çözüm sırası.</b> Geometriyi çiz; varsayımları ve sınır koşullarını yaz; denklemleri sadeleştir; integre et; sabitleri sınır koşullarından bul; sonucu denklemlerde yerine koyup doğrula.</p>
+<p><b>Tam çözümü olan akışlar.</b> Paralel akışta taşınım terimi sıfır olur, denklem doğrusallaşır ve elle çözülebilir:</p>
+<table class="tbl"><thead><tr><th>Akış</th><th>Hız profili</th><th>Duvarda kayma gerilmesi</th></tr></thead><tbody>
+<tr><td>Couette (üst levha V ile hareketli)</td><td>u = V·y/h (doğrusal)</td><td>μV/h, her yerde aynı</td></tr>
+<tr><td>Basınç gradyenli Couette</td><td>u = V·y/h + (1/2μ)(∂P/∂x)(y² − hy)</td><td>μV/h − (h/2)(∂P/∂x), alt levhada</td></tr>
+<tr><td>Düzlem Poiseuille (iki levha sabit)</td><td>Parabol; en büyük hız y = h/2'de</td><td>(h/2)·|∂P/∂x|</td></tr>
+<tr><td>Düşey duvardan akan film</td><td>w = (ρg·x/2μ)(x − 2h); serbest yüzeyde en hızlı</td><td>ρgh</td></tr>
+<tr><td>Boru (Poiseuille)</td><td>u = (1/4μ)(dP/dx)(r² − R²)</td><td>(R/2)·|dP/dx|</td></tr>
+</tbody></table>
+<p>Basınç akış yönünde yeterince artıyorsa (∂P/∂x &gt; 0) Couette akışında alt levhanın yakınında <b>geri akış</b> görülür. Serbest yüzeysiz sıkıştırılamaz akışta hidrostatik basınç hareketi etkilemez.</p>
+<p><b>Sayısal örnek (Couette).</b> μ = 0,1 Pa·s, h = 2 mm, V = 0,5 m/s ise τ = 0,1·0,5/0,002 = <b>25 Pa</b>. Döner viskozimetre bu ilkeyle çalışır: iç silindir döndürülür, gereken momentten μ bulunur.</p>`],
+["Yaklaşık çözümler: sürünen, sürtünmesiz ve potansiyel akış",`
+<p>Gerçek problemlerin çoğunda Navier–Stokes elle çözülemez. Boyutsuz yazılınca hangi terimin küçük olduğu görülür: zamana bağlı terimin önünde Strouhal, basınç teriminde Euler, yerçekiminde 1/Fr², viskoz terimde <b>1/Re</b> bulunur. Küçük terim atılarak denklem sadeleştirilir; ama her yaklaşım yalnız akışın <b>belirli bir bölgesinde</b> geçerlidir.</p>
+<table class="tbl"><thead><tr><th>Yaklaşım</th><th>Koşul</th><th>Kalan denklem</th></tr></thead><tbody>
+<tr><td>Sürünen akış (Stokes)</td><td>Re ≪ 1</td><td>∇P ≈ μ∇²V (atalet yok)</td></tr>
+<tr><td>Sürtünmesiz bölge</td><td>Re büyük, duvardan ve izden uzak</td><td>Euler: ρ DV/Dt = −∇P + ρg</td></tr>
+<tr><td>Dönümsüz (potansiyel) bölge</td><td>Vortisite ≈ 0</td><td>∇²φ = 0 ve Bernoulli</td></tr>
+<tr><td>Sınır tabaka</td><td>Re büyük, duvara yakın ince bölge</td><td>Sınır tabaka denklemleri</td></tr>
+</tbody></table>
+<p><b>Sürünen akış.</b> Hız ya da boyut çok küçükse veya viskozite çok büyükse görülür: bal, lav, mikroorganizmaların yüzmesi, havadaki toz. Momentum denkleminde <b>yoğunluk yer almaz</b>; sürüklenme kuvveti yalnız μ, V ve boyuta bağlıdır. Küre için <b>Stokes bağıntısı</b>: F<sub>D</sub> = 3πμVD. Re ≈ 1'e kadar kabul edilebilir sonuç verir.</p>
+<p><b>Sayısal örnek (çökelme hızı).</b> Kürede ağırlık = kaldırma + sürüklenme yazılırsa V = (ρ<sub>k</sub> − ρ)gD²/18μ çıkar. Suda (998 kg/m³, 0,001 Pa·s) çöken 60 µm çaplı, 2500 kg/m³ yoğunluklu kum tanesi için V = 1502·9,81·(6·10<sup>−5</sup>)²/(18·0,001) ≈ <b>2,9 mm/s</b>. Kontrol: Re ≈ 0,18 &lt; 1, yaklaşım uygundur.</p>
+<p><b>Sürtünmesiz bölge ve Euler denklemi.</b> Akışkan hâlâ viskozdur; yalnız net viskoz kuvvet ihmal edilir. Viskoz terim düşünce duvarda <b>kaymama koşulu sağlanamaz</b>, yalnız akışkanın duvardan geçmediği söylenebilir. Bu yüzden Euler çözümü duvarın hemen yanında doğru değildir. Bernoulli sabiti her akım çizgisinde farklı olabilir.</p>
+<p><b>Dönümsüz bölge ve hız potansiyeli.</b> Vortisite sıfırsa hız bir skaler fonksiyonun gradyenidir: <b>V = ∇φ</b>. Süreklilikle birleşince <b>Laplace denklemi</b> çıkar: ∇²φ = 0. Üç hız bileşeni yerine tek bilinmeyen kalır. Önce φ, sonra V, en son Bernoulli'den P bulunur. Bernoulli sabiti burada <b>her yerde aynıdır</b>. Her dönümsüz bölge sürtünmesizdir, ama her sürtünmesiz bölge dönümsüz değildir; katı cisim gibi dönen akışkan buna örnektir.</p>
+<p><b>φ ve ψ.</b> Düzlemsel dönümsüz akışta ikisi de Laplace denklemini sağlar; eş potansiyel çizgiler ile akım çizgileri <b>90° ile kesişir</b>. ψ süreklilikten tanımlanır ve iki boyutlu akış ister, φ dönümsüzlükten tanımlanır ve üç boyutlu akışta da vardır. Eksenel simetrik akışta φ Laplace denklemini sağlar, ψ sağlamaz.</p>
+<p><b>Süperpozisyon.</b> Laplace denklemi doğrusal olduğu için basit akışlar toplanabilir. Hesap için {{arac:akim|akım fonksiyonu aracını}} kullanabilirsin.</p>
+<table class="tbl"><thead><tr><th>Temel akış</th><th>ψ</th></tr></thead><tbody>
+<tr><td>Düzgün akış</td><td>V·y</td></tr>
+<tr><td>Çizgisel kaynak (birim boy debisi q)</td><td>q·θ/2π</td></tr>
+<tr><td>Çizgisel girdap (sirkülasyon Γ)</td><td>−(Γ/2π)·ln r</td></tr>
+<tr><td>Dublet (şiddet K)</td><td>−K·sin θ/r</td></tr>
+</tbody></table>
+<p><b>Silindir üzerinde akış.</b> Düzgün akış ile dubletin toplamıdır. Önde ve arkada iki durma noktası vardır; yüzeyde hız 2V·sin θ, basınç katsayısı <b>C<sub>p</sub> = 1 − 4sin²β</b> olur (β ön durma noktasından ölçülür). Tepede hız 2V, C<sub>p</sub> = −3'tür. Ön yüzde deneyle iyi uyuşur, β yaklaşık 60°'yi geçince ayrılma yüzünden uyuşmaz.</p>
+<p><b>D'Alembert paradoksu.</b> Potansiyel akış çözümünde kaldırma üretmeyen her cismin sürüklenme kuvveti <b>sıfır</b> çıkar. Gerçekte duvardaki kayma gerilmesi ve akış ayrılması sürüklenme doğurur.</p>`],
+["Sınır tabaka: yer değiştirme ve momentum kalınlığı",`
+<p><b>Sınır tabaka yaklaşımı.</b> Duvarda kaymaya izin veren Euler ile kaymayı yasaklayan Navier–Stokes arasındaki boşluğu Prandtl'ın yaklaşımı kapatır: dışarıda sürtünmesiz akış, duvarda ince viskoz tabaka. Tabaka içinde:</p>
+<ul>
+<li>v, u'dan çok küçüktür.</li>
+<li>Basınç tabakaya dik yönde <b>değişmez</b> (∂P/∂y ≈ 0); bu yüzden dış akışın basıncı duvardaki delikten ölçülebilir.</li>
+<li>Bilgi yalnız akış yönünde ilerler (parabolik denklem); çıkışta sınır koşulu gerekmez.</li>
+<li>Verilen bir x'te Re büyüdükçe tabaka <b>incelir</b>. Sınır tabaka kenarı δ(x) bir akım çizgisi değildir.</li>
+</ul>
+<p>Yaklaşım levhanın ucunda (x = 0), duvar eğriliği δ ile aynı mertebedeyken ve ayrılma noktasından sonra geçerli değildir.</p>
+<p><b>Üç kalınlık.</b></p>
+<table class="tbl"><thead><tr><th>Kalınlık</th><th>Tanım</th><th>Laminer düz levha</th></tr></thead><tbody>
+<tr><td>Sınır tabaka kalınlığı δ</td><td>Hızın dış hızın %99'una ulaştığı yer</td><td>4,91x/√Re<sub>x</sub></td></tr>
+<tr><td>Yer değiştirme kalınlığı δ*</td><td>∫(1 − u/U)dy</td><td>1,72x/√Re<sub>x</sub> (δ'nın %35'i)</td></tr>
+<tr><td>Momentum kalınlığı θ</td><td>∫(u/U)(1 − u/U)dy</td><td>0,664x/√Re<sub>x</sub> (δ'nın %13,5'i)</td></tr>
+</tbody></table>
+<p><b>Yer değiştirme kalınlığı (δ*)</b>, yavaşlayan akışkan yüzünden dıştaki akım çizgilerinin duvardan ne kadar uzaklaştığıdır. Dış akış, duvarı δ* kadar kalınlaşmış gibi görür. Bu yüzden rüzgâr tünelinde orta bölgedeki hava kanal boyunca hızlanır; önlemek için duvarlar hafifçe açılır ya da duvardan hava emilir.</p>
+<p><b>Momentum kalınlığı (θ)</b>, sınır tabakada kaybolan momentum akısının ρU²'ye bölünmüş hâlidir. Doğrudan sürüklenmeyi verir: birim genişlik başına F<sub>D</sub> = ρU²θ.</p>
+<p><b>Sayısal örnek.</b> Hava (ν = 1,5·10<sup>−5</sup> m²/s), U = 6 m/s, x = 0,5 m: Re<sub>x</sub> = 2·10<sup>5</sup> (laminer), √Re<sub>x</sub> ≈ 447. δ ≈ 5,5 mm, δ* ≈ 1,9 mm, θ ≈ 0,74 mm.</p>
+<p><b>Duvar gerilmesi.</b> Laminer düz levhada C<sub>f,x</sub> = 0,664/√Re<sub>x</sub>; gerilme x<sup>−1/2</sup> ile azalır, yani levhanın <b>ön kısmı</b> sürtünmeye daha çok katkı yapar. Hesap için {{arac:sinirtabaka|sınır tabaka aracını}} kullanabilirsin.</p>
+<p><b>Türbülanslı sınır tabaka.</b> Zaman ortalamalı profil <b>1/7 kuvvet yasasıyla</b> yaklaşık verilir: u/U = (y/δ)<sup>1/7</sup>; buradan δ ≈ 0,16x/Re<sub>x</sub><sup>1/7</sup> ve C<sub>f,x</sub> ≈ 0,027/Re<sub>x</sub><sup>1/7</sup>. Aynı x'te laminerden daha <b>kalındır</b>, profili daha dolgundur ve duvar gerilmesi daha büyüktür. Duvarın hemen yanında (y<sup>+</sup> &lt; 5) hızın doğrusal değiştiği <b>viskoz alt tabaka</b> vardır; üstünde logaritmik yasa geçerlidir. Pürüzlülük, titreşim ve dış akıştaki çalkantılar geçişi öne çeker.</p>
+<p><b>Basınç gradyeni.</b> Dış akış hızlanırken basınç düşer: <b>uygun gradyen</b>; tabaka incedir, duvara yapışık kalır. Dış akış yavaşlarken basınç artar: <b>ters gradyen</b>; tabaka kalınlaşır, duvardaki eğim azalır. <b>Ayrılma noktasında</b> duvar gerilmesi sıfırdır (∂u/∂y = 0), ötesinde geri akış ve ayrılma kabarcığı oluşur.</p>
+<p><b>Kármán integral denklemi.</b> Tabakanın ayrıntısı yerine δ ve C<sub>f</sub> gibi genel sonuçlar arandığında kullanılır; laminer ve türbülanslı akışta geçerlidir: d(U²θ)/dx + U(dU/dx)δ* = τ<sub>w</sub>/ρ. Düz levhada U sabit olduğundan C<sub>f,x</sub> = 2dθ/dx olur.</p>`]
 ],
 quiz:[
 ["Akışkanı katıdan ayıran temel özellik nedir?",["Kayma gerilmesi altında sürekli şekil değiştirmesi", "Sıkıştırılamaz olması", "Viskozitesinin olmaması", "Yalnız sıvı hâlde bulunması"],0,"Katı kayma gerilmesine belirli bir şekil değiştirmeyle karşılık verir."],
@@ -5955,6 +6030,23 @@ quiz:[
 ["Akışa dik konan ince bir levhada sürüklenme kuvveti çoğunlukla neden kaynaklanır?",["Basınç (şekil) sürüklenmesinden", "Sürtünme sürüklenmesinden", "Kaldırma kuvvetinden", "Yerçekiminden"],0,"Akışa paralel levhada ise tamamen sürtünmedendir."],
 ["Kanat profilinde hücum açısı aşırı artırılırsa ne olur?",["Akış ayrılır, kaldırma aniden düşer (stall)", "Kaldırma sürekli artar", "Sürüklenme sıfır olur", "Akış laminer olur"],0,"Tutunma kaybı."],
 ["Ses üstü hıza ulaşmak için hangi lüle kullanılır?",["Yakınsak-ıraksak (de Laval) lüle", "Yalnız yakınsak lüle", "Sabit kesitli boru", "Orifis"],0,"Ses üstü akışta hızın artması için kesit genişlemelidir; boğazda Ma = 1."],
+["Navier–Stokes denklemi hangi akışkan için yazılmıştır?",["Viskozitesi sabit, sıkıştırılamaz, Newton tipi", "Viskozitesi sıfır olan, sıkıştırılabilir ideal gaz", "Akma gerilmesi olan Bingham plastik", "Yalnız durgun hâldeki her akışkan"],0,"Her akışkan için geçerli genel biçim Cauchy denklemidir."],
+["Navier–Stokes denklemini doğrusal olmayan yapan terim hangisidir?",["Taşınım ivmesi, ρ(V·∇)V", "Basınç terimi, −∇P", "Viskoz terim, μ∇²V", "Yerçekimi terimi, ρg"],0,"Paralel akışta bu terim sıfırdır; denklem doğrusallaşır ve elle çözülebilir."],
+["Sıkıştırılamaz akışta u, v, w ve P'yi bulmak için Navier–Stokes'un yanında hangi denklem gerekir?",["Süreklilik", "Enerji", "Hâl denklemi", "Hagen–Poiseuille"],0,"Navier–Stokes üç bileşen verir, bilinmeyen dört tanedir."],
+["Basınç gradyeni olmayan Couette akışında hız profili nasıldır?",["Doğrusal", "Parabolik", "Logaritmik", "Düzgün (sabit)"],0,"u = V·y/h; kayma gerilmesi her yerde μV/h'dir."],
+["Su ile hava arasındaki serbest yüzeyde su için hangi sınır koşulu kullanılır?",["Kayma gerilmesi yaklaşık sıfır", "Hız sıfır", "Hız gradyeni sonsuz", "Basınç sıfır"],0,"Havanın viskozitesi suyunkinden çok küçüktür."],
+["Sürünen akışta momentum denkleminde hangi özellik yer almaz?",["Yoğunluk", "Viskozite", "Basınç", "Hız"],0,"Atalet terimleri atılınca yoğunluk da düşer."],
+["Sürünen akışta D çaplı küreye etkiyen sürüklenme kuvveti hangisidir?",["3πμVD", "½ρV²πD²", "6πμV/D", "πμV²D²"],0,"Stokes bağıntısı; Re ≈ 1'e kadar kabul edilebilir."],
+["Euler denklemi çözülürken katı duvarda hangi koşul sağlanamaz?",["Kaymama koşulu", "Duvardan akışkan geçmemesi", "Basıncın sürekli olması", "Kütlenin korunumu"],0,"Viskoz terim düşünce denklemin mertebesi azalır."],
+["Hız potansiyeli φ hangi akışta tanımlanabilir?",["Dönümsüz akışta", "Yalnız iki boyutlu akışta", "Sınır tabakanın içinde", "Yalnız türbülanslı akışta"],0,"V = ∇φ yazabilmek için vortisite sıfır olmalıdır."],
+["Düzlemsel dönümsüz akışta akım çizgileri ile eş potansiyel çizgiler nasıl kesişir?",["90° ile", "45° ile", "Paraleldir, hiç kesişmez", "Açı debiye bağlıdır"],0,"Birbirine dik iki eğri ailesidir."],
+["Silindir üzerindeki potansiyel akış hangi temel akışların toplamıdır?",["Düzgün akış ve dublet", "Kaynak ve girdap", "İki eşit girdap", "Düzgün akış ve kaynak"],0,"Laplace denklemi doğrusal olduğu için toplanabilirler."],
+["D'Alembert paradoksu neyi söyler?",["Potansiyel akışta kaldırmasız cismin sürüklenmesi sıfır çıkar", "Sürünen akışta sürüklenme yoğunlukla artar", "Türbülanslı akışta duvar gerilmesi yok olur", "Sınır tabakada basınç duvara dik yönde artar"],0,"Gerçekte sürtünme ve ayrılma sürüklenme doğurur."],
+["Yer değiştirme kalınlığı (δ*) neyi gösterir?",["Dıştaki akım çizgisinin duvardan uzaklaşma miktarını", "Hızın dış hızın %99'una ulaştığı uzaklığı", "Kaybolan momentum akısının ölçüsünü", "Viskoz alt tabakanın kalınlığını"],0,"Dış akış duvarı δ* kadar kalınlaşmış gibi görür."],
+["Laminer düz levhada δ, δ* ve θ'nın büyüklük sırası hangisidir?",["δ > δ* > θ", "θ > δ* > δ", "δ* > δ > θ", "δ > θ > δ*"],0,"δ* yaklaşık %35, θ yaklaşık %13,5 δ'dır."],
+["Düz levhada birim genişlik başına sürüklenme kuvveti hangisidir?",["ρU²θ", "ρU²δ", "μUδ*", "½ρUθ²"],0,"Momentum kalınlığı kaybolan momentum akısından tanımlanır."],
+["Akış ayrılma noktasında duvardaki kayma gerilmesi kaçtır?",["Sıfır", "En büyük değerinde", "½ρU²", "Sonsuz"],0,"Duvarda ∂u/∂y = 0 olur, ötesinde akış geri döner."],
+["Aynı x konumunda türbülanslı sınır tabaka laminere göre nasıldır?",["Daha kalın, duvar gerilmesi daha büyük", "Daha ince, duvar gerilmesi daha büyük", "Daha kalın, duvar gerilmesi daha küçük", "Daha ince, duvar gerilmesi daha küçük"],0,"Karışma profili dolgunlaştırır, duvardaki eğimi büyütür."],
 ],
 open:[
 ["Viskoziteyi tanımlayınız; Newton tipi ve Newton tipi olmayan akışkanları örneklerle açıklayınız; sıcaklığın etkisini belirtiniz.","Viskozite akmaya karşı iç dirençtir. Newton tipi: τ = μ du/dy, doğrusal (su, hava, yağlar). Newton tipi olmayan: kayma ile incelen/psödoplastik (boya, kan, ketçap), kayma ile kalınlaşan/dilatan (nişasta-su), Bingham plastik (diş macunu, akma gerilmesinden sonra akar). Kinematik viskozite ν = μ/ρ. Sıcaklık artınca sıvılarda azalır (kohezyon zayıflar), gazlarda artar (moleküler momentum geçişi artar)."],
@@ -5966,6 +6058,10 @@ open:[
 ["Boru akışında laminer ve türbülanslı akışı karşılaştırınız; sürekli ve yerel kayıpları açıklayınız.","Laminer (Re < 2300): düzenli katmanlar, parabolik profil, Vmaks = 2Vort, f = 64/Re (pürüzlülükten bağımsız), h_L ∝ V. Türbülanslı (Re > 4000): düzensiz çalkantılar, karışma, basık profil, f = f(Re, ε/D) (Moody, Colebrook), h_L ≈ ∝ V²; tam türbülanslıda f yalnız ε/D'ye bağlı. Sürekli kayıp: h_L = f(L/D)V²/2g (Darcy-Weisbach). Yerel kayıp: h_L = K_L V²/2g (vana, dirsek, giriş K ≈ 0,5 keskin, çıkış K = 1, ani genişleme/daralma); eşdeğer uzunlukla da ifade edilir."],
 ["Sınır tabaka kavramını ve akış ayrılmasını açıklayınız; sürüklenme kuvvetinin bileşenlerini yazınız.","Kaymama koşuluyla yüzeyde hız sıfır; viskoz etkilerin önemli olduğu ince bölge sınır tabaka (Prandtl), dışı sürtünmesiz kabul edilir; laminerden türbülansa geçiş düz levhada Re ≈ 5·10⁵. Ters basınç gradyeninde yüzeye yakın akışkan yavaşlar, geri döner, sınır tabaka ayrılır, arkada düşük basınçlı iz oluşur. Türbülanslı tabaka ayrılmaya dayanıklı. Sürüklenme = sürtünme (yüzey) + basınç (şekil); F_D = C_D·½ρV²A. Akım çizgisel şekiller basınç sürüklenmesini azaltır; silindir/kürede sürüklenme krizi."],
 ["Momentum denklemini yazınız ve bir dirsekteki kuvvetlerin bulunmasında nasıl kullanıldığını açıklayınız.","Sürekli akış için ΣF = Σβṁ V_çıkış − Σβṁ V_giriş (vektörel; β momentum düzeltme çarpanı). Dirsekte kontrol hacmi seçilir; dış kuvvetler: giriş ve çıkıştaki basınç kuvvetleri (etkin basınç ile), dirseğin akışkana uyguladığı kuvvet F_R, ağırlık. x ve y yönlerinde denklem yazılıp F_R bileşenleri bulunur; akışkanın dirseğe uyguladığı kuvvet bunun tersidir; bağlantı elemanları bu kuvvete göre boyutlandırılır."],
+["Navier–Stokes denklemini yazınız, terimlerini ve varsayımlarını açıklayınız.","ρ[∂V/∂t + (V·∇)V] = −∇P + ρg + μ∇²V. Sırasıyla yerel ivme, taşınım ivmesi, basınç, yerçekimi ve viskoz kuvvet. Varsayımlar: Newton tipi akışkan, sıkıştırılamaz akış (ρ sabit), sabit viskozite (eş sıcaklık). Doğrusal olmayan terim taşınım ivmesidir. Süreklilikle birlikte dört bilinmeyen (u, v, w, P) için dört denklem oluşur."],
+["Sonsuz iki paralel levha arasındaki Couette akışının hız profilini Navier–Stokes'tan çıkarınız.","Varsayımlar: sürekli, sıkıştırılamaz, laminer, paralel akış, x yönünde basınç gradyeni yok. Süreklilikten ∂u/∂x = 0, yani u = u(y). x-momentum: d²u/dy² = 0, dolayısıyla u = C1·y + C2. Sınır koşulları: y = 0'da u = 0, y = h'de u = V. Sonuç u = V·y/h, τ = μV/h. Basınç gradyeni varsa parabolik terim eklenir: (1/2μ)(∂P/∂x)(y² − hy)."],
+["Sürünen, sürtünmesiz ve dönümsüz akış yaklaşımlarını karşılaştırınız.","Sürünen: Re ≪ 1, atalet terimleri atılır, yoğunluk düşer; küre için F_D = 3πμVD. Sürtünmesiz: Re büyük, net viskoz kuvvet ihmal, Euler denklemi; duvarda kaymama sağlanamaz, Bernoulli sabiti akım çizgisine göre değişebilir. Dönümsüz: vortisite sıfır, V = ∇φ, ∇²φ = 0; Bernoulli sabiti her yerde aynı. Her dönümsüz bölge sürtünmesizdir, tersi her zaman doğru değildir (katı cisim gibi dönme)."],
+["Yer değiştirme ve momentum kalınlıklarını tanımlayıp fiziksel anlamlarını açıklayınız.","δ* = ∫(1 − u/U)dy: kütle akısı eksikliğine karşılık gelir; dış akım çizgilerinin duvardan uzaklaşması, dış akışın gördüğü ek duvar kalınlığı. θ = ∫(u/U)(1 − u/U)dy: momentum akısı eksikliği; birim genişlikte F_D = ρU²θ. Laminer düz levhada δ* = 1,72x/√Re_x ve θ = 0,664x/√Re_x; yaklaşık olarak δ'nın %35'i ve %13,5'i."],
 ]
 });
 /* @@akis sonu */
