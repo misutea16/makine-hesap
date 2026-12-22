@@ -1,22 +1,23 @@
 """Makine Hesap derleyici.
 python build_site.py  -> dist/artifact.html (tek dosya) + dist/site/ (çok sayfalı statik site)
+Önce bir kez: npm i   (acorn, jsdom; bkz. package.json)
 """
 import json, os, re, shutil, subprocess, datetime, html
 ROOT=os.path.dirname(os.path.abspath(__file__))
 CFG=json.load(open(os.path.join(ROOT,'site.json')))
-GC=(f'<script data-goatcounter="https://{CFG["goatcounter"]}.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>' if CFG.get('goatcounter') else '')
+GC=(f'<script data-goatcounter="https://{CFG["goatcounter"]}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if CFG.get('goatcounter') else '')
 DOMAIN=CFG['domain'].rstrip('/')
 css=open(os.path.join(ROOT,'core.css')).read()
 lib=open(os.path.join(ROOT,'lib.js')).read(); tools=open(os.path.join(ROOT,'tools.js')).read()+'\n'+open(os.path.join(ROOT,'tools2.js')).read()+'\n'+(open(os.path.join(ROOT,'tools3.js')).read() if os.path.exists(os.path.join(ROOT,'tools3.js')) else '')+'\n'+open(os.path.join(ROOT,'tools4.js')).read()+'\n'+open(os.path.join(ROOT,'tools5.js')).read()+'\n'+open(os.path.join(ROOT,'tools6.js')).read()+'\n'+open(os.path.join(ROOT,'tools7.js')).read()+'\n'+open(os.path.join(ROOT,'tools8.js')).read()+'\n'+open(os.path.join(ROOT,'tools9.js')).read()+'\n'+open(os.path.join(ROOT,'examples.js')).read()+'\n'+open(os.path.join(ROOT,'tables.js')).read()+'\n'+open(os.path.join(ROOT,'ytu.js')).read()+'\n'+open(os.path.join(ROOT,'ytu2.js')).read()+'\n'+open(os.path.join(ROOT,'ytu3.js')).read()+'\n'+open(os.path.join(ROOT,'ytu4.js')).read()+'\n'+open(os.path.join(ROOT,'ytu5.js')).read()+'\n'+open(os.path.join(ROOT,'ytu6.js')).read()+'\n'+open(os.path.join(ROOT,'ytu7.js')).read()+'\n'+open(os.path.join(ROOT,'ytu8.js')).read()+'\n'+open(os.path.join(ROOT,'ytu9.js')).read()+'\n'+open(os.path.join(ROOT,'ytu10.js')).read()+'\n'+open(os.path.join(ROOT,'ytu11.js')).read()+'\n'+open(os.path.join(ROOT,'ytu12.js')).read()+'\n'+open(os.path.join(ROOT,'ytu13.js')).read()+'\n'+open(os.path.join(ROOT,'ytu14.js')).read()+'\n'+open(os.path.join(ROOT,'ytu15.js')).read()+'\n'+open(os.path.join(ROOT,'ornek2.js')).read()+'\n'+open(os.path.join(ROOT,'ornek3.js')).read()+'\n'+open(os.path.join(ROOT,'ornek4.js')).read()+'\n'+open(os.path.join(ROOT,'ornek5.js')).read()+'\n'+open(os.path.join(ROOT,'sozel.js')).read()+'\n'+open(os.path.join(ROOT,'theory.js')).read(); core=open(os.path.join(ROOT,'core.js')).read()
 steam=open(os.path.join(ROOT,'steam.json')).read(); if97=open(os.path.join(ROOT,'if97.json')).read(); r134=open(os.path.join(ROOT,'r134a.json')).read()
 
 # araç meta verilerini node ile çıkar (başlık, açıklama, teori html)
-probe="const document={};const localStorage={getItem:()=>null,setItem(){}};const STEAM="+steam+",IF97="+if97+",R134="+r134+";\n"+lib+"\n"+tools+"\nconsole.log(JSON.stringify(TOOLS.map(t=>({id:t.id,slug:t.slug,name:t.name,title:t.title,desc:t.desc,intro:t.intro,theory:t.theory+toolExLinks(t,true,'../'),course:t.course})))+'\\n@@@'+JSON.stringify({tbl:tablesHTML(true,'../'),list:exListHTML(true,'../'),sv:sinavHTML(true,'../'),sz:SOZEL.map(s=>({id:s.id,slug:s.slug,name:s.name,title:s.title,desc:s.desc,course:s.course,html:szHTML(s.id,true,'../')})),ex:exAll().map(x=>({id:x.id,slug:x.slug,title:x.e.t,q:x.e.q,html:exDetailHTML(x.id,true,'../../')}))})+'\\n@@@'+JSON.stringify({tools:TOOLS.map(t=>({id:t.id,slug:t.slug,name:t.name,title:t.title,desc:t.desc,course:t.course,icon:t.icon,groups:[]})),sz:SOZEL.map(s=>({id:s.id,slug:s.slug,name:s.name,course:s.course,quiz:{length:s.quiz.length}})),nEx:exAll().length,nSv:exAll().filter(x=>x.e.lv).length}))"
+probe="const document={};const localStorage={getItem:()=>null,setItem(){}};const STEAM="+steam+",IF97="+if97+",R134="+r134+";\n"+lib+"\n"+tools+"\nconsole.log(JSON.stringify(TOOLS.map(t=>({id:t.id,slug:t.slug,name:t.name,title:t.title,desc:t.desc,intro:t.intro,theory:t.theory+toolExLinks(t,true,'../'),course:t.course})))+'\\n@@@'+JSON.stringify({tbl:tablesHTML(true,'../'),list:exListHTML(true,'../'),sv:sinavHTML(true,'../'),sz:SOZEL.map(s=>({id:s.id,slug:s.slug,name:s.name,title:s.title,desc:s.desc,course:s.course,nq:s.quiz.length,no:s.open.length,html:szHTML(s.id,true,'../')})),ex:exAll().map(x=>({id:x.id,slug:x.slug,title:x.e.t,q:x.e.q,html:exDetailHTML(x.id,true,'../../')}))})+'\\n@@@'+JSON.stringify({tools:TOOLS.map(t=>({id:t.id,slug:t.slug,name:t.name,title:t.title,desc:t.desc,course:t.course,icon:t.icon,groups:[]})),sz:SOZEL.map(s=>({id:s.id,slug:s.slug,name:s.name,course:s.course,quiz:{length:s.quiz.length}})),nEx:exAll().length,nSv:exAll().filter(x=>x.e.lv).length}))"
 open('/tmp/probe.js','w').write(probe)
 _out=subprocess.run(['node','/tmp/probe.js'],capture_output=True,text=True,check=True).stdout.split('\n@@@');META=json.loads(_out[0]);EXD=json.loads(_out[1]);HOME=json.loads(_out[2])
 
 _em=CFG.get('email','');CONTACT=(f'<a href="mailto:{html.escape(_em)}">{html.escape(_em)}</a>' if _em and 'ornek.com' not in _em else '<a href="https://github.com/misutea16/makine-hesap/issues">GitHub sayfamız</a> (yeni bir “issue” açarak)')
-def navhtml(site,base):
+def navhtml(site,base,active=''):
     if not site: return ''
     src=open(os.path.join(ROOT,'tools.js')).read()
     CN=json.loads(re.search(r'const COURSES=(\[.*?\]);',src).group(1));YR=json.loads(re.search(r'const YEARS=(\[.*?\]);',src).group(1))
@@ -26,12 +27,16 @@ def navhtml(site,base):
         if not gs: continue
         n=sum(len(g[1]) for g in gs)
         dd+=f'<details class="dd"><summary>{yn}</summary><div class="ddm{" wide" if n>12 else ""}">'+''.join(f'<div class="ddg"><b class="ddh">{html.escape(CN[ci])}</b>'+''.join(f'<a href="{base}{t["slug"]}/">{html.escape(t["name"])}</a>' for t in ts)+'</div>' for ci,ts in gs)+'</div></details>'
-    return f'<a href="{base}">Ana sayfa</a>{dd}<a href="{base}ornekler/">Örnek sorular</a><a href="{base}sinavlar/">Sınavlar</a><a href="{base}tablolar/">Tablolar</a>'
+    cur=lambda k:' aria-current="page"' if active==k else ''
+    return f'<a href="{base}"{cur("ana")}>Ana sayfa</a>{dd}<a href="{base}konu-ozetleri/"{cur("szl")}>Konu özetleri</a><a href="{base}ornekler/"{cur("ex")}>Örnek sorular</a><a href="{base}sinavlar/"{cur("sv")}>Sınavlar</a><a href="{base}tablolar/"{cur("tbl")}>Tablolar</a>'
+# Site yazı tiplerini kendisi sunar (fonts/make_fonts.py); tek dosyalık sürüm Google Fonts kullanır.
+FONTCSS=open(os.path.join(ROOT,'fonts','fonts.css')).read()
+FONTPRE=lambda base: f'<link rel="preload" href="{base}fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="{base}fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>'
 FONTS='<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">'
 
-def page(title, desc, body_main, *, site, base, start, canonical=None, theory='', search_meta=False, extra_head='', js_on=False, content=True, light=False):
+def page(title, desc, body_main, *, site, base, start, canonical=None, theory='', search_meta=False, extra_head='', js_on=False, content=True, light=False, active=''):
     cfg=f"const SITE={'true' if site else 'false'},BASE={json.dumps(base)},START={json.dumps(start)},ADSLOT='';"
-    if site and (body_main is None or js_on): js_tag=f'<script>{cfg}</script>'+''.join(f'<script src="{base}{n}?v={JSV[n]}"></script>' for n in (['ana.js','cekirdek.js'] if light else ['temel.js','icerik.js','cekirdek.js'] if content else ['temel.js','kisa.js','cekirdek.js']))
+    if site and (body_main is None or js_on): js_tag=f'<script>{cfg}</script>'+''.join(f'<script defer src="{base}{n}?v={JSV[n]}"></script>' for n in (['ana.js','cekirdek.js'] if light else ['temel.js','icerik.js','cekirdek.js'] if content else ['temel.js','kisa.js','cekirdek.js']))
     elif body_main is None or js_on: js_tag='<script>'+f"{{\n{cfg}\nconst STEAM={steam},IF97={if97},R134={r134};\n{lib}\n{tools}\n{core}\n}}"+'</script>'
     else: js_tag=''
     head=[f'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>']
@@ -39,14 +44,14 @@ def page(title, desc, body_main, *, site, base, start, canonical=None, theory=''
     head.append(f'<meta name="description" content="{html.escape(desc)}">')
     if canonical:
         head.append(f'<link rel="canonical" href="{canonical}"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{canonical}"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Makine Hesap">')
-    head.append(FONTS); head.append(extra_head)
+    head.append(FONTPRE(base) if site else FONTS); head.append(extra_head)
     if site: head.append('<script>try{var mt=localStorage.getItem("mh_tema");if(mt)document.documentElement.style.colorScheme=mt}catch(e){}</script>'
         f'<meta name="theme-color" content="#1240e0"><link rel="manifest" href="{base}manifest.webmanifest"><link rel="icon" href="{base}favicon.ico" sizes="48x48"><link rel="icon" href="{base}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{base}ikon-180.png">')
     if CFG.get('adsense'): head.append(f'<meta name="google-adsense-account" content="{CFG["adsense"]}">'+(
         '<script>window.MH_ADS=function(){if(window._mhads)return;window._mhads=1;var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";'
         f's.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={CFG["adsense"]}";document.head.appendChild(s)}};'
         'try{if(localStorage.getItem("mh_cerez")==="1")MH_ADS()}catch(e){}</script>' if site else ''))
-    head.append(f'<style>{css}</style>')
+    head.append(f'<style>{FONTCSS if site else ""}{css}</style>')
     nav_home = base if site else '#'
     foot_links = f'<a href="{base}hakkinda/">Hakkında</a> · <a href="{base}gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span>' if site else 'Girdiler yalnızca bu tarayıcıda saklanır.'
     main = body_main if body_main is not None else '<main id="app"></main>'
@@ -57,7 +62,7 @@ def page(title, desc, body_main, *, site, base, start, canonical=None, theory=''
 {''.join(head)}{GC if site else ''}
 </head>
 <body>
-<header class="top"><div class="brandrow"><a class="brand" href="{nav_home}"><svg class="logo" viewBox="0 0 192 192" aria-hidden="true" focusable="false"><rect width="192" height="192" rx="40" fill="#fff" fill-opacity=".14"/><path d="M42 138V54h18l36 44 36-44h18v84h-20V88l-34 40-34-40v50z" fill="#fff"/><rect x="42" y="150" width="108" height="10" rx="5" fill="#ff6a2b"/></svg>Makine Hesap</a><span>Makine mühendisliği hesapları, adım adım çözümle</span>{'<button class="tema" id="tema" type="button" aria-label="Açık/koyu tema" title="Açık/koyu tema">◐</button>' if site else ''}<button class="mnu" id="mnu" type="button" aria-expanded="false" aria-controls="tabs">☰ Menü</button></div><nav class="tabs" id="tabs" aria-label="Araçlar">{navhtml(site,base)}</nav></header>
+<header class="top"><div class="brandrow"><a class="brand" href="{nav_home}"><svg class="logo" viewBox="0 0 192 192" aria-hidden="true" focusable="false"><rect width="192" height="192" rx="40" fill="#fff" fill-opacity=".14"/><path d="M42 138V54h18l36 44 36-44h18v84h-20V88l-34 40-34-40v50z" fill="#fff"/><rect x="42" y="150" width="108" height="10" rx="5" fill="#ff6a2b"/></svg>Makine Hesap</a><span>Makine mühendisliği hesapları, adım adım çözümle</span>{'<button class="tema" id="tema" type="button" aria-label="Açık/koyu tema" title="Açık/koyu tema"><span class="tl" aria-hidden="true">☾</span><span class="td" aria-hidden="true">☀</span></button>' if site else ''}<button class="mnu" id="mnu" type="button" aria-expanded="false" aria-controls="tabs">☰ Menü</button></div><nav class="tabs" id="tabs" aria-label="Araçlar">{navhtml(site,base,active)}</nav></header>
 {main}
 {th}
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span>{foot_links}</span></div></footer>
@@ -117,29 +122,58 @@ def tool_desc(t):
     tail=' Ücretsiz, adım adım çözümlü.'
     return clip(d+tail) if len(d)+len(tail)<=155 else clip(d)
 def related(t):
+    sz=[z for z in EXD['sz'] if z['course']==t['course']]
+    out=''.join(f'<p class="szlink"><a href="../{z["slug"]}/">{html.escape(z["title"])}</a>: dersin kısa konu özeti, çoktan seçmeli test ve açık uçlu sınav soruları.</p>' for z in sz)
     rs=[r for r in META if r['course']==t['course'] and r['slug']!=t['slug']][:8]
-    if not rs: return ''
-    return '<h2>İlgili hesap araçları</h2><ul class="exlinks">'+''.join(f'<li><a href="../{r["slug"]}/">{html.escape(r["title"])}</a></li>' for r in rs)+'</ul>'
+    if rs: out+='<h2>İlgili hesap araçları</h2><ul class="exlinks">'+''.join(f'<li><a href="../{r["slug"]}/">{html.escape(r["title"])}</a></li>' for r in rs)+'</ul>'
+    return out
 ld=lambda d: '<script type="application/ld+json">'+json.dumps(d,ensure_ascii=False)+'</script>'
+def crumbs(*items):
+    return ld({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":u} for i,(n,u) in enumerate(items)]})
 w('index.html',page('Makine Hesap: Makine Mühendisliği Hesap Araçları','Boru akışı, ısı değiştirici, buhar tablosu, kiriş, kesit, mil ve cıvata hesapları. Türkçe, adım adım çözümlü ve ücretsiz.','<main id="app"><section class="home"><h1>Makine mühendisliği hesapları, adım adım</h1><p class="lead">Ders kitabındaki formüllerle çalışan, sonucu ve çözüm adımlarını Türkçe gösteren ücretsiz hesap araçları.</p><ul>'+''.join(f'<li><a href="./{t["slug"]}/">{html.escape(t["title"])}</a></li>' for t in META)+'</ul></section></main>',site=True,base='./',start=None,canonical=DOMAIN+'/',js_on=True,light=True,extra_head=ld({"@context":"https://schema.org","@type":"WebSite","name":"Makine Hesap","alternateName":["makinehesap.com","Makinehesap"],"url":DOMAIN+'/',"inLanguage":"tr"})))
 for t in META:
     url=f"{DOMAIN}/{t['slug']}/"
     w(f"{t['slug']}/index.html",page(seo_title(t['title']),tool_desc(t),f'<main id="app"><div class="ttl"><h1>{html.escape(t["title"])}</h1><p>{html.escape(t["intro"])}</p></div></main>',site=True,base='../',start=t['id'],canonical=url,theory=t['theory']+related(t),js_on=True,content=False,
       extra_head=ld({"@context":"https://schema.org","@type":"WebApplication","name":t['title'],"url":url,"applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"tr","isAccessibleForFree":True,"offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"description":t['intro']})+ld({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Makine Hesap","item":DOMAIN+'/'},{"@type":"ListItem","position":2,"name":t['name'],"item":url}]})))
 about=f'''<main><article class="page"><h1>Hakkında</h1><p>Makine Hesap, makine mühendisliği öğrencilerinin derslerde en sık yaptığı hesapları hızlı ve anlaşılır şekilde yapabilmesi için hazırlanmış ücretsiz bir araç setidir. Her araç sonucu, ilgili grafiği ve sayıların yerine konduğu adım adım çözümü gösterir.</p><h2>Hazırlayan</h2><p>{html.escape(CFG['author'])}</p><h2>Doğruluk</h2><p>Hesaplar ders kitaplarındaki standart bağıntılarla yapılır ve bağımsız referans çözümlerle test edilmiştir. Su ve buhar özellikleri uluslararası IAPWS-IF97 formülasyonundan hesaplanır. Yine de araçlar eğitim amaçlıdır; tasarım ve üretim kararlarında sonuçları bağımsız olarak doğrula.</p><h2>İletişim</h2><p>Hata bildirimi ve öneriler için: {CONTACT}</p></article></main>'''
-w('hakkinda/index.html',page('Hakkında | Makine Hesap','Makine Hesap hakkında.',about,site=True,base='../',start=None,canonical=DOMAIN+'/hakkinda/'))
+w('hakkinda/index.html',page('Hakkında | Makine Hesap','Makine Hesap hakkında.',about,site=True,base='../',start=None,canonical=DOMAIN+'/hakkinda/',js_on=True,light=True))
 today=datetime.date.today().strftime('%d.%m.%Y')
 privacy=f'''<main><article class="page"><h1>Gizlilik politikası</h1><p>Son güncelleme: {today}</p><h2>Girdiğin değerler</h2><p>Hesap araçlarına girdiğin değerler yalnızca kendi tarayıcında (localStorage) saklanır ve sunucumuza gönderilmez. Tarayıcı verilerini temizleyerek bunları silebilirsin.</p><h2>Çerezler ve reklamlar</h2><p>Bu site, Google AdSense dahil üçüncü taraf reklam hizmetleri kullanabilir. Google gibi üçüncü taraf sağlayıcılar, bu siteye ve diğer sitelere yaptığın ziyaretlere dayalı reklam sunmak için çerez kullanabilir. Google'ın reklam çerezlerini kullanması, Google ve iş ortaklarının bu siteye ve/veya internetteki diğer sitelere yaptığın ziyaretlere göre sana reklam göstermesine olanak tanır.</p><p>Reklam çerezleri yalnızca sitedeki çerez bandından onay verirsen yüklenir. Onay vermezsen reklam betiği hiç yüklenmez; hesap araçları her durumda aynı şekilde çalışır. Tercihini sayfanın altındaki “Çerez tercihleri” bağlantısından istediğin zaman değiştirebilirsin.</p><p>Kişiselleştirilmiş reklamları <a href="https://www.google.com/settings/ads">Google Reklam Ayarları</a> sayfasından devre dışı bırakabilirsin. Üçüncü taraf sağlayıcıların kişiselleştirilmiş reklam çerezlerini <a href="https://www.aboutads.info/choices/">aboutads.info</a> adresinden de devre dışı bırakabilirsin.</p><h2>Ziyaret istatistikleri</h2><p>Siteyi geliştirmek için GoatCounter (goatcounter.com) ile anonim ziyaret istatistikleri toplanabilir: hangi sayfanın kaç kez görüntülendiği, tarayıcı türü, ekran boyutu ve kabaca ülke bilgisi. GoatCounter çerez kullanmaz, IP adresini saklamaz ve seni kişisel olarak tanımlayacak bilgi toplamaz.</p><h2>Geri bildirim formu</h2><p>Geri bildirim formuyla gönderdiğin mesaj, isteğe bağlı e-posta adresin, bulunduğun sayfanın adresi ve o sayfadaki hesap girdileri, FormSubmit (formsubmit.co) hizmeti aracılığıyla site yöneticisine e-posta olarak iletilir. Bu bilgiler yalnızca siteyi geliştirmek ve sana cevap vermek için kullanılır, üçüncü kişilerle paylaşılmaz.</p><h2>KVKK</h2><p>6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamındaki hakların için bizimle iletişime geçebilirsin: {CONTACT}</p></article></main>'''
-w('gizlilik/index.html',page('Gizlilik Politikası | Makine Hesap','Makine Hesap gizlilik politikası.',privacy,site=True,base='../',start=None,canonical=DOMAIN+'/gizlilik/'))
-w('404.html',page('Sayfa bulunamadı | Makine Hesap','Sayfa bulunamadı.',f'<main><article class="page"><h1>Sayfa bulunamadı</h1><p><a href="{DOMAIN}/">Tüm araçlara dönün.</a></p></article></main>',site=True,base=DOMAIN+'/',start=None))
-w('ornekler/index.html',page('Çözümlü Örnek Sorular | Makine Hesap','Makine mühendisliği için adım adım çözümlü örnek sorular: akışkanlar, ısı transferi, termodinamik, mukavemet ve makine elemanları.','<main id="app">'+EXD['list']+'</main>',site=True,base='../',start='ornekler',canonical=DOMAIN+'/ornekler/',js_on=True))
-w('sinavlar/index.html',page('Sınav Soruları: Makine Mühendisliği Çözümlü Vize ve Final Soruları | Makine Hesap','Makine mühendisliği vize ve final tarzında, öğrenci numarasına göre değişen çok şıklı, adım adım çözümlü sınav soruları.','<main id="app">'+EXD['sv']+'</main>',site=True,base='../',start='sinavlar',canonical=DOMAIN+'/sinavlar/',js_on=True))
-w('tablolar/index.html',page('Tablolar ve Diyagramlar: Buhar Tablosu, Moody, IPE | Makine Hesap','Doymuş ve kızgın su buharı tabloları, Moody diyagramı, T-s ve h-s diyagramları, ideal gaz özellikleri, IPE profilleri, cıvata ve malzeme tabloları.','<main id="app">'+EXD['tbl']+'</main>',site=True,base='../',start='tablolar',canonical=DOMAIN+'/tablolar/',js_on=True))
+w('gizlilik/index.html',page('Gizlilik Politikası | Makine Hesap','Makine Hesap gizlilik politikası.',privacy,site=True,base='../',start=None,canonical=DOMAIN+'/gizlilik/',js_on=True,light=True))
+w('404.html',page('Sayfa bulunamadı | Makine Hesap','Sayfa bulunamadı.',f'<main><article class="page"><h1>Sayfa bulunamadı</h1><p>Aradığın sayfa taşınmış ya da hiç olmamış olabilir.</p><ul><li><a href="{DOMAIN}/">Tüm hesap araçlarına dön</a></li><li><a href="{DOMAIN}/konu-ozetleri/">Konu özetleri ve sözel testler</a></li><li><a href="{DOMAIN}/ornekler/">Çözümlü örnek sorular</a></li><li><a href="{DOMAIN}/sinavlar/">Sınav soruları</a></li></ul></article></main>',site=True,base=DOMAIN+'/',start=None,js_on=True,light=True))
+w('ornekler/index.html',page('Çözümlü Örnek Sorular | Makine Hesap','Makine mühendisliği için adım adım çözümlü örnek sorular: akışkanlar, ısı transferi, termodinamik, mukavemet ve makine elemanları.','<main id="app">'+EXD['list']+'</main>',site=True,base='../',start='ornekler',canonical=DOMAIN+'/ornekler/',js_on=True,light=True))
+w('sinavlar/index.html',page('Sınav Soruları: Makine Mühendisliği Çözümlü Vize ve Final Soruları | Makine Hesap','Makine mühendisliği vize ve final tarzında, öğrenci numarasına göre değişen çok şıklı, adım adım çözümlü sınav soruları.','<main id="app">'+EXD['sv']+'</main>',site=True,base='../',start='sinavlar',canonical=DOMAIN+'/sinavlar/',js_on=True,light=True))
+w('tablolar/index.html',page('Tablolar ve Diyagramlar: Buhar Tablosu, Moody, IPE | Makine Hesap','Doymuş ve kızgın su buharı tabloları, Moody diyagramı, T-s ve h-s diyagramları, ideal gaz özellikleri, IPE profilleri, cıvata ve malzeme tabloları.','<main id="app">'+EXD['tbl']+'</main>',site=True,base='../',start='tablolar',canonical=DOMAIN+'/tablolar/',js_on=True,light=True))
 for x in EXD['ex']:
-    w(f"ornekler/{x['slug']}/index.html",page(x['title']+' (Çözümlü Örnek) | Makine Hesap',clip(x['q']),'<main id="app">'+x['html']+'</main>',site=True,base='../../',start='ornek-'+x['id'],canonical=f"{DOMAIN}/ornekler/{x['slug']}/",js_on=True))
+    w(f"ornekler/{x['slug']}/index.html",page(x['title']+' (Çözümlü Örnek) | Makine Hesap',clip(x['q']),'<main id="app">'+x['html']+'</main>',site=True,base='../../',start='ornek-'+x['id'],canonical=f"{DOMAIN}/ornekler/{x['slug']}/",js_on=True,
+      extra_head=crumbs(('Makine Hesap',DOMAIN+'/'),('Örnek sorular',DOMAIN+'/ornekler/'),(x['title'],f"{DOMAIN}/ornekler/{x['slug']}/"))))
 for s in EXD['sz']:
-    w(f"{s['slug']}/index.html",page(s['title']+' | Makine Hesap',clip(s['desc']),'<main id="app">'+s['html']+'</main>',site=True,base='../',start='sz-'+s['id'],canonical=f"{DOMAIN}/{s['slug']}/",js_on=True))
-urls=[DOMAIN+'/',DOMAIN+'/ornekler/',DOMAIN+'/sinavlar/',DOMAIN+'/tablolar/']+[f"{DOMAIN}/{t['slug']}/" for t in META]+[f"{DOMAIN}/{s['slug']}/" for s in EXD['sz']]+[f"{DOMAIN}/ornekler/{x['slug']}/" for x in EXD['ex']]+[DOMAIN+'/hakkinda/',DOMAIN+'/gizlilik/']
+    w(f"{s['slug']}/index.html",page(s['title']+' | Makine Hesap',clip(s['desc']),'<main id="app">'+s['html']+'</main>',site=True,base='../',start='sz-'+s['id'],canonical=f"{DOMAIN}/{s['slug']}/",js_on=True,light=True,
+      extra_head=crumbs(('Makine Hesap',DOMAIN+'/'),('Konu özetleri',DOMAIN+'/konu-ozetleri/'),(s['title'],f"{DOMAIN}/{s['slug']}/"))+ld({"@context":"https://schema.org","@type":"LearningResource","name":s['title'],"description":s['desc'],"url":f"{DOMAIN}/{s['slug']}/","inLanguage":"tr","isAccessibleForFree":True,"learningResourceType":["Konu özeti","Test"],"educationalLevel":"Lisans"})))
+# Konu özetleri dizini
+_CN=json.loads(re.search(r'const COURSES=(\[.*?\]);',open(os.path.join(ROOT,'tools.js')).read()).group(1))
+_YR=json.loads(re.search(r'const YEARS=(\[.*?\]);',open(os.path.join(ROOT,'tools.js')).read()).group(1))
+def _topics(d):
+    t=d.split(': ',1)[1] if ': ' in d else d
+    t=t.split('. Çoktan')[0].rstrip('.')
+    return clip(t[0].upper()+t[1:],150)
+_seen=set();_body=''
+for _yn,_cs in _YR:
+    _g=[(ci,[z for z in EXD['sz'] if z['course']==ci]) for ci in _cs if ci not in _seen]
+    _seen.update(_cs);_g=[x for x in _g if x[1]]
+    if not _g: continue
+    _body+=f'<h2 class="yh">{html.escape(_yn)}</h2><div class="cards">'+''.join(f'<a class="card szc" id="d{ci}" href="../{z["slug"]}/"><svg viewBox="0 0 52 52" aria-hidden="true"><rect x="12" y="8" width="28" height="36" rx="3" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M18 18h16M18 26h16M18 34h10" stroke="currentColor" stroke-width="2.5"/></svg><div><b>{html.escape(_CN[ci])}</b><span>{html.escape(_topics(z["desc"]))}</span><small>{z["nq"]} soruluk test · {z["no"]} açık uçlu soru</small></div></a>' for ci,zs in _g for z in zs)+'</div>'
+_left=[z for z in EXD['sz'] if z['course'] not in _seen]
+if _left: _body+='<h2 class="yh">Diğer</h2><div class="cards">'+''.join(f'<a class="card szc" href="../{z["slug"]}/"><div><b>{html.escape(_CN[z["course"]])}</b></div></a>' for z in _left)+'</div>'
+w('konu-ozetleri/index.html',page('Konu Özetleri ve Sözel Testler: Makine Mühendisliği Dersleri | Makine Hesap',f'Makine mühendisliği dersleri için {len(EXD["sz"])} konu özeti: kısa ders anlatımı, çoktan seçmeli sözel test ve açık uçlu sınav soruları.',
+  f'<main><section class="home szlist"><h1>Konu özetleri ve sözel testler</h1><p class="lead">{len(EXD["sz"])} dersin kısa konu özeti. Her sayfada konuları toparlayan bir anlatım, şıkları karışık çoktan seçmeli bir test ve örnek cevaplı açık uçlu sınav soruları var. Sözel sorulara çalışırken ya da sınavdan önce hızlı tekrar için kullanabilirsin.</p>{_body}</section></main>',
+  site=True,base='../',start=None,canonical=DOMAIN+'/konu-ozetleri/',js_on=True,light=True,active='szl',
+  extra_head=crumbs(('Makine Hesap',DOMAIN+'/'),('Konu özetleri',DOMAIN+'/konu-ozetleri/'))))
+# Ön-render: ana sayfa ve araç sayfaları tarayıcıdaki kodla jsdom'da çizilir (npm i: acorn, jsdom)
+_pr=subprocess.run(['node',os.path.join(ROOT,'prerender.js'),S,json.dumps([[t['id'],t['slug']] for t in META])],capture_output=True,text=True)
+if _pr.returncode!=0: raise SystemExit('ön-render başarısız: '+_pr.stdout[-2000:]+_pr.stderr[-2000:])
+print('ön-render', _pr.stdout.strip())
+urls=[DOMAIN+'/',DOMAIN+'/konu-ozetleri/',DOMAIN+'/ornekler/',DOMAIN+'/sinavlar/',DOMAIN+'/tablolar/']+[f"{DOMAIN}/{t['slug']}/" for t in META]+[f"{DOMAIN}/{s['slug']}/" for s in EXD['sz']]+[f"{DOMAIN}/ornekler/{x['slug']}/" for x in EXD['ex']]+[DOMAIN+'/hakkinda/',DOMAIN+'/gizlilik/']
 d=datetime.date.today().isoformat()
 w('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{u}</loc><lastmod>{d}</lastmod></url>\n' for u in urls)+'</urlset>\n')
 w('robots.txt',f'User-agent: *\nAllow: /\nSitemap: {DOMAIN}/sitemap.xml\n')
@@ -149,6 +183,9 @@ w('.nojekyll','')
 w('manifest.webmanifest',json.dumps({"name":"Makine Hesap","short_name":"Makine Hesap","description":"Makine mühendisliği hesapları, adım adım çözümle","lang":"tr","start_url":"/","scope":"/","display":"standalone","background_color":"#ffffff","theme_color":"#1240e0",
   "icons":[{"src":"/ikon-192.png","sizes":"192x192","type":"image/png"},{"src":"/ikon-512.png","sizes":"512x512","type":"image/png"},{"src":"/ikon-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]},ensure_ascii=False))
 for n in ('ikon-48.png','ikon-180.png','ikon-192.png','ikon-512.png','ikon-maskable-512.png','favicon.ico','favicon.svg'): shutil.copy(os.path.join(ROOT,n),os.path.join(S,n))
+os.makedirs(os.path.join(S,'fonts'),exist_ok=True)
+for n in os.listdir(os.path.join(ROOT,'fonts')):
+    if n.endswith('.woff2'): shutil.copy(os.path.join(ROOT,'fonts',n),os.path.join(S,'fonts',n))
 SWV=hashlib.md5(''.join(JSV.values()).encode()).hexdigest()[:8]
 w('sw.js',open(os.path.join(ROOT,'sw.js')).read().replace('__SURUM__',SWV).replace('__ONBELLEK__',json.dumps(['/','/ana.js?v='+JSV['ana.js'],'/cekirdek.js?v='+JSV['cekirdek.js'],'/manifest.webmanifest','/ikon-192.png'])))
 print('ok', len(META),'araç;', sum(len(f) for _,_,f in os.walk(S)),'dosya')
