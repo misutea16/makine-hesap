@@ -1028,16 +1028,29 @@ draw(W,H){const sx=W*.12,sy=H*.5,len=W*.55,hh=Math.min(H*.42,v.h*.9),ex=sx+len;l
 theory:''});
 
 /* 9. Birim dönüştürücü */
+/* --- birim dönüştürücünün adım adım çözümü --- */
+const BSYM={'Uzunluk':'L','Alan':'A','Hacim':'V','Kütle':'m','Kuvvet':'F','Basınç':'P','Enerji':'E','Güç':'P','Tork':'M','Hız':'v','Debi':'Q','Yoğunluk':'ρ','Dinamik viskozite':'μ','Isı iletim katsayısı':'k','Isı taşınım katsayısı':'h','Özgül ısı':'c'};
+const BTF={'°C>K':'# + 273,15','K>°C':'# − 273,15','°C>°F':'# × 9/5 + 32','°F>°C':'(# − 32) × 5/9','°C>°R':'(# + 273,15) × 9/5','°R>°C':'# × 5/9 − 273,15','K>°F':'(# − 273,15) × 9/5 + 32','°F>K':'(# − 32) × 5/9 + 273,15','K>°R':'# × 9/5','°R>K':'# × 5/9','°F>°R':'# + 459,67','°R>°F':'# − 459,67'};
+const bnum=x=>{const a=Math.abs(x);return a>0&&(a<1e-3||a>=1e9)?sig(x,6):Number(x.toPrecision(6)).toLocaleString('tr-TR',{maximumFractionDigits:9}).replace('-','−')};
+function birimSteps(cat,x,fr,to,r){if(fr===to)return ['Kaynak ve hedef birim aynı; değer değişmez.'];
+if(cat==='Sıcaklık'){const S={'°C':'T_C',K:'T_K','°F':'T_F','°R':'T_R'},n=q=>q<0?`(${bnum(q)})`:bnum(q),R2=Math.round(r*100)/100,f=BTF[fr+'>'+to],g=BTF[to+'>'+fr];
+return [`Formülü yaz, değeri yerine koy: ${S[to]} = ${f.replace('#',S[fr])} = ${f.replace('#',n(x))} = ${bnum(R2)} ${to}`,`Ters yönde kontrol: ${S[fr]} = ${g.replace('#',S[to])} = ${g.replace('#',n(R2))} = ${bnum(Math.round(x*100)/100)} ${fr}`]}
+const U=UNITS[cat],b=Object.keys(U).find(u=>U[u]===1),s=BSYM[cat],k=u=>u.replace(/ \(.*\)$/,''),A=x*U[fr],o=[];
+if(U[fr]!==1)o.push(`SI birimine çevir: 1 ${k(fr)} = ${bnum(U[fr])} ${b} → ${s} = ${bnum(x)} × ${bnum(U[fr])} = ${bnum(A)} ${b}`);
+if(U[to]!==1)o.push(`Hedef birime çevir: 1 ${k(to)} = ${bnum(U[to])} ${b} → ${s} = ${bnum(A)} / ${bnum(U[to])} = ${bnum(r)} ${k(to)}`);
+if(U[fr]!==1&&U[to]!==1)o.push(`Tek çarpanla kontrol: 1 ${k(fr)} = ${bnum(U[fr]/U[to])} ${k(to)} → ${s} = ${bnum(x)} × ${bnum(U[fr]/U[to])} = ${bnum(r)} ${k(to)}`);
+else o.push(`Ters yönde kontrol: 1 ${k(to)} = ${bnum(U[to]/U[fr])} ${k(fr)} → ${s} = ${bnum(r)} × ${bnum(U[to]/U[fr])} = ${bnum(x)} ${k(fr)}`);
+return o}
 TOOLS.push({id:'birim',slug:'muhendislik-birim-donusturucu',name:'Birim dönüştürücü',course:5,
 title:'Mühendislik Birim Dönüştürücü',
-desc:'Basınç, enerji, güç, tork, viskozite ve 18 türde 90’dan fazla birim.',
+desc:`Basınç, enerji, güç, tork ve viskozite dahil ${Object.keys(UNITS).length} türde ${Object.values(UNITS).reduce((n,u)=>n+Object.keys(u).length,0)} birim.`,
 intro:'Değeri girip birimleri seç; sonuç ve aynı türdeki tüm birimlerdeki karşılığı anında görünür.',
 icon:'<path d="M8 18h30l-6-6M44 34H14l6 6" fill="none" stroke="var(--co)" stroke-width="3"/>',
 groups:[['Dönüştür',[F('cat','Tür','','Basınç',Object.keys(UNITS)),F('val','Değer','',10),F('fr','Kaynak birim','','bar','units'),F('to','Hedef birim','','psi','units')]]],
 calc(v){const U=UNITS[v.cat],ks=Object.keys(U);const fr=ks.includes(v.fr)?v.fr:ks[0],to=ks.includes(v.to)?v.to:ks[1];let r,all;
 if(v.cat==='Sıcaklık'){const toK={'°C':x=>x+273.15,K:x=>x,'°F':x=>(x-32)*5/9+273.15,'°R':x=>x*5/9},fromK={'°C':k=>k-273.15,K:k=>k,'°F':k=>(k-273.15)*9/5+32,'°R':k=>k*9/5};const k=toK[fr](v.val);r=fromK[to](k);all=ks.map(u=>[u,fromK[u](k)])}
 else{r=v.val*U[fr]/U[to];all=ks.map(u=>[u,v.val*U[fr]/U[u]])}
-return {main:[`${sig(v.val)} ${fr} =`,r,to,-1],kpis:all.filter(a=>a[0]!==to&&a[0]!==fr).map(a=>[a[0],a[1],'',-1]),warn:v.cat==='Sıcaklık'?'Sıcaklık FARKI dönüştürürken öteleme yoktur: 1 K = 1 °C, 1 °F = 5/9 K.':'',steps:[v.cat==='Sıcaklık'?`${sig(v.val)} ${fr} → ${fmt(r,2)} ${to}`:`${sig(v.val)} ${fr} × (${sig(U[fr],6)} / ${sig(U[to],6)}) = ${sig(r,6)} ${to}`]}},
+return {main:[`${bnum(v.val)} ${fr} =`,r,to,-1],kpis:all.filter(a=>a[0]!==to&&a[0]!==fr).map(a=>[a[0],a[1],'',-1]),warn:v.cat==='Sıcaklık'?'Sıcaklık FARKI dönüştürürken öteleme yoktur: 1 K = 1 °C, 1 °F = 5/9 K.':'',steps:birimSteps(v.cat,v.val,fr,to,r)}},
 theory:''});
 
 /* --- ortak sayısal yardımcılar --- */
