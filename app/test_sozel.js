@@ -1,7 +1,7 @@
 // Sözel sayfaların yapı testi: şıklar, cevap indisleri, araç bağlantıları, dil kuralları.
 const fs=require('fs');const D=__dirname+'/';const STEAM=JSON.parse(fs.readFileSync(D+'steam.json')),IF97=JSON.parse(fs.readFileSync(D+'if97.json')),R134=JSON.parse(fs.readFileSync(D+'r134a.json'));
 const document={};const localStorage={getItem:()=>null,setItem(){}};
-eval(['lib.js','tools.js','tools2.js','tools3.js','tools4.js','tools5.js','tools6.js','tools7.js','tools8.js','tools9.js','sozel.js'].filter(f=>fs.existsSync(D+f)).map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+`
+eval(['lib.js','tools.js','tools2.js','tools3.js','tools4.js','tools5.js','tools6.js','tools7.js','tools8.js','tools9.js','theory.js','sozel.js','szfig.js'].filter(f=>fs.existsSync(D+f)).map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+`
 let n=0,hata=0;const H=m=>{hata++;console.log('HATA',m)};
 const ids=new Set(),slugs=new Set();
 for(const s of SOZEL){
@@ -92,5 +92,7 @@ if(se){n++;if(se.quiz.length<40)H('sonluelem test kısa');const h=szHTML('sonlue
 // Mühendislik Ekonomisi sayfası
 const ek=szBy('muhekonomi');n++;if(!ek||COURSES[ek.course]!=='Mühendislik Ekonomisi')H('muhekonomi sayfası/ders');
 if(ek){n++;if(ek.quiz.length<40)H('muhekonomi test kısa');const h=szHTML('muhekonomi',true,'../');for(const id of ['ekoran','ekfaktor','ekkredi','eknakit']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('muhekonomi bağlantı yok '+id)}}
+// Şekiller: her sayfada en az 4 şekil var, yerleri bulunuyor, bozuk koordinat ve çözülmemiş alt indis yok
+for(const s of SOZEL){n++;const h=szHTML(s.id,true,'../'),f=h.match(/<figure class="thfig">[^]*?<.figure>/g)||[];if(f.length<4)H(s.id+' şekil az: '+f.length);for(const x of f){n++;if(/NaN|undefined|Infinity/.test(x))H(s.id+' bozuk şekil '+x.slice(0,120));if(!/aria-label="[^"]+"/.test(x))H(s.id+' şekil açıklaması yok')}if(new Set(f).size!==f.length)H(s.id+' aynı şekil iki kez')}
 console.log('sozel: '+n+' kontrol, hata '+hata);if(hata)process.exitCode=1;
 `);
