@@ -7,6 +7,12 @@ const sup=e=>String(e).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹⁻'['012345
 const fmt=(x,d=3)=>!isFinite(x)?'—':x.toLocaleString('tr-TR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const sig=(x,n=4)=>{if(!isFinite(x))return '—';if(x===0)return '0';const a=Math.abs(x);if(a>=1e6||a<1e-3){const e=Math.floor(Math.log10(a));return fmt(x/10**e,Math.max(0,n-2))+'×10'+sup(e)}const d=Math.max(0,n-1-Math.floor(Math.log10(a)));return fmt(x,Math.min(d,6))};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* Alt indis: "w_net", "T_∞", "R_p0,2", "G_cG_p" gibi gösterimleri <sub> ile yazar (metin önce kaçışlanır). */
+const SBRE=/([A-Za-zÇĞİÖŞÜçğıöşüΑ-Ωα-ωΔ∆∞′])_(p0,2|[A-Z0-9]+(?![a-zçğıöşü])|[A-Z][a-zçğıöşü0-9]+|[a-zçğıöşü0-9]+|[α-ωΑ-Ω∞])/g;
+const sbx=h=>h.replace(SBRE,'$1<sub>$2</sub>');
+const sb=s=>sbx(esc(s));
+/* Denklem satırı: yalnız "·" ve "/" sonrasında satır kırılabilir; sayıların ortası bölünmez. */
+const eqb=s=>sbx(esc(s).replace(/([·\/])(?=\S)/g,'$1<wbr>'));
 const num=v=>parseFloat(String(v).replace(/\s/g,'').replace(',','.'));
 const ax=(v,lo,hi,a,b,log)=>log?a+(Math.log10(v)-Math.log10(lo))/(Math.log10(hi)-Math.log10(lo))*(b-a):a+(v-lo)/(hi-lo)*(b-a);
 const decades=(lo,hi)=>{const o=[];for(let e=Math.floor(Math.log10(lo));e<=Math.ceil(Math.log10(hi));e++)if(10**e>=lo*.999&&10**e<=hi*1.001)o.push(e);return o};
@@ -77,9 +83,9 @@ const tmax=P<=p23(863.15)?1073.15:bisect(t=>p23(t)-P,623.15,863.15);if(val>reg2(
 function topSplit(s,sep){const out=[];let d=0,cur='';for(let i=0;i<s.length;i++){const c=s[i];if('([{'.includes(c))d++;else if(')]}'.includes(c))d=Math.max(0,d-1);if(d===0&&s.startsWith(sep,i)){out.push(cur);cur='';i+=sep.length-1;continue}cur+=c}out.push(cur);return out.map(x=>x.trim()).filter(x=>x!=='')}
 function stepParts(s){let title='',rest=s;const m=s.match(/^([^=:;]{1,48}?):\s(.+)$/);if(m&&!/[=<>≥≤]/.test(m[1])){title=m[1].trim();rest=m[2];if(/^\d+$/.test(title))title='Durum '+title}
 rest=rest.replace(/ \(kontrol: (.+?)\)(?=$| ; )/g,' ; Kontrol: $1');const rows=[];for(const part of topSplit(rest,' ; ')){topSplit(part,' → ').forEach((seg,j)=>{for(const sub of topSplit(seg,', ').reduce((a,x)=>{(a.length&&!/\s=\s/.test(x))?a[a.length-1]+=', '+x:a.push(x);return a},[])){const ch=topSplit(sub,' = ');rows.push({arrow:j>0&&!rows._f,ch});rows._f=j>0}rows._f=false})}return {title,rows}}
-function stepsHTML(steps){return `<ol class="stp">${steps.map(s=>{const {title,rows}=stepParts(s);return `<li>${title?`<div class="stt">${esc(title)}</div>${stepWhy(title)?`<p class="why">${esc(stepWhy(title))}</p>`:''}`:''}<div class="eqs">${rows.map(r=>{if(r.ch.length<2)return `<div class="eqn">${r.arrow?'<span class="ar">⇒</span> ':''}${esc(r.ch[0])}</div>`;const last=r.ch.length-1;return `<div class="eqg">${r.ch.slice(1).map((p,i)=>`<span class="l">${i===0?`${r.arrow?'<span class="ar">⇒</span> ':''}${esc(r.ch[0])}`:''}</span><span class="r">=\u00a0${i+1===last&&(last>1||/^[−-]?[\d.,]+(×10\S*)?( [^\s=()·+−]+)?$/.test(p))?`<b>${esc(p)}</b>`:esc(p)}</span>`).join('')}</div>`}).join('')}</div></li>`}).join('')}</ol>`}
+function stepsHTML(steps){return `<ol class="stp">${steps.map(s=>{const {title,rows}=stepParts(s);return `<li>${title?`<div class="stt">${sb(title)}</div>${stepWhy(title)?`<p class="why">${sb(stepWhy(title))}</p>`:''}`:''}<div class="eqs">${rows.map(r=>{if(r.ch.length<2)return `<div class="eqn">${r.arrow?'<span class="ar">⇒</span> ':''}${eqb(r.ch[0])}</div>`;const last=r.ch.length-1;return `<div class="eqg">${r.ch.slice(1).map((p,i)=>`<span class="l">${i===0?`${r.arrow?'<span class="ar">⇒</span> ':''}${sb(r.ch[0])}`:''}</span><span class="r">=\u00a0${i+1===last&&(last>1||/^[−-]?[\d.,]+(×10\S*)?( [^\s=()·+−]+)?$/.test(p))?`<b>${eqb(p)}</b>`:eqb(p)}</span>`).join('')}</div>`}).join('')}</div></li>`}).join('')}</ol>`}
 
-function cmpHTML(c){return c?`<section class="cmp"><h3>${esc(c.title)}</h3><div class="scroll"><table class="dtab"><thead><tr>${c.head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${c.rows.map(r=>`<tr>${r.map((x,i)=>i?`<td>${esc(x)}</td>`:`<th scope="row">${esc(x)}</th>`).join('')}</tr>`).join('')}</tbody></table></div><p class="figcap">${esc(c.note)}</p></section>`:''}
+function cmpHTML(c){return c?`<section class="cmp"><h3>${sb(c.title)}</h3><div class="scroll"><table class="dtab"><thead><tr>${c.head.map(h=>`<th>${sb(h)}</th>`).join('')}</tr></thead><tbody>${c.rows.map(r=>`<tr>${r.map((x,i)=>i?`<td>${sb(x)}</td>`:`<th scope="row">${sb(x)}</th>`).join('')}</tr>`).join('')}</tbody></table></div><p class="figcap">${esc(c.note)}</p></section>`:''}
 const STEPWHY=[
 [/^Durum 1 \(.*doymuş sıvı/,'Pompa girişinde su kondenserden doymuş sıvı olarak çıkar; h ve v değerleri bu basınçtaki doyma tablosundan okunur.'],
 [/^Durum 1 \(Doymuş buhar/,'Kompresöre giren soğutucu akışkan evaporatörden doymuş buhar olarak çıkar; h₁ ve s₁ doyma tablosundan alınır.'],
