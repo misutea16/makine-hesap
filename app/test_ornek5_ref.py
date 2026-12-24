@@ -283,6 +283,33 @@ for r in R:
         ok(K(r, 'Cıvata sayısı') == n_ and K(r, 'Cıvata boyutu') == 'M24', tag + ': cıvata sayısı/boyutu')
         near(K(r, 'Conta ortalama çapı, d_c'), dc, m=tag); near(K(r, 'Basınç ayırma kuvveti, F_p'), Fp/1000, m=tag); near(M, Fp/n_/1000, m=tag)
         near(K(r, 'Basınçtan cıvata gerilmesi'), Fp/n_/As, 0.003, m=tag)
+    elif i == 'ackermann':
+        l, w = v['l'], v['w']; c = lambda x: 1/math.tan(math.radians(x)); ac = lambda y: math.degrees(math.atan(1/y))
+        if v['md'].startswith('İç'): di = v['di']; do = ac(c(di)+w/l)
+        elif v['md'].startswith('Dış'): do = v['dd']; di = ac(c(do)-w/l)
+        else: di = ac((v['R1']-w/2)/l); do = ac((v['R1']+w/2)/l)
+        # dönme merkezi: ön tekerlek eksen doğrularının arka aks doğrultusuyla kesişimi (koordinatla)
+        xi = -w/2 - l*c(di); xo = w/2 - l*c(do); near(xi, xo, 1e-9, m=tag+' tek dönme merkezi'); R1 = -xi
+        near(M, do if v['md'].startswith('İç') else di, m=tag); near(K(r, 'Dönme yarıçapı (orta çizgi), R₁'), R1, m=tag)
+        near(K(r, 'Kütle merkezinin yarıçapı, R'), abs(complex(-xi, v['a2'])), m=tag); Rx = abs(complex(w/2-xo, l+v['g'])); Rn = -w/2-xi
+        near(K(r, 'Dönüş çemberi çapı, 2R_max'), 2*Rx, m=tag); near(K(r, 'Gereken yol genişliği, ΔR'), Rx-Rn, m=tag)
+        near(K(r, 'Direksiyon simidi açısı'), v['is']*math.degrees(math.atan2(l, R1)), m=tag)
+    elif i == 'aksyuku':
+        # iki moment dengesi (D'Alembert): ön ve arka temas noktalarına göre ayrı ayrı
+        g = 9.81; th = math.atan(v['eg']/100); m, l, a1, hk = v['m'], v['l'], v['a1'], v['h']; Fz = m*g*math.cos(th); Fx = m*(v['a']+g*math.sin(th))
+        Nf, Nr = np.linalg.solve([[1, 1], [0, l]], [Fz, Fz*a1+Fx*hk])
+        near(M, Nf/1000, m=tag); near(K(r, 'Arka aks yükü, N_ar'), Nr/1000, m=tag); near(K(r, 'Ön aksın payı'), 100*Nf/(Nf+Nr), m=tag); near(K(r, 'Arka aksın payı'), 100*Nr/(Nf+Nr), m=tag)
+        near(K(r, 'Arkaya aktarılan yük, ΔN'), (Nr-Fz*a1/l)/1000, m=tag); near(K(r, 'Gereken tutunma katsayısı, μ'), abs(Fx)/Fz, m=tag)
+    elif i == 'surusdirenci':
+        g = 9.81; u = v['V']/3.6; th = math.atan(v['eg']/100); q = v['rho']*u*u/2; e = [v['fr']*v['m']*g*math.cos(th), q*v['cd']*v['A'], v['m']*g*math.sin(th), v['la']*v['m']*v['a']]
+        for nm, x in zip(['Yuvarlanma direnci, F_r', 'Hava direnci, F_h', 'Yokuş direnci, F_y', 'İvme direnci, F_i'], e): near(K(r, nm), x, m=tag+' '+nm)
+        near(K(r, 'Toplam direnç, F_top'), sum(e), m=tag); near(K(r, 'Tekerlekte güç, P_t'), sum(e)*u/1000, m=tag); near(M, sum(e)*u/10/v['et'], m=tag); near(K(r, '100 km’de tekerlek enerjisi'), sum(e)/36, m=tag)
+    elif i == 'lastik':
+        cap = lambda W, H, J: J*25.4+W*H/50
+        D1, D2 = cap(v['W1'], v['H1'], v['J1']), cap(v['W2'], v['H2'], v['J2']); near(M, D1, m=tag); near(K(r, 'Yeni lastiğin dış çapı, D₂'), D2, m=tag)
+        near(K(r, 'Kilometrede tur sayısı'), 1e6/(math.pi*D1), m=tag); near(K(r, 'Çap farkı'), (D2/D1-1)*100, m=tag); near(K(r, 'Yeni lastikle gerçek hız'), v['Vg']*D2/D1, m=tag)
+        # ETRTO/ISO 4000-1 yük endeksi: yaklaşık 45·10^(LI/80) kg ; hız sembolleri tablosu
+        near(K(r, 'Bir lastiğin taşıyabileceği yük'), 45*10**(int(v['li'])/80), 0.02, m=tag); ok(K(r, 'İzin verilen en yüksek hız') == dict(T=190, H=210, V=240, W=270)[v['hs']], tag+' hız sembolü')
     else:
         ok(False, 'referans hesabı yazılmamış araç: ' + i)
 

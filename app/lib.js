@@ -14,7 +14,8 @@ const num=v=>parseFloat(String(v).replace(/\s/g,'').replace(',','.'));
 const ax=(v,lo,hi,a,b,log)=>log?a+(Math.log10(v)-Math.log10(lo))/(Math.log10(hi)-Math.log10(lo))*(b-a):a+(v-lo)/(hi-lo)*(b-a);
 const decades=(lo,hi)=>{const o=[];for(let e=Math.floor(Math.log10(lo));e<=Math.ceil(Math.log10(hi));e++)if(10**e>=lo*.999&&10**e<=hi*1.001)o.push(e);return o};
 const nice=(lo,hi,n=5)=>{const r=hi-lo||1,s0=r/n,p=10**Math.floor(Math.log10(s0)),m=s0/p,st=(m<1.5?1:m<3?2:m<7?5:10)*p,o=[];for(let t=Math.ceil(lo/st)*st;t<=hi+st*1e-9;t+=st)o.push(+t.toFixed(10));return o};
-const lbl=(x,y,t,anchor='start',ink)=>`<text x="${x}" y="${y}" text-anchor="${anchor}"${ink?` style="fill:${ink};font-weight:600"`:''}>${esc(t)}</text>`;
+const altS=s=>s.replace(/_([\p{L}\d]+)/gu,'<tspan dy="4" font-size=".78em">$1</tspan><tspan dy="-4">\u200b</tspan>');
+const lbl=(x,y,t,anchor='start',ink)=>`<text x="${x}" y="${y}" text-anchor="${anchor}"${ink?` style="fill:${ink};font-weight:600"`:''}>${altS(esc(t))}</text>`;
 const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="7" fill="var(--acc)" stroke="var(--bg)" stroke-width="3"/>`;
 const pathOf=pts=>pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join('');
 
@@ -130,7 +131,7 @@ const STEPWHY=[
 [/^Sol kuvvetin tabandan yüksekliği|^Menteşeye göre momentler/,'Basınç merkezi ağırlık merkezinin altındadır; kapağın açılmaması için menteşeye göre moment dengesi yazılır.'],
 [/^Hızlar|^Türevler|^Girdap|^Hız potansiyeli/,'Akım fonksiyonunun türevleri hız bileşenlerini verir: u = ∂ψ/∂y, v = −∂ψ/∂x. Girdap sıfırsa akış dönümsüzdür.'],
 [/^Euler/,'Viskoz olmayan akışta basınç gradyanı, akışkanı ivmelendiren kuvvettir: −∇P = ρ·a.'],
-[/^İvme/,'Sürekli akışta da hız konumla değiştiği için konvektif ivme oluşur: a = u·∂V/∂x + v·∂V/∂y.'],
+[/^İvme(?!lenme)/,'Sürekli akışta da hız konumla değiştiği için konvektif ivme oluşur: a = u·∂V/∂x + v·∂V/∂y.'],
 [/^\d\. katman/,'Her katman bir ısıl direnç gibidir: düz duvarda R = L/(kA), silindirde ln(r₂/r₁)/(2πkL).'],
 [/^İç taşınım|^Dış taşınım/,'Yüzey ile akışkan arasındaki taşınım da bir dirençtir: R = 1/(hA).'],
 [/^Isı kaybı|^Isı transferi( |$)/,'Ohm yasasına benzer: ısı akışı = sıcaklık farkı / toplam ısıl direnç.'],

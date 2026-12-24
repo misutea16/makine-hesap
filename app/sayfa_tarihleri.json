@@ -1,11 +1,15 @@
 {
 "/": {
-"d": "2026-12-23",
-"h": "021f6f5d9e227385"
+"d": "2026-12-24",
+"h": "345419018ae36a42"
 },
 "/acik-kanal-akisi-manning-kritik-derinlik-hidrolik-sicrama/": {
 "d": "2026-12-22",
 "h": "d06e91a777f65e8f"
+},
+"/ackermann-direksiyon-geometrisi-donus-yaricapi/": {
+"d": "2026-12-24",
+"h": "8e1e40b4e8b4d6a5"
 },
 "/akim-fonksiyonu-potansiyel-akis/": {
 "d": "2026-12-22",
@@ -14,6 +18,10 @@
 "/akiskanlar-mekanigi-konu-ozeti-sozel-test/": {
 "d": "2026-12-24",
 "h": "ffc717ef8ef83233"
+},
+"/aks-yuku-dagilimi-frenlemede-yuk-aktarimi/": {
+"d": "2026-12-24",
+"h": "8ac2c2ef0734d92d"
 },
 "/ampul-dogal-tasinim-isinim-yuzey-sicakligi/": {
 "d": "2026-12-22",
@@ -427,6 +435,10 @@
 "d": "2026-12-22",
 "h": "218dea6c6a238a95"
 },
+"/lastik-olcusu-hesaplama-cap-ve-kilometre-saati-farki/": {
+"d": "2026-12-24",
+"h": "c089a489de7060c5"
+},
 "/lineer-denklem-sistemi-determinant-ters-matris/": {
 "d": "2026-12-22",
 "h": "d1370fc1b72ac7ce"
@@ -516,8 +528,8 @@
 "h": "e2e5f89a6309b4be"
 },
 "/ornekler/": {
-"d": "2026-12-16",
-"h": "a7db0d2fc577b5fe"
+"d": "2026-12-24",
+"h": "b64a96fe8d6dd9f5"
 },
 "/ornekler/0-25-karbonlu-celigin-oda-sicakligindaki-yapisi-fec/": {
 "d": "2026-12-16",
@@ -863,9 +875,17 @@
 "d": "2026-12-16",
 "h": "a3271f4c605e12f8"
 },
+"/ornekler/dis-capi-koruyan-18-inc-lastik-lastik/": {
+"d": "2026-12-24",
+"h": "fafb17f571eea2c3"
+},
 "/ornekler/dis-duvarda-su-buhari-gocu-ve-buhar-kesici-etkisi-kbuhar/": {
 "d": "2026-12-16",
 "h": "97a39a2d26ffb678"
+},
+"/ornekler/dis-tekerlek-acisi-olculen-aracin-donme-yaricapi-ackermann/": {
+"d": "2026-12-24",
+"h": "d47c2a6bd767dc15"
 },
 "/ornekler/disli-burc-ve-kaplin-icin-ayni-anma-olcusunde-uc-farkli-gecme-tolerans/": {
 "d": "2026-12-16",
@@ -1331,6 +1351,10 @@
 "d": "2026-12-16",
 "h": "c23384a2e572e644"
 },
+"/ornekler/jant-buyutunce-hiz-gostergesi-ne-kadar-sasar-lastik/": {
+"d": "2026-12-24",
+"h": "19689d752b3e1140"
+},
 "/ornekler/kablo-yalitimi-ve-kritik-yaricap-duvar/": {
 "d": "2026-12-12",
 "h": "9b1cf57d94ba581a"
@@ -1358,6 +1382,10 @@
 "/ornekler/kalici-baglantida-on-gerilme-civata/": {
 "d": "2026-12-12",
 "h": "a4733bbd2e28ff6a"
+},
+"/ornekler/kalkista-arkaya-gecen-yuk-aksyuku/": {
+"d": "2026-12-24",
+"h": "d9f8793b02df02df"
 },
 "/ornekler/kapak-civatalari-mil/": {
 "d": "2026-12-09",
@@ -1422,6 +1450,10 @@
 "/ornekler/kendi-ekseni-etrafinda-donen-acik-silindirik-kap-rijit-cisim-donmesi-kapak/": {
 "d": "2026-12-16",
 "h": "e6b4a3adb5354312"
+},
+"/ornekler/kent-ici-otomobilin-donus-cemberi-ackermann/": {
+"d": "2026-12-24",
+"h": "6aa6c19b07e9cdb2"
 },
 "/ornekler/kirise-etkiyen-uc-kuvvetin-bileskesi-bileske/": {
 "d": "2026-12-16",
@@ -1627,6 +1659,10 @@
 "d": "2026-12-22",
 "h": "67b8533b0f45c1d2"
 },
+"/ornekler/lastik-yanagindaki-yazidan-dis-cap-lastik/": {
+"d": "2026-12-24",
+"h": "ba29e3dabf22f829"
+},
 "/ornekler/ln-1-x-icin-taylor-yaklasimi-ve-hata-taylor/": {
 "d": "2026-12-16",
 "h": "1d3fef46384a6c5f"
@@ -1762,6 +1798,10 @@
 "/ornekler/otomobilin-kinetik-enerjisi-ve-belirsizligi-belirsizlik/": {
 "d": "2026-12-16",
 "h": "9ade4135d66ad991"
+},
+"/ornekler/otoyolda-sabit-hizla-giden-otomobilin-gucu-surusdirenci/": {
+"d": "2026-12-24",
+"h": "91df9e3cc0db5d97"
 },
 "/ornekler/otto-cevrimi-durum-noktalari-cevrim/": {
 "d": "2026-12-12",
@@ -1991,6 +2031,10 @@
 "d": "2026-12-16",
 "h": "e6fd726d6a0c94a8"
 },
+"/ornekler/sehir-icinde-hizlanma-icin-gereken-guc-surusdirenci/": {
+"d": "2026-12-24",
+"h": "8acb2a703f9798c2"
+},
 "/ornekler/seiliger-cevrimi-durum-noktalari-ve-karsilastirma-cevrim/": {
 "d": "2026-12-12",
 "h": "d1df544a7583b9eb"
@@ -2027,6 +2071,10 @@
 "d": "2026-12-16",
 "h": "ffc06745aaa26533"
 },
+"/ornekler/sert-frenlemede-on-aksin-yuku-aksyuku/": {
+"d": "2026-12-24",
+"h": "6d620701ecf2e5af"
+},
 "/ornekler/ses-ustu-lulede-alan-oranindan-akis-hali-sikistirilabilir/": {
 "d": "2026-12-16",
 "h": "4ed42b97e0f08f7c"
@@ -2048,8 +2096,8 @@
 "h": "5591ba983863f4ec"
 },
 "/ornekler/sicak-yag-hattinda-flans-baglantisinin-civata-yuku-ve-sikma-torku-flans/": {
-"d": "2026-12-16",
-"h": "ecec175d396980a3"
+"d": "2026-12-24",
+"h": "91cade161a2090a6"
 },
 "/ornekler/sicaklik-alaninda-yonlu-turev-cokdeg/": {
 "d": "2026-12-16",
@@ -2327,6 +2375,10 @@
 "d": "2026-12-16",
 "h": "2fb2b012306a634f"
 },
+"/ornekler/verilen-virajda-on-tekerlek-acilari-ackermann/": {
+"d": "2026-12-24",
+"h": "fce876786e6c59db"
+},
 "/ornekler/verimi-dusuk-kompresorlerle-iki-kademeli-cevrim-ikikademe/": {
 "d": "2026-12-16",
 "h": "f0c10b141449b378"
@@ -2383,6 +2435,14 @@
 "d": "2026-12-16",
 "h": "a3c693b728e02bf9"
 },
+"/ornekler/yokus-cikan-yuklu-minibus-surusdirenci/": {
+"d": "2026-12-24",
+"h": "04cab401b321569b"
+},
+"/ornekler/yokusta-duran-kamyonetin-aks-yukleri-aksyuku/": {
+"d": "2026-12-24",
+"h": "e5af8c50536101bd"
+},
 "/ornekler/yuksek-bir-platformdan-egik-atis-egikatis/": {
 "d": "2026-12-16",
 "h": "4e33f245d11f9aa3"
@@ -2408,8 +2468,8 @@
 "h": "3e7c9f6e0a99f1a1"
 },
 "/ornekler/yuzey-sicakligi-olculen-ampulun-isi-kaybi-ampul/": {
-"d": "2026-12-16",
-"h": "57f20b51b04ac18c"
+"d": "2026-12-24",
+"h": "a3cc36d7e7a86881"
 },
 "/ornekler/zayif-asit-cozeltisinin-ph-i-cozelti/": {
 "d": "2026-12-16",
@@ -2559,6 +2619,10 @@
 "d": "2026-12-22",
 "h": "15221fbd5745dc4f"
 },
+"/surus-direncleri-ve-motor-gucu/": {
+"d": "2026-12-24",
+"h": "28a000c920c32347"
+},
 "/tablolar/": {
 "d": "2026-12-16",
 "h": "cfd27d2914129ded"
@@ -2568,8 +2632,8 @@
 "h": "059b83d772613916"
 },
 "/tasit-sistemleri-konu-ozeti-sozel-test/": {
-"d": "2026-12-22",
-"h": "224ba2336a78d5bd"
+"d": "2026-12-24",
+"h": "c763ba34e763afcd"
 },
 "/taylor-maclaurin-serisi-polinom-kalan-terim/": {
 "d": "2026-12-22",
