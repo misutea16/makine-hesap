@@ -93,6 +93,7 @@ if(se){n++;if(se.quiz.length<40)H('sonluelem test kısa');const h=szHTML('sonlue
 const ek=szBy('muhekonomi');n++;if(!ek||COURSES[ek.course]!=='Mühendislik Ekonomisi')H('muhekonomi sayfası/ders');
 if(ek){n++;if(ek.quiz.length<40)H('muhekonomi test kısa');const h=szHTML('muhekonomi',true,'../');for(const id of ['ekoran','ekfaktor','ekkredi','eknakit']){n++;const t=TOOLS.find(x=>x.id===id);if(!h.includes('href="../'+t.slug+'/"'))H('muhekonomi bağlantı yok '+id)}}
 // Şekiller: her sayfada en az 4 şekil var, yerleri bulunuyor, bozuk koordinat ve çözülmemiş alt indis yok
+n++;if(szHTML('akiskan',true,'../').includes('szornek'))H('örnekler yüklü değilken bölüm var');
 for(const s of SOZEL){n++;const h=szHTML(s.id,true,'../'),f=h.match(/<figure class="thfig">[^]*?<.figure>/g)||[];if(f.length<4)H(s.id+' şekil az: '+f.length);for(const x of f){n++;if(/NaN|undefined|Infinity/.test(x))H(s.id+' bozuk şekil '+x.slice(0,120));if(!/aria-label="[^"]+"/.test(x))H(s.id+' şekil açıklaması yok')}if(new Set(f).size!==f.length)H(s.id+' aynı şekil iki kez')}
 console.log('sozel: '+n+' kontrol, hata '+hata);if(hata)process.exitCode=1;
 `);

@@ -4090,10 +4090,17 @@ open:[
 
 const szBy=id=>SOZEL.find(s=>s.id===id);
 function szHref(s,site,base){return site?`${base}${s.slug}/`:'#sz-'+s.id}
+/* Özetin ilgili çözümlü örnekleri: metinde bağlantısı olan araçlar önce, sonra aynı dersin öteki araçları. */
+function szOrnek(s){if(typeof exAll!=='function'||typeof TOOLS==='undefined')return [];const m=s.sec.map(x=>x[1]).join('')+' '+(typeof SZFIG!=='undefined'?JSON.stringify(SZFIG[s.id]||[]):''),ids=[...m.matchAll(/\{\{arac:([a-z0-9]+)/g),...m.matchAll(/"a:([a-z0-9]+)"/g)].map(x=>x[1]),all=exAll().filter(x=>x.t);
+return [...new Set([...ids,...TOOLS.filter(t=>t.course===s.course).map(t=>t.id)])].map(k=>[TOOLS.find(t=>t.id===k),all.filter(x=>x.t.id===k)]).filter(z=>z[0]&&z[1].length)}
+/* Örnek sayfasından dersin konu özetine dönüş bağlantısı. */
+function szGeri(t,site,base){const s=SOZEL.find(z=>z.course===t.course);return s?`<p class="szgeri">Konuyu tekrar etmek istersen: <a href="${szHref(s,site,base)}">${s.title}</a></p>`:''}
 function szHTML(id,site,base){const s=szBy(id);if(!s)return '';const e=x=>String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const lk=h=>h.replace(/\{\{arac:([a-z0-9]+)\|([^}]+)\}\}/g,(m,id,t)=>{const T=typeof TOOLS!=='undefined'?TOOLS.find(x=>x.id===id):null;return T?`<a href="${site?base+T.slug+'/':'#'+T.id}">${t}</a>`:t});
-const toc=s.sec.map((x,i)=>`<a href="#sz${i}">${e(x[0])}</a>`).join('')+'<a href="#sztest">Sözel test</a><a href="#szopen">Açık uçlu sorular</a>';
+const orn=szOrnek(s),ornN=orn.reduce((a,z)=>a+z[1].length,0);
+const toc=s.sec.map((x,i)=>`<a href="#sz${i}">${e(x[0])}</a>`).join('')+(ornN?'<a href="#szornek">Çözümlü örnekler</a>':'')+'<a href="#sztest">Sözel test</a><a href="#szopen">Açık uçlu sorular</a>';
 return `<article class="page sz"><p class="crumb">${site?`<a href="${base}konu-ozetleri/#d${s.course}">Konu özetleri</a> › `:''}${e(COURSES[s.course])}</p><h1>${e(s.title)}</h1><p class="lead">${e(s.intro)}</p><nav class="sztoc" aria-label="İçindekiler">${toc}</nav>${s.sec.map((x,i)=>`<section id="sz${i}"><h2>${e(x[0])}</h2>${lk(typeof szFigEkle==='function'?szFigEkle(id,i,x[1]):x[1])}</section>`).join('')}
+${ornN?`<section id="szornek"><h2>Çözümlü örnekler (${ornN} soru)</h2><p>Konuyu okuduktan sonra sayısal soru çöz. Bir başlığı aç, soruyu önce kendin dene, sonra adım adım çözümüne bak.</p>${orn.map(([t,l])=>`<details class="szd szo2"><summary>${e(t.name)} <span class="mut">(${l.length} soru)</span></summary><ul>${l.map(x=>`<li><a href="${exHref(x,site,base)}">${e(x.e.t)}</a>${x.e.lv?` <span class="tag">${e(x.e.lv)}</span>`:''}</li>`).join('')}</ul></details>`).join('')}</section>`:''}
 <section id="sztest"><h2>Sözel test (${s.quiz.length} soru)</h2><p>Her soruda bir şık seç; cevabın hemen kontrol edilir ve kısa açıklama gösterilir.</p><ol class="szq">${s.quiz.map((q,i)=>{const n=q[1].length,r=(i*7+3)%n,ord=q[1].map((_,j)=>(j+r)%n),a=ord.indexOf(q[2]);return `<li data-a="${a}"><p>${e(q[0])}</p><div class="szo">${ord.map((k,j)=>`<button type="button" data-o="${j}">${'ABCD'[j]}) ${e(q[1][k])}</button>`).join('')}</div><p class="szx" hidden>${e(q[3])}</p></li>`}).join('')}</ol><p class="szscore" id="szscore" aria-live="polite"></p><button type="button" class="btn" id="szreset" hidden>Testi baştan çöz</button></section>
 <section id="szopen"><h2>Açık uçlu sınav soruları</h2><p>Önce kendin cevapla, sonra örnek cevabı aç.</p>${s.open.map(q=>`<details class="szd"><summary>${e(q[0])}</summary><p>${e(q[1])}</p></details>`).join('')}</section></article>`}
 
