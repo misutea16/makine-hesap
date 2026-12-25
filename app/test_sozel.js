@@ -14,7 +14,7 @@ for(const s of SOZEL){
   if(/\\{\\{arac:/.test(h))H(s.id+' çözülmemiş araç bağlantısı');
   const txt=h.replace(/<[^>]+>/g,' ');
   if(/YTÜ|Yıldız Teknik/i.test(txt))H(s.id+' okul adı geçiyor');
-  const nd=txt.match(/[^\\w.]\\d+\\.\\d{1,2}(?![\\d.])/g);if(nd)H(s.id+' noktalı ondalık: '+nd.slice(0,3).join(' '));
+  const nd=txt.replace(/(^|[^\\d.])(8\\.8|10\\.9)(?![\\d.])/g,'$1sınıf').match(/[^\\w.]\\d+\\.\\d{1,2}(?![\\d.])/g);if(nd)H(s.id+' noktalı ondalık: '+nd.slice(0,3).join(' '));
   if(h.split('<li data-a').length-1!==s.quiz.length)H(s.id+' soru sayısı html');
  }
  // Araç bağlantıları gerçek araçlara gitmeli

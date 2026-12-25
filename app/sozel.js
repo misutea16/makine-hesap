@@ -2632,7 +2632,85 @@ sec:[
 <li><b>ε–NTU yöntemi:</b> ε = Q̇/Q̇<sub>maks</sub>, Q̇<sub>maks</sub> = C<sub>min</sub>·(T<sub>h,giriş</sub> − T<sub>c,giriş</sub>), NTU = U·A/C<sub>min</sub>; alan bilinip çıkış sıcaklıkları aranıyorsa (performans hesabı) uygundur.</li>
 <li>Akışkanlardan biri faz değiştiriyorsa (kazan, yoğuşturucu) C<sub>maks</sub> → ∞ kabul edilir ve tüm türler için ε = 1 − e<sup>−NTU</sup> olur.</li>
 </ul>
-<p>Hesap için {{arac:isi|ısı değiştirici aracını}} kullanabilirsin.</p>`]
+<p>Hesap için {{arac:isi|ısı değiştirici aracını}} kullanabilirsin.</p>`],
+["Isı iletim denklemi, sınır koşulları ve geçici iletimin ayrıntıları",`
+<p><b>Genel ısı iletim denklemi.</b> Küçük bir hacim elemanına enerji dengesi yazılır: giren net iletim + üretilen ısı = depolanan enerji. k sabitse sonuç <b>Fourier–Biot denklemidir</b>:</p>
+<p style="text-align:center"><b>∂²T/∂x² + ∂²T/∂y² + ∂²T/∂z² + ė/k = (1/α)·∂T/∂t</b></p>
+<table class="tbl"><thead><tr><th>Durum</th><th>Denklem</th><th>Adı</th></tr></thead><tbody>
+<tr><td>Sürekli, üretimli</td><td>∇²T + ė/k = 0</td><td>Poisson</td></tr>
+<tr><td>Zamana bağlı, üretimsiz</td><td>∇²T = (1/α)·∂T/∂t</td><td>Yayınım (difüzyon)</td></tr>
+<tr><td>Sürekli, üretimsiz</td><td>∇²T = 0</td><td>Laplace</td></tr>
+</tbody></table>
+<p>Silindirde ve kürede ısının geçtiği alan yarıçapla değiştiği için denklem (1/r<sup>n</sup>)·d(r<sup>n</sup>·dT/dr)/dr biçimini alır: düz duvarda n = 0, silindirde n = 1, kürede n = 2. Bu yüzden boru duvarında sıcaklık doğrusal değil <b>logaritmik</b> değişir.</p>
+<p><b>Sınır koşulları.</b> Her yön için iki sınır koşulu, zamana bağlı problemde ayrıca bir <b>başlangıç koşulu</b> gerekir.</p>
+<table class="tbl"><thead><tr><th>Sınır koşulu</th><th>Matematiksel ifade</th><th>Ne zaman?</th></tr></thead><tbody>
+<tr><td>Belirli sıcaklık</td><td>T(0, t) = T<sub>1</sub></td><td>Yüzeyde kaynama ya da yoğuşma</td></tr>
+<tr><td>Belirli ısı akısı</td><td>−k·∂T/∂x = q̇<sub>s</sub></td><td>Elektrikli ısıtıcı, güneş ışınımı</td></tr>
+<tr><td>Yalıtılmış yüzey, simetri düzlemi</td><td>∂T/∂x = 0</td><td>İki yanı aynı koşuldaki levhanın ortası</td></tr>
+<tr><td>Taşınım</td><td>−k·∂T/∂x = h·(T<sub>∞</sub> − T(0, t))</td><td>En sık karşılaşılan durum</td></tr>
+<tr><td>Işınım</td><td>−k·∂T/∂x = ε·σ·(T<sub>çevre</sub>⁴ − T(0, t)⁴)</td><td>Uzay, yüksek sıcaklık; kelvin kullanılır</td></tr>
+<tr><td>Ara yüzey</td><td>T<sub>A</sub> = T<sub>B</sub> ve ısı akıları eşit</td><td>Birbirine tam değen iki katman</td></tr>
+</tbody></table>
+<p><b>Isı üretimli cisimde yüzey sıcaklığı.</b> Sürekli hâlde üretilen ısının tamamı yüzeyden atılır. Yarıçapı r<sub>o</sub> olan uzun silindirde T<sub>s</sub> = T<sub>∞</sub> + ė·r<sub>o</sub>/(2h), merkez ile yüzey arasındaki fark ΔT<sub>maks</sub> = ė·r<sub>o</sub>²/(4k) olur. Yarı kalınlığı L olan levhada bu fark ė·L²/(2k), kürede ė·r<sub>o</sub>²/(6k)'dır.</p>
+<p><b>Sayısal örnek.</b> r<sub>o</sub> = 1 mm'lik direnç telinde ė = 5·10<sup>7</sup> W/m³, h = 200 W/m²·K, k = 15 W/m·K olsun. Yüzey ortamdan 5·10<sup>7</sup>·0,001/400 = <b>125 °C</b> daha sıcaktır. Merkez ise yüzeyden yalnız 5·10<sup>7</sup>·10<sup>−6</sup>/60 ≈ <b>0,8 °C</b> sıcaktır: ince telde asıl engel içerideki iletim değil, yüzeydeki taşınımdır.</p>
+<p><b>Sıcaklıkla değişen k.</b> k = k<sub>0</sub>(1 + βT) ise düz duvarda ortalama değer k<sub>ort</sub> = k<sub>0</sub>[1 + β(T<sub>1</sub> + T<sub>2</sub>)/2] kullanılır; ısı geçişi doğru bulunur ama sıcaklık profili artık düz çizgi değildir.</p>
+<p><b>İki kalın cismin teması.</b> Yarı sonsuz iki cisim birbirine değince ara yüzey hemen sabit bir sıcaklığa gelir: T<sub>s</sub> = (γ<sub>A</sub>T<sub>A</sub> + γ<sub>B</sub>T<sub>B</sub>)/(γ<sub>A</sub> + γ<sub>B</sub>), γ = √(kρc<sub>p</sub>). γ büyükse cisim kendi sıcaklığını dayatır. 20 °C'deki alüminyuma (γ ≈ 24) dokunan 33 °C'lik tende (γ ≈ 1,1) temas sıcaklığı yaklaşık 20,6 °C, aynı sıcaklıktaki tahtada (γ ≈ 0,38) yaklaşık 29,7 °C olur. Metalin daha soğuk <b>hissedilmesinin</b> nedeni budur.</p>
+<p><b>Fourier sayısı</b> Fo = α·t/L², cisim içinde iletilen ısının depolanana oranıdır. Fo büyükse ısı cismin içine iyice işlemiştir. Fo &gt; 0,2 iken tek terimli çözümün hatası %2'nin altındadır.</p>`],
+["Dış akış: levha, silindir ve boru demeti",`
+<p><b>Sürüklenmenin iki kaynağı.</b> <b>Sürtünme sürüklenmesi</b> duvardaki kayma gerilmesinden, <b>basınç sürüklenmesi</b> ön ve arka yüz arasındaki basınç farkından doğar. İnce ve akış yönüne paralel cisimlerde sürtünme, küt cisimlerde basınç baskındır. Akışa dik duran levhada sürüklenme tamamen basınçtan gelir.</p>
+<p><b>Düz levha bağıntıları</b> (sabit yüzey sıcaklığı, özellikler film sıcaklığı T<sub>f</sub> = (T<sub>s</sub> + T<sub>∞</sub>)/2'de):</p>
+<table class="tbl"><thead><tr><th>Akış</th><th>Yerel Nu<sub>x</sub></th><th>Ortalama Nu</th></tr></thead><tbody>
+<tr><td>Laminer (Re &lt; 5·10<sup>5</sup>)</td><td>0,332·Re<sub>x</sub><sup>0,5</sup>·Pr<sup>1/3</sup></td><td>0,664·Re<sub>L</sub><sup>0,5</sup>·Pr<sup>1/3</sup></td></tr>
+<tr><td>Türbülanslı</td><td>0,0296·Re<sub>x</sub><sup>0,8</sup>·Pr<sup>1/3</sup></td><td>0,037·Re<sub>L</sub><sup>0,8</sup>·Pr<sup>1/3</sup></td></tr>
+<tr><td>Karma</td><td>—</td><td>(0,037·Re<sub>L</sub><sup>0,8</sup> − 871)·Pr<sup>1/3</sup></td></tr>
+</tbody></table>
+<ul>
+<li>Laminer bölgede h<sub>x</sub>, x<sup>−0,5</sup> ile azalır; ortalama h, levha sonundaki yerel değerin <b>iki katıdır</b>.</li>
+<li>Geçişte h<sub>x</sub> birden yükselir, türbülanslı bölgede x<sup>−0,2</sup> ile yavaşça azalır.</li>
+<li>Kritik Re için 5·10<sup>5</sup> alınır; pürüzlülüğe ve akıştaki çalkantıya göre gerçekte 10<sup>5</sup> ile 3·10<sup>6</sup> arasında olabilir.</li>
+<li>Yüzeyde sıcaklık yerine <b>ısı akısı sabitse</b> yerel Nu laminer akışta yaklaşık %36, türbülanslı akışta yaklaşık %4 daha büyüktür.</li>
+</ul>
+<p><b>Silindir ve küre.</b> Karakteristik uzunluk dış çaptır. Re &lt; 10 iken sürüklenme sürtünmeden, Re &gt; 5000 iken basınçtan gelir. Sınır tabaka Re ≈ 2·10<sup>5</sup>'e kadar laminerdir ve ön durma noktasından yaklaşık 80°'de ayrılır; türbülanslı olunca ayrılma yaklaşık 140°'ye kayar, iz daralır ve sürüklenme katsayısı birden düşer. Golf topunun çukurları geçişi öne çekerek bundan yararlanır.</p>
+<p><b>Boru demetleri.</b> Borular <b>düz sıralı</b> ya da <b>kaydırılmış</b> dizilir. Re, borular arasındaki <b>en büyük hızla</b> hesaplanır. İlk sıra akışı bozduğu için arka sıralarda h daha yüksektir. Kaydırılmış dizilişte ısı geçişi ve basınç düşüşü genellikle daha büyüktür.</p>`],
+["Boru içi akış ve doğal taşınımın ayrıntıları",`
+<p><b>Giriş uzunlukları.</b> Laminer akışta hız için L<sub>h</sub> ≈ 0,05·Re·D, sıcaklık için L<sub>t</sub> ≈ 0,05·Re·Pr·D. Türbülanslı akışta ikisi de yaklaşık <b>10·D</b>'dir ve Pr'ye pek bağlı değildir. Örnek: D = 2 cm boruda Re = 1000 ve Pr = 6 olan suda L<sub>h</sub> = 1 m iken L<sub>t</sub> = 6 m'dir. Yağlarda ısıl giriş bölgesi çoğu zaman borunun tamamından uzundur.</p>
+<p><b>Akış rejimi.</b> Re &lt; 2300 laminer, 2300–10.000 geçiş, Re &gt; 10.000 tam türbülanslı kabul edilir.</p>
+<table class="tbl"><thead><tr><th></th><th>Sabit yüzey ısı akısı</th><th>Sabit yüzey sıcaklığı</th></tr></thead><tbody>
+<tr><td>Ne zaman?</td><td>Elektrik direnciyle ya da ışınımla ısıtma</td><td>Dış yüzeyde kaynama veya yoğuşma</td></tr>
+<tr><td>Akışkan sıcaklığı</td><td>Doğrusal artar: T<sub>ç</sub> = T<sub>g</sub> + q̇<sub>s</sub>A<sub>s</sub>/(ṁc<sub>p</sub>)</td><td>T<sub>s</sub>'ye üstel yaklaşır: T<sub>ç</sub> = T<sub>s</sub> − (T<sub>s</sub> − T<sub>g</sub>)·e<sup>−NTU</sup></td></tr>
+<tr><td>Yüzey sıcaklığı</td><td>T<sub>s</sub> = T<sub>m</sub> + q̇<sub>s</sub>/h; tam gelişmiş bölgede akışkana paralel artar</td><td>Sabit</td></tr>
+<tr><td>Laminer Nu</td><td>4,36</td><td>3,66</td></tr>
+<tr><td>Isı geçişi</td><td>q̇<sub>s</sub>·A<sub>s</sub></td><td>h·A<sub>s</sub>·ΔT<sub>lm</sub></td></tr>
+</tbody></table>
+<p>NTU = h·A<sub>s</sub>/(ṁ·c<sub>p</sub>). NTU ≈ 5'te akışkan yüzey sıcaklığına neredeyse ulaşır (fark %0,7'ye iner); boruyu daha da uzatmak yarar sağlamaz. Uçlardaki sıcaklık farkları birbirinden en çok %40 farklıysa aritmetik ortalama fark da %1'den küçük hatayla kullanılabilir.</p>
+<p><b>Doğal taşınımda hız profili.</b> Zorlanmış taşınımdan farklı olarak hız hem duvarda hem sınır tabakanın dış kenarında sıfırdır; en büyük değer arada oluşur. Özellikler film sıcaklığında alınır, ideal gazda β = 1/T<sub>f</sub> (kelvin).</p>
+<table class="tbl"><thead><tr><th>Yüzey</th><th>Karakteristik uzunluk</th><th>Nu</th></tr></thead><tbody>
+<tr><td>Düşey levha, laminer (Ra 10⁴–10⁹)</td><td>Yükseklik L</td><td>0,59·Ra<sup>1/4</sup></td></tr>
+<tr><td>Düşey levha, türbülanslı (Ra 10⁹–10<sup>13</sup>)</td><td>Yükseklik L</td><td>0,1·Ra<sup>1/3</sup></td></tr>
+<tr><td>Yatay levha, sıcak yüz yukarı (Ra 10⁴–10⁷)</td><td>Alan / çevre</td><td>0,54·Ra<sup>1/4</sup></td></tr>
+<tr><td>Yatay levha, sıcak yüz aşağı (Ra 10⁵–10<sup>11</sup>)</td><td>Alan / çevre</td><td>0,27·Ra<sup>1/4</sup></td></tr>
+</tbody></table>
+<p><b>Yön neden önemli?</b> Sıcak yüzey yukarı bakıyorsa ısınan akışkan serbestçe yükselir. Aşağı bakıyorsa levha yükselmeyi engeller ve aynı Ra'da ısı geçişi yaklaşık yarıya iner. Soğuk levhada durum tersinedir. Türbülanslı akışta Ra<sup>1/3</sup> çıkması, h'nin yüzey boyundan bağımsız olduğu anlamına gelir.</p>
+<p><b>Kapalı hacimler.</b> Çift camın arasındaki gibi boşluklarda akışkan, iletim katsayısı <b>k<sub>etkin</sub> = k·Nu</b> olan durgun bir katman gibi düşünülür. Nu = 1 saf iletimdir. Yatay boşlukta sıcak yüz üstteyse akım oluşmaz ve Nu = 1 kalır. Alttaysa Ra ≈ 1708'i geçince altıgen hücreler hâlinde dönen (Bénard) akımlar başlar.</p>
+<p><b>Işınımı unutma.</b> Gazlarda doğal taşınım zayıf olduğu için ışınım çoğu zaman aynı büyüklüktedir ve hesaba katılır. Zorlanmış taşınımda genellikle ihmal edilir.</p>`],
+["Isı değiştiricilerin ayrıntıları",`
+<p><b>Sınıflandırma.</b></p>
+<ul>
+<li><b>Çift borulu:</b> en basit tür; paralel ya da ters akışlı.</li>
+<li><b>Gövde-borulu:</b> sanayide en yaygını; gövde ve boru geçiş sayısıyla anılır (1–2, 2–4 gibi). Şaşırtma levhaları akışı borulara dik yönlendirir, h'yi artırır ve boruları destekler.</li>
+<li><b>Kompakt:</b> hacim başına yüzey alanı 700 m²/m³'ten büyüktür; araç radyatörü örnektir. Genellikle çapraz akışlıdır; akım kanatlarla bölünüyorsa <b>karışmayan</b>, serbestse <b>karışan</b> akım denir.</li>
+<li><b>Rejeneratif:</b> sıcak ve soğuk akışkan aynı yüzeyden sırayla geçer; ısı ara gövdede depolanır.</li>
+</ul>
+<p><b>Toplam ısı geçiş katsayısı.</b> 1/(U·A) = 1/(h<sub>i</sub>A<sub>i</sub>) + R<sub>f,i</sub>/A<sub>i</sub> + ln(D<sub>o</sub>/D<sub>i</sub>)/(2πkL) + R<sub>f,o</sub>/A<sub>o</sub> + 1/(h<sub>o</sub>A<sub>o</sub>). U'yu <b>küçük olan taşınım katsayısı</b> belirler. İnce duvarda h<sub>i</sub> = 2500 ve h<sub>o</sub> = 50 W/m²·K ise U ≈ 49'dur. h<sub>i</sub> iki katına çıkarılırsa U ancak 49,5 olur; h<sub>o</sub> iki katına çıkarılırsa U ≈ 96'ya yükselir. Kanatçığın gaz tarafına konmasının nedeni budur.</p>
+<p><b>Kirlenme direnci R<sub>f</sub></b> kireç, korozyon ve canlı birikimiyle zamanla artar; sıcaklık yükseldikçe ve hız düştükçe hızlanır. Tasarımda baştan hesaba katılır, düzenli temizlik planlanır.</p>
+<p><b>Akış düzenleri.</b> Isıl kapasite debisi C = ṁ·c<sub>p</sub>. Ters akışta C<sub>h</sub> = C<sub>c</sub> ise sıcaklık farkı boru boyunca sabittir ve ΔT<sub>lm</sub> belirsiz (0/0) çıkar; bu durumda ΔT<sub>lm</sub> = ΔT<sub>1</sub> = ΔT<sub>2</sub> alınır. Çapraz ve çok geçişli düzenlerde ters akışın ΔT<sub>lm</sub> değeri F ≤ 1 düzeltme katsayısıyla çarpılır; F'nin küçük olması düzenin kötü seçildiğini gösterir.</p>
+<p><b>Etkinliğin davranışı.</b></p>
+<ul>
+<li>ε, NTU ile önce hızla artar, yaklaşık 1,5'ten sonra yavaşlar; NTU &gt; 3 için büyütmek çoğu zaman ekonomik değildir.</li>
+<li>Aynı NTU'da en büyük etkinlik c = C<sub>min</sub>/C<sub>maks</sub> = 0 iken (faz değişimi), en küçük c = 1 iken elde edilir.</li>
+<li>Aynı NTU ve c için sıralama: ters akış, çapraz akış, paralel akış. NTU &lt; 0,3 iken düzen neredeyse fark etmez.</li>
+</ul>
+<p><b>Seçimde bakılanlar:</b> ısı geçiş miktarı, maliyet, pompa gücü (basınç düşüşü), boyut ve ağırlık, malzeme, sızdırmazlık ve temizlenebilirlik.</p>`]
 ],
 quiz:[
 ["Isı transferinin termodinamikten farkı nedir?",["Isı geçişinin hızını ve sıcaklık dağılımını incelemesi", "Yalnız ısı miktarını incelemesi", "Yalnız gazlarla ilgilenmesi", "Enerjinin korunumunu kabul etmemesi"],0,"Termodinamik yalnız denge hâlleri ve toplam ısı miktarıyla ilgilenir."],
@@ -2677,6 +2755,20 @@ quiz:[
 ["Isı değiştiricide çıkış sıcaklıkları bilinmiyor, alan biliniyorsa hangi yöntem daha uygundur?",["ε-NTU", "LMTD", "Toplu kapasite", "Kanatçık verimi"],0,"LMTD yöntemi boyutlandırmaya uygundur."],
 ["Akışkanlardan biri yoğuşuyorsa ısı değiştirici etkinliği nasıl hesaplanır?",["ε = 1 − e^(−NTU), tüm türler için aynı", "ε = NTU", "ε = 0", "Hesaplanamaz"],0,"Faz değiştiren akışkanda Cmaks → ∞, c = 0."],
 ["Isı değiştiricilerde kirlenmenin etkisi nedir?",["Ek ısıl direnç oluşturarak toplam ısı transfer katsayısını düşürür", "Isı geçişini artırır", "Basınç kaybını azaltır", "Hiçbir etkisi yoktur"],0,"Tasarımda kirlenme direnci eklenir."],
+["Genel ısı iletim denkleminin sürekli ve ısı üretimsiz hâli hangi adla anılır?",["Laplace denklemi", "Poisson denklemi", "Navier–Stokes denklemi", "Bernoulli denklemi"],0,"∇²T = 0. Üretimli sürekli hâl Poisson denklemidir."],
+["Yalıtılmış bir yüzeyde hangi sınır koşulu yazılır?",["∂T/∂x = 0", "T = 0", "h = ∞", "∂T/∂t = 0"],0,"Isı akısı sıfırdır; simetri düzleminde de aynı koşul geçerlidir."],
+["Boru duvarında sürekli iletimde sıcaklık yarıçapla nasıl değişir?",["Logaritmik", "Doğrusal", "Parabolik", "Sinüs biçiminde"],0,"Isının geçtiği alan yarıçapla büyür."],
+["Aynı sıcaklıktaki metal neden tahtadan daha soğuk hissedilir?",["√(kρc) değeri büyük olduğu için temas sıcaklığı metale yakın çıkar", "Metalin sıcaklığı gerçekte her zaman daha düşük olduğu için", "Metalin yayma oranı tahtanınkinden büyük olduğu için", "Tahta havadan sürekli ısı ürettiği için"],0,"Yarı sonsuz iki cismin temasında ara yüzey sıcaklığı bu değerle ağırlıklı ortalamadır."],
+["Laminer düz levhada ortalama h, levha sonundaki yerel h'nin kaç katıdır?",["2", "1", "0,5", "4"],0,"h, x^(−1/2) ile değiştiği için ortalaması iki katı çıkar."],
+["Akışa dik duran ince bir levhada sürüklenme neden doğar?",["Yalnız basınç farkından", "Yalnız kayma gerilmesinden", "Isıl genleşmeden", "Yerçekiminden"],0,"Kayma gerilmesi akış yönüne diktir, katkısı yoktur."],
+["Boru demetinde Reynolds sayısı hangi hızla hesaplanır?",["Borular arasındaki en büyük hızla", "Demete yaklaşan havanın hızıyla", "Boru içindeki ortalama hızla", "Ses hızıyla"],0,"En dar kesitteki hız kullanılır."],
+["Pr = 100 olan yağın laminer akışında ısıl giriş uzunluğu hidrodinamik giriş uzunluğunun kaç katıdır?",["100", "1", "10", "0,01"],0,"L_t = 0,05·Re·Pr·D, L_h = 0,05·Re·D."],
+["Sabit yüzey ısı akısında akışkanın ortalama sıcaklığı boru boyunca nasıl değişir?",["Doğrusal artar", "Üstel olarak yüzey sıcaklığına yaklaşır", "Sabit kalır", "Parabolik artıp azalır"],0,"Her birim uzunlukta aynı ısı verilir."],
+["Sıcak yatay levhada doğal taşınım hangi durumda daha güçlüdür?",["Sıcak yüz yukarı baktığında", "Sıcak yüz aşağı baktığında", "İkisinde de aynıdır", "Yalnız vakum ortamında"],0,"Aşağı bakan yüzde levha yükselen akışkanı engeller."],
+["Kapalı bir hava boşluğunda Nu = 3 ne anlama gelir?",["Isı geçişi saf iletimin üç katıdır", "Isı geçişi saf iletimin üçte biridir", "Boşluk üç katmanlıdır", "Işınım üç kat artmıştır"],0,"Etkin iletim katsayısı k·Nu'dur."],
+["Bir tarafı su, bir tarafı hava olan ısı değiştiricide U'yu artırmanın en etkili yolu hangisidir?",["Hava tarafındaki h·A'yı artırmak", "Su tarafındaki h'yi artırmak", "Boru duvarını kalınlaştırmak", "Su debisini azaltmak"],0,"U'yu küçük taşınım katsayısı belirler; kanatçık hava tarafına konur."],
+["Ters akışlı ısı değiştiricide iki akışkanın ṁ·c_p değerleri eşitse sıcaklık farkı nasıldır?",["Boru boyunca sabittir", "Girişte sıfırdır", "Üstel olarak azalır", "Ortada en büyüktür"],0,"Bu durumda ΔT_lm = ΔT₁ = ΔT₂ alınır."],
+["Aynı NTU'da ısı değiştirici etkinliği hangi durumda en büyüktür?",["Akışkanlardan biri faz değiştirdiğinde", "Isıl kapasite debileri eşit olduğunda", "Paralel akışta", "Kirlenme arttığında"],0,"c = C_min/C_maks = 0 olur ve ε = 1 − e^(−NTU)."],
 ],
 open:[
 ["Isı geçişinin üç mekanizmasını açıklayınız; her biri için temel bağıntıyı ve bir örneği yazınız.","İletim: komşu parçacıklar arasında enerji aktarımı; Fourier q̇ = −k dT/dx; tava sapının ısınması. Taşınım: yüzey ile hareketli akışkan arasında, iletim + akışkan hareketi; Newton Q̇ = hA(Ts − T∞); doğal (kaldırma kuvveti, radyatörün çevresindeki hava) ve zorlanmış (fan, pompa). Işınım: elektromanyetik dalgalarla, ortam gerektirmez; Q̇ = εσA(Ts⁴ − Tçevre⁴); Güneş ısısı."],
@@ -2688,6 +2780,9 @@ open:[
 ["Hız ve ısıl sınır tabakayı açıklayınız; Prandtl sayısının bu tabakalara etkisini belirtiniz.","Kaymama koşuluyla yüzeyde hız sıfır; hızın serbest akış hızının %99'una ulaştığı mesafe hız sınır tabakası kalınlığı δ. Isıl sınır tabaka δt: sıcaklık farkının %99'unun tamamlandığı bölge. Yüzeyde ısı geçişi iletimle: q = −k ∂T/∂y. Laminer düz levhada δ/δt ≈ Pr^(1/3): Pr > 1'de ısıl tabaka daha ince, Pr < 1'de daha kalın. Tabakalar akış boyunca kalınlaşır, h azalır; türbülansa geçişte h artar."],
 ["Işınımda siyah cisim, yayma oranı, Kirchhoff yasası ve görme faktörünü açıklayınız.","Siyah cisim: gelen her ışınımı soğurur, her yöne ve aynı sıcaklıkta en çok ışınımı yayar, Eb = σT⁴. Yayma oranı ε = E/Eb (0–1), yüzeye, sıcaklığa ve dalga boyuna bağlı; gri yüzeyde dalga boyundan bağımsız. α + ρ + τ = 1; opakta τ = 0. Kirchhoff: aynı T ve λ'da ελ = αλ. Görme faktörü Fij: i'den çıkıp j'ye doğrudan ulaşan kesir; yalnız geometriye bağlı; karşılıklılık AiFij = AjFji, toplam ΣFij = 1, düz/dışbükey yüzeyde Fii = 0."],
 ["Isı değiştiricileri sınıflandırınız; LMTD ve ε-NTU yöntemlerini karşılaştırınız.","Türler: çift borulu (paralel/ters akış), gövde-borulu (gövde ve boru geçişleri), çapraz akışlı (karışmış/karışmamış), plakalı, kompakt (yüksek alan/hacim). Ters akış en etkili. LMTD: Q̇ = U·A·F·ΔTlm; tüm giriş-çıkış sıcaklıkları biliniyorsa alan (boyutlandırma) için uygun; çok akışlı türlerde F düzeltme çarpanı. ε-NTU: ε = Q̇/Q̇maks, Q̇maks = Cmin(Th,g − Tc,g), NTU = UA/Cmin, c = Cmin/Cmaks; alan bilinip çıkışlar aranıyorsa (performans) uygun, iterasyonsuz. Faz değişiminde c = 0, ε = 1 − e^(−NTU)."],
+["Isı iletiminde kullanılan sınır koşullarını yazınız ve her birine örnek veriniz.","Belirli sıcaklık: T(0,t) = T1 (yüzeyde yoğuşan buhar). Belirli ısı akısı: −k·∂T/∂x = q (elektrikli ısıtıcı). Yalıtım ve simetri: ∂T/∂x = 0. Taşınım: −k·∂T/∂x = h(T∞ − T). Işınım: ε·σ(Tçevre⁴ − T⁴), kelvin ile. Ara yüzey: sıcaklıklar ve ısı akıları eşit. Zamana bağlı problemde ek olarak başlangıç koşulu gerekir."],
+["Boru içi akışta sabit yüzey ısı akısı ve sabit yüzey sıcaklığı durumlarını karşılaştırınız.","Sabit akı: Tm doğrusal artar, Tç = Tg + q·As/(ṁcp), Ts = Tm + q/h; laminer Nu = 4,36. Sabit sıcaklık: Tm yüzey sıcaklığına üstel yaklaşır, Tç = Ts − (Ts − Tg)e^(−NTU), Q = h·As·ΔTlm; laminer Nu = 3,66. Birincisine elektrikli ısıtma, ikincisine yüzeyde yoğuşma ya da kaynama örnektir."],
+["Isı değiştiricilerde toplam ısı geçiş katsayısını hangi dirençler belirler? Kanatçık neden gaz tarafına konur?","İç taşınım, iç kirlenme, boru duvarı, dış kirlenme ve dış taşınım dirençleri seri bağlıdır. En büyük direnç, h'si küçük olan taraftadır ve U'yu o belirler. Gazlarda h küçük olduğundan alan o tarafta artırılır; sıvı tarafında h'yi artırmak U'yu neredeyse değiştirmez."],
 ]
 });
 /* @@isi sonu */
@@ -3322,7 +3417,65 @@ sec:[
 ["Kayış, zincir, kavrama ve frenler",`
 <p><b>Kayış-kasnak.</b> Güç sürtünmeyle iletilir. Eksenler arası uzaklık büyük olabilir; sessizdir, darbeleri sönümler, aşırı yükte kayarak sistemi korur ve yağlama gerektirmez. Kayma nedeniyle çevrim oranı tam sabit değildir (dişli kayış hariç). Gergin ve gevşek kol kuvvetleri arasında <b>Euler–Eytelwein</b> bağıntısı geçerlidir: F<sub>1</sub>/F<sub>2</sub> = e<sup>μθ</sup>; iletilen güç (F<sub>1</sub> − F<sub>2</sub>)·V'dir. Sarılma açısı ve sürtünme katsayısı arttıkça iletilebilen güç artar; V kayışlarda kama etkisi eşdeğer sürtünmeyi büyütür. Yüksek hızda merkezkaç kuvveti kayışın kasnağa bastırma kuvvetini azaltır. Hesap için {{arac:kayis|kayış-kasnak aracını}} kullanabilirsin.</p>
 <p><b>Zincir mekanizmaları.</b> Kaymasız çalışır, ortalama çevrim oranı sabittir, kayışa göre daha büyük yük taşır ve ön gerilme gerektirmez; ama yağlama ister ve gürültülüdür. Zincir dişli etrafında çokgen biçiminde sarıldığı için hız periyodik olarak dalgalanır (<b>çokgen etkisi</b>); küçük dişlinin diş sayısı arttıkça bu etki azalır. Aşınmayı eşit dağıtmak için baklalı zincirde çift sayıda bakla, dişlilerde tek ya da asal diş sayıları tercih edilir. Hesap için {{arac:zincir|zincir mekanizması aracını}} kullanabilirsin.</p>
-<p><b>Sürtünmeli kavramalar ve frenler.</b> Kavrama iki mili gerektiğinde birbirine bağlar; fren hareketi durdurur ya da yavaşlatır. Disk kavramalarda tork <b>düzgün aşınma</b> ya da <b>düzgün basınç</b> kabulüyle hesaplanır; yeni kavrama düzgün basınca, alıştırılmış kavrama düzgün aşınmaya yakındır ve düzgün aşınma kabulü daha tutucu (küçük) tork verir. Çok diskli kavramalar küçük çapta büyük tork iletir. Kavrama ve frenlerde sürtünme enerjisi ısıya dönüşür; sıcaklık artışı sürtünme katsayısını düşürüp performansı azaltır (fren solması), bu yüzden ısı atımı tasarımın önemli bir parçasıdır. Hesap için {{arac:kavrama|sürtünmeli kavrama aracını}} kullanabilirsin.</p>`]
+<p><b>Sürtünmeli kavramalar ve frenler.</b> Kavrama iki mili gerektiğinde birbirine bağlar; fren hareketi durdurur ya da yavaşlatır. Disk kavramalarda tork <b>düzgün aşınma</b> ya da <b>düzgün basınç</b> kabulüyle hesaplanır; yeni kavrama düzgün basınca, alıştırılmış kavrama düzgün aşınmaya yakındır ve düzgün aşınma kabulü daha tutucu (küçük) tork verir. Çok diskli kavramalar küçük çapta büyük tork iletir. Kavrama ve frenlerde sürtünme enerjisi ısıya dönüşür; sıcaklık artışı sürtünme katsayısını düşürüp performansı azaltır (fren solması), bu yüzden ısı atımı tasarımın önemli bir parçasıdır. Hesap için {{arac:kavrama|sürtünmeli kavrama aracını}} kullanabilirsin.</p>`],
+["Vidalar, sıkma momenti ve ön gerilme üçgeni",`
+<p><b>Vida profilleri.</b> <b>Üçgen</b> profil (metrik 60°, Whitworth 55°) bağlantı cıvatalarında; <b>trapez, testere, yuvarlak</b> ve kare profiller hareket iletiminde kullanılır. Üçgen profilde sürtünme büyük olduğu için bağlantı kendiliğinden çözülmez. Testere profil tek yönde büyük kuvvet için, yuvarlak profil kirli ve sık sökülen yerler için uygundur.</p>
+<p><b>Dayanım sınıfı.</b> Cıvata başındaki iki sayıdan ilkinin 100 katı çekme dayanımını (MPa), ikisinin çarpımının 10 katı akma dayanımını verir. <b>8.8</b> sınıfında R<sub>m</sub> = 800 MPa, R<sub>e</sub> = 8·8·10 = 640 MPa'dır.</p>
+<p><b>Sıkma momenti.</b> Vida bir silindire sarılmış <b>eğik düzlemdir</b>: tan β = P/(π·d<sub>2</sub>). Üçgen profilde sürtünme sanal sürtünme açısıyla alınır: tan ρ′ = μ/cos(α/2).</p>
+<p style="text-align:center"><b>M<sub>sıkma</sub> = F<sub>ön</sub>·[(d<sub>2</sub>/2)·tan(β + ρ′) + μ<sub>b</sub>·r<sub>m</sub>]</b></p>
+<p>İlk terim dişlerdeki, ikinci terim cıvata başı ya da somun altındaki sürtünmedir. Verilen momentin ancak <b>onda biri</b> kadarı ön gerilmeye dönüşür. Kaba hesapta M ≈ 0,2·F<sub>ön</sub>·d alınır.</p>
+<p><b>Otoblokaj (kendi kendine tutma).</b> Koşul <b>β ≤ ρ′</b>'dür. Bağlantı cıvatalarında bu istenir. Kriko gibi hareket vidalarında yükün kendiliğinden inmemesi için de istenir, ama o zaman verim %50'nin altında kalır. Bilyalı vidada kayma yerine yuvarlanma olduğu için verim %90 dolayındadır, ama otoblokaj yoktur.</p>
+<p><b>Sayısal örnek.</b> M12 (P = 1,75 mm, d<sub>2</sub> = 10,86 mm), μ = 0,14: β ≈ 2,9° ve ρ′ ≈ 9,2°, yani otoblokaj vardır. F<sub>ön</sub> = 30 kN ve r<sub>m</sub> = 7,75 mm için diş momenti ≈ 35 N·m, baş altı momenti ≈ 32,5 N·m, toplam <b>≈ 67,5 N·m</b>. Kaba formül 0,2·30·12 = 72 N·m verir.</p>
+<p><b>Ön gerilme üçgeni.</b> Cıvata çekilen, parçalar basılan birer yaydır. Dış kuvvet F<sub>iş</sub> gelince ikisi aynı miktarda uzar:</p>
+<ul>
+<li>Cıvataya gelen ek kuvvet F<sub>z</sub> = F<sub>iş</sub>·k<sub>c</sub>/(k<sub>c</sub> + k<sub>p</sub>), en büyük cıvata kuvveti F<sub>ön</sub> + F<sub>z</sub>.</li>
+<li>Parçalardaki basma F<sub>ön</sub> − F<sub>iş</sub>·k<sub>p</sub>/(k<sub>c</sub> + k<sub>p</sub>) değerine iner; sıfıra inerse bağlantı <b>açılır</b>.</li>
+<li>Örnek: F<sub>ön</sub> = 30 kN, F<sub>iş</sub> = 12 kN, k<sub>p</sub> = 3·k<sub>c</sub>. F<sub>z</sub> = 3 kN, cıvata 33 kN taşır, parçalar arasında 21 kN basma kalır.</li>
+</ul>
+<p><b>Uzun ve ince (elastik) cıvata</b> k<sub>c</sub>'yi küçültür, kuvvet genliğini azaltır ve yorulmaya iyi gelir. <b>Yumuşak conta</b> ise k<sub>p</sub>'yi küçültür; cıvata dış kuvvetin daha büyük payını alır.</p>
+<p><b>Sık görülen sorunlar.</b> Kuvvetin çoğunu somunun ilk birkaç dişi taşır, bu yüzden kopma çoğunlukla orada başlar. Alüminyum gövdede diş ezilir, dökme demirde ufalanır; çözüm vidalı çelik burçtur. Gevşemeye karşı en iyi önlem <b>yüksek ön gerilmedir</b> (F<sub>iş</sub>'in yaklaşık üç katı). Enine yükte kesme burcu, eğik yüzeyde eğimli pul kullanılır.</p>`],
+["Mil-göbek bağlantıları, kaynak, lehim ve perçin",`
+<p><b>Bağlantı nasıl tutar?</b></p>
+<table class="tbl"><thead><tr><th>Bağ türü</th><th>Kuvveti taşıyan</th><th>Örnekler</th></tr></thead><tbody>
+<tr><td>Şekil bağı</td><td>Elemanın biçimi (kesme ve ezilme)</td><td>Feder, pim, kamalı mil, profilli mil</td></tr>
+<tr><td>Kuvvet bağı</td><td>Sürtünme</td><td>Sıkı geçme, konik geçme, germe bileziği, sıkma göbek</td></tr>
+<tr><td>Malzeme bağı</td><td>Birleşen malzeme</td><td>Kaynak, lehim, yapıştırma</td></tr>
+</tbody></table>
+<p><b>Mil mi, aks mı?</b> <b>Mil</b> moment iletir, burulma ve eğilme görür. <b>Aks</b> yalnız taşır, eğilme görür. Notlarda pratik bir ölçü verilir: burulan uzunluk çapın 10 katından, mesnet açıklığı çapın 15 katından küçükse yalnız gerilme hesabı yeter; daha uzun millerde burulma açısı ve sehim de denetlenir. Yüksek devirde ayrıca kritik hız hesabı yapılır.</p>
+<p><b>Sıkı geçme.</b> Milin çapı göbek deliğinden biraz büyüktür; fark yüzeyde p basıncını doğurur. İletilebilen moment M = μ·p·π·d²·b/2'dir. d = 50 mm, b = 60 mm, μ = 0,12 ve p = 50 MPa için M ≈ <b>1,41 kN·m</b>. Presle ya da göbeği ısıtıp mili soğutarak takılır. Kama yuvası olmadığı için çentik etkisi azdır, ama göbek kenarında yine gerilme yığılması olur. Göbekte en büyük teğetsel gerilme <b>iç yüzeydedir</b>.</p>
+<p><b>Kamalı mil</b> momenti birçok dişe dağıtır; büyük ve darbeli momentte ve göbeğin eksen boyunca kayması gereken yerlerde (vites kutusu) kullanılır. <b>Konik geçme</b> kolay sökülür ve iyi merkezler. <b>Germe bilezikleri</b> yuva açmadan her konumda bağlantı sağlar.</p>
+<p><b>Kaynak.</b> Üstünlükleri: hafif, ucuz, yapımı kolay. Sakıncaları: iç gerilme, çarpılma, gevrek bölge. Tasarımda:</p>
+<ul>
+<li>Bindirme yerine <b>alın dikişi</b>, tek taraflı yerine çift taraflı köşe dikişi seç.</li>
+<li>Kalın ve kısa yerine ince ve uzun dikiş yap; dikişi atlayarak çek.</li>
+<li>Gerekirse kaynaktan sonra <b>gerilme giderme tavı</b> uygula.</li>
+<li>Dikiş dayanımı, zayıf olan ana malzemenin dayanımının kaynak kalite katsayısıyla çarpımıdır.</li>
+</ul>
+<p><b>Lehim ve yapıştırma.</b> Ana malzeme erimez; farklı ve kaynak edilemeyen malzemeler birleşir, çarpılma azdır. Dayanım ve çalışma sıcaklığı kaynaktan düşüktür. Bağlantı <b>kesmeye</b> çalışacak biçimde, geniş bindirme yüzeyiyle tasarlanır; soyulmaya zorlanmamalıdır.</p>
+<p><b>Perçin.</b> Kesme ve ezilmeye göre hesaplanır; levhada delikler arasındaki net kesit çekmeye denetlenir. En az iki perçin kullanılır, çift sırada zikzak diziliş yeğlenir. Farklı metaller (çelik ve alüminyum) birleşirken <b>galvanik korozyona</b> karşı yalıtım gerekir. Isı etkisi istenmeyen uçak gövdesi gibi yerlerde kaynağa üstündür.</p>`],
+["Yay sistemleri, enerji ve sönümleme",`
+<p><b>Yay karakteristiği</b> kuvvet–yol eğrisidir. Eğimi yay rijitliğini verir: <b>doğrusal</b> (sabit k), <b>yükselen</b> (yüklendikçe sertleşen, taşıt süspansiyonunda istenir) ve <b>alçalan</b> (yumuşayan, disk yayda görülür).</p>
+<p><b>Birlikte çalışan yaylar.</b></p>
+<table class="tbl"><thead><tr><th>Bağlama</th><th>Ortak olan</th><th>Eşdeğer rijitlik</th><th>k<sub>1</sub> = 20, k<sub>2</sub> = 30 N/mm için</th></tr></thead><tbody>
+<tr><td>Paralel</td><td>Yol</td><td>k<sub>1</sub> + k<sub>2</sub></td><td>50 N/mm</td></tr>
+<tr><td>Seri</td><td>Kuvvet</td><td>1/(1/k<sub>1</sub> + 1/k<sub>2</sub>)</td><td>12 N/mm</td></tr>
+</tbody></table>
+<p>Seri bağlı sistem her zaman en yumuşak yaydan da yumuşaktır.</p>
+<p><b>Depolanan enerji</b> doğrusal yayda W = F·s/2 = k·s²/2'dir. Yay boşalırken bunun bir bölümü sürtünmeye gider; yükleme ve boşaltma eğrileri arasındaki alan bu kayıptır (<b>histerezis</b>).</p>
+<table class="tbl"><thead><tr><th>Yay</th><th>Enerji kaybı</th><th>Kullanım</th></tr></thead><tbody>
+<tr><td>Dış sürtünmesiz çelik yay</td><td>%0,3–0,6</td><td>Kuvvet ve ölçme yayı; sönüm için ayrıca amortisör gerekir</td></tr>
+<tr><td>Kauçuk yay</td><td>%6–40</td><td>Titreşim takozu, motor kulağı</td></tr>
+<tr><td>Dış sürtünmeli çelik yay (bilezik, çok katlı yaprak)</td><td>%40–70</td><td>Tampon, ağır taşıt süspansiyonu</td></tr>
+</tbody></table>
+<p><b>Malzemeden ne kadar yararlanılıyor?</b> Birim hacimde depolanan enerji, gerilmenin kesite ne kadar düzgün dağıldığına bağlıdır. Eksenel yüklü çubukta bütün kesit eşit zorlanır (şekil katsayısı 1). Helisel yayda katsayı 1/2, spiral yayda 1/3, dikdörtgen tek yaprakta 1/9'dur. <b>Trapez ya da üçgen</b> yaprak, boyunca eşit eğilme gerilmesi verdiği için dikdörtgenden iyidir; çok katlı yaprak yay, dilimlenip üst üste konmuş trapez yapraktır.</p>
+<p><b>Diğer yay türleri.</b></p>
+<ul>
+<li><b>Disk yay:</b> küçük yolda büyük kuvvet; üst üste (paralel) ya da ters yüz (seri) dizilerek ayarlanır.</li>
+<li><b>Burulma çubuğu:</b> gövdesi burulmaya çalışır; stabilizatörde kullanılır.</li>
+<li><b>Kangal (burulma) yayı:</b> adına karşın teli <b>eğilmeye</b> çalışır; mandal ve kapı mekanizmalarında bulunur.</li>
+<li><b>Kauçuk yay:</b> yaklaşık −30 ile +80 °C arasında çalışır; ısıyı kötü ilettiği için hızlı titreşimde ısınır ve ömrü kısalır.</li>
+</ul>
+<p><b>Ön yüklü sübap yayı</b> gibi titreşimli yüklenen yayda gerilme sıfıra inmez; ortalama gerilme ve genlik ayrı ayrı bulunup yorulma diyagramında denetlenir. Tel yüzeyini bilyeli dövme ömrü belirgin biçimde uzatır.</p>`]
 ],
 quiz:[
 ["Yorulma kırılmasının özelliği nedir?",["Tekrarlı gerilmeler altında statik dayanımın altındaki gerilmelerde olması", "Yalnız çok yüksek statik yükte olması", "Yalnız yüksek sıcaklıkta olması", "Kırılmadan önce büyük plastik şekil değiştirme olması"],0,"Ani ve uyarısız olabilir."],
@@ -3366,6 +3519,19 @@ quiz:[
 ["Kayışlı mekanizmada gergin ve gevşek kol kuvvetleri arasındaki ilişki hangisidir?",["F1/F2 = e^(μθ)", "F1 = F2", "F1/F2 = μθ", "F1 − F2 = μθ"],0,"Euler-Eytelwein bağıntısı."],
 ["Zincir mekanizmasında çokgen etkisi nasıl azaltılır?",["Küçük dişlinin diş sayısını artırarak", "Zinciri gevşeterek", "Diş sayısını azaltarak", "Yağlamayı keserek"],0,"Hız dalgalanması küçülür."],
 ["Disk kavramalarda düzgün aşınma kabulü için hangisi doğrudur?",["Alıştırılmış kavramaya uygundur ve daha tutucu (küçük) tork verir", "Yalnız yeni kavramaya uygundur", "Daha büyük tork verir", "Sürtünmeyi sıfır kabul eder"],0,"Yeni kavrama düzgün basınca yakındır."],
+["Bağlantı cıvatalarında neden üçgen profil kullanılır?",["Sürtünmesi büyük olduğu için kendiliğinden çözülmez", "Verimi en yüksek profil olduğu için", "İmalatı mümkün olan tek profil olduğu için", "Diş dibinde gerilme hiç oluşmadığı için"],0,"Trapez, testere ve yuvarlak profiller hareket iletimi içindir."],
+["10.9 sınıfı bir cıvatanın akma dayanımı kaç MPa'dır?",["900", "1000", "109", "1090"],0,"R_m = 10·100 = 1000 MPa, R_e = 10·9·10 = 900 MPa."],
+["Vidada otoblokaj (kendi kendine tutma) koşulu nedir?",["Eğim açısının sürtünme açısından küçük olması", "Eğim açısının sürtünme açısından büyük olması", "Hatvenin çaptan büyük olması", "Sürtünme katsayısının sıfır olması"],0,"β ≤ ρ′."],
+["Ön gerilmeli bağlantıda parçalar arasındaki basma kuvveti sıfıra inerse ne olur?",["Bağlantı açılır ve dış yükün tamamını cıvata taşır", "Cıvatadaki kuvvet sıfır olur", "Ön gerilme iki katına çıkar", "Bağlantı daha rijit hâle gelir"],0,"Bu yüzden ön gerilme dış yüke göre yüksek seçilir."],
+["Uzun ve ince (elastik) cıvata kullanmanın yararı nedir?",["Cıvataya gelen değişken kuvveti azaltması", "Sıkma momentini sıfırlaması", "Dış yükün tamamını cıvataya aktarması", "Diş sayısını azaltması"],0,"Cıvata rijitliği küçülünce dış yükten aldığı pay küçülür."],
+["Aşağıdakilerden hangisi kuvvet (sürtünme) bağlı mil-göbek bağlantısıdır?",["Sıkı geçme", "Feder", "Kamalı mil", "Pim"],0,"Diğerleri şekil bağlıdır; kesme ve ezilmeye çalışır."],
+["Aks ile mil arasındaki temel fark nedir?",["Aks burulma momenti iletmez, yalnız eğilmeye çalışır", "Aks her zaman döner, mil hiç dönmez", "Aks yalnız plastikten yapılır", "Mil eğilmeye hiç çalışmaz"],0,"Mil moment iletir; eğilme ve burulmayı birlikte görür."],
+["Kaynakta çarpılmayı ve iç gerilmeyi azaltmak için hangisi yapılmaz?",["Dikişi kalın ve kısa çekmek", "Dikişi atlayarak çekmek", "Gerilme giderme tavı uygulamak", "İnce ve uzun dikiş seçmek"],0,"Kalın dikiş daha çok ısı girdisi ve çekme demektir."],
+["Lehim ve yapıştırma bağlantıları hangi zorlanmaya göre tasarlanmalıdır?",["Geniş yüzeyde kesmeye", "Soyulmaya", "Noktasal çekmeye", "Darbeli eğilmeye"],0,"Dayanımı düşük olduğundan bindirme yüzeyi büyük tutulur."],
+["Alüminyum levhalar çelik perçinle birleştirilirken neden yalıtım gerekir?",["Galvanik korozyonu önlemek için", "Isı iletimini artırmak için", "Perçin sayısını azaltmak için", "Levhayı sertleştirmek için"],0,"Farklı metaller nemli ortamda pil gibi davranır."],
+["Rijitlikleri 20 ve 30 N/mm olan iki yay seri bağlanırsa eşdeğer rijitlik kaç N/mm olur?",["12", "50", "25", "10"],0,"1/(1/20 + 1/30) = 12. Paralelde 50 olur."],
+["Yayın yükleme ve boşaltma eğrileri arasındaki alan neyi gösterir?",["Sürtünmeyle kaybolan enerjiyi", "Yayın kütlesini", "Yay indeksini", "Depolanan enerjinin tamamını"],0,"Kauçuk ve çok katlı yaprak yaylarda büyüktür, sönüm sağlar."],
+["Kangal (burulma) yayının telinde hangi gerilme baskındır?",["Eğilme", "Burulma", "Çekme", "Kesme"],0,"Helisel basma yayında ise tel burulmaya çalışır."],
 ],
 open:[
 ["Yorulma olayını açıklayınız; sürekli mukavemeti etkileyen faktörleri ve yorulma dayanımını artırma yollarını yazınız.","Tekrarlı gerilme altında, statik dayanımın altında, çatlak oluşumu (genellikle yüzeyde, gerilme yığılmasında), çatlak ilerlemesi (pürüzsüz, beach mark) ve ani kopma (pürüzlü). Wöhler eğrisi; çeliklerde 10⁶–10⁷ çevrimde sürekli mukavemet. Düzeltme faktörleri: yüzey, boyut, yükleme türü, sıcaklık, güvenilirlik, diğer (korozyon, artık gerilme); çentik Kf = 1 + q(Kt − 1); ortalama gerilme (Goodman, Soderberg, Gerber). Artırma: yarıçaplı geçişler, parlatma, bilyeli dövme, yüzey sertleştirme, haddeleme ile basma artık gerilmesi, korozyondan korunma."],
@@ -3375,6 +3541,9 @@ open:[
 ["Dişlilerde ana kanunu, evolvent profili, alttan kesilmeyi ve kavrama oranını açıklayınız.","Ana kanun: sabit çevrim oranı için temas noktasındaki ortak normal yuvarlanma noktasından geçmeli. Evolvent: bu koşulu sağlar, kavrama doğrusu düz ve sabit açılı, eksen mesafesi değişimine duyarsız, kolay üretilir. Alttan kesilme: küçük diş sayısında (20°'de z < 17) takım diş tabanını oyar, diş zayıflar, kavrama oranı düşer; profil kaydırma, büyük kavrama açısı ile önlenir. Kavrama oranı = kavrama uzunluğu / taban taksimatı; > 1 (tercihen > 1,2); büyük olunca sessiz, düzgün, yük paylaşımı iyi."],
 ["Kayış ve zincir mekanizmalarını karşılaştırınız.","Kayış: sürtünmeyle iletim, büyük eksen mesafesi, sessiz, darbe sönümler, aşırı yükte kayarak korur, yağlamasız, ucuz; ama kayma (çevrim oranı tam sabit değil, dişli kayış hariç), ön gerilme ve yatak yükü, ısı ve yağa duyarlı, ömür kısa. F1/F2 = e^(μθ); P = (F1 − F2)V. Zincir: kaymasız, ortalama oran sabit, büyük kuvvet, küçük ön gerilme, sıcaklığa dayanıklı, birden fazla mili sürebilir; ama yağlama gerekli, gürültü, çokgen etkisi (hız dalgalanması), aşınma ile uzama, paralel mil şartı."],
 ["Sürtünmeli kavramalarda tork hesabını (düzgün basınç ve düzgün aşınma) ve ısıl sorunları açıklayınız.","Disk kavrama: halkasal yüzeyde basınç p(r). Düzgün basınç: p sabit, T = (2/3)μF(ro³ − ri³)/(ro² − ri²); yeni kavrama. Düzgün aşınma: p·r sabit (aşınma p·V ile orantılı), en büyük basınç iç yarıçapta, T = μF(ro + ri)/2; alıştırılmış kavrama, daha küçük tork (tutucu). Çok diskte tork yüzey sayısıyla çarpılır. Kavrama sırasında kayma enerjisi ısıya dönüşür; sıcaklık artışı μ'yü düşürür (solma), balata aşınması; yeterli kütle, yüzey ve soğutma gerekir."],
+["Ön gerilme üçgenini çizerek işletme kuvvetinin cıvata ve parçalar arasında nasıl paylaşıldığını açıklayınız.","Cıvata çekilen, parçalar basılan yaylardır; F_ön'de iki doğru kesişir. F_iş gelince ikisi aynı δ′ kadar uzar: cıvataya F_z = F_iş·k_c/(k_c + k_p) eklenir, parçalardaki basma F_iş·k_p/(k_c + k_p) azalır. En büyük cıvata kuvveti F_ön + F_z. Basma sıfıra inerse bağlantı açılır. k_c'yi küçültmek (elastik cıvata) genliği azaltır, yumuşak conta artırır."],
+["Şekil bağlı ve kuvvet bağlı mil-göbek bağlantılarını karşılaştırınız.","Şekil bağlı (feder, pim, kamalı mil): moment kesme ve ezilmeyle taşınır, sökülmesi kolaydır; yuva çentik etkisi yapar. Kuvvet bağlı (sıkı geçme, konik geçme, germe bileziği): moment sürtünmeyle taşınır, M = μ·p·π·d²·b/2; çentik etkisi azdır, aşırı yükte kayabilir, sıkı geçme sökülmesi zordur ve hassas tolerans ister."],
+["Yaylarda enerji depolama ve sönümlemeyi açıklayınız; uygulama örnekleri veriniz.","W = F·s/2. Yükleme ve boşaltma eğrileri arasındaki alan kayıptır. Sürtünmesiz çelik yayda kayıp %1'in altında (ölçme, sübap yayı), kauçukta %6–40 (motor takozu), bilezik ve çok katlı yaprak yayda %40–70 (tampon, ağır taşıt). Gerilme kesite ne kadar düzgün dağılırsa birim hacimde o kadar çok enerji depolanır."],
 ]
 });
 /* @@makel sonu */
@@ -3438,7 +3607,54 @@ sec:[
 </tbody></table>
 <p><b>Lewis sayısı</b> Le = α/D<sub>AB</sub> = Sc/Pr, ısıl ve derişim sınır tabakalarının göreli kalınlığını belirler; hava-su buharı karışımında Le ≈ 1'dir.</p>
 <p><b>Isı-kütle benzeşimi (Chilton–Colburn).</b> Aynı geometri ve akış koşullarında Nu = f(Re, Pr) bağıntısı biliniyorsa, Pr yerine Sc ve Nu yerine Sh yazılarak kütle transferi bağıntısı elde edilir: h<sub>ısı</sub>/h<sub>kütle</sub> = ρ·c<sub>p</sub>·Le<sup>2/3</sup>. Bu sayede ısı transferi deneyleri kütle transferi için (ya da tersi, naftalin süblimleşme deneyleri gibi) kullanılabilir. Benzeşim yalnız <b>düşük kütle akısında</b> geçerlidir: suyun havaya buharlaşmasında güvenle kullanılır, kazan ve yoğuşturucu gibi buhar kütle kesrinin 1'e yaklaştığı yerlerde kullanılmaz.</p>
-<p><b>Buharlaşmalı soğutma.</b> Bir sıvı yüzeyinden buharlaşma, buharlaşma gizli ısısını sıvıdan çekerek yüzeyi soğutur. Kalıcı durumda havadan taşınımla gelen ısı, buharlaşmanın gerektirdiği gizli ısıya eşit olur. Testi ve çömlek kaplarda suyun serin kalması, terlemenin vücudu soğutması, soğutma kuleleri ve ıslak termometre bu ilkeye dayanır. Kuru hava ve rüzgâr buharlaşmayı ve soğumayı artırır. Hesap için {{arac:kbuharlasma|buharlaşma aracını}} kullanabilirsin.</p>`]
+<p><b>Buharlaşmalı soğutma.</b> Bir sıvı yüzeyinden buharlaşma, buharlaşma gizli ısısını sıvıdan çekerek yüzeyi soğutur. Kalıcı durumda havadan taşınımla gelen ısı, buharlaşmanın gerektirdiği gizli ısıya eşit olur. Testi ve çömlek kaplarda suyun serin kalması, terlemenin vücudu soğutması, soğutma kuleleri ve ıslak termometre bu ilkeye dayanır. Kuru hava ve rüzgâr buharlaşmayı ve soğumayı artırır. Hesap için {{arac:kbuharlasma|buharlaşma aracını}} kullanabilirsin.</p>`],
+["Yapılarda ve yalıtımda nem",`
+<p><b>Nem neden sorun olur?</b> Malzemeyi çürütür, küf ve pas oluşturur, boyayı kabartır; ahşabı şişirip büzer ve bağlantıları gevşetir. Gözenekteki su donunca genleşir ve malzemeyi çatlatır. Isı geçişini de artırır: hacimce her <b>%1 nem</b>, ısı geçişini yaklaşık <b>%3–5</b> büyütür. %5 nemli yalıtım, kurusuna göre %15–25 daha çok ısı geçirir.</p>
+<table class="tbl"><thead><tr><th></th><th>Buhar engelleyici (bariyer)</th><th>Buhar geciktirici</th></tr></thead><tbody>
+<tr><td>Görevi</td><td>Buhar geçişini pratikte durdurur</td><td>Geçişi yavaşlatır, tamamen kesmez</td></tr>
+<tr><td>Örnek</td><td>Metal levha, kalın folyo, ince plastik tabaka</td><td>Plastik film, kaplanmış kâğıt, asfalt ya da polimer boya</td></tr>
+<tr><td>Nerede?</td><td>Her zaman soğuk olan yüzeyler, soğuk su boruları</td><td>Konut duvarları: içeri sızan nemin dışarı çıkabilmesi istenir</td></tr>
+</tbody></table>
+<p><b>Soğuk boru yalıtımı.</b> Soğuk su borusunda yüzey, ortam havasının çiy noktasından soğuktur. Yalıtımdan içeri sızan buhar boru yüzeyinde yoğuşur ve hiçbir zaman geri buharlaşamaz; nem birikir, yalıtım işe yaramaz hâle gelir. Bu yüzden buhar engelleyici yalıtımın <b>dış (sıcak) yüzüne</b> sarılır ve ek yerleri özenle kapatılır.</p>
+<p><b>Yoğuşma denetimi nasıl yapılır?</b></p>
+<ul>
+<li>Isıl dirençlerden her ara yüzeyin <b>sıcaklığını</b> bul.</li>
+<li>Bu sıcaklıklardaki <b>doyma basınçlarını</b> tablodan oku.</li>
+<li>Buhar dirençlerinden aynı noktalardaki <b>buhar basınçlarını</b> bul.</li>
+<li>Bir noktada buhar basıncı doyma basıncını geçiyorsa orada yoğuşma olur. Yoğuşma hızı, o noktaya gelen ve oradan giden buhar akılarının farkıdır.</li>
+</ul>`],
+["Hareketli ortamda yayınım: bağıntılar ve sayısal örnek",`
+<p><b>Hızlar.</b> Karışımın kütlesel ortalama hızı V = w<sub>A</sub>V<sub>A</sub> + w<sub>B</sub>V<sub>B</sub>'dir. Bir bileşenin hızı, ortalama hız ile <b>yayınım hızının</b> toplamıdır: V<sub>A</sub> = V + V<sub>yay,A</sub>. Yayınım, akışla aynı yönde ya da ters yönde olabilir.</p>
+<ul>
+<li>Özgül kütlesi sabit ikili karışımda iki bileşenin yayınım akıları eşit ve zıttır: j<sub>A</sub> + j<sub>B</sub> = 0. Buradan D<sub>AB</sub> = D<sub>BA</sub> çıkar.</li>
+<li><b>Durgun ortam</b> iki anlama gelebilir. Kütlece durgun ortamda net kütle akısı, molce durgun ortamda net mol akısı sıfırdır. Bileşenlerin mol kütleleri farklıysa biri sağlanırken öteki sağlanmaz.</li>
+<li>Basınç ve sıcaklık sabitse molar derişim C = P/(R<sub>u</sub>T) her yerde aynıdır; gazlarda bu yüzden <b>molar</b> hesap daha kolaydır.</li>
+</ul>
+<p><b>Stefan yasası.</b> Kap dibindeki sıvı, L yüksekliğindeki durgun gazın içinden buharlaşıyorsa birim alandan geçen buhar:</p>
+<p style="text-align:center"><b>N<sub>A</sub> = (C·D<sub>AB</sub>/L)·ln[(1 − y<sub>A,L</sub>)/(1 − y<sub>A,0</sub>)]</b></p>
+<p>Mol kesirleri yükseklikle doğrusal değil <b>üstel</b> değişir. Kaptaki sıvı seviyesinin düşüşünü ölçerek D<sub>AB</sub> bulunabilir; bu düzeneğe <b>Stefan tüpü</b> denir.</p>
+<p><b>Sayısal örnek.</b> 20 °C'de su (P<sub>v</sub> = 2,34 kPa), 101,3 kPa, L = 20 cm, D ≈ 2,5·10<sup>−5</sup> m²/s, üstteki hava kuru. C = 101,3/(8,314·293) = 0,0416 kmol/m³ ve y<sub>A,0</sub> = 0,0231. N<sub>A</sub> = (0,0416·2,5·10<sup>−5</sup>/0,2)·ln[1/(1 − 0,0231)] ≈ 1,21·10<sup>−7</sup> kmol/m²·s; 18 ile çarpınca günde yaklaşık <b>0,19 kg/m²</b>, yani su seviyesi günde 0,2 mm kadar düşer.</p>
+<p><b>Toplu hareket ne zaman önemli?</b> ln[1/(1 − y)] ile y'yi karşılaştır. 20 °C'de y = 0,023 olduğundan fark %1 dolayındadır, Fick yasası yeter. 80 °C'de y = 0,47 olur; Stefan yasası Fick'ten yaklaşık <b>%35</b> büyük sonuç verir.</p>
+<table class="tbl"><thead><tr><th></th><th>Stefan akışı</th><th>Eş molar karşı yayınım</th></tr></thead><tbody>
+<tr><td>Örnek</td><td>Açık kaptan buharlaşma</td><td>İnce boruyla bağlı iki gaz deposu</td></tr>
+<tr><td>Durgun olan</td><td>B gazı (net akısı sıfır)</td><td>Karışım (net mol akısı sıfır)</td></tr>
+<tr><td>Profil</td><td>Üstel</td><td>Doğrusal</td></tr>
+<tr><td>Akı</td><td>(C·D/L)·ln[(1 − y<sub>L</sub>)/(1 − y<sub>0</sub>)]</td><td>D·(P<sub>A,0</sub> − P<sub>A,L</sub>)/(R<sub>u</sub>T·L)</td></tr>
+</tbody></table>`],
+["Taşınımla kütle geçişi ve eş zamanlı ısı-kütle geçişi",`
+<p><b>Benzeşimler.</b> Sürtünme, ısı ve kütle geçişi aynı akış alanından doğduğu için katsayıları birbirine bağlıdır.</p>
+<table class="tbl"><thead><tr><th>Benzeşim</th><th>Bağıntı</th><th>Koşul</th></tr></thead><tbody>
+<tr><td>Reynolds</td><td>f/2 = St = St<sub>kütle</sub></td><td>Yalnız Pr ≈ Sc ≈ 1</td></tr>
+<tr><td>Chilton–Colburn</td><td>f/2 = St·Pr<sup>2/3</sup> = St<sub>kütle</sub>·Sc<sup>2/3</sup></td><td>0,6 &lt; Pr &lt; 60 ve 0,6 &lt; Sc &lt; 3000; basınç sürüklenmesi yok</td></tr>
+</tbody></table>
+<p>St = h/(ρc<sub>p</sub>V) ve St<sub>kütle</sub> = h<sub>kütle</sub>/V. Gazların Pr değeri 1'e yakın olduğu için Reynolds benzeşimi gazlarda kaba bir tahmin verir. Sürtünme ya da ısı geçiş katsayısı biliniyorsa Chilton–Colburn, bilinmiyorsa Nu yerine Sh ve Pr yerine Sc yazılmış bağıntı kullanılır.</p>
+<p><b>Örnek dönüşüm.</b> Boru içinde laminer, tam gelişmiş akışta sabit yüzey sıcaklığı için Nu = 3,66 ise sabit yüzey derişimi için <b>Sh = 3,66</b> olur; h<sub>kütle</sub> = 3,66·D<sub>AB</sub>/D.</p>
+<p><b>Derişimle oluşan doğal taşınım.</b> Kaldırma kuvvetini burada bileşenlerin mol kütlesi farkı doğurur; Grashof sayısında βΔT yerine Δρ/ρ yazılır. Su buharı havadan <b>hafiftir</b>, su yüzeyinden yükselir ve buharlaşmayı güçlendirir. Benzin buharı havadan <b>ağırdır</b>, yüzeye çöker ve yerde birikir; tehlikesi buradan gelir. Güneş havuzunda dipteki su daha sıcaktır ama tuzlu ve ağır olduğu için yükselmez.</p>
+<p><b>Faz değişimi varsa ısı ve kütle geçişi birliktedir.</b> Havuz ve hava aynı sıcaklıkta olsa bile hava doymamışsa su buharlaşır. Gizli ısı önce yüzeydeki sudan alınır, yüzey soğur. Soğuyan yüzeye hem havadan hem alttaki sudan ısı akmaya başlar. Yüzey sıcaklığı, gelen ısı gizli ısıya <b>eşitlenince</b> sabitlenir. Kurutma, soğutma kulesi, terleme ve yakıt damlacığının yanması aynı türdendir.</p>
+<p><b>Sürekli hâlde yüzey sıcaklığı:</b></p>
+<p style="text-align:center"><b>T<sub>s</sub> = T<sub>∞</sub> − [h<sub>fg</sub>/(c<sub>p</sub>·Le<sup>2/3</sup>)]·(M<sub>v</sub>/M)·(P<sub>v,s</sub> − P<sub>v,∞</sub>)/P</b></p>
+<p>P<sub>v,s</sub>, aranan T<sub>s</sub>'deki doyma basıncı olduğundan çözüm yinelemeyle yapılır. Bağıntıda hava hızı yoktur: rüzgâr soğuma <b>hızını</b> artırır, ulaşılan sıcaklığı pek değiştirmez.</p>
+<p><b>Sayısal örnek.</b> 35 °C ve %20 bağıl nemli havada ıslak beze sarılı bir şişe düşün. P<sub>v,∞</sub> = 0,20·5,63 = 1,13 kPa ve Le<sup>2/3</sup> ≈ 0,90 ile bağıntı T<sub>s</sub> ≈ 35 − 16,6·(P<sub>v,s</sub> − 1,13) olur. T<sub>s</sub> = 18,5 °C denenirse P<sub>v,s</sub> ≈ 2,13 kPa ve sağ taraf 18,4 °C çıkar. Şişe yaklaşık <b>18,5 °C</b>'ye kadar soğur. Aynı sıcaklıkta nemli havada soğuma çok daha azdır.</p>`]
 ],
 quiz:[
 ["Kütle transferinin itici gücü nedir?",["Derişim farkı", "Sıcaklık farkı tek başına", "Yükseklik farkı", "Hız farkı"],0,"Isı transferinde sıcaklık farkının karşılığıdır."],
@@ -3481,6 +3697,19 @@ quiz:[
 ["Kuru ve rüzgârlı havada buharlaşmalı soğutma nasıl etkilenir?",["Artar", "Azalır", "Değişmez", "Durur"],0,"Kütle transferi itici gücü ve taşınım katsayısı büyür."],
 ["Islak termometre sıcaklığı neden kuru termometre sıcaklığından düşüktür (doymamış havada)?",["Fitilden buharlaşan su termometreyi soğuttuğu için", "Islak termometrenin camı farklı olduğu için", "Havanın basıncı farklı olduğu için", "Işınım nedeniyle"],0,"Hava doymuşsa iki sıcaklık eşittir."],
 ["Yayınım sınır tabakası ile ilgili hangisi doğrudur?",["Derişimin yüzeydeki değerden serbest akış değerine değiştiği ince bölgedir", "Hızın sıfır olduğu bölgedir", "Sıcaklığın sabit olduğu bölgedir", "Yalnız katılarda oluşur"],0,"Kalınlığı Schmidt sayısına bağlıdır."],
+["Hacimce %5 nem içeren yalıtımın ısı geçişi kurusuna göre yaklaşık ne kadar artar?",["%15–25", "%0,5–1", "%5'in altında", "%80–90"],0,"Her %1 nem, ısı geçişini yaklaşık %3–5 artırır."],
+["Soğuk su borusunun yalıtımında buhar engelleyici nereye konur?",["Yalıtımın dış yüzüne", "Boru ile yalıtım arasına", "Borunun içine", "Yalıtımın tam ortasına"],0,"Sıcak ve nemli taraf dış ortamdır; buhar oradan girmeden durdurulmalıdır."],
+["Buhar geciktiriciyi buhar engelleyiciden ayıran özellik nedir?",["Buhar geçişini yavaşlatması, tamamen kesmemesi", "Yalnız metalden yapılması", "Isı iletim katsayısının sıfır olması", "Buharı kimyasal olarak soğurması"],0,"İçeri sızan nemin çıkabilmesi istenen duvarlarda kullanılır."],
+["Özgül kütlesi sabit ikili karışımda A ve B'nin yayınım akıları için hangisi doğrudur?",["Eşit büyüklükte, zıt yönlüdür", "Aynı yönde ve eşittir", "B'nin akısı her zaman sıfırdır", "Hafif olanınki iki katıdır"],0,"j_A + j_B = 0; buradan D_AB = D_BA çıkar."],
+["Sabit basınç ve sıcaklıktaki gaz karışımında molar hesap neden daha kolaydır?",["Toplam molar derişim her yerde aynı olduğu için", "Mol kütleleri birbirine eşit olduğu için", "Kütle akısı sıfır olduğu için", "Yayınım katsayısı sıfıra gittiği için"],0,"C = P/(R_u·T)."],
+["Stefan tüpü hangi büyüklüğü ölçmek için kullanılır?",["Buharın gaz içindeki yayınım katsayısını", "Sıvının viskozitesini", "Gazın ısı iletim katsayısını", "Sıvının yüzey gerilimini"],0,"Sıvı seviyesinin düşme hızından hesaplanır."],
+["Stefan akışında mol kesri yükseklikle nasıl değişir?",["Üstel", "Doğrusal", "Sabit kalır", "Basamaklı"],0,"Eş molar karşı yayınımda ise doğrusaldır."],
+["Toplu hareketin etkisi hangi durumda ihmal edilemez?",["Buharın mol kesri büyükken (sıcak su)", "Buharın mol kesri çok küçükken", "Gaz tabakası kalınken", "Hava kuruyken ve su soğukken"],0,"80 °C'deki suda Stefan yasası Fick'ten yaklaşık %35 büyük sonuç verir."],
+["Reynolds benzeşimi (f/2 = St) hangi koşulda geçerlidir?",["Pr ≈ Sc ≈ 1", "Pr ≫ 1", "Re < 1", "Le ≫ 1"],0,"Chilton–Colburn, Pr ve Sc'nin 2/3 kuvvetiyle bunu genişletir."],
+["Laminer, tam gelişmiş boru akışında sabit yüzey derişimi için Sherwood sayısı kaçtır?",["3,66", "4,36", "0,023", "1"],0,"Sabit yüzey sıcaklığındaki Nu = 3,66'nın karşılığıdır."],
+["Benzin buharı neden yere yakın birikir?",["Mol kütlesi havanınkinden büyük olduğu için", "Sıcaklığı her zaman havadan düşük olduğu için", "Havada çözünmediği için", "Yayınım katsayısı sıfır olduğu için"],0,"Su buharı ise havadan hafiftir ve yükselir."],
+["Havuz suyu ile hava aynı sıcaklıkta ve hava doymamışsa başlangıçta ne olur?",["Su buharlaşır ve yüzeyi soğur", "Hiçbir ısı ya da kütle geçişi olmaz", "Havadaki buhar suya yoğuşur", "Su yüzeyi ısınır"],0,"Gizli ısı önce yüzeydeki sudan karşılanır."],
+["Buharlaşmalı soğutmada fanın hızını artırmak neyi değiştirir?",["Soğuma hızını artırır, son sıcaklığı pek değiştirmez", "Son sıcaklığı 0 °C'ye indirir", "Buharlaşmayı durdurur", "Lewis sayısını sıfırlar"],0,"Yüzey sıcaklığı bağıntısında hız yer almaz."],
 ],
 open:[
 ["Kütle transferini tanımlayınız; mekanizmalarını ısı transferi mekanizmalarıyla karşılaştırınız.","Karışımda bir bileşenin derişim farkı nedeniyle yüksek derişimden düşüğe hareketi; topluca akış değildir. Yayınım (molekül hareketi) ↔ iletim, Fick j = −ρD dw/dx ↔ Fourier. Kütle taşınımı (yüzey-hareketli akışkan) ↔ ısı taşınımı, ṁ = h_kütle ρ A Δw ↔ Newton. Işınımın karşılığı yok. Benzer boyutsuz sayılar: Sc ↔ Pr, Sh ↔ Nu. Farklar: ara yüzeyde derişim süreksiz olabilir (Henry, çözünürlük, doyma basıncı); kütle transferi toplu hareket doğurabilir (Stefan akışı)."],
@@ -3490,6 +3719,9 @@ open:[
 ["Zamana bağlı kütle yayınımını açıklayınız; sementasyon örneğini veriniz.","Yüzey derişimi aniden değişen yarı sonsuz ortamda (wA − wA,i)/(wA,s − wA,i) = erfc(x/(2√(Dt))); ısı iletimindeki çözümle aynı (α → D). Katılarda D çok küçük olduğundan yarı sonsuz yaklaşım çoğu zaman geçerli. Yayınım derinliği ∝ √(Dt); derinlik iki katına → süre dört katına. Sementasyon: düşük karbonlu çelik karbonca zengin ortamda (900–950 °C) tutulur; karbon yüzeyden içeri yayınır; istenen derinlikte belirli karbon oranı için süre hesaplanır; sıcaklık D'yi üstel artırdığı için süreyi kısaltır; sonra su verme ile sert yüzey, tok çekirdek."],
 ["Stefan akışını açıklayınız; Fick yasasının tek başına yeterli olmadığı durumu belirtiniz.","Kabın dibindeki sıvı buharlaşıp durgun hava tabakasından yukarı yayınıyor; hava sıvıda çözünmediği için net hızı sıfır. Havanın derişim gradyeniyle aşağı yayınımı, karışımın yukarı doğru toplu hareketiyle dengelenir. Toplam buhar akısı = yayınım + toplu hareket: ṄA = C DAB A ln((1 − yA,L)/(1 − yA,0))/L. Buhar derişimi yüksekse (yüksek sıcaklık) toplu hareket büyük, Fick yasası akıyı düşük tahmin eder. Seyreltik durumda ln terimi yaklaşık Fick'e iner."],
 ["Kütle taşınımında boyutsuz sayıları ve ısı-kütle benzeşimini açıklayınız; buharlaşmalı soğutmayı örnekleyiniz.","Sc = ν/D (momentum/kütle yayınımı), Sh = h_kütle L/D (taşınım/yayınım), Le = α/D = Sc/Pr (hava-su buharında ≈ 1). Aynı geometri ve akış için Nu = C Re^m Pr^n biliniyorsa Sh = C Re^m Sc^n; Chilton-Colburn: h_ısı/h_kütle = ρ cp Le^(2/3). Buharlaşmalı soğutma: yüzeyden buharlaşan sıvı gizli ısıyı çeker; kalıcı durumda h(T∞ − Ts) = h_kütle ρ (ρv,s − ρv,∞)/ρ · hfg; kuru ve rüzgârlı havada soğuma artar; testi, terleme, soğutma kulesi, ıslak termometre."],
+["Bir duvar kesitinde yoğuşma olup olmadığı nasıl denetlenir? Adımları yazınız.","Isıl dirençlerden ara yüzey sıcaklıkları bulunur; bu sıcaklıklardaki doyma basınçları tablodan okunur. Buhar dirençlerinden aynı noktalardaki buhar basınçları hesaplanır. Buhar basıncı doyma basıncını geçen yerde yoğuşma olur. Yoğuşma hızı, noktaya gelen ve oradan ayrılan buhar akılarının farkıdır. Önlem: sıcak tarafa buhar kesici ya da geciktirici."],
+["Stefan akışı ile eş molar karşı yayınımı karşılaştırınız, akı bağıntılarını yazınız.","Stefan: B gazının net akısı sıfır, karışım yukarı doğru toplu hareket eder; N_A = (C·D/L)·ln[(1 − y_L)/(1 − y_0)], profil üstel; örnek açık kaptan buharlaşma. Eş molar: net mol akısı sıfır; N_A = D(P_A0 − P_AL)/(R_u·T·L), profil doğrusal; örnek ince boruyla bağlı iki gaz deposu. Mol kesri küçükken iki sonuç birbirine yaklaşır."],
+["Buharlaşan bir su yüzeyinde ısı ve kütle geçişinin neden birlikte olduğunu ve yüzey sıcaklığının nasıl dengelendiğini açıklayınız.","Doymamış havada derişim farkı buharlaşmayı sürükler; buharlaşma gizli ısı ister. Isı önce sudan alınır ve yüzey soğur; oluşan sıcaklık farkı havadan ve alttaki sudan yüzeye ısı geçirir. Sürekli hâlde taşınımla gelen ısı gizli ısıya eşittir: h(T∞ − Ts) = h_kütle·h_fg(ρ_v,s − ρ_v,∞). Ts yinelemeyle bulunur."],
 ]
 });
 /* @@kutle sonu */
