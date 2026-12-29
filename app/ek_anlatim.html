@@ -1635,6 +1635,152 @@
 <h3>Sık yapılan hatalar</h3>
 <ul><li>55'i milimetre sanmak. Yanak yüksekliği genişliğin %55'idir: 205·0,55 = 113 mm.</li><li>Yanağı bir kez eklemek. Çapta iki yanak vardır: D = 25,4·jant + 2H.</li></ul>
 
+<!--@ torkguc -->
+<h3>Aynı güç, farklı devir</h3>
+<p>5,5 kW'lık bir asenkron motorun torku kutup sayısına göre değişir. Güç aynı kalırken devir yarıya inince tork iki katına çıkar:</p>
+<table><tr><th>Motor</th><th>Anma devri [dev/dk]</th><th>Tork [N·m]</th></tr><tr><td>2 kutuplu</td><td>2.900</td><td>18,1</td></tr><tr><td>4 kutuplu</td><td>1.450</td><td>36,2</td></tr><tr><td>6 kutuplu</td><td>960</td><td>54,7</td></tr><tr><td>8 kutuplu</td><td>720</td><td>72,9</td></tr></table>
+<p>Mil çapını ve kaplini belirleyen güç değil torktur; bu yüzden düşük devirli motorun gövdesi ve mili daha büyüktür.</p>
+<h3>Redüktörlü örnek</h3>
+<p>1.450 dev/dk'lık motora i = 20 oranlı ve %90 verimli dişli redüktör takılırsa çıkış 72,5 dev/dk ve 652 N·m olur. Aynı oranı %65 verimli bir sonsuz vidalı redüktörle kurarsan çıkış torku <b>471 N·m</b>'ye düşer; aradaki güç ısıya dönüşür.</p>
+<h3>Motorun etiketinde ne yazar?</h3>
+<p>Etiketteki kW, milden alınan güçtür. Şebekeden çekilen elektrik gücü bundan büyüktür ve motor verimine bölünerek bulunur. Beygir yazan kataloglarda birime dikkat et: metrik beygir (BG, PS) 0,7355 kW, İngiliz beygiri (hp) 0,7457 kW'tır.</p>
+<h3>Sık yapılan hatalar</h3>
+<ul><li>9550 bağıntısına gücü watt olarak yazmak. Bu sayı yalnız kW ve dev/dk ile doğrudur.</li><li>Redüktörün gücü artırdığını sanmak. Artan torktur; güç, verim kadar azalır.</li><li>Çıkış torkunda verimi unutmak. %65 verimli sonsuz vidada bu, sonucu yarı yarıya fazla gösterir.</li><li>Kalkış torkunu anma torkuyla karıştırmak. Asenkron motor kalkışta anma torkunun iki katına yakınını verebilir; mil ve kaplin buna göre kontrol edilir.</li></ul>
+
+<!--@ hidrolik -->
+<h3>160 barda hangi çap ne taşır?</h3>
+<p>Aşağıdaki değerler 160 bar, %92 silindir verimi ve 40 L/dk debi içindir. Çap büyüdükçe kuvvet artar ama aynı pompayla silindir yavaşlar.</p>
+<table><tr><th>Piston çapı [mm]</th><th>İtme kuvveti [kN]</th><th>İlerleme hızı [m/s]</th></tr><tr><td>40</td><td>18,5</td><td>0,531</td></tr><tr><td>50</td><td>28,9</td><td>0,340</td></tr><tr><td>63</td><td>45,9</td><td>0,214</td></tr><tr><td>80</td><td>74,0</td><td>0,133</td></tr><tr><td>100</td><td>115,6</td><td>0,085</td></tr><tr><td>125</td><td>180,6</td><td>0,054</td></tr></table>
+<h3>Debiyi iki katına çıkarırsan</h3>
+<p>Ø80 silindirde debi 40 yerine 80 L/dk olursa hız 0,133'ten 0,265 m/s'ye çıkar, kuvvet <b>74 kN'da kalır</b>. Pompanın motoru ise 12,5 yerine 25,1 kW ister. Kuvvet yetmiyorsa basınca ya da çapa, hız yetmiyorsa debiye bakılır.</p>
+<h3>Geri dönüşte tank hattı</h3>
+<p>Çekmede silindire 40 L/dk girerken pistonun öbür yanından bunun φ katı, burada 58,5 L/dk yağ çıkar. Yön valfi, geri dönüş filtresi ve hortumlar pompa debisine göre değil bu değere göre seçilir.</p>
+<h3>Uzun strokta burkulma</h3>
+<p>İten silindirin mili basmaya çalışan bir çubuktur. Strok uzadıkça kuvveti sınırlayan şey basınç değil burkulma olabilir; mil çapını <a href="../burkulma-hesabi-euler-johnson/">burkulma hesabıyla</a> kontrol et.</p>
+<h3>Sık yapılan hatalar</h3>
+<ul><li>Çekme kuvvetini de A₁ ile hesaplamak. Mil alanı düşülür; oran büyükse fark üçte biri bulur.</li><li>bar ile MPa'yı karıştırmak: 1 MPa = 10 bar, 160 bar = 16 N/mm².</li><li>Emniyet valfinin ayarını çalışma basıncı sanmak. Kuvvet, yükün gerektirdiği basınçla oluşur; valf yalnız üst sınırı koyar.</li></ul>
+
+<!--@ pnomatik -->
+<h3>6 barda standart çaplar</h3>
+<p>Tablo %10 sürtünme payı, 200 mm strok ve dakikada 15 çevrim içindir (mil çapı 12 mm alındı).</p>
+<table><tr><th>Piston çapı [mm]</th><th>İtme kuvveti [N]</th><th>Hava tüketimi [L/dk]</th></tr><tr><td>32</td><td>434</td><td>31</td></tr><tr><td>40</td><td>679</td><td>50</td></tr><tr><td>50</td><td>1.060</td><td>79</td></tr><tr><td>63</td><td>1.683</td><td>127</td></tr><tr><td>80</td><td>2.714</td><td>206</td></tr><tr><td>100</td><td>4.241</td><td>324</td></tr></table>
+<h3>Yük oranı neden %70'te tutulur?</h3>
+<p>Silindir yalnız yükü taşımakla kalmaz, onu hızlandırır da. Hareket sırasında egzoz tarafında kalan hava pistona ters basınç uygular. Yük teorik kuvvete çok yaklaşırsa silindir ağır kalkar, sarsıntılı ilerler. 1.000 N'luk yükü Ø50 silindir taşır (yük oranı %94) ama düzgün hareket için Ø63 seçilir (%59).</p>
+<h3>Basıncı yükseltmek pahalıdır</h3>
+<p>Aynı Ø63 silindirde basınç 6'dan 7 bara çıkarsa kuvvet %17, hava tüketimi %14 artar. Gereğinden yüksek basınç, her strokta boşa giden sıkıştırılmış hava demektir. Hat basıncını yükseltmek yerine yalnız gereken silindirin çapını büyütmek genellikle daha ucuzdur.</p>
+<h3>Sık yapılan hatalar</h3>
+<ul><li>Kuvvet hesabında mutlak basınç kullanmak. Pistonun öbür yüzünde atmosfer vardır; kuvvet <b>gösterge</b> basıncıyla bulunur.</li><li>Hava tüketiminde gösterge basıncı kullanmak. Burada tersine mutlak basınç gerekir: (6 + 1,013)/1,013 = 6,92.</li><li>Tek etkili silindirde yay kuvvetini unutmak. Yay itme sırasında silindire karşı çalışır.</li><li>Boru ve hortumların içini saymamak. Kısa stroklu silindirde bu ölü hacim tüketimi belirgin artırır.</li></ul>
+
+<!--@ kilavuz -->
+<h3>M8 için baştan sona örnek</h3>
+<p>M8'de adım 1,25 mm'dir. d − P = 6,75 mm; standart matkap 6,8 mm'dir. 20 mm diş derinliği için kör delik 26,25 mm delinir. 10 m/dk kesme hızında kılavuz 398 dev/dk döner ve her turda 1,25 mm ilerler; ilerleme adımdan farklı olursa kılavuz kırılır.</p>
+<h3>Matkabı yanlış seçersen</h3>
+<p>M10 dişte Ø8,5 yerine Ø8,0 delersen kılavuz %33 daha derin talaş kaldırmaya çalışır ve sıkışır. Ø9,0 delersen dişin dolgunluğu %92'den %62'ye iner; cıvata sıkılırken diş sıyırabilir.</p>
+<h3>Malzemeye göre diş derinliği</h3>
+<table><tr><th>Delinen malzeme</th><th>Önerilen en az diş derinliği</th><th>Kılavuz hızı (HSS)</th></tr><tr><td>Çelik</td><td>1·d</td><td>8–12 m/dk</td></tr><tr><td>Dökme demir</td><td>1,25·d</td><td>8–12 m/dk</td></tr><tr><td>Pirinç, bronz</td><td>1,25·d</td><td>15–25 m/dk</td></tr><tr><td>Alüminyum</td><td>2·d</td><td>15–25 m/dk</td></tr><tr><td>Paslanmaz çelik</td><td>1·d</td><td>4–8 m/dk</td></tr></table>
+<h3>İnce diş ne zaman?</h3>
+<p>M10×1'in gerilme alanı 64,5 mm², M10'unki 58,0 mm²'dir; ince diş aynı çapta biraz daha dayanıklıdır, ince cidarlı parçada ve ince ayar vidasında kullanılır. Kaba diş ise daha hızlı takılır, kirden ve darbeden daha az etkilenir.</p>
+<h3>Sık yapılan hatalar</h3>
+<ul><li>Kör delikte matkap boyunu diş boyuna eşit almak. Kılavuzun ağzında tam diş açmayan bir bölüm ve dipte talaş için yer gerekir.</li><li>Ovalama kılavuzuna aynı matkabı kullanmak. Ovalama talaş kaldırmaz, malzemeyi yığar; delik daha büyük delinir (yaklaşık d − P/2).</li><li>Yağsız kılavuz çekmek. Özellikle paslanmaz çelikte kılavuz deliğe kaynar.</li></ul>
+
+<!--@ sacbukum -->
+<h3>Yarıçap değişince ne olur?</h3>
+<p>2 mm sacdan 50 × 40 mm'lik 90° köşebent için açınım:</p>
+<table><tr><th>İç yarıçap, R [mm]</th><th>R/t</th><th>K</th><th>L₀ [mm]</th></tr><tr><td>1</td><td>0,5</td><td>0,250</td><td>86,36</td></tr><tr><td>2</td><td>1</td><td>0,325</td><td>86,16</td></tr><tr><td>4</td><td>2</td><td>0,400</td><td>85,54</td></tr><tr><td>6</td><td>3</td><td>0,444</td><td>84,82</td></tr><tr><td>10</td><td>5</td><td>0,500</td><td>83,28</td></tr></table>
+<p>K'yı kabaca 0,5 almak bu parçada 0,55 mm hata verir. Tek bükümde önemsiz görünür; dört bükümlü bir kutuda 2 mm'yi geçer.</p>
+<h3>V kalıp seçimi ve kuvvet</h3>
+<p>V ağzı genellikle kalınlığın 8 katı seçilir. 3 mm sacın 1 metresini (R_m = 400 MPa) bükmek için gereken kuvvet ağza çok bağlıdır:</p>
+<table><tr><th>V [mm]</th><th>V/t</th><th>Kuvvet [kN/m]</th></tr><tr><td>16</td><td>5,3</td><td>394</td></tr><tr><td>24</td><td>8</td><td>225</td></tr><tr><td>32</td><td>10,7</td><td>155</td></tr></table>
+<p>Dar kalıp kuvveti artırır ve sacda iz bırakır; geniş kalıp iç yarıçapı büyütür. V = 8t alındığında kuvvet R_m = 400 MPa'da yaklaşık 75·t kN/m'dir.</p>
+<h3>Geri esneme</h3>
+<p>Yük kalkınca sac bir miktar açılır. İç yarıçap kalınlığa eşitse yumuşak çelikte 1° dolayında, alüminyumda 1,5–2°, 304 paslanmazda 2–3°'dir; parça bu kadar fazla bükülerek telafi edilir. Dayanımı yüksek ve R/t oranı büyük parçada geri esneme artar.</p>
+<h3>Sık yapılan hatalar</h3>
+<ul><li>Dış ölçüleri toplayıp açınım saymak. 90 mm değil 86,2 mm kesilir.</li><li>K faktörünü R/t'ye bakmadan bütün parçalarda aynı almak.</li><li>Büküm çizgisini haddeleme yönüne paralel koymak. Çatlama riski artar; mümkünse dik ya da 45° yerleştirilir.</li></ul>
+
+<!--@ sackesme -->
+<h3>Kalınlık ve çevre ne kadar etkiler?</h3>
+<p>Kuvvet ikisiyle de doğru orantılıdır. Ø40 delik 3 mm sacda 120,6 kN, 6 mm sacda 241,3 kN ister. 60 × 40 mm dikdörtgen kesimde çevre 200 mm'dir ve 3 mm sac için 192 kN gerekir; 1,3 payla 250 kN (yaklaşık 25,5 ton) eder. 25 tonluk pres sınırda kalır, bir üst boy seçilir.</p>
+<h3>Boşluk değerleri</h3>
+<table><tr><th>Malzeme</th><th>Tek taraf boşluk, u/t</th></tr><tr><td>Yumuşak alüminyum</td><td>yaklaşık %4,5</td></tr><tr><td>Yumuşak çelik, pirinç</td><td>yaklaşık %6</td></tr><tr><td>Yarı sert çelik, paslanmaz çelik</td><td>yaklaşık %7,5</td></tr></table>
+<p>Doğru boşlukta zımba ve matris tarafından başlayan iki çatlak birbirini bulur, kesik yüzün üst üçte biri parlak, kalanı mat olur. Boşluk darsa çatlaklar buluşmaz, ikinci bir parlak bant oluşur. Boşluk genişse sac matrise doğru çekilir ve çapak büyür.</p>
+<h3>Kuvveti düşürmenin yolları</h3>
+<ul><li><b>Zımbayı eğik bilemek:</b> kesme aynı anda değil sırayla olur, tepe kuvvet yarıya kadar inebilir; yapılan iş değişmez.</li><li><b>Zımbaları kademelendirmek:</b> çok delikli kalıpta zımba boyları kalınlığın yarısı kadar farklı yapılır.</li></ul>
+<h3>Sık yapılan hatalar</h3>
+<ul><li>Kesilen alanı zımbanın alın alanı sanmak. Alan çevre × kalınlıktır; Ø40 delikte 377 mm², alın alanı ise 1.257 mm².</li><li>Boşluğu çapa bir kez eklemek. u tek taraf içindir, çapta 2u alınır.</li><li>Parça keserken zımbayı istenen ölçüde yapmak. Parçanın ölçüsünü matris verir; Ø40 parça için zımba 39,64 mm'dir.</li></ul>
+
+<!--@ derincekme -->
+<h3>Örneği okumak</h3>
+<p>Ø60 × 70 mm kap (köşe 5 mm, kırpma 4 mm) için taslak 144,3 mm çıkar. Köşe yuvarlaklığı hesaba katılmasaydı 146,2 mm olurdu. Toplam oran 2,41 olduğu için tek çekmede yapılamaz.</p>
+<p>m₁ = 0,55 ve m = 0,78 ile çaplar 79,4 → 61,9 → 60 mm olur. Üçüncü çekme yalnız 1,9 mm kazandırır. İkinci katsayıyı 0,75'e indirirsen kap <b>iki kademede</b> biter; kademe sayısını hesaplarken katsayıları böyle dengelemek bir kalıp tasarrufu demektir.</p>
+<h3>Sığ kapta durum</h3>
+<p>Yükseklik 30 mm olursa taslak 106,0 mm'ye, çekme oranı 1,77'ye iner ve kap tek çekmede çıkar.</p>
+<h3>Baskı plakası ne işe yarar?</h3>
+<p>Taslağın kenarı içeri çekilirken çevresi kısalır ve sac burkulmak ister. Baskı plakası bu buruşmayı önler. Az basarsa flanş buruşur, çok basarsa sac akamaz ve taban yırtılır. Bağıl kalınlık t/D₀ büyüdükçe buruşma eğilimi azalır; kalın sacda plaka gerekmeyebilir.</p>
+<table><tr><th>Kusur</th><th>Nedeni</th><th>Çözümü</th></tr><tr><td>Flanşta buruşma</td><td>Baskı kuvveti az</td><td>Baskıyı artır</td></tr><tr><td>Taban yakınında yırtılma</td><td>Çekme oranı büyük, R_d küçük</td><td>Kademe ekle, yarıçapı büyüt</td></tr><tr><td>Kulaklanma (dalgalı ağız)</td><td>Sacın yöne bağlı özelliği</td><td>Kırpma payı bırak</td></tr><tr><td>Yüzey çizilmesi</td><td>Yağlama yetersiz</td><td>Yağlamayı iyileştir</td></tr></table>
+<h3>Sık yapılan hatalar</h3>
+<ul><li>Taslak çapını açınımdan (d + 2h) bulmak. Bu 200 mm verir; sac çevresel yönde yığıldığı için gereken çap çok daha küçüktür.</li><li>Kırpma payını unutmak. Ağız düz çıkmaz, kesilmesi gerekir.</li><li>Sonraki çekmelerde de 0,55 kullanmak. Pekleşmiş sac ikinci çekmede bu kadar küçülmez.</li></ul>
+
+<!--@ haddeleme -->
+<h3>Örneği okumak</h3>
+<p>20 mm'den 17 mm'ye inen 400 mm geniş levhada temas boyu 30 mm'dir. Merdane bu dar şeride 3.048 kN, yani yaklaşık 311 ton kuvvetle basar. İki merdane için 383 kW gerekir.</p>
+<h3>Merdane çapını küçültmek</h3>
+<p>Çap 600 yerine 400 mm olsaydı temas boyu 24,5 mm'ye, kuvvet 2.488 kN'a, güç 255 kW'a inerdi. Bunun bedeli kavramadır: d_max 4,32 mm'den 2,88 mm'ye düşer ve 3 mm'lik ezme artık tek pasoda yapılamaz. İnce sac hadde tezgâhlarında küçük iş merdaneleri kullanılıp eğilmesinler diye arkadan büyük destek merdaneleriyle tutulmasının nedeni budur.</p>
+<h3>Pasoyu bölmek</h3>
+<p>Ezmeyi yarıya indirmek (1,5 mm) kuvveti 1.794 kN'a düşürür. Kuvvet yarıya inmez, çünkü temas boyu ezmenin kareköküyle değişir.</p>
+<table><tr><th>İşlem</th><th>Tipik sürtünme katsayısı, μ</th></tr><tr><td>Soğuk haddeleme</td><td>0,03–0,12</td></tr><tr><td>Ilık haddeleme</td><td>0,2 dolayı</td></tr><tr><td>Sıcak haddeleme</td><td>0,3–0,4</td></tr></table>
+<p>Sıcak haddelemede μ = 0,35 ile aynı merdane bir geçişte 36 mm'ye kadar ezebilir; kalın kütükler bu yüzden sıcak haddelenir.</p>
+<h3>Sık yapılan hatalar</h3>
+<ul><li>L yerine merdane çapını kullanmak. Basınç yalnız temas yayında vardır.</li><li>Gücü tek merdane için hesaplayıp bırakmak. Tork bir merdanenindir, güçte ikisi birden sayılır.</li><li>Son akma gerilmesini kullanmak. Şekil değişimi sıfırdan ε'ye kadar sürdüğü için ortalama değer (1 + n'ye bölünmüş) alınır.</li></ul>
+
+<!--@ ekstruzyon -->
+<h3>Direkt mi, endirekt mi?</h3>
+<p>Ø80 × 180 mm alüminyum takozdan Ø28 mm çubuk basarken direkt yöntemde başlangıç basıncı 1.434 MPa, kuvvet 7.206 kN'dur. Endirekt yöntemde takoz kovana sürtünmez; basınç <b>651 MPa</b>'ya, kuvvet 3.270 kN'a iner. Bu örnekte zımba kuvvetinin yarıdan fazlası kovan sürtünmesine gider.</p>
+<h3>Takoz boyunun etkisi</h3>
+<p>Takozu 180 yerine 90 mm seçersen direkt yöntemde kuvvet 5.238 kN'a düşer. Strok ilerledikçe de aynı şey olur: takoz kısalır, sürtünme alanı azalır, basınç iner. Presi seçtiren değer baştaki en büyük kuvvettir.</p>
+<h3>Kesit biçimi</h3>
+<p>Aynı alana sahip olsa da ince kanatlı bir profil daire kadar kolay akmaz. Alanı 420 mm², çevresi 160 mm olan bir profilin çevresi eş alanlı dairenin 2,2 katıdır ve biçim faktörü 1,10 çıkar; basınç %10 artar.</p>
+<table><tr><th>Kusur</th><th>Belirtisi</th><th>Olası nedeni</th></tr><tr><td>Merkez patlaması</td><td>İçte ok biçimli çatlaklar</td><td>Büyük kalıp açısı, küçük oran</td></tr><tr><td>Boru kusuru</td><td>Ürünün sonunda içeri çökme</td><td>Takozun tamamını ekstrüde etmek</td></tr><tr><td>Yüzey çatlağı</td><td>Enine, tekrarlı çatlaklar</td><td>Yüksek hız ve sıcaklık</td></tr></table>
+<h3>Sık yapılan hatalar</h3>
+<ul><li>Oranı çapların oranı sanmak. 80/28 = 2,86 değil, alanların oranı 8,16'dır.</li><li>Endirekt yöntemde 2L/D₀ terimini eklemek.</li><li>Artık boyunu unutmak. Kovanda bir miktar malzeme bırakılır; ürün boyu bu yüzden hesaplanandan kısa olur.</li></ul>
+
+<!--@ telcekme -->
+<h3>Kalıp açısı nasıl seçilir?</h3>
+<p>Ø4'ten Ø3,4'e çekilen telde (μ = 0,07) kuvvet kalıp yarı açısıyla şöyle değişir:</p>
+<table><tr><th>α</th><th>4°</th><th>6°</th><th>8°</th><th>10°</th><th>12°</th><th>15°</th><th>20°</th></tr><tr><td>F [N]</td><td>1.754</td><td>1.536</td><td>1.450</td><td>1.416</td><td>1.407</td><td>1.420</td><td>1.473</td></tr></table>
+<p>Küçük açıda temas boyu uzar ve sürtünme kuvveti büyütür. Büyük açıda malzeme daha sert yön değiştirir. En küçük kuvvet bu örnekte 12° dolayındadır; sürtünme azaldıkça en uygun açı küçülür.</p>
+<h3>Bir pasoda ne kadar inceltilir?</h3>
+<table><tr><th>Çıkış çapı [mm]</th><th>Kesit azalması</th><th>σ_d/Y_f</th></tr><tr><td>3,6</td><td>%19,0</td><td>0,30</td></tr><tr><td>3,4</td><td>%27,8</td><td>0,41</td></tr><tr><td>3,0</td><td>%43,8</td><td>0,66</td></tr><tr><td>2,6</td><td>%57,8</td><td>0,94</td></tr><tr><td>2,4</td><td>%64,0</td><td>1,10 (kopar)</td></tr></table>
+<p>Uygulamada tek pasoda %20–45 azalmayla yetinilir. Daha ince tel, arka arkaya dizilmiş kalıplardan geçirilir; pekleşme sünekliği tüketince tel ara tavlamaya alınır.</p>
+<h3>Hız ve boy</h3>
+<p>Hacim korunduğu için tel uzar ve hızlanır. Kesit %27,8 azalınca boy 1,38 katına çıkar; kalıba 1,45 m/s ile giren tel 2 m/s ile çıkar.</p>
+<h3>Sık yapılan hatalar</h3>
+<ul><li>Çekme gerilmesini giriş kesitiyle çarpmak. Bu gerilme kalıptan çıkan ince kesitte etkir; kuvvet onun alanıyla bulunur.</li><li>Kalıbın toplam açısını α yerine koymak. Bağıntıdaki α yarı açıdır.</li><li>Kesit azalmasını çaplardan (1 − 3,4/4 = %15) bulmak. Çapların karesi alınır: %27,8.</li></ul>
+
+<!--@ kesmekuvveti -->
+<h3>İlerleme mi, talaş derinliği mi?</h3>
+<p>C45 milde a_p = 3 mm ve f = 0,3 mm/dev için kuvvet 2.838 N, motordan istenen güç 10,6 kW'tır. Talaş kesitini iki yoldan yarıya indirebilirsin:</p>
+<table><tr><th>Değişiklik</th><th>k_c [MPa]</th><th>Kuvvet [N]</th><th>Motor gücü [kW]</th></tr><tr><td>Başlangıç</td><td>3.153</td><td>2.838</td><td>10,6</td></tr><tr><td>a_p yarıya (1,5 mm)</td><td>3.153</td><td>1.419</td><td>5,3</td></tr><tr><td>f yarıya (0,15 mm/dev)</td><td>3.474</td><td>1.564</td><td>5,9</td></tr></table>
+<p>İkisinde de aynı hacimde talaş kalkar ama ince talaş %10 daha çok kuvvet ve enerji ister. Kaba işlemede büyük ilerleme bu yüzden daha verimlidir.</p>
+<h3>Malzemenin etkisi</h3>
+<p>Aynı kesme şartlarında alüminyum alaşımı 1.167 N, gri dökme demir 1.713 N, 304 paslanmaz çelik 3.268 N kuvvet ister.</p>
+<h3>Listedeki değerler ne kadar kesin?</h3>
+<p>k_{c1.1} değerleri klasik Kienzle ölçümlerine dayanır ve kuvveti genellikle güvenli tarafta verir. Yeni nesil uç üreticilerinin tabloları aynı çelik için daha düşük değerler yazabilir; C45'te fark üçte biri bulur. Aşınma düzeltmesi keskin sert metal uçta 1, körelmiş uçta 1,2–1,5 alınır.</p>
+<h3>Sık yapılan hatalar</h3>
+<ul><li>k_{c1.1}'i doğrudan kuvvete çarpmak. Bu değer 1 mm kalınlığındaki talaş içindir; 0,3 mm'de direnç %18 daha büyüktür.</li><li>h yerine f yazmak. İkisi yalnız κ = 90°'de eşittir; 45°'de h = 0,71·f olur.</li><li>Güçte 60.000 bölenini unutmak. V_c m/dk, F_c N, P_c kW alınır.</li></ul>
+<p>Devir ve işleme süresi için <a href="../talasli-imalat-devir-isleme-suresi/">talaşlı imalat aracını</a> kullan.</p>
+
+<!--@ tankhacim -->
+<h3>Yatay tankta seviye ile hacim</h3>
+<p>Yatay silindirde seviye göstergesinin %25'i göstermesi tankın çeyreğinin dolu olduğu anlamına gelmez:</p>
+<table><tr><th>Seviye, h/D</th><th>Dolu hacim</th><th>Ø1.500 × 3.000 mm tankta [L]</th></tr><tr><td>%10</td><td>%5,2</td><td>276</td></tr><tr><td>%25</td><td>%19,6</td><td>1.036</td></tr><tr><td>%50</td><td>%50</td><td>2.651</td></tr><tr><td>%75</td><td>%80,4</td><td>4.265</td></tr><tr><td>%90</td><td>%94,8</td><td>5.026</td></tr></table>
+<p>Alt ve üst uçlarda seviye değişimi az hacme, ortada çok hacme karşılık gelir. Akaryakıt tanklarında ölçü çubuğunun çizgileri bu yüzden eşit aralıklı değildir.</p>
+<h3>Bombeli alınlar</h3>
+<p>Basınçlı tankların uçları düz değildir. Elipsoidal (2:1) alının hacmi yaklaşık π·D³/24'tür; Ø1.500 mm için bir alın 442 L, iki alın 884 L ekler. Bu, silindirik kısmın 5.301 L'lik hacminin yanında küçümsenecek bir fark değildir.</p>
+<h3>Dolum süresi</h3>
+<p>150 L/dk'lık pompayla boş tank 35 dakikada dolar. Genleşme için tank tamamen doldurulmaz; sıvı yakıtta genellikle hacmin %95'i üst sınır alınır.</p>
+<h3>Sık yapılan hatalar</h3>
+<ul><li>arccos'u derece olarak hesaplayıp formüle yazmak. Açı radyan olmalıdır; yoksa sonuç onlarca kat büyür.</li><li>Dış ölçüleri kullanmak. Et kalınlığı 6 mm olan Ø1.500 tankta bu, hacmi %1,6 fazla gösterir.</li><li>mm³'ten litreye geçerken 10⁶ yerine 10³ ya da 10⁹'a bölmek: 1 L = 10⁶ mm³.</li></ul>
+
 <!--@ flans -->
 <h3>Cıvatayı zorlayan basınç değil, sıkmadır</h3>
 <p>Varsayılan örnekte (DN 100, PN 16, 10 bar) basıncın bir cıvataya getirdiği yük 1,9 kN'dur. Aynı M16 8.8 cıvata tam torkla (yaklaşık 210 N·m) sıkıldığında 81 kN çeker. Yumuşak contada bu kadar sıkmak contayı ezer; tork, contanın dayanabildiği yüzey basıncına göre seçilir. Cıvata kuvveti için <a href="../civata-sikma-torku-tablosu/">sıkma torku</a> aracını kullanabilirsin.</p>

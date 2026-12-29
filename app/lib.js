@@ -233,4 +233,4 @@ const STEPWHY=[
 [/^Çevirme oranı|^Burulma dayanımları|^Mukavemet ve kutupsal/,'Burulmada τ = T / Wp; dolu milde Wp = πd³/16.','kesit'],
 ];
 const _sw=STEPWHY.map(([r,s,a])=>[r,s,a.split(' ')]);
-function stepWhy(t,id){const n=typeof NEDEN==='undefined'?0:NEDEN[id];if(n)for(const [p,s] of n)if(typeof p==='string'?t.startsWith(p):p.test(t))return s;for(const [re,s,a] of _sw)if(a.includes(id)&&re.test(t))return s;return ''}
+function stepWhy(t,id){const n=typeof NEDEN==='undefined'?0:NEDEN[id];if(n){let b=null;for(const r of n){const p=r[0];if(typeof p==='string'?!t.startsWith(p):!p.test(t))continue;if(!b){b=r;if(typeof p!=='string')break}else if(typeof p==='string'&&p.length>b[0].length)b=r}if(b)return b[1]}for(const [re,s,a] of _sw)if(a.includes(id)&&re.test(t))return s;return ''}

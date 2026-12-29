@@ -1,7 +1,7 @@
 // Konu özetlerindeki çözümlü örnek bağlantıları ve örneklerden özete dönüş bağlantısı.
 const fs=require('fs');const D=__dirname+'/';const document={};const localStorage={getItem:()=>null,setItem(){}};
 const J=f=>JSON.parse(fs.readFileSync(D+f));const STEAM=J('steam.json'),IF97=J('if97.json'),R134=J('r134a.json');
-const F=['lib.js',...['',2,3,4,5,6,7,8,9].map(n=>'tools'+n+'.js'),'tables.js','examples.js',...['',2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(n=>'ytu'+n+'.js'),'ornek2.js','ornek3.js','ornek4.js','ornek5.js','theory.js','sozel.js','szfig.js'];
+const F=['lib.js',...['',2,3,4,5,6,7,8,9,10].map(n=>'tools'+n+'.js'),'tables.js','examples.js',...['',2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(n=>'ytu'+n+'.js'),'ornek2.js','ornek3.js','ornek4.js','ornek5.js','theory.js','sozel.js','szfig.js'];
 eval(F.map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+`
 let n=0,hata=0;const H=m=>{hata++;console.log('HATA',m)};const all=exAll(),slug=new Set(all.map(x=>x.slug)),bos=[];
 for(const s of SOZEL){const h=szHTML(s.id,true,'../'),L=[...h.matchAll(/href="..\\/ornekler\\/([^"]+)\\/"/g)].map(m=>m[1]);n++;

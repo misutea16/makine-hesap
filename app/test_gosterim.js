@@ -2,7 +2,7 @@
 // sınır durumları (pH, Fe-C) ve SEKIL2 çizimleri (her rakam çeşidinde NaN yok, etiketler çerçevede).
 const fs=require('fs');const D=__dirname+'/';const document={querySelectorAll:()=>[]};const localStorage={getItem:()=>null,setItem(){}};
 const J=f=>JSON.parse(fs.readFileSync(D+f));const STEAM=J('steam.json'),IF97=J('if97.json'),R134=J('r134a.json');
-const F=['lib.js','neden.js',...['',2,3,4,5,6,7,8,9].map(n=>'tools'+n+'.js'),'tables.js','examples.js',...['',2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(n=>'ytu'+n+'.js'),'sekil2.js','ornek2.js','ornek3.js','ornek4.js','ornek5.js'];
+const F=['lib.js','neden.js',...['',2,3,4,5,6,7,8,9,10].map(n=>'tools'+n+'.js'),'tables.js','examples.js',...['',2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(n=>'ytu'+n+'.js'),'sekil2.js','ornek2.js','ornek3.js','ornek4.js','ornek5.js','ornek6.js'];
 eval(F.map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+`
 let n=0,h=0;const chk=(ok,...a)=>{n++;if(!ok){h++;console.log('HATA',...a)}};const es=(a,b,ad)=>chk(a===b,ad,'beklenen',JSON.stringify(b),'gelen',JSON.stringify(a));
 const T=id=>TOOLS.find(t=>t.id===id),def=t=>Object.fromEntries(t.groups.flatMap(g=>g[1]).map(f=>[f.k,f.d])),calc=(id,o)=>{const t=T(id);return t.calc(Object.assign(def(t),o))};
@@ -22,6 +22,8 @@ chk(!/\\d %/.test(dzl(trn('Verim = 85 %'))),'yüzde önde',dzl(trn('Verim = 85 %
 for(const t of TOOLS){let r;try{r=t.calc(def(t))}catch(e){r=null}chk(r&&!r.err,'varsayılan değerle hesaplanmıyor',t.id,r&&r.err);if(r)bak(t.id,r.steps)}
 for(const x of exAll())if(!x.e.ytu){let r;try{r=exSolve(x)}catch(e){}if(r)bak(x.t.id,r.steps)}
 chk(!eks.size,'nedeni yazılmamış adım',[...eks].slice(0,5))}
+es(stepWhy('Diş dolgunluğu','kilavuz'),'Açılan dişin, temel profildeki en büyük derinliğe oranıdır.','en uzun başlık eşleşmesi');
+chk(stepWhy('Metan oranı','biyogaz')!==stepWhy('Metan','biyogaz'),'metan oranı nedeni');
 /* 4) adımlarda ham alt çizgi veya ham üs kalmaz */
 for(const t of TOOLS){const r=t.calc(def(t)),m=simge(t.id,trHTML(stepsHTML(r.steps,t.id))).replace(/<[^>]+>/g,'');chk(!/[A-Za-zα-ωΑ-Ω]_[A-Za-zα-ω0-9]/.test(m),'ham alt çizgi',t.id,(m.match(/.{12}_.{12}/)||[])[0]);chk(!/NaN|undefined|Infinity/.test(m),'NaN',t.id)}
 /* 5) sınır durumları */

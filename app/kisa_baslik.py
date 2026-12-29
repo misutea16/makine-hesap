@@ -69,4 +69,10 @@ KISA={
 'borudemeti':'Boru Demeti Isı Transferi Hesabı (Zukauskas Bağıntısı)','kanaltasinim':'Dikdörtgen Kanalda Taşınım Hesabı: Hidrolik Çap, Nusselt',
 'ampul':'Ampul Cam Sıcaklığı Hesabı: Doğal Taşınım ve Işınım','ackermann':'Ackermann Direksiyon Geometrisi Hesabı: Dönüş Yarıçapı',
 'aksyuku':'Aks Yükü Dağılımı Hesaplama: Frenleme ve Hızlanma','surusdirenci':'Sürüş Direnci Hesaplama: Yuvarlanma, Hava, Yokuş, İvme',
-'lastik':'Lastik Ölçüsü Hesaplama: Dış Çap ve Hız Göstergesi Farkı','flans':'Flanş Ölçüleri ve Cıvata Yükü Hesabı (EN 1092-1)'}
+'lastik':'Lastik Ölçüsü Hesaplama: Dış Çap ve Hız Göstergesi Farkı','flans':'Flanş Ölçüleri ve Cıvata Yükü Hesabı (EN 1092-1)',
+'torkguc':'Tork, Güç ve Devir Hesaplama: kW, Beygir, N·m','hidrolik':'Hidrolik Silindir Hesaplama: Kuvvet, Hız ve Pompa Gücü',
+'pnomatik':'Pnömatik Silindir Hesaplama: Kuvvet ve Hava Tüketimi','kilavuz':'Kılavuz Matkap Çapı Hesaplama ve Metrik Diş Tablosu',
+'sacbukum':'Sac Büküm Açınım Hesaplama: K Faktörü ve Kuvvet','sackesme':'Sac Kesme ve Delme Kuvveti Hesaplama: Zımba, Boşluk',
+'derincekme':'Derin Çekme Hesabı: Taslak Çapı ve Kademe Sayısı','haddeleme':'Haddeleme Hesabı: Kuvvet, Tork, Güç ve Ezme Miktarı',
+'ekstruzyon':'Ekstrüzyon Hesabı: Oran, Basınç ve Zımba Kuvveti','telcekme':'Tel Çekme Hesabı: Kesit Azalması ve Çekme Kuvveti',
+'kesmekuvveti':'Kesme Kuvveti Hesaplama (Kienzle) ve Motor Gücü','tankhacim':'Tank Hacmi Hesaplama: Yatay ve Dik Silindir, Küre'}

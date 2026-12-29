@@ -1,7 +1,7 @@
 // Sözel sayfaların yapı testi: şıklar, cevap indisleri, araç bağlantıları, dil kuralları.
 const fs=require('fs');const D=__dirname+'/';const STEAM=JSON.parse(fs.readFileSync(D+'steam.json')),IF97=JSON.parse(fs.readFileSync(D+'if97.json')),R134=JSON.parse(fs.readFileSync(D+'r134a.json'));
 const document={};const localStorage={getItem:()=>null,setItem(){}};
-eval(['lib.js','tools.js','tools2.js','tools3.js','tools4.js','tools5.js','tools6.js','tools7.js','tools8.js','tools9.js','theory.js','sozel.js','szfig.js'].filter(f=>fs.existsSync(D+f)).map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+`
+eval(['lib.js','tools.js','tools2.js','tools3.js','tools4.js','tools5.js','tools6.js','tools7.js','tools8.js','tools9.js','tools10.js','theory.js','sozel.js','szfig.js'].filter(f=>fs.existsSync(D+f)).map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+`
 let n=0,hata=0;const H=m=>{hata++;console.log('HATA',m)};
 const ids=new Set(),slugs=new Set();
 for(const s of SOZEL){

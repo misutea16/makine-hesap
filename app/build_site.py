@@ -9,7 +9,7 @@ CFG=json.load(open(os.path.join(ROOT,'site.json')))
 GC=(f'<script data-goatcounter="https://{CFG["goatcounter"]}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if CFG.get('goatcounter') else '')
 DOMAIN=CFG['domain'].rstrip('/')
 css=open(os.path.join(ROOT,'core.css')).read()
-lib=open(os.path.join(ROOT,'lib.js')).read()+'\n'+open(os.path.join(ROOT,'neden.js')).read(); tools=open(os.path.join(ROOT,'tools.js')).read()+'\n'+open(os.path.join(ROOT,'tools2.js')).read()+'\n'+(open(os.path.join(ROOT,'tools3.js')).read() if os.path.exists(os.path.join(ROOT,'tools3.js')) else '')+'\n'+open(os.path.join(ROOT,'tools4.js')).read()+'\n'+open(os.path.join(ROOT,'tools5.js')).read()+'\n'+open(os.path.join(ROOT,'tools6.js')).read()+'\n'+open(os.path.join(ROOT,'tools7.js')).read()+'\n'+open(os.path.join(ROOT,'tools8.js')).read()+'\n'+open(os.path.join(ROOT,'tools9.js')).read()+'\n'+open(os.path.join(ROOT,'examples.js')).read()+'\n'+open(os.path.join(ROOT,'tables.js')).read()+'\n'+open(os.path.join(ROOT,'ytu.js')).read()+'\n'+open(os.path.join(ROOT,'ytu2.js')).read()+'\n'+open(os.path.join(ROOT,'ytu3.js')).read()+'\n'+open(os.path.join(ROOT,'ytu4.js')).read()+'\n'+open(os.path.join(ROOT,'ytu5.js')).read()+'\n'+open(os.path.join(ROOT,'ytu6.js')).read()+'\n'+open(os.path.join(ROOT,'ytu7.js')).read()+'\n'+open(os.path.join(ROOT,'ytu8.js')).read()+'\n'+open(os.path.join(ROOT,'ytu9.js')).read()+'\n'+open(os.path.join(ROOT,'ytu10.js')).read()+'\n'+open(os.path.join(ROOT,'ytu11.js')).read()+'\n'+open(os.path.join(ROOT,'ytu12.js')).read()+'\n'+open(os.path.join(ROOT,'ytu13.js')).read()+'\n'+open(os.path.join(ROOT,'ytu14.js')).read()+'\n'+open(os.path.join(ROOT,'ytu15.js')).read()+'\n'+open(os.path.join(ROOT,'sekil2.js')).read()+'\n'+open(os.path.join(ROOT,'ornek2.js')).read()+'\n'+open(os.path.join(ROOT,'ornek3.js')).read()+'\n'+open(os.path.join(ROOT,'ornek4.js')).read()+'\n'+open(os.path.join(ROOT,'ornek5.js')).read()+'\n'+open(os.path.join(ROOT,'sozel.js')).read()+'\n'+open(os.path.join(ROOT,'szfig.js')).read()+'\n'+open(os.path.join(ROOT,'theory.js')).read(); core=open(os.path.join(ROOT,'core.js')).read()
+lib=open(os.path.join(ROOT,'lib.js')).read()+'\n'+open(os.path.join(ROOT,'neden.js')).read(); tools=open(os.path.join(ROOT,'tools.js')).read()+'\n'+open(os.path.join(ROOT,'tools2.js')).read()+'\n'+(open(os.path.join(ROOT,'tools3.js')).read() if os.path.exists(os.path.join(ROOT,'tools3.js')) else '')+'\n'+open(os.path.join(ROOT,'tools4.js')).read()+'\n'+open(os.path.join(ROOT,'tools5.js')).read()+'\n'+open(os.path.join(ROOT,'tools6.js')).read()+'\n'+open(os.path.join(ROOT,'tools7.js')).read()+'\n'+open(os.path.join(ROOT,'tools8.js')).read()+'\n'+open(os.path.join(ROOT,'tools9.js')).read()+'\n'+open(os.path.join(ROOT,'tools10.js')).read()+'\n'+open(os.path.join(ROOT,'examples.js')).read()+'\n'+open(os.path.join(ROOT,'tables.js')).read()+'\n'+open(os.path.join(ROOT,'ytu.js')).read()+'\n'+open(os.path.join(ROOT,'ytu2.js')).read()+'\n'+open(os.path.join(ROOT,'ytu3.js')).read()+'\n'+open(os.path.join(ROOT,'ytu4.js')).read()+'\n'+open(os.path.join(ROOT,'ytu5.js')).read()+'\n'+open(os.path.join(ROOT,'ytu6.js')).read()+'\n'+open(os.path.join(ROOT,'ytu7.js')).read()+'\n'+open(os.path.join(ROOT,'ytu8.js')).read()+'\n'+open(os.path.join(ROOT,'ytu9.js')).read()+'\n'+open(os.path.join(ROOT,'ytu10.js')).read()+'\n'+open(os.path.join(ROOT,'ytu11.js')).read()+'\n'+open(os.path.join(ROOT,'ytu12.js')).read()+'\n'+open(os.path.join(ROOT,'ytu13.js')).read()+'\n'+open(os.path.join(ROOT,'ytu14.js')).read()+'\n'+open(os.path.join(ROOT,'ytu15.js')).read()+'\n'+open(os.path.join(ROOT,'sekil2.js')).read()+'\n'+open(os.path.join(ROOT,'ornek2.js')).read()+'\n'+open(os.path.join(ROOT,'ornek3.js')).read()+'\n'+open(os.path.join(ROOT,'ornek4.js')).read()+'\n'+open(os.path.join(ROOT,'ornek5.js')).read()+'\n'+open(os.path.join(ROOT,'ornek6.js')).read()+'\n'+open(os.path.join(ROOT,'sozel.js')).read()+'\n'+open(os.path.join(ROOT,'szfig.js')).read()+'\n'+open(os.path.join(ROOT,'theory.js')).read(); core=open(os.path.join(ROOT,'core.js')).read()
 steam=open(os.path.join(ROOT,'steam.json')).read(); if97=open(os.path.join(ROOT,'if97.json')).read(); r134=open(os.path.join(ROOT,'r134a.json')).read()
 
 # araç meta verilerini node ile çıkar (başlık, açıklama, teori html)
@@ -100,8 +100,8 @@ def strip_theory(js):
     # Araçların konu anlatımı sayfada statik HTML olarak var; temel pakette boşaltılır (acorn gerekir: npm i acorn).
     try: return subprocess.run(['node',os.path.join(ROOT,'strip_theory.js')],input=js,capture_output=True,text=True,check=True).stdout
     except Exception as e: print('UYARI: theory boşaltılamadı, tam paket kullanılıyor:',e); return js
-TOOLF=['tools.js','tools2.js','tools3.js','tools4.js','tools5.js','tools6.js','tools7.js','tools8.js','tools9.js','tables.js']
-ICF=['examples.js']+[f'ytu{n}.js' for n in ['',2,3,4,5,6,7,8,9,10,11,12,13,14,15]]+['sekil2.js','ornek2.js','ornek3.js','ornek4.js','ornek5.js','sozel.js']
+TOOLF=['tools.js','tools2.js','tools3.js','tools4.js','tools5.js','tools6.js','tools7.js','tools8.js','tools9.js','tools10.js','tables.js']
+ICF=['examples.js']+[f'ytu{n}.js' for n in ['',2,3,4,5,6,7,8,9,10,11,12,13,14,15]]+['sekil2.js','ornek2.js','ornek3.js','ornek4.js','ornek5.js','ornek6.js','sozel.js']
 _szi=json.dumps([{k:s[k] for k in ('id','slug','name','course')} for s in EXD['sz']],ensure_ascii=False)
 PARTS={
  'temel.js':f"const STEAM={steam},IF97={if97},R134={r134};\nwindow.MH_FB={json.dumps(CFG.get('feedback',''))};\n{lib}\n"+strip_theory('\n'.join(rd(f) for f in TOOLF))+'\n',
@@ -128,6 +128,7 @@ def w(path,content):
 KW=re.compile(r'hesap|hesab|tablo|dönüştür|diyagram',re.I)
 MARKA=' | Makine Hesap'
 from kisa_baslik import KISA
+from yakin import YAKIN
 def seo_title(t,tid=None):
     """Arama başlığı: varsa kısa hâli; anahtar kelime 'Hesaplama' yoksa ilk bölüme eklenir; marka yalnızca sığarsa."""
     if tid in KISA: t=KISA[tid]
@@ -153,7 +154,9 @@ def tool_desc(t):
 def related(t):
     sz=[z for z in EXD['sz'] if z['course']==t['course']]
     out=''.join(f'<p class="szlink"><a href="../{z["slug"]}/">{html.escape(z["title"])}</a>: dersin kısa konu özeti, çoktan seçmeli test ve açık uçlu sınav soruları.</p>' for z in sz)
-    rs=[r for r in META if r['course']==t['course'] and r['slug']!=t['slug']][:8]
+    # aynı dersin araçlarından sıradaki 8 tanesi (sona gelince başa döner): her araca eşit sayıda iç bağlantı gelir
+    L=[r for r in META if r['course']==t['course']]; k=[r['slug'] for r in L].index(t['slug']); rs=(L[k+1:]+L[:k])[:8]
+    ya=[r for i in YAKIN.get(t['id'],[]) for r in META if r['id']==i and r['slug']!=t['slug']]; rs=(ya+[r for r in rs if r not in ya])[:10]
     if rs: out+='<h2>İlgili hesap araçları</h2><ul class="exlinks">'+''.join(f'<li><a href="../{r["slug"]}/">{html.escape(r["title"])}</a></li>' for r in rs)+'</ul>'
     return out
 ld=lambda d: '<script type="application/ld+json">'+json.dumps(d,ensure_ascii=False)+'</script>'
