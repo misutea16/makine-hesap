@@ -48,7 +48,7 @@ const SAD=new Set(['EX','EXVB','SEKIL2','SEKILA','SOZEL','EXDIG']);
 const Y=[];/* sınav sorusu çağrıları, sırayla */
 for(const n of O.D){const c=n.expression;if(!c||c.type!=='CallExpression')throw new Error('tanınmayan ifade: '+G.ornekler.slice(n.start,n.start+80));
   const f=c.callee.name;if(f==='ex2Add'||/^SOZEL\.push/.test(G.ornekler.slice(n.start,n.start+10)))continue;
-  if(f!=='ytu'&&f!=='Q2')throw new Error('tanınmayan çağrı: '+f);Y.push({host:c.arguments[0].value,kod:G.ornekler.slice(n.start,n.end),...adlar(n)})}
+  if(f==='szFormAd')continue;/* özet başlıklarını düzenler; araç ve örnek sayfalarında gerekmez */if(f!=='ytu'&&f!=='Q2')throw new Error('tanınmayan çağrı: '+f);Y.push({host:c.arguments[0].value,kod:G.ornekler.slice(n.start,n.end),...adlar(n)})}
 const ortakOB=O.B.filter(b=>!SAD.has(b.ad[0]));
 /* ortak dosyaya giren örnek işlevleri; exFig (şema çizimleri) statik sayfada hazır olduğu için boş bırakılır */
 const kokO=['exAll','exSolve','exDetailHTML','exHref','exListHref','sinavHref','ytu','byIdT','tdef','svgAc','figT','szGeri','szHref','szBy'];

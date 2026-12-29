@@ -240,7 +240,7 @@ function stepWhy(t,id){const n=typeof NEDEN==='undefined'?0:NEDEN[id];if(n){let 
 /* Türkçe karakter, büyük-küçük harf, alt/üst simge ve noktalama farkını yok sayar: "Kâğıt (A₄)" → "kagit a4" */
 const araNorm=s=>String(s).replace(/<[^>]+>/g,' ').toLocaleLowerCase('tr').normalize('NFKD').replace(/[\u0300-\u036f'’‘]/g,'').replace(/ı/g,'i').replace(/([a-z])[-–](\d)/g,'$1$2').replace(/[^a-z0-9α-ω.%/=]+/g,' ').replace(/\.(?!\d)/g,' ').replace(/ +/g,' ').trim();
 /* aramada ayırt edici olmayan sözcükler; yalnız bunlar yazılmışsa atılmaz */
-const ARADUR=new Set('hesap hesabi hesaplama hesaplamasi hesapla hesaplayici hesaplari nasil nedir ne ve ile icin formulu formul formulleri online araci arac bir bu sorusu sorulari soru sorular ornek ornegi ornekler ornekleri cozumlu cozumu konusu konu ozeti ozet'.split(' '));
+const ARADUR=new Set('hesap hesabi hesaplama hesaplamasi hesapla hesaplayici hesaplari nasil nedir ne ve ile icin online araci arac bir bu sorusu sorulari soru sorular ornek ornegi ornekler ornekleri cozumlu cozumu konusu konu ozeti ozet'.split(' '));
 const araSoz=q=>{const a=araNorm(q).split(' ').filter(Boolean),b=a.filter(w=>!ARADUR.has(w));return b.length?b:a};
 /* bir sözcüğün puanı: addaki ve sözcük başındaki eşleşme daha değerlidir; sözcük içi eşleşme en az 4 harf ister. Çoğul ve iyelik eki atılmış hâli de denenir (kirişler → kiriş). */
 const araPuan1=(ad,an,w)=>ad.includes(' '+w+' ')?(ad.startsWith(' '+w)?10:9):ad.includes(' '+w)?(ad.startsWith(' '+w)?8:7):w.length>3&&ad.includes(w)?4:an.includes(' '+w+' ')?3:w.length>1&&an.includes(' '+w)?2:w.length>3&&an.includes(w)?1:0;
