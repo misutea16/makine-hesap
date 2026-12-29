@@ -446,6 +446,6 @@ parts:(()=>{const S=V=>{const A=Math.PI*V.d**2/4,sig=70000*23e-6*V.dT,F=sig*A,te
 {p:30,q:'Montajda 0,2 mm boşluk bırakılsaydı pim çapı ne olurdu?',calc:V=>{const s=S(V);return {steps:[`Serbest uzama ${fmt(s.dl,4)} mm, boşluk 0,2 mm → engellenen uzama = ${fmt(Math.max(0,s.dl-.2),4)} mm`,`Kuvvet: F = (δ_T − 0,2)·E·A/L = ${fmt(Math.max(0,s.dl-.2),4)}·70 000·${fmt(s.A,2)}/1000 = ${fmt(s.F2,0)} N`,`Pim çapı: d_p = √(4·F/(2·τ_em·π)) = ${fmt(s.dp2,2)} mm`],kpis:[['Boşluklu durumda pim çapı',s.dp2,'mm',2]]}},a:['Boşluklu durumda pim çapı'],txt:'Küçük bir montaj boşluğu, termal kuvveti ve dolayısıyla gereken pim çapını belirgin şekilde azaltır.'}]})()});;const _e=EX.kesit[0];EX.kesit=_d;_d[7]=_e}
 EXVB["kesit-8"]="2 54 536 155";
 
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

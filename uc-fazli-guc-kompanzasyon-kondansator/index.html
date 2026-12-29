@@ -399,7 +399,7 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <table><tr><th>Mevcut cos φ</th><th>Hedef 0,95</th><th>Hedef 0,98</th></tr><tr><td>0,60</td><td>1,005</td><td>1,130</td></tr><tr><td>0,70</td><td>0,692</td><td>0,817</td></tr><tr><td>0,80</td><td>0,421</td><td>0,547</td></tr><tr><td>0,90</td><td>0,156</td><td>0,281</td></tr></table>
 <p>75 kW yük ve cos φ = 0,70 için hedef 0,98 seçilirse 75·0,817 = 61 kVAr gerekir.</p>
 <h3 id="b-hedefi-kac-secmeli">Hedefi kaç seçmeli?</h3>
-<p>cos φ = 0,95'te reaktif/aktif oranı %33, 0,98'de %20'dir. Kurulu gücü 50 kVA ve üstündeki işletmede endüktif sınır %20 olduğundan 0,95 yetmez. 1'e çok yaklaşmak da sakıncalıdır: yük azaldığında kondansatörler devrede kalırsa tesis <b>kapasitife</b> geçer. Kademeli, otomatik ayarlı pano bu yüzden kullanılır.</p>
+<p>cos φ = 0,95’te reaktif/aktif oranı %33, 0,98’de %20’dir. Kurulu gücü 50 kVA ve üstündeki işletmede endüktif sınır %20 olduğundan 0,95 yetmez. 1’e çok yaklaşmak da sakıncalıdır: yük azaldığında kondansatörler devrede kalırsa tesis <b>kapasitife</b> geçer. Kademeli, otomatik ayarlı pano bu yüzden kullanılır.</p>
 <h3 id="b-yildiz-mi-ucgen-mi">Yıldız mı, üçgen mi?</h3>
 <p>Üçgen bağlı kondansatöre √3 kat büyük gerilim gelir; aynı kVAr için kapasite <b>üçte bire</b> iner. Alçak gerilimde bu yüzden üçgen bağlantı yaygındır.</p>
 <h3 id="b-dikkat-edilecek-noktalar">Dikkat edilecek noktalar</h3>
@@ -420,6 +420,6 @@ return {main:['Gerekli kondansatör gücü, Q_c',Qc,'kVAr',2],kpis:[['Mevcut hat
 steps:[`Hat akımı: I = P/(√3·V·cos φ) = ${sig(v.P*1000)}/(√3·${sig(v.V)}·${sig(v.pf1)}) = ${fmt(I1,2)} A`,`Reaktif güç: Q₁ = P·tan φ₁ = ${sig(v.P)}·${fmt(t1,4)} = ${fmt(Q1,2)} kVAr`,`Kondansatör gücü: Q_c = P(tan φ₁ − tan φ₂) = ${sig(v.P)}·(${fmt(t1,4)} − ${fmt(t2,4)}) = ${fmt(Qc,2)} kVAr`,`Üçgen bağlantı: Q_c = 3·ω·C·V² → C = ${fmt(CD*1e6,1)} µF ; yıldız: Q_c = ω·C·V² → C = ${fmt(CY*1e6,1)} µF`,`Yeni akım: ${fmt(I2,2)} A ; kayıplar I² ile orantılı olduğu için %${fmt((1-(I2/I1)**2)*100,1)} azalır`]}},
 theory:''});
 NEDEN.ucfaz=[['Hat akımı','Aynı güç için cos φ küçüldükçe hatta daha çok akım dolaşır.'],['Reaktif güç','Motorun manyetik alanı için gerekir; iş yapmaz ama akımı büyütür.'],['Kondansatör gücü','İki reaktif güç arasındaki farkı kondansatör sağlar.'],['Üçgen bağlantı','Üçgende kondansatörün uçlarında faz arası gerilim vardır; aynı güç için üçte bir sığa yeter.'],['Yeni akım','Aktif güç değişmez, yalnız hatta dolaşan akım azalır.']];
-}</script><script defer src="../ortak.js?v=78d015409d"></script><script defer src="../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../ortak.js?v=e113fc2cbc"></script><script defer src="../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

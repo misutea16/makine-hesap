@@ -428,6 +428,6 @@ return {main:['En büyük kablo kuvveti',Math.max(...T),'kN',3],kpis:T.map((t,i)
 steps:[...E.map((p,i)=>`Birim vektör u_A${'BCD'[i]} = (${'BCD'[i]} − A)/|${'BCD'[i]} − A| = (${u[i].map(x=>nz(x,4)).join(', ')}) ; |AB| = ${nz(vlen(vsub(p,A)),4)} m`),`Denge: T_AB·u_AB + T_AC·u_AC + T_AD·u_AD + F = 0, F = (${L.map(x=>nz(x)).join(', ')}) kN`,`ΣFx = 0, ΣFy = 0, ΣFz = 0 → 3 bilinmeyenli doğrusal sistem (det = ${nz(D,4)})`,`Çözüm: ${T.map((t,i)=>`T_A${'BCD'[i]} = ${nz(t,4)} kN`).join(' ; ')}`]}},
 theory:''});
 NEDEN.kablo3b=[['Denge','Her kablonun birim vektörü bulunur ve A düğümünde üç yönde denge yazılır.'],['Çözüm','Üç denklem üç kablo kuvvetini verir; eksi çıkan kablo gevşektir, çünkü kablo basma taşımaz.']];
-}</script><script defer src="../ortak.js?v=78d015409d"></script><script defer src="../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../ortak.js?v=e113fc2cbc"></script><script defer src="../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

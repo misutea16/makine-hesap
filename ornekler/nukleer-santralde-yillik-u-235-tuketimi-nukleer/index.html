@@ -405,7 +405,7 @@ const F=(k,l,u,d,o)=>({k,l,u,d,o});
 TOOLS.push({id:'nukleer',slug:'nukleer-santral-uranyum-235-yakit-ihtiyaci',name:'Nükleer yakıt ihtiyacı',course:32,
 title:'Nükleer Santral: Fisyona Uğrayan U-235 Miktarı, Zenginleştirilmiş Yakıt ve Eşdeğer Kömür',
 desc:'Elektrik gücü, verim ve kapasite faktöründen yıllık ısıl enerji, fisyona uğrayan U-235 kütlesi, gereken zenginleştirilmiş uranyum, aynı ısı için yakılması gereken karbon (kömür) ve önlenen CO₂.',
-intro:'Santralin net elektrik gücünü, ısıl verimini ve kapasite faktörünü gir. 1 kg U-235’in tamamen fisyonu 6,73 × 10¹⁰ kJ ısı verir (ders sunusu). Zenginleştirme oranı, yakıttaki U-235 payıdır.',
+intro:'Santralin net elektrik gücünü, ısıl verimini ve kapasite faktörünü gir. 1 kg U-235’in tamamen fisyonu için ders kitaplarında yaygın olan 6,73 × 10¹⁰ kJ değeri kullanılır. Zenginleştirme oranı, yakıttaki U-235 payıdır.',
 icon:'<circle cx="26" cy="26" r="5" fill="var(--hot)"/><ellipse cx="26" cy="26" rx="20" ry="8" fill="none" stroke="var(--co)" stroke-width="2.5"/><ellipse cx="26" cy="26" rx="20" ry="8" fill="none" stroke="var(--co)" stroke-width="2.5" transform="rotate(60 26 26)"/><ellipse cx="26" cy="26" rx="20" ry="8" fill="none" stroke="var(--co)" stroke-width="2.5" transform="rotate(120 26 26)"/>',
 groups:[['Santral',[F('P','Net elektrik gücü','MW',4800),F('eta','Isıl verim','%',33),F('kf','Kapasite faktörü','%',83)]],['Yakıt',[F('zen','Zenginleştirme (U-235 oranı)','%',4),F('ef','U-235 fisyon enerjisi','kJ/kg',6.73e10),F('HVk','Karşılaştırma: kömür/karbon ısıl değeri','kJ/kg',32800),F('Ck','Kömürün karbon oranı','%',100)]]],
 calc(v){if(v.eta<=0||v.eta>100||v.kf<=0||v.kf>100||v.zen<=0||v.zen>100)return {err:'Verim, kapasite faktörü ve zenginleştirme 0–100 % arasında olmalı.'};
@@ -417,6 +417,6 @@ calc(v){if(v.eta<=0||v.eta>100||v.kf<=0||v.kf>100||v.zen<=0||v.zen>100)return {e
 theory:''});
 NEDEN.nukleer=[['Yıllık elektrik','Kurulu güç, yıldaki saat ve kapasite faktörüyle çarpılır.'],['Yıllık ısı','Elektrik verime bölünür; reaktörün ürettiği toplam ısı budur.'],['Fisyona uğrayan','Isı, 1 kg U-235’in tam fisyonundan çıkan enerjiye bölünür.'],['Zenginleştirilmiş','Yakıtın yalnız birkaç yüzdesi U-235’tir; gereken toplam uranyum bu orana bölünerek bulunur.'],['Eşdeğer kömür','Aynı ısıyı veren kömür miktarı ve onun CO₂’si.'],['Enerji yoğunluğu','Kütle başına enerji milyonlarca kat fazladır; yakıt taşıma ve depolama bu yüzden küçüktür.']];
 EX.nukleer=[];EX.nukleer[1]={"t":"Nükleer santralde yıllık U-235 tüketimi","v":{"P":1200,"eta":34,"kf":90,"zen":3.5,"ef":67300000000,"HVk":32800,"Ck":100}};
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

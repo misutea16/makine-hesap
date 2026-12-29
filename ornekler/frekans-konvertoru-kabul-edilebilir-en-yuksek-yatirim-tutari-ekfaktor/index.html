@@ -449,6 +449,6 @@ parts:(()=>{const S=V=>{const i=V.i/100,g=V.g/100,kWh=V.Pm*V.h*V.s/100,A1=kWh*V.
 {p:35,q:'Konvertörün piyasa fiyatı, bulduğunuz en yüksek tutarın yaklaşık %70’i kadardır (10 000 TL’ye yuvarlanmış). Bu fiyat için net bugünkü değeri ve basit geri ödeme süresini bulunuz.',calc:V=>{const s=S(V);return {steps:[`Piyasa fiyatı: I ≈ 0,70·${ekM(s.P)} → ${ekN(s.Iv)} TL`,`NBD = P − I = ${ekM(s.P)} − ${ekN(s.Iv)} = ${ekM(s.NBD)} TL`,`Basit geri ödeme (zamlı tasarruflarla): n = ln(1 + I·g/A₁)/ln(1 + g) = ${fmt(s.nb,3)} yıl`],kpis:[['Net bugünkü değer, NBD',s.NBD,'TL',2],['Basit geri ödeme süresi',s.nb,'yıl',3]]}},a:['Net bugünkü değer, NBD','Basit geri ödeme süresi']}]})()});;const _e=EX.ekfaktor[0];EX.ekfaktor=_d;_d[0]=_e}
 EXVB["ekfaktor-1"]="2 18 610 211";
 
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

@@ -455,6 +455,6 @@ const pwSteps=(V,s,X,k)=>[`Yakıt (geometrik): P_F = F₁·[1 − (1 + e)ⁿ(1 +
 {p:30,q:'B kazanı için yapılan ek yatırımın geri ödeme oranını (iç kârlılık oranı) bulunuz ve sonucu yorumlayınız.',calc:V=>{const s=S(V),r1=Math.floor(s.r*100)/100,r2=r1+.01,n1=ekNPV(s.cf,r1),n2=ekNPV(s.cf,r2);return {steps:[`Fark akışı (B − A): 0. yıl −${ekN(V.IB-V.IA)} TL; t. yıl tasarruf = (F_A − F_B)(1 + e)^(t−1) + (M_A − M_B) + (G_A − G_B)(t − 1); son yıl + (S_B − S_A)`,`1. yıl tasarrufu ${ekM(s.cf[1])} TL, ${V.n}. yıl ${ekM(s.cf[V.n])} TL`,`r₁ = %${fmt(r1*100,0)} → BD = ${ekM(n1)} ; r₂ = %${fmt(r2*100,0)} → BD = ${ekM(n2)}`,`Enterpolasyon: r ≈ r₁ + (r₂ − r₁)·BD₁/(BD₁ − BD₂) = %${fmt((r1+(r2-r1)*n1/(n1-n2))*100,3)} (kesin çözüm %${fmt(s.r*100,3)})`,`r ${s.r>=s.i?'≥':'<'} i = %${num_(V.i)} → ek yatırım ${s.r>=s.i?'kârlıdır, B seçilmelidir':'kârlı değildir, A seçilmelidir'}`],kpis:[['Ek yatırımın geri ödeme oranı, r',s.r*100,'%',2]]}},a:['Ek yatırımın geri ödeme oranı, r'],txt:'Ek yatırımın geri ödeme oranı sermaye maliyetinden büyükse pahalı alternatif seçilir. Bu sonuç bugünkü değer karşılaştırmasıyla her zaman aynı çıkar.'}]})()});;const _e=EX.eknakit[0];EX.eknakit=_d;_d[1]=_e}
 EXVB["eknakit-2"]="20 11 591 214";
 
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

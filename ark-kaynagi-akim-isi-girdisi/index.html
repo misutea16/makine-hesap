@@ -398,7 +398,7 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <table><tr><th>Elektrot</th><th>Akım [A]</th><th>Sac kalınlığı</th></tr><tr><td>Ø2,5</td><td>60–100</td><td>2–4 mm</td></tr><tr><td>Ø3,25</td><td>90–140</td><td>4–6 mm</td></tr><tr><td>Ø4</td><td>140–190</td><td>6–10 mm</td></tr><tr><td>Ø5</td><td>190–250</td><td>10 mm üstü</td></tr></table>
 <p>Tavan ve dik kaynakta akım yatay değerin %10–20 altına çekilir; yoksa erimiş metal akar.</p>
 <h3 id="b-isi-girdisini-nasil-ayarlarsin">Isı girdisini nasıl ayarlarsın?</h3>
-<p>Varsayılan örnekte (202,5 A, 24 V, 150 mm/dk) ısı girdisi 1,56 kJ/mm'dir. Kaynak hızı iki katına çıkarsa 0,78 kJ/mm'ye iner. Isı girdisi çok küçükse dikiş hızlı soğur ve sertleşir, çok büyükse tane irileşir, tokluk düşer ve parça çarpılır. Kalın parçada ön ısıtma, akımı artırmadan soğumayı yavaşlatır.</p>
+<p>Varsayılan örnekte (202,5 A, 24 V, 150 mm/dk) ısı girdisi 1,56 kJ/mm’dir. Kaynak hızı iki katına çıkarsa 0,78 kJ/mm’ye iner. Isı girdisi çok küçükse dikiş hızlı soğur ve sertleşir, çok büyükse tane irileşir, tokluk düşer ve parça çarpılır. Kalın parçada ön ısıtma, akımı artırmadan soğumayı yavaşlatır.</p>
 <h3 id="b-yontemlerin-isil-verimi">Yöntemlerin ısıl verimi</h3>
 <table><tr><th>Yöntem</th><th>η</th></tr><tr><td>Tozaltı</td><td>1,0</td></tr><tr><td>Örtülü elektrot, MIG/MAG</td><td>0,8</td></tr><tr><td>TIG</td><td>0,6</td></tr></table>
 <h3 id="b-sik-yapilan-hatalar">Sık yapılan hatalar</h3>
@@ -421,6 +421,6 @@ steps:[`Tablo: t = ${sig(v.t)} mm için elektrot çapı d = ${sig(r[2])}${r[2]!=
 table:{head:['Sac kalınlığı [mm]','Elektrot çapı [mm]'],rows:[['1 – 2','1,5 – 2,5'],['3','3,25'],['4 – 5','3,25 – 4'],['6 – 12','4 – 5'],['> 12','5 ve üstü']]}}},
 theory:''});
 NEDEN.arkkaynak=[['Tablo','Elektrot çapı sac kalınlığına göre seçilir; ince saca kalın elektrot sacı deler.'],['Ampirik bağıntı','Akım elektrot çapıyla orantılıdır; K ince sacda küçük seçilir.'],['Ark gücü','Arkta harcanan elektrik gücünün η kadarı parçaya geçer, kalanı çevreye yayılır.'],['Isı girdisi','Dikişin 1 mm’sine giren enerji. Kaynak hızı arttıkça azalır; soğuma hızını ve çarpılmayı belirler.']];
-}</script><script defer src="../ortak.js?v=78d015409d"></script><script defer src="../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../ortak.js?v=e113fc2cbc"></script><script defer src="../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

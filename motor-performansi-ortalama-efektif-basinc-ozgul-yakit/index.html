@@ -417,6 +417,6 @@ return {main:['Efektif güç, P_e',Pe,'kW',2],kpis:[['Strok hacmi (toplam)',Vh*1
 steps:[`Strok hacmi: V_h = z·(πD²/4)·s = ${v.z}·(π·${sig(v.D/1000)}²/4)·${sig(v.s/1000)} = ${fmt(Vh*1e6,1)} cm³ ; yanma odası V_c = V_h1/(ε − 1) = ${fmt(Vc*1e6,1)} cm³`,`Güç: P_e = 2π·n·T/60 = 2π·${sig(v.n)}·${sig(v.T)}/60 = ${fmt(Pe,2)} kW`,`Ortalama efektif basınç: p_me = P_e·i/(V_h·n/60) (i = ${i}) = ${fmt(pme,2)} bar`,`Özgül yakıt tüketimi: b_e = B/P_e = ${sig(v.B)}/${fmt(Pe,2)} = ${fmt(be,1)} g/kWh`,`Efektif verim: η_e = P_e/(ṁ_y·H_u) = 3600/(b_e·H_u) = ${fmt(ne*100,2)} %`,`Hacimsel verim: η_v = ṁ_hava/(ρ·V_h·n/(60·i)) = ${fmt(nv*100,2)} %`,`Hava fazlalık: λ = (ṁ_hava/ṁ_y)/(A/F)_st = ${fmt(lam,3)}`]}},
 theory:''});
 NEDEN.motorperf=[['Strok hacmi','Pistonların süpürdüğü toplam hacim; motorun litre olarak söylenen büyüklüğü.'],['Güç','Moment dinamometrede ölçülür, devirle çarpılarak güce geçilir.'],['Ortalama efektif','Farklı büyüklükteki motorları karşılaştırmaya yarar; 4 zamanlıda iki devirde bir iş alındığı için i = 2’dir.'],['Özgül yakıt','1 kWh iş için yakılan yakıt; küçükse motor ekonomiktir.'],['Efektif verim','Yakıtın enerjisinin mile ulaşan bölümü.'],['Hacimsel verim','Silindire gerçekten giren havanın, girebilecek olana oranı.'],['Hava fazlalık','1’den küçükse karışım zengin, büyükse fakirdir.']];
-}</script><script defer src="../ortak.js?v=78d015409d"></script><script defer src="../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../ortak.js?v=e113fc2cbc"></script><script defer src="../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

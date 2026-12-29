@@ -444,6 +444,6 @@ parts:(()=>{const S=V=>{const b=V.b/1000,tau=.3*(V.U1+V.U2)/b,y0=b*V.U2/(V.U1+V.
 {p:20,q:'Birim genişlik başına net debiyi bulunuz.',calc:V=>{const s=S(V);return {steps:[`Debi: q = ∫₀ᵇ u dy = −U₂·b + (U₁ + U₂)·b/2 = (U₁ − U₂)·b/2 = ${fmt(V.U1-V.U2,2)}·${fmt(s.b,4)}/2 = ${fmt(s.q*1000,4)} L/s·m`,`${s.q>=0?'Net akış +x yönündedir.':'Net akış −x yönündedir.'}`],kpis:[['Birim genişlik debisi, q',s.q*1000,'L/(s·m)',4]]}},a:['Birim genişlik debisi, q']}]})()});;const _e=EX.akim[0];EX.akim=_d;_d[2]=_e}
 EXVB["akim-3"]="16 15 603 190";
 
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

@@ -447,6 +447,6 @@ const P=(d,c=co,w=2,f='none',da)=>`<path d="${d}" fill="${f}" stroke="${c}" stro
 const A=yAr;
 const n1=x=>+(+x).toFixed(1);
 return [186,(V,T)=>{const v=s=>String(s).trim().split(/\s+/).map(Number),a=v(V.A),b=v(V.B),p=q=>[-q[0]*.55+q[1],q[0]*.38-q[2]],S=[[0,0,0],a,b].map(p),xs=S.map(z=>z[0]),ys=S.map(z=>z[1]),k=Math.min(230/Math.max(1,Math.max(...xs)-Math.min(...xs)),118/Math.max(1,Math.max(...ys)-Math.min(...ys))),ox=200-k*(Math.max(...xs)+Math.min(...xs))/2,oy=88-k*(Math.max(...ys)+Math.min(...ys))/2,w=z=>[n1(ox+k*z[0]),n1(oy+k*z[1])],[O,Aq,Bq]=S.map(w),e=(d,t)=>{const u=p(d),m=Math.hypot(...u),z=[n1(O[0]+34*u[0]/m),n1(O[1]+34*u[1]/m)];return A(O[0],O[1],z[0],z[1],mut,1.4)+T(n1(z[0]+9*u[0]/m),n1(z[1]+9*u[1]/m+4),t)},y=z=>T(z[0]+(z[0]>=O[0]?10:-10),z[1]+(z[1]>O[1]?12:-2),z===Aq?'A':'B',z[0]>=O[0]?'start':'end',1);return P(`M${O.join(' ')}L${Aq.join(' ')}L${Bq.join(' ')}Z`,mut,1,l1)+e([1,0,0],'x')+e([0,1,0],'y')+e([0,0,1],'z')+A(...O,...Aq)+A(...O,...Bq,co)+y(Aq)+y(Bq)}]})();
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

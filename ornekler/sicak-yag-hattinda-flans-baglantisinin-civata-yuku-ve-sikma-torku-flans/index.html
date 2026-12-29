@@ -468,6 +468,6 @@ parts:(()=>{const S=V=>TC('flans',{pn:V.pn,dn:V.dn,p:V.p,dc:0,cl:'8.8'});return 
 {p:35,q:'Gereken montaj ön gerilmesini ve sıkma torkunu bulunuz. Ön gerilmenin iç basınçtan gelen cıvata yüküne oranını hesaplayarak bağlantının sızdırmazlığını yorumlayınız.',calc:V=>{const f=S(V),d=f.kpis.find(k=>k[0]==='Cıvata boyutu')[1],r=TC('sikma',{d,cl:'8.8',mu:'0,12 (hafif yağlı, normal)',nu:0.9}),FM=kNum(r,'Montaj ön'),Fb=f.main[1],o=FM/Fb;return {steps:[...r.steps,`Oran: F_M/F_b = ${fmt(FM,2)}/${fmt(Fb,3)} = ${fmt(o,2)} ; ön gerilme basınç yükünün çok üzerinde olduğu için conta, işletmede de sıkıştırılmış kalır`],kpis:[KP(r,'Montaj ön'),MP(r),['Ön gerilme / basınç yükü',o,'',3]]}},a:['Montaj ön gerilmesi, F_M','Sıkma torku, M_A','Ön gerilme / basınç yükü'],txt:'Flanş cıvatasında asıl yük, iç basınçtan çok contayı sıkıştırmak için verilen ön gerilmedir; tork anahtarının saçılması bu ön gerilmeyi doğrudan etkiler.'}]})()});;const _e=EX.flans[0];EX.flans=_d;_d[0]=_e}
 EXVB["flans-1"]="30 14 550 161";
 
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

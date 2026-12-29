@@ -470,6 +470,6 @@ parts:(()=>{const S=V=>{const T1=300,P1=95,T2=T1*V.r**(yk-1),P2=P1*V.r**yk,T3=T2
 {p:40,q:'Isı verme ve ısı atma işlemlerindeki tersinmezliği ve çevrimin toplam tersinmezliğini bulunuz.',calc:V=>{const s=S(V);return {steps:[`Entropi değişimi (2→3): s₃ − s₂ = cv·ln(T₃/T₂) = 0,718·ln(${fmt(s.T3,2)}/${fmt(s.T2,2)}) = ${fmt(s.s32,5)} kJ/kg·K`,`Isı verme tersinmezliği: i₂₃ = T₀·[(s₃ − s₂) − q_giren/T_H] = 290·[${fmt(s.s32,5)} − ${V.q}/1800] = ${fmt(s.xin,2)} kJ/kg`,`Isı atma tersinmezliği: i₄₁ = T₀·[(s₁ − s₄) + q_çıkan/T₀] = 290·[−${fmt(s.s32,5)} + ${fmt(s.qo,2)}/290] = ${fmt(s.xout,2)} kJ/kg`,`Toplam: i = i₂₃ + i₄₁ = ${fmt(s.xt,2)} kJ/kg (izentropik işlemlerde tersinmezlik yoktur)`],kpis:[['Isı vermedeki tersinmezlik, i₂₃',s.xin,'kJ/kg',2],['Isı atmadaki tersinmezlik, i₄₁',s.xout,'kJ/kg',2],['Toplam tersinmezlik',s.xt,'kJ/kg',2]]}},a:['Isı vermedeki tersinmezlik, i₂₃','Isı atmadaki tersinmezlik, i₄₁','Toplam tersinmezlik'],txt:'s₁ − s₄ = −(s₃ − s₂) olur, çünkü iki sabit hacim işlemi arasındaki işlemler izentropiktir.'}]})()});;const _e=EX.cevrim[0];EX.cevrim=_d;_d[10]=_e}
 EXVB["cevrim-11"]="43 9 597 238";
 
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

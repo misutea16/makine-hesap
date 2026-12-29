@@ -431,6 +431,6 @@ parts:(()=>{const S=V=>{const r1=ARC_TAB.find(z=>V.t1<=z[1]),r2=ARC_TAB.find(z=>
 {p:40,q:'İnce saclar için gereken akımı bulunuz. Bu saclar kullanılan akımla kaynak edilirse dikiş kalitesi nasıl olur?',calc:V=>{const s=S(V),hi=V.Iu>s.I2b*1.05;return {steps:[`t = ${V.t2} mm → d = ${sig(s.r2[2])} – ${sig(s.r2[3])} mm ; I = ${V.K2}·d = ${fmt(s.I2a,1)} – ${fmt(s.I2b,1)} A`,hi?`${V.Iu} A önerilen aralığın üstündedir: ince sac delinir, yanma oluğu (undercut) ve sıçrama oluşur, ısı tesiri bölgesi genişler ve çarpılma artar.`:`${V.Iu} A önerilen aralıktadır.`],kpis:[['İnce sac için en büyük akım',s.I2b,'A',1],['Kullanılan / önerilen akım oranı',V.Iu/s.I2b,'',2]]}},a:['İnce sac için en büyük akım','Kullanılan / önerilen akım oranı']}]})()});;const _e=EX.arkkaynak[0];EX.arkkaynak=_d;_d[0]=_e}
 EXVB["arkkaynak-1"]="70 4 551 162";
 
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

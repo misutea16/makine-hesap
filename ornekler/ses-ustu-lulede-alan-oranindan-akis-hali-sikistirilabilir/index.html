@@ -415,6 +415,6 @@ return {main:['Mach sayısı, M',M,'',4],kpis:[['T/T₀',TT,'',5],['P/P₀',PP,'
 steps:[`T₀/T = 1 + (k − 1)/2·M² = ${nz(1/TT,6)}`,`P/P₀ = (T/T₀)^(k/(k−1)) = ${nz(PP,6)} ; ρ/ρ₀ = (T/T₀)^(1/(k−1)) = ${nz(RR,6)}`,`A/A* = (1/M)·[(2/(k + 1))(1 + (k − 1)M²/2)]^((k+1)/(2(k−1))) = ${nz(ar(M),6)}`,`T = ${fmt(T,2)} K ; c = √(kRT) = ${fmt(c,2)} m/s ; V = M·c = ${fmt(V,2)} m/s`].concat(M>1?[`Normal şok (M₁ = ${nz(M,4)}): M₂² = [M₁² + 2/(k − 1)]/[2k/(k − 1)·M₁² − 1] → M₂ = ${nz(sh[0][1],4)} ; P₂/P₁ = 1 + 2k(M₁² − 1)/(k + 1) = ${nz(sh[1][1],4)}`]:[])}},
 theory:''});
 EX.sikistirilabilir=[];EX.sikistirilabilir[1]={"t":"Ses üstü lülede alan oranından akış hali","v":{"md":"Alan oranı A/A* (ses üstü)","AA":2.5,"k":1.4,"R":287,"T0":500,"P0":800}};
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

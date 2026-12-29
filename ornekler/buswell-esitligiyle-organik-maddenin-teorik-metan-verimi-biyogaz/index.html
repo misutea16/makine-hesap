@@ -400,7 +400,7 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 function MHS(){
 const F=(k,l,u,d,o)=>({k,l,u,d,o});
 const nn=x=>Number(Number(x).toPrecision(6)).toLocaleString('tr-TR');
-const BGK=[ // [kaynak, biyogaz verimi aralığı L/kg organik kuru madde, metan %] (TÜBA 2022, ders sunusu)
+const BGK=[ // [kaynak, biyogaz verimi aralığı L/kg organik kuru madde, metan %] (TÜBA 2022)
  ['Sığır gübresi',90,310,65],['Kanatlı gübresi',310,620,60],['Domuz gübresi',340,550,67.5],['Buğday samanı',200,300,55],['Çavdar samanı',200,300,59],['Arpa samanı',290,310,59],['Mısır sapları ve artıkları',380,460,59],['Keten, kenevir',360,360,59],['Çimen',280,550,70],['Ziraat atıkları',310,430,65],['Dökülmüş ağaç yaprakları',210,290,58],['Algler',420,500,63],['Atık su çamuru',310,800,72.5]];
 const yHd=(x,y,a,c)=>{const h=8;return `<path d="M${x},${y}L${x-h*Math.cos(a-.45)},${y-h*Math.sin(a-.45)}L${x-h*Math.cos(a+.45)},${y-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
 const yAr=(x1,y1,x2,y2,c='var(--hot)',w=2.5)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"/>`+yHd(x2,y2,Math.atan2(y2-y1,x2-x1),c);
@@ -413,7 +413,7 @@ const bForm=V=>`C${bSub(V.c)}H${bSub(V.hh)}O${bSub(V.o)}${V.n?'N'+(V.n>1?bSub(V.
 TOOLS.push({id:'biyogaz',slug:'biyogaz-uretimi-hesabi-buswell-esitligi',name:'Biyogaz üretimi',course:32,
 title:'Biyogaz Üretimi: Hammadde ve Hayvan Gübresinden Biyogaz, Metan, Elektrik Eşdeğeri ve Buswell Eşitliği',
 desc:'Hammadde miktarı ve verimden günlük biyogaz ve elektrik; hayvan sayısı ve canlı ağırlıktan yaş gübre ve biyogaz; elementel bileşimden Buswell eşitliğiyle teorik metan verimi ve biyogazdaki metan oranı.',
-intro:'Hesap türünü seç. Biyogaz verimleri ve metan oranları ders sunusundaki tablodan (TÜBA 2022) gelir; tablodaki aralığın ortası varsayılan alınır, kendi değerini yazabilirsin. 1 m³ biyogaz ≈ 4,70 kWh elektrik kabulü sunudaki örnekten alınmıştır.',
+intro:'Hesap türünü seç. Biyogaz verimleri ve metan oranları TÜBA (2022) tablosundan gelir; tablodaki aralığın ortası varsayılan alınır, kendi değerini yazabilirsin. 1 m³ biyogaz ≈ 4,70 kWh elektrik, karşılaştırma için kullanılan yaygın bir eşdeğerliktir; gerçekte alınan elektrik daha azdır (aşağıda anlatılıyor).',
 icon:'<path d="M10 22h32v20a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z" fill="var(--l3)" stroke="var(--co)" stroke-width="2.5"/><path d="M16 22c0-8 20-8 20 0" fill="none" stroke="var(--co)" stroke-width="2.5"/><path d="M26 14V4M22 8l4-4 4 4" fill="none" stroke="var(--hot)" stroke-width="2.5"/>',
 groups:[['Hesap',[F('md','Hesap türü','','Hammadde ve verim',['Hammadde ve verim','Hayvan gübresi','Buswell eşitliği'])]],
  ['Hammadde',[F('Q','Hammadde miktarı','ton/gün',5),F('Y','Biyogaz verimi','m³/ton',185)]],
@@ -464,6 +464,6 @@ const P=(d,c=co,w=2,f='none',da)=>`<path d="${d}" fill="${f}" stroke="${c}" stro
 const C=(x,y,r,f=l1,c=co,w=2)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${c}" stroke-width="${w}"/>`;
 const A=yAr;
 return [164,(V,T)=>P('M200 64A85 40 0 0 1 370 64V146H200Z',co,2.5,l1)+P('M201 84H369V145H201Z',hot,1,l2)+T(285,120,'bakteriler, O₂ yok')+[[225,98],[250,136],[322,98],[348,132],[300,92]].map(([x,y])=>C(x,y,4,bg,hot,1.4)).join('')+T(285,58,'biyogaz')+A(60,116,196,116,ink)+T(54,96,`${bForm(V)} + y·H₂O`,'start',1)+T(54,136,V.ad,'start')+yFl('M340 32V14H420')+T(428,19,`x·CH₄ + (c − x)·CO₂${V.n?' + n·NH₃':''}`,'start',1)]})();
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

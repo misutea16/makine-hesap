@@ -433,6 +433,6 @@ parts:(()=>{const S=V=>TC('fem1d',{el:`200 ${V.A1} ${V.L1}; 200 ${V.A1} ${V.L1};
 {p:35,q:'Her bölümdeki gerilmeyi ve duvarlardaki tepki kuvvetlerini hesaplayınız.',calc:V=>{const r=S(V),u=U(r),s=[200000*(u[1]-u[0])/V.L1,200000*(u[2]-u[1])/V.L1,70000*(u[3]-u[2])/V.L2];return {steps:r.steps.slice(4),kpis:[['σ_AB',s[0],'MPa',2],['σ_BC',s[1],'MPa',2],['σ_CD',s[2],'MPa',2],qKP(r,'Düğüm 1 tepkisi','A tepkisi'),qKP(r,'Düğüm 4 tepkisi','D tepkisi')]}},a:['σ_AB','σ_BC','σ_CD','A tepkisi','D tepkisi'],txt:'Kontrol: iki tepkinin toplamı dış kuvvetlerin toplamına eşit, ters yönlü olmalıdır.'}]})()});;const _e=EX.fem1d[0];EX.fem1d=_d;_d[1]=_e}
 EXVB["fem1d-2"]="10 1 580 143";
 
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

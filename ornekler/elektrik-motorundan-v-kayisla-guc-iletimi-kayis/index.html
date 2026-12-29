@@ -442,6 +442,6 @@ const rd=Math.PI/180;
 const n1=x=>+(+x).toFixed(1);
 const yay=(cx,cy,r,a,b,c=hot)=>{const s=b>a?1:-1,x=t=>n1(cx+r*Math.cos(t*rd)),y=t=>n1(cy+r*Math.sin(t*rd));return P(`M${x(a)} ${y(a)}A${r} ${r} 0 ${Math.abs(b-a)>180?1:0} ${s>0?1:0} ${x(b)} ${y(b)}`,c,2.5)+yHd(x(b),y(b),(b+s*90)*rd,c)};
 return [186,(V,T,G)=>{const [d1,d2]=G[1][2].split(';').map(num),r2=66,r1=r2*d1/d2,x1=110,x2=300,y=80,s=(r2-r1)/(x2-x1),c=Math.sqrt(1-s*s),k=j=>`M${n1(x1-r1*s)} ${n1(y+j*r1*c)}L${n1(x2-r2*s)} ${n1(y+j*r2*c)}`;return C(x1,y,n1(r1))+C(x2,y,r2)+P(k(-1)+k(1),hot,3)+C(x1,y,3.5,ink,ink)+C(x2,y,3.5,ink,ink)+T(x1,y+18,'d₁')+T(x2,y+20,'d₂')+yay(x1,y,r1+16,150,235,co)+T(n1(x1-r1-22),y-12,'n₁','end')+B(x1,166,x2,166,'C',0,-5)}]})();
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

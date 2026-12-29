@@ -438,6 +438,6 @@ parts:[
 {p:25,q:'Hava, özgül nemi değişmeden 22 °C’ye soğutulursa bağıl nemi ne olur?',calc:(V,R)=>{const Pv=kv(R[0],'Buhar kısmi basıncı, P_v'),Ps=psat(295.15)*1000,ph=Pv/Ps;return {steps:[`ω sabit → P_v sabit = ${fmt(Pv,4)} kPa`,`22 °C’de doyma basıncı P_d = ${fmt(Ps,4)} kPa`,`Yeni bağıl nem: φ₂ = P_v/P_d = ${fmt(ph*100,1)} %${ph>1?' → 100 %’ü aştığı için hava doymuş olur ve nem yoğuşur':''}`],kpis:[['Yeni bağıl nem, φ₂',Math.min(ph,1)*100,'%',1]]}},a:['Yeni bağıl nem, φ₂']}]});;const _e=EX.psiko[0];EX.psiko=_d;_d[2]=_e}
 
 
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

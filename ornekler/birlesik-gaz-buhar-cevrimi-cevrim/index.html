@@ -527,6 +527,6 @@ parts:[
 {p:20,q:'Kondenserde gerekli soğutma suyu debisini bulunuz.',calc:(V,R)=>{const qo=kv(R[1],'Atılan ısı, q_çıkan'),ms=R[2].ms,Q=ms*qo,mw=Q/(4.18*28);return {steps:[`Kondenserde atılan ısı: Q̇_çıkan = ṁ_b·q_çıkan = ${fmt(ms,3)}·${fmt(qo,1)} = ${fmt(Q,1)} kW`,`Soğutma suyu: ṁ_su = Q̇/(cp·ΔT) = ${fmt(Q,1)}/(4,18·28) = ${fmt(mw,2)} kg/s`],kpis:[['Soğutma suyu debisi',mw,'kg/s',2],['Kondenserde atılan ısı',Q,'kW',1]]}},a:['Soğutma suyu debisi','Kondenserde atılan ısı']}]});;const _e=EX.cevrim[0];EX.cevrim=_d;_d[8]=_e}
 EXVB["cevrim-9"]="10 4 626 255";
 
-}</script><script defer src="../../buhar.js?v=5a35e278a4"></script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../buhar.js?v=5a35e278a4"></script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

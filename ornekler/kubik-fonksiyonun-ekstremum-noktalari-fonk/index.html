@@ -458,6 +458,6 @@ const A=yAr;
 const n1=x=>+(+x).toFixed(1);
 const eg=(f,a,b,X,Y,n=60)=>{let d='';for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;d+=(i?'L':'M')+n1(X(x))+' '+n1(Y(f(x)))}return d};
 return [190,(V,T)=>{const f=x=>x*x*x+V.p*x*x+V.q*x+2,D=Math.sqrt(Math.max(1,V.p*V.p-3*V.q)),x1=(-V.p-D)/3,x2=(-V.p+D)/3,g=x2-x1,a=x1-.42*g,b=x2+.42*g;let m=1;for(let i=0;i<=60;i++)m=Math.max(m,Math.abs(f(a+(b-a)*i/60)));const X=x=>60+300*(x-a)/(b-a),Y=y=>96-76*y/m,x0=Math.min(380,Math.max(48,X(0)));return A(40,96,392,96,ink,1.4)+A(x0,178,x0,8,ink,1.4)+T(390,114,'x','end')+T(x0+9,18,'f(x)','start')+P(eg(f,a,b,X,Y,90),co,2.5)+[x1,x2].map(x=>C(n1(X(x)),n1(Y(f(x))),4,hot,hot)).join('')+T(n1(X(x1)),n1(Y(f(x1)))-10,'maks?')+T(n1(X(x2)),n1(Y(f(x2)))+20,'min?')}]})();
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

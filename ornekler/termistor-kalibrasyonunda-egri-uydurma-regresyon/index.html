@@ -455,6 +455,6 @@ const n1=x=>+(+x).toFixed(1);
 const eg=(f,a,b,X,Y,n=60)=>{let d='';for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;d+=(i?'L':'M')+n1(X(x))+' '+n1(Y(f(x)))}return d};
 const eks=(T,x,y,w,h,xl,yl)=>A(x,y,x+w,y,ink,1.5)+A(x,y,x,y-h,ink,1.5)+T(x+w-2,y+17,xl,'end')+T(x+8,y-h+9,yl,'start');
 return [180,(V,T)=>{const X=x=>60+58*x,Y=y=>152-34*y,q=[.02,-.03,.03,-.02,.04,-.02];return eks(T,60,152,330,140,'x','y')+P(eg(x=>1.05+.41*x,0,5.2,X,Y),mut,2,'none','6 4')+P(eg(x=>1.2*Math.exp(.2*x),0,5.2,X,Y),co,2.5)+[0,1,2,3,4,5].map((x,i)=>C(X(x),n1(Y(1.2*Math.exp(.2*x)+q[i]*2)),4.5,hot,hot)+T(X(x),169,String(x))).join('')+T(X(1.4),28,'üstel ve doğrusal model','start')}]})();
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

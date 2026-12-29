@@ -423,6 +423,6 @@ steps:[`Jet hızı: V₁ = C_v√(2gH) = ${sig(v.Cv)}·√(2·9,81·${sig(v.H)})
 cap:'Hidrolik verimin hız oranı u/V₁ ile değişimi.',draw(W,H){const P_=[];for(let i=0;i<=100;i++){const r=i/100;P_.push([r,2*r*(1-r)*(1-v.k*Math.cos(b))*v.Cv**2*100])}return gplot(W,H,[{pts:P_}],{xl:'u/V₁',yl:'η_h [%]',y0:1,mark:[[v.phi,eta*100]]})}}},
 theory:''});
 NEDEN.pelton=[['Jet hızı','Suyun bütün basıncı memede hıza çevrilir; küçük kayıp C_v ile alınır.'],['Jet çapı','Debi jet sayısına bölünür, alan debi / hız olur.'],['Kova hızı','En yüksek verim için kova, jetin yaklaşık yarı hızında döner.'],['Euler','Kova jeti geri çevirir; güç, momentum değişiminin kova hızıyla çarpımıdır.'],['Hidrolik verim','Çarkın aldığı gücün, suyun taşıdığı güce oranı.'],['Çark çapı','Kova hızı ve devir belli olduğunda çap kendiliğinden bulunur.']];
-}</script><script defer src="../ortak.js?v=78d015409d"></script><script defer src="../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../ortak.js?v=e113fc2cbc"></script><script defer src="../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

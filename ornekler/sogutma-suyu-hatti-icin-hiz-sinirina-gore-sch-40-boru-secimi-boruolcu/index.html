@@ -443,6 +443,6 @@ parts:[
 {p:25,q:'Hat su ile dolu iken içindeki suyun kütlesini ve dolu hattın askılara gelen toplam ağırlığını hesaplayınız.',calc:V=>{const {r}=bSec(V),A=qN(r,'Akış kesiti'),mw=A*1e-6*V.L*1000,q=qN(r,'Metre ağırlığı'),G=(mw+q*V.L)*9.81/1000;return {steps:[r.steps[2],`Su kütlesi: m_su = ρ·A·L = 1000·${fmt(A*1e-6,6)}·${V.L} = ${fmt(mw,1)} kg`,`Toplam ağırlık: G = (m_su + m_boru)·g = (${fmt(mw,1)} + ${fmt(q*V.L,1)})·9,81 = ${fmt(G,3)} kN`],kpis:[qKP(r,'Akış kesiti'),['Su kütlesi',mw,'kg',1],['Dolu hattın ağırlığı',G,'kN',3]]}},a:['Akış kesiti, A','Su kütlesi','Dolu hattın ağırlığı']}]});;const _e=EX.boruolcu[0];EX.boruolcu=_d;_d[1]=_e}
 EXVB["boruolcu-2"]="10 16 577 107";
 
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

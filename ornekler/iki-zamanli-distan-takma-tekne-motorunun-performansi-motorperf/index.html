@@ -430,6 +430,6 @@ parts:(()=>{const S=V=>TC('motorperf',{D:V.D,s:V.s,z:V.z,eps:V.eps,tz:V.tz,n:V.n
 {p:35,q:'Hava fazlalık katsayısını bulunuz. Efektif verimi aynı sıkıştırma oranındaki ideal Otto çevrimi verimiyle karşılaştırınız.',calc:V=>{const r=S(V);return {steps:[r.steps[6],`İdeal Otto verimi: η_Otto = 1 − 1/ε^(k−1) = 1 − 1/${num_(V.eps)}^0,4 = %${fmt(100*(1-V.eps**-0.4),2)}`],kpis:[qKP(r,'Hava fazlalık'),qKP(r,'İdeal Otto'),['Efektif verim / ideal verim',qN(r,'Efektif verim')/qN(r,'İdeal Otto'),'',3]]}},a:['Hava fazlalık katsayısı, λ','İdeal Otto verimi (karşılaştırma)','Efektif verim / ideal verim'],txt:'İki zamanlı motorda süpürme sırasında taze karışımın bir kısmı egzozdan kaçar; özgül yakıt tüketiminin yüksek, verimin düşük olmasının başlıca nedeni budur.'}]})()});;const _e=EX.motorperf[0];EX.motorperf=_d;_d[2]=_e}
 EXVB["motorperf-3"]="30 24 535 80";
 
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

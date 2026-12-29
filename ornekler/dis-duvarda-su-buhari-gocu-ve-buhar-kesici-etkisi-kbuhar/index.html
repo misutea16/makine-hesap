@@ -429,6 +429,6 @@ parts:(()=>{const S=V=>{const pi=V.fi/100*psat(V.Ti+273.15)*1e6,po=V.fo/100*psat
 {p:35,q:'Buhar kesici eklendiğinde kış boyunca geçen su miktarını bulunuz ve yüzde azalmayı hesaplayınız.',calc:V=>{const s=S(V);return {steps:[`Buhar kesici direnci: R_v = 1/M = 1/(${num_(V.Mk)}·10⁻¹²) = ${sig(s.Rk,4)} Pa·m²·s/kg`,`ṁ = ${V.A}·${fmt(s.pi-s.po,1)}/${sig(s.Rb+s.Rw+s.Rk,4)} = ${sig(s.m2,4)} kg/s → 120 günde ${fmt(s.M2,3)} kg`,`Azalma: (1 − ${fmt(s.M2,3)}/${fmt(s.M1,2)})·100 = %${fmt((1-s.M2/s.M1)*100,2)}`],kpis:[['Kesicili kışlık nem geçişi',s.M2,'kg',3],['Azalma oranı',(1-s.M2/s.M1)*100,'%',2]]}},a:['Kesicili kışlık nem geçişi','Azalma oranı'],txt:'Buhar kesici yalıtımın sıcak tarafına konmalıdır; soğuk tarafa konursa buhar yalıtımın içinde tutulur ve orada yoğuşur.'}]})()});;const _e=EX.kbuhar[0];EX.kbuhar=_d;_d[0]=_e}
 EXVB["kbuhar-1"]="72 24 491 185";
 
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

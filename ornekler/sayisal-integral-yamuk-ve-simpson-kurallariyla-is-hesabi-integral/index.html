@@ -450,6 +450,6 @@ parts:(()=>{const S=V=>TC('integral',{fx:`${V.k}*x*exp(-x/2)+5`,a:0,b:V.b,n:V.n}
 {p:20,q:'Kesin değere göre iki yöntemin bağıl hatalarını bulunuz.',calc:V=>{const r=S(V),ref=KP(r,'Referans')[1],t=KP(r,'Yamuk')[1],s=KP(r,'Simpson 1/3')[1];return {steps:[`Kesin integral (analitik): ${nz(ref,7)} kN·m`,`ε_yamuk = %${nz(Math.abs(t-ref)/ref*100,4)} ; ε_Simpson = %${nz(Math.abs(s-ref)/ref*100,4)}`],kpis:[['Kesin değer',ref,'kJ',4],['Yamuk bağıl hatası',Math.abs(t-ref)/ref*100,'%',4],['Simpson bağıl hatası',Math.abs(s-ref)/ref*100,'%',5]]}},a:['Kesin değer','Yamuk bağıl hatası','Simpson bağıl hatası']}]})()});;const _e=EX.integral[0];EX.integral=_d;_d[0]=_e}
 EXVB["integral-1"]="50 11 520 175";
 
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

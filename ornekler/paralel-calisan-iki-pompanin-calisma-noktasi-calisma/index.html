@@ -445,6 +445,6 @@ const n1=x=>+(+x).toFixed(1);
 const eg=(f,a,b,X,Y,n=60)=>{let d='';for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;d+=(i?'L':'M')+n1(X(x))+' '+n1(Y(f(x)))}return d};
 const eks=(T,x,y,w,h,xl,yl)=>A(x,y,x+w,y,ink,1.5)+A(x,y,x,y-h,ink,1.5)+T(x+w-2,y+17,xl,'end')+T(x+8,y-h+9,yl,'start');
 return [196,(V,T)=>{const a=8/V.Qp**2,k=V.hs/V.Qp**2,Qm=Math.sqrt(V.H0/a)*1.15,X=q=>50+330*q/(Qm*1.5),Y=h=>166-140*h/(V.H0*1.12);return eks(T,50,166,360,156,'Q','H')+P(eg(q=>V.H0-a*q*q,0,Math.sqrt(V.H0/a)*.9,X,Y),co,2.5)+P(eg(q=>V.H0-a*q*q/4,0,Qm*1.45,X,Y),hot,2.5)+P(eg(q=>V.Hst+k*q*q,0,Math.min(Qm*1.45,Math.sqrt((V.H0*1.06-V.Hst)/k)),X,Y),ink,2)+T(n1(X(Math.sqrt(V.H0/a)*.9))+4,n1(Y(V.H0*.19))+4,'1 pompa','start')+T(n1(X(Qm*.95)),n1(Y(V.H0*.92)),'2 pompa (paralel)','start')+T(n1(X(Qm*.3)),n1(Y(V.Hst))+15,'sistem')}]})();
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

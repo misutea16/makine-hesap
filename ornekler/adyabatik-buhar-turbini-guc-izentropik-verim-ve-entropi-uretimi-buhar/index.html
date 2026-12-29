@@ -455,6 +455,6 @@ parts:(()=>{const S=V=>{const a=props(V.T1+273.15,V.P1),b=props(V.T2+273.15,.05)
 {p:40,q:'Kondenserde çevreye atılan ısıyı ve kondenser işlemindeki toplam entropi üretimini bulunuz.',calc:V=>{const s=S(V);return {steps:[`Bu basınçta doyma: 50 kPa doymuş sıvı → h₃ = ${fmt(s.c.hf,2)} kJ/kg, s₃ = ${fmt(s.c.sf,4)} kJ/kg·K`,`Isı kaybı: Q̇ = ṁ·(h₂ − h₃) = ${num_(V.md)}·(${fmt(s.b.h,2)} − ${fmt(s.c.hf,2)}) = ${fmt(s.Q,1)} kW`,`Entropi üretimi: Ṡ_üret = ṁ·(s₃ − s₂) + Q̇/T₀ = ${num_(V.md)}·(${fmt(s.c.sf,4)} − ${fmt(s.b.s,4)}) + ${fmt(s.Q,1)}/298,15 = ${fmt(s.Sg,4)} kW/K`],kpis:[['Atılan ısı, Q̇',s.Q,'kW',1],['Entropi üretimi, Ṡ_üret',s.Sg,'kW/K',4]]}},a:['Atılan ısı, Q̇','Entropi üretimi, Ṡ_üret'],txt:'Ṡ_üret > 0 olduğu için işlem ikinci yasaya uygundur; entropi üretimi sonlu sıcaklık farkıyla ısı geçişinden kaynaklanır.'}]})()});;const _e=EX.buhar[0];EX.buhar=_d;_d[8]=_e}
 EXVB["buhar-9"]="50 31 548 215";
 
-}</script><script defer src="../../buhar.js?v=5a35e278a4"></script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../buhar.js?v=5a35e278a4"></script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

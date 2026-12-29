@@ -455,6 +455,6 @@ parts:(()=>{const S=V=>{const iq=(1+V.iy/100)**.25-1,g=V.g/100,A1=V.E/4*V.c,n=4*
 {p:25,q:'Dinamik (düzeltilmiş) geri ödeme süresini bulunuz.',calc:V=>{const s=S(V);return {steps:[`Tasarrufların bugünkü değeri yatırıma eşitlenir: A₁·[1 − ((1 + g)/(1 + i))ⁿ]/(i − g) = I`,`n = ln[1 − I·(i − g)/A₁]/ln[(1 + g)/(1 + i)] = ln[1 − ${ekN(V.I)}·(${fmt(s.iq-s.g,6)})/${ekM(s.A1)}]/ln(${fmt((1+s.g)/(1+s.iq),6)}) = ${fmt(s.nd,3)} çeyrek`,`≈ ${fmt(s.nd/4,3)} yıl ${s.nd<=s.n?'(ömür içinde, yatırım kendini öder)':'(ömürden uzun, yatırım kendini ödemez)'}`],kpis:[['Dinamik geri ödeme süresi',s.nd,'çeyrek',3]]}},a:['Dinamik geri ödeme süresi'],txt:'Dinamik süre her zaman basit süreden uzundur, çünkü ileriki tasarruflar indirgenerek daha az sayılır.'}]})()});;const _e=EX.eknakit[0];EX.eknakit=_d;_d[0]=_e}
 EXVB["eknakit-1"]="20 11 621 214";
 
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

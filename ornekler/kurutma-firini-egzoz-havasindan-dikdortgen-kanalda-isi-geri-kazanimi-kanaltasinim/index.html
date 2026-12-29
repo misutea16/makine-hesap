@@ -448,6 +448,6 @@ parts:(()=>{const S=V=>TC('kanaltasinim',{fl:'Hava',a:V.a,b:V.b,L:V.L,m:V.m,Ti:V
 {p:25,q:'Kanaldaki basınç kaybını ve bu kaybı karşılamak için gereken fan gücünü bulunuz.',calc:V=>{const r=S(V),dP=kNum(r,'Basınç kaybı'),Vq=kNum(r,'Ortalama hız')*V.a*V.b/1e6,W=dP*Vq/V.eta;return {steps:[kSt(r,6,7)[0],`Hacimsel debi: V̇ = V·A_c = ${fmt(kNum(r,'Ortalama hız'),3)}·${fmt(V.a*V.b/1e6,4)} = ${fmt(Vq,4)} m³/s ; fan gücü: Ẇ = ΔP·V̇/η_f = ${fmt(dP,2)}·${fmt(Vq,4)}/0,65 = ${fmt(W,2)} W`],kpis:[KP(r,'Basınç kaybı'),['Hacimsel debi, V̇',Vq,'m³/s',4],['Fan gücü, Ẇ_f',W,'W',3]]}},a:['Basınç kaybı, ΔP','Hacimsel debi, V̇','Fan gücü, Ẇ_f'],txt:'Geri kazanılan ısı, fanın harcadığı elektrik gücünden çok büyük olduğu için ısı geri kazanımı ekonomiktir.'}]})()});;const _e=EX.kanaltasinim[0];EX.kanaltasinim=_d;_d[0]=_e}
 EXVB["kanaltasinim-1"]="10 11 614 138";
 
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

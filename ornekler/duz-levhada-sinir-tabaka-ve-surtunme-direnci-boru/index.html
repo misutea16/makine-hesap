@@ -441,6 +441,6 @@ parts:(()=>{const S=V=>{const nu=1.004e-6,Re=V.V*V.L/nu,lam=Re<5e5,Cf=lam?1.328/
 {p:50,q:'Ortalama sürtünme katsayısını ve toplam sürtünme direncini bulunuz.',calc:V=>{const s=S(V);return {steps:[s.lam?`Laminer: C_f = 1,328/√Re_L = ${fmt(s.Cf,6)}`:`Karışık sınır tabaka: C_f = 0,074/Re_L^0,2 − 1742/Re_L = ${fmt(s.Cf,6)}`,`Direnç kuvveti (iki yüz): F_D = C_f·½ρV²·(2·L·b) = ${fmt(s.Cf,6)}·0,5·998·${num_(V.V)}²·${fmt(2*V.L,2)} = ${fmt(s.F,2)} N`],kpis:[['Ortalama sürtünme katsayısı, C_f',s.Cf,'',6],['Sürtünme direnci, F_D',s.F,'N',2]]}},a:['Ortalama sürtünme katsayısı, C_f','Sürtünme direnci, F_D']}]})()});;const _e=EX.boru[0];EX.boru=_d;_d[9]=_e}
 EXVB["boru-10"]="20 21 546 184";
 
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

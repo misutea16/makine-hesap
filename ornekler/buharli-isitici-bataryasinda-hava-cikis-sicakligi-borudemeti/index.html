@@ -428,6 +428,6 @@ calc(v){const D=v.D/1000,ST=v.ST/1000,SL=v.SL/1000;if(ST<=D)return {err:'Enine a
  steps:[`${how} = ${fmt(Vmax,3)} m/s`,`Re_D = ρV_maxD/μ = ${sig(v.rho)}·${fmt(Vmax,3)}·${fmt(D,4)}/${sig(v.mu)} = ${fmt(Re,0)}`,`${v.dz} düzen, Re = ${fmt(Re,0)} aralığı: Nu_D = ${fRow} = ${fmt(Nu16,3)}`,v.NL<16?`N_L = ${sig(v.NL)} < 16 → düzeltme F = ${fmt(Fc,3)} → Nu_D = ${fmt(Nu,3)}`:`N_L ≥ 16, düzeltme gerekmez`,`h = Nu·k/D = ${fmt(Nu,3)}·${sig(v.kf)}/${fmt(D,4)} = ${fmt(h,2)} W/m²K`,`N = N_L·N_T = ${N} ; A_s = NπDL = ${fmt(As,3)} m² ; ṁ = ρ_i·V·(N_T·S_T·L) = ${fmt(md,4)} kg/s`,`T_e = T_s − (T_s − T_i)·exp(−A_s·h/(ṁc_p)) = ${fmt(Te,2)} °C`,`ΔT_lm = [(T_s − T_i) − (T_s − T_e)]/ln[(T_s − T_i)/(T_s − T_e)] = ${fmt(dTlm,2)} °C → Q̇ = hA_s|ΔT_lm| = ${fmt(Q,0)} W (${yon})`,hasP?`ΔP = N_L·f·χ·ρV_max²/2 = ${sig(v.NL)}·${sig(v.f)}·${sig(v.chi)}·${sig(v.rho)}·${fmt(Vmax,3)}²/2 = ${fmt(dP,2)} Pa`:'Basınç düşüşü için f ve χ değerlerini grafikten okuyup gir.']}},
 theory:''});
 EX.borudemeti=[];EX.borudemeti[1]={"t":"Buharlı ısıtıcı bataryasında hava çıkış sıcaklığı","v":{"dz":"Şaşırtmalı","D":25,"ST":60,"SL":50,"NL":20,"NT":10,"Lb":1,"V":6,"Ti":20,"Ts":120,"rho":1.127,"mu":0.00001918,"kf":0.02662,"cp":1007,"Pr":0.7255,"Prs":0.7073,"rhoi":1.204,"f":"","chi":""}};
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

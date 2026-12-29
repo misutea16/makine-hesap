@@ -435,6 +435,6 @@ const ink='var(--ink)';
 const L=(x1,y1,x2,y2,c=ink,w=2,da)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${da?` stroke-dasharray="${da}"`:''}/>`;
 const P=(d,c=co,w=2,f='none',da)=>`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"${da?` stroke-dasharray="${da}"`:''}/>`;
 return [170,(V,T)=>{const k=(x,y,t)=>L(x-16,y,x+16,y,co,4)+L(x-16,y+10,x+16,y+10,co,4)+T(x+24,y+10,t,'start');const kay=x=>L(x-14,84,x+14,84,ink,3)+L(x-7,94,x+7,94,ink,3);return P('M60 84V34H150V52M150 62V92M150 102V140H60V94',ink)+kay(60)+k(150,52,'C₁')+k(150,92,'C₂')+T(105,160,'seri')+P('M260 84V34H390V74M390 84V140H260V94M320 34V74M320 84V140',ink)+kay(260)+k(320,74,'C₁')+k(390,74,'C₂')+T(325,160,'paralel')}]})();
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

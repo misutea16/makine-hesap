@@ -456,6 +456,6 @@ const n1=x=>+(+x).toFixed(1);
 const eg=(f,a,b,X,Y,n=60)=>{let d='';for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;d+=(i?'L':'M')+n1(X(x))+' '+n1(Y(f(x)))}return d};
 const eks=(T,x,y,w,h,xl,yl)=>A(x,y,x+w,y,ink,1.5)+A(x,y,x,y-h,ink,1.5)+T(x+w-2,y+17,xl,'end')+T(x+8,y-h+9,yl,'start');
 return [180,(V,T)=>{const f=x=>.18*x*x+.2,X=x=>60+92*x,Y=y=>150-62*y;const a=.9,b=1.7,c=2.5,s=(f(c)-f(a))/(c-a);return eks(T,60,150,320,138,'x','f(x)')+P(eg(f,0,3.1,X,Y),co,2.5)+L(X(.4),n1(Y(f(a)+s*(.4-a))),X(3),n1(Y(f(a)+s*(3-a))),hot,2)+[a,b,c].map((q,i)=>L(X(q),n1(Y(f(q))),X(q),150,mut,1,'3 4')+C(X(q),n1(Y(f(q))),4,ink,ink)+T(X(q),168,['x₀−h','x₀','x₀+h'][i])).join('')+T(X(2.95),n1(Y(f(a)+s*(2.95-a)))+26,'kiriş','start')}]})();
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

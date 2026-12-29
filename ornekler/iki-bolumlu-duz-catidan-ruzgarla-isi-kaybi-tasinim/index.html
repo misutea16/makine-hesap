@@ -432,6 +432,6 @@ parts:(()=>{const S=(V,L)=>TC('tasinim',{g:'Düz levha (paralel akış)',L:L,W:V
 {p:20,q:'Çatıdan toplam ısı kaybını bulunuz. Sınır tabaka ikinci bölümde yeniden başlamasaydı sonuç nasıl değişirdi?',calc:V=>{const a=S(V,V.L1),b=S(V,V.L2),qa=KZ(a,'Isı transferi')[1],qb=KZ(b,'Isı transferi')[1],c=S(V,V.L1+V.L2),qc=KZ(c,'Isı transferi')[1];return {steps:[`Q̇_toplam = Q̇₁ + Q̇₂ = ${fmt(qa,1)} + ${fmt(qb,1)} = ${fmt(qa+qb,1)} W`,`Tek levha (L = ${V.L1+V.L2} m) kabulüyle: ${fmt(qc,1)} W. Yeniden başlayan ince sınır tabaka ısı transferini artırır.`],kpis:[['Toplam ısı kaybı',qa+qb,'W',1],['Tek levha kabulüyle',qc,'W',1]]}},a:['Toplam ısı kaybı','Tek levha kabulüyle']}]})()});;const _e=EX.tasinim[0];EX.tasinim=_d;_d[1]=_e}
 EXVB["tasinim-2"]="30 3 400 134";
 
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

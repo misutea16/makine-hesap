@@ -402,12 +402,12 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <script>const SITE=true,BASE="../../",START="ornek-biyogaz-4",ADSLOT='';
 function MHS(){
 const F=(k,l,u,d,o)=>({k,l,u,d,o});
-const BGK=[ // [kaynak, biyogaz verimi aralığı L/kg organik kuru madde, metan %] (TÜBA 2022, ders sunusu)
+const BGK=[ // [kaynak, biyogaz verimi aralığı L/kg organik kuru madde, metan %] (TÜBA 2022)
  ['Sığır gübresi',90,310,65],['Kanatlı gübresi',310,620,60],['Domuz gübresi',340,550,67.5],['Buğday samanı',200,300,55],['Çavdar samanı',200,300,59],['Arpa samanı',290,310,59],['Mısır sapları ve artıkları',380,460,59],['Keten, kenevir',360,360,59],['Çimen',280,550,70],['Ziraat atıkları',310,430,65],['Dökülmüş ağaç yaprakları',210,290,58],['Algler',420,500,63],['Atık su çamuru',310,800,72.5]];
 TOOLS.push({id:'biyogaz',slug:'biyogaz-uretimi-hesabi-buswell-esitligi',name:'Biyogaz üretimi',course:32,
 title:'Biyogaz Üretimi: Hammadde ve Hayvan Gübresinden Biyogaz, Metan, Elektrik Eşdeğeri ve Buswell Eşitliği',
 desc:'Hammadde miktarı ve verimden günlük biyogaz ve elektrik; hayvan sayısı ve canlı ağırlıktan yaş gübre ve biyogaz; elementel bileşimden Buswell eşitliğiyle teorik metan verimi ve biyogazdaki metan oranı.',
-intro:'Hesap türünü seç. Biyogaz verimleri ve metan oranları ders sunusundaki tablodan (TÜBA 2022) gelir; tablodaki aralığın ortası varsayılan alınır, kendi değerini yazabilirsin. 1 m³ biyogaz ≈ 4,70 kWh elektrik kabulü sunudaki örnekten alınmıştır.',
+intro:'Hesap türünü seç. Biyogaz verimleri ve metan oranları TÜBA (2022) tablosundan gelir; tablodaki aralığın ortası varsayılan alınır, kendi değerini yazabilirsin. 1 m³ biyogaz ≈ 4,70 kWh elektrik, karşılaştırma için kullanılan yaygın bir eşdeğerliktir; gerçekte alınan elektrik daha azdır (aşağıda anlatılıyor).',
 icon:'<path d="M10 22h32v20a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z" fill="var(--l3)" stroke="var(--co)" stroke-width="2.5"/><path d="M16 22c0-8 20-8 20 0" fill="none" stroke="var(--co)" stroke-width="2.5"/><path d="M26 14V4M22 8l4-4 4 4" fill="none" stroke="var(--hot)" stroke-width="2.5"/>',
 groups:[['Hesap',[F('md','Hesap türü','','Hammadde ve verim',['Hammadde ve verim','Hayvan gübresi','Buswell eşitliği'])]],
  ['Hammadde',[F('Q','Hammadde miktarı','ton/gün',5),F('Y','Biyogaz verimi','m³/ton',185)]],
@@ -438,6 +438,6 @@ calc(v){
 theory:''});
 NEDEN.biyogaz=[['Günlük biyogaz','Hammaddenin ton başına verimi günlük miktarla çarpılır.'],['Metan','Enerjiyi taşıyan metandır; geri kalanı çoğunlukla karbondioksittir.'],['Elektrik eşdeğeri','Enerji karşılaştırması içindir; motorla gerçekte alınan elektrik bunun yaklaşık yarısıdır.'],['Yaş gübre','Hayvanın günlük gübresi canlı ağırlığının yüzdesiyle tahmin edilir.'],['Organik kuru','Gaz veren kısım budur; su ve mineraller biyogaz üretmez.'],['Biyogaz','Organik kuru madde miktarı litre/kg verimle çarpılır.'],['Kontrol','Tepkimenin iki yanında hidrojen atomları eşit olmalıdır.'],['Metan oranı','Karbonun ne kadarının metana dönüştüğünü gösterir.']];
 EX.biyogaz=[];EX.biyogaz[3]={"t":"Selülozun Buswell eşitliğiyle metan verimi","v":{"md":"Buswell eşitliği","c":6,"hh":10,"o":5,"n":0,"s":0}};
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

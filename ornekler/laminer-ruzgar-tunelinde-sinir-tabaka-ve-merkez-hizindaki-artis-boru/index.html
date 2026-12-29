@@ -443,6 +443,6 @@ parts:(()=>{const S=V=>{const L=V.L/100,D=V.D/100,Re=V.V*L/1.516e-5,ds=1.72*L/Ma
 {p:40,q:'Test bölümü sonunda merkez çizgisindeki hızı ve hız artışını bulunuz.',calc:V=>{const s=S(V);return {steps:[`Süreklilik: sınır tabaka akışı δ* kadar içeri iter → V·πD²/4 = V_son·π(D − 2δ*)²/4`,`V_son = V·D²/(D − 2δ*)² = ${num_(V.V)}·${num_(V.D/100)}²/(${num_(V.D/100)} − 2·${fmt(s.ds,6)})² = ${fmt(s.Ve,5)} m/s`,`Hız artışı: ΔV = ${fmt(s.dV*1000,3)} mm/s (%${fmt(s.dV/V.V*100,3)})`],kpis:[['Merkez hızı, V_son',s.Ve,'m/s',5],['Hız artışı, ΔV',s.dV*1000,'mm/s',3]]}},a:['Merkez hızı, V_son','Hız artışı, ΔV'],txt:'Duvar yakınında yavaşlayan akışkan, aynı debiyi geçirmek için merkezdeki akışı hızlandırır; tünellerde bu yüzden test bölümü hafifçe genişletilir.'}]})()});;const _e=EX.boru[0];EX.boru=_d;_d[11]=_e}
 EXVB["boru-12"]="3 11 594 197";
 
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

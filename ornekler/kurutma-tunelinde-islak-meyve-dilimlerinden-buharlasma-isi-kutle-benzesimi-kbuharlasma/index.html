@@ -466,6 +466,6 @@ parts:(()=>{const S=V=>TC('kbuharlasma',{Ts:V.Ts,Ti:V.Ti,phi:V.phi,P:V.P,A:V.A,h
 {p:30,q:'Buharlaşma için gereken ısıyı ve havadan yüzeye taşınımla gelen duyulur ısıyı bulunuz. Yüzey sıcaklığının sabit kalması için ısıtıcıların sağlaması gereken gücü enerji dengesinden hesaplayınız.',calc:V=>{const r=S(V),qb=qN(r,'Buharlaşma ısı'),qt=-qN(r,'Duyulur'),qe=qb-qt;return {steps:[...r.steps.slice(6),`Havadan yüzeye gelen ısı: Q_hava = h·A·(T_∞ − T_s) = ${V.h}·${num_(V.A)}·(${V.Ti} − ${V.Ts}) = ${fmt(qt,4)} W`,`Enerji dengesi: Q_ısıtıcı = Q_buh − Q_hava = ${fmt(qb,4)} − ${fmt(qt,4)} = ${fmt(qe,4)} W`],kpis:[qKP(r,'Buharlaşma ısı'),['Havadan gelen duyulur ısı',qt,'W',0],['Gerekli ısıtıcı gücü',qe,'W',0]]}},a:['Buharlaşma ısı kaybı, Q_buh','Havadan gelen duyulur ısı','Gerekli ısıtıcı gücü'],txt:'Isıtıcı olmasaydı yüzey, buharlaşma ısısını yalnızca havadan almak zorunda kalır ve yaş termometre sıcaklığına kadar soğurdu.'}]})()});;const _e=EX.kbuharlasma[0];EX.kbuharlasma=_d;_d[1]=_e}
 EXVB["kbuharlasma-2"]="10 11 514 96";
 
-}</script><script defer src="../../buhar.js?v=5a35e278a4"></script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../buhar.js?v=5a35e278a4"></script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

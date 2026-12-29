@@ -429,6 +429,6 @@ parts:(()=>{const S=V=>TC('motorperf',{D:V.D,s:V.s,z:V.z,eps:V.eps,tz:V.tz,n:V.n
 {p:30,q:'Hacimsel verimi ve hava fazlalık katsayısını bulunuz. Ortalama piston hızını hesaplayınız.',calc:V=>{const r=S(V);return {steps:[...r.steps.slice(5,7),`Ortalama piston hızı: c_m = 2·s·n/60 = 2·${num_(V.s/1000)}·${V.n}/60 = ${fmt(2*V.s/1000*V.n/60,2)} m/s`],kpis:[qKP(r,'Hacimsel verim'),qKP(r,'Hava fazlalık'),qKP(r,'Ortalama piston')]}},a:['Hacimsel verim, η_v','Hava fazlalık katsayısı, λ','Ortalama piston hızı'],txt:'Dizel motor tam yükte de hava fazlasıyla çalışır (λ > 1); bu, is oluşumunu sınırlar.'}]})()});;const _e=EX.motorperf[0];EX.motorperf=_d;_d[1]=_e}
 EXVB["motorperf-2"]="30 24 535 80";
 
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

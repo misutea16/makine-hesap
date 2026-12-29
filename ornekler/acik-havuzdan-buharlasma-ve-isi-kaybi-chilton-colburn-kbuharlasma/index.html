@@ -428,6 +428,6 @@ parts:(()=>{const S=V=>{const r=TOOLS.find(t=>t.id==='kbuharlasma').calc({Ts:V.T
 {p:30,q:'Buharlaşma ve taşınımla olan ısı kayıplarını bulunuz; havuz suyunu sabit sıcaklıkta tutmak için gereken ısıtma gücünü hesaplayınız (ışınım ihmal).',calc:V=>{const s=S(V);return {steps:[s.st[6],`Taşınım: Q = h·A·(T_s − T_∞) = ${V.h}·${V.L*V.W}·(${V.Ts} − ${V.Ti}) = ${fmt(s.Qc,1)} W`,`Gerekli ısıtma gücü: ${fmt(s.Qe,1)} + ${fmt(s.Qc,1)} = ${fmt(s.Qe+s.Qc,1)} W`],kpis:[['Buharlaşma ısı kaybı',s.Qe,'W',1],['Taşınım ısı kaybı',s.Qc,'W',1],['Gerekli ısıtma gücü',s.Qe+s.Qc,'W',1]]}},a:['Buharlaşma ısı kaybı','Taşınım ısı kaybı','Gerekli ısıtma gücü'],txt:'Havuzlarda buharlaşma ısı kaybı genellikle taşınım kaybından büyüktür; bu yüzden havuz örtüsü enerji tasarrufunda çok etkilidir.'}]})()});;const _e=EX.kbuharlasma[0];EX.kbuharlasma=_d;_d[0]=_e}
 EXVB["kbuharlasma-1"]="50 5 540 171";
 
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

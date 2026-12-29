@@ -479,6 +479,6 @@ parts:[
 {p:40,q:'Dış yüzeyde yoğuşmayı önlemek için gereken en küçük cam yünü kalınlığını bulunuz.',calc:(V,R)=>{const td=kv(R[0],'Çiy noktası sıcaklığı, T_çn'),q=9*(25-td),Rt=(25-3)/q,Rk=Rt-1/9-1/4-2*.001/15,t=Rk*.035*1000;return {steps:[`Yoğuşma sınırında mutfak tarafı yüzey sıcaklığı çiy noktasına eşittir: T_s = ${fmt(td,2)} °C`,`Bu durumda ısı akısı: q″ = h_dış·(T_mutfak − T_s) = 9·(25 − ${fmt(td,2)}) = ${fmt(q,3)} W/m²`,`Gereken toplam direnç: R″_top = (25 − 3)/q″ = ${fmt(Rt,4)} m²K/W`,`Cam yünü direnci: R″_cy = R″_top − 1/9 − 1/4 − 2·0,001/15 = ${fmt(Rk,4)} m²K/W`,`Kalınlık: t = R″_cy·k = ${fmt(Rk,4)}·0,035 = ${fmt(t/1000,5)} m = ${fmt(t,2)} mm`],kpis:[['En küçük cam yünü kalınlığı',t,'mm',2],['Sınırdaki ısı akısı',q,'W/m²',3]]}},a:['En küçük cam yünü kalınlığı','Sınırdaki ısı akısı']}]});;const _e=EX.duvar[0];EX.duvar=_d;_d[7]=_e}
 EXVB["duvar-8"]="98 24 434 225";
 
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

@@ -399,7 +399,7 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <script>const SITE=true,BASE="../../",START="ornek-yakitemisyon-2",ADSLOT='';
 function MHS(){
 const F=(k,l,u,d,o)=>({k,l,u,d,o});
-const FUELS=[ // [ad, C, H, S (kütle kesri), HHV kJ/kg] : ders sunusundaki değerler
+const FUELS=[ // [ad, C, H, S (kütle kesri), HHV kJ/kg] : tipik değerler
  ['Karbon (saf)',1,0,0,32800],['Benzin (≈ C₈H₁₅)',96/111,15/111,0,47300],['Dizel (≈ C₁₂H₂₂)',144/166,22/166,0,46100],
  ['Damıtılmış yağ (%87,2 C · %12,5 H · %0,3 S)',.872,.125,.003,45200],['Kalıntı yağ / fuel-oil (%85,6 C · %9,7 H · %2,3 S)',.856,.097,.023,42500],
  ['Metan (CH₄)',12/16,4/16,0,55530],['Özel bileşim',null,null,null,null]];
@@ -411,7 +411,7 @@ const fBox=(T,x,y,w,h,t,c='var(--co)')=>`<rect x="${x}" y="${y}" width="${w}" he
 TOOLS.push({id:'yakitemisyon',slug:'fosil-yakit-co2-so2-emisyonu-santral-yakit-tuketimi',name:'Yakıt tüketimi ve CO₂ emisyonu',course:32,
 title:'Fosil Yakıt Yanması: Santral Yakıt Tüketimi, CO₂ ve SO₂ Emisyonu, kg CO₂/kWh',
 desc:'Kütlesel bileşimi (C, H, S) ve üst ısıl değeri bilinen yakıtın santralde ya da belirli bir miktarda yakılmasıyla açığa çıkan ısı, üretilen elektrik, yakıt tüketimi, CO₂, SO₂ ve su buharı miktarı, birim elektrik başına CO₂ ve teorik hava ihtiyacı.',
-intro:'Yakıtı seç (ders sunusundaki bileşim ve ısıl değerler) ya da kendi bileşimini gir. Santral gücü ve verimiyle yıllık yakıt ve emisyonu, ya da yakılan yakıt miktarıyla enerji ve emisyonu hesapla. Yakıttaki karbonun tamamının CO₂’ye, kükürdün SO₂’ye, hidrojenin H₂O’ya dönüştüğü (tam yanma) kabul edilir.',
+intro:'Yakıtı seç (tipik bileşim ve ısıl değerler hazırdır) ya da kendi bileşimini gir. Santral gücü ve verimiyle yıllık yakıt ve emisyonu, ya da yakılan yakıt miktarıyla enerji ve emisyonu hesapla. Yakıttaki karbonun tamamının CO₂’ye, kükürdün SO₂’ye, hidrojenin H₂O’ya dönüştüğü (tam yanma) kabul edilir.',
 icon:'<path d="M26 6c8 10 14 16 14 26a14 14 0 0 1-28 0c0-6 4-10 6-14 2 6 4 8 8 8-2-8 0-14 0-20z" fill="var(--l2)" stroke="var(--hot)" stroke-width="2.5" stroke-linejoin="round"/>',
 groups:[['Yakıt',[F('fu','Yakıt','',FUELS[1][0],FUELS.map(f=>f[0])),F('C','Karbon, C','%',80),F('H','Hidrojen, H','%',5),F('S','Kükürt, S','%',1),F('HV','Üst ısıl değer, HHV','kJ/kg',30000)]],['Hesap',[F('md','Hesap türü','','Santral (güç → yakıt)',['Santral (güç → yakıt)','Yakıt miktarı → enerji']),F('P','Net elektrik gücü','MW',500),F('eta','Santral (ısıl) verimi','%',38),F('h','Yıllık çalışma süresi','h',7000),F('m','Yakılan yakıt','kg',1000)]]],
 show(v,k){if(['C','H','S','HV'].includes(k))return v.fu==='Özel bileşim';if(k==='P'||k==='h')return v.md==='Santral (güç → yakıt)';if(k==='m')return v.md!=='Santral (güç → yakıt)';return true},
@@ -425,7 +425,7 @@ calc(v){const f=FUELS.find(x=>x[0]===v.fu)||FUELS[0],oz=f[1]==null,C=oz?v.C/100:
  return {main:['Birim elektrik başına CO₂',ci,'kg/kWh',3],tag:`CO₂ = ${fmt(t(CO2)[0],san?0:2)} ${t(CO2)[1]}`,
  kpis:[...(san?[['Yakıt debisi',mf,'kg/s',3],['Isıl güç (yakıt girişi)',v.P/eta,'MW',1],['Yıllık yakıt tüketimi',mF/1000,'ton/yıl',0],['Yıllık elektrik üretimi',Eel/1e6,'GWh/yıl',1]]:[['Açığa çıkan ısı',Qth/1000,'MJ',1],['Açığa çıkan ısı',Qth/3600,'kWh',1],['Üretilebilecek elektrik',Eel,'kWh',1]]),
   ['CO₂ emisyonu',...t(CO2),san?0:2],['SO₂ emisyonu',...t(SO2),san?1:3],['Su buharı (H₂O)',...t(H2O),san?0:2],['Yakıt başına CO₂',C*44/12,'kg CO₂/kg yakıt',3],['Isı başına CO₂',C*44/12/HV*1e6,'g CO₂/MJ',1],['Teorik (stokiyometrik) hava',air,'kg hava/kg yakıt',2]],
- warn:oz?'':`Yakıt: %${fmt(C*100,2)} C, %${fmt(H*100,2)} H, %${fmt(S*100,2)} S ; HHV = ${fmt(HV,0)} kJ/kg (ders sunusu).`,
+ warn:oz?'':`Yakıt: %${fmt(C*100,2)} C, %${fmt(H*100,2)} H, %${fmt(S*100,2)} S ; HHV = ${fmt(HV,0)} kJ/kg (tipik değer). Elinde yakıt analizi varsa kendi bileşimini gir.`,
  steps:[`Yakıt bileşimi (kütlece): C = ${fmt(C,4)} ; H = ${fmt(H,4)} ; S = ${fmt(S,4)} ; HHV = ${fmt(HV,0)} kJ/kg`,
  san?`Isıl güç: Q̇ = Ẇ_e/η = ${sig(v.P)} MW/${fmt(eta,3)} = ${fmt(v.P/eta,2)} MW → ṁ_yakıt = Q̇/HHV = ${fmt(v.P*1000/eta,0)}/${fmt(HV,0)} = ${fmt(mf,3)} kg/s`:`Isı: Q = m·HHV = ${sig(v.m)}·${fmt(HV,0)} = ${fmt(Qth,0)} kJ = ${fmt(Qth/3600,1)} kWh ; elektrik = η·Q = ${fmt(Eel,1)} kWh`,
  san?`Yıllık yakıt: ${fmt(mf,3)} kg/s · ${sig(v.h)} h · 3600 s/h = ${fmt(mF/1000,0)} ton ; elektrik = ${sig(v.P)} MW · ${sig(v.h)} h = ${fmt(Eel/1e6,1)} GWh`:'',
@@ -448,6 +448,6 @@ parts:(()=>{const S1=V=>TC('yakitemisyon',{fu:'Kalıntı yağ / fuel-oil (%85,6 
 {p:30,q:'Dönüşümle yıllık CO₂ emisyonundaki azalmayı ton ve yüzde olarak bulunuz. Azalmanın iki nedenini açıklayınız.',calc:V=>{const a=S1(V),b=S2(V),c1=KP(a,'CO₂ emisyonu')[1],c2=KP(b,'CO₂ emisyonu')[1],d=c1-c2;return {steps:[`Birim elektrik başına: fuel-oil ${fmt(a.main[1],3)} ; doğal gaz ${fmt(b.main[1],3)} kg CO₂/kWh`,`Azalma = ${fmt(c1,0)} − ${fmt(c2,0)} = ${fmt(d,0)} ton/yıl → %${fmt(100*d/c1,1)}`],kpis:[['CO₂ azalması',d,'ton/yıl',0],['Azalma oranı',100*d/c1,'%',1]]}},a:['CO₂ azalması','Azalma oranı'],txt:'Metanın hidrojen oranı yüksek olduğundan ısı başına daha az CO₂ çıkar; ayrıca kombine çevrimin verimi yüksek olduğundan aynı elektrik için daha az yakıt yakılır. Doğal gaz kükürt içermediği için SO₂ emisyonu da ortadan kalkar.'}]})()});;const _e=EX.yakitemisyon[0];EX.yakitemisyon=_d;_d[1]=_e}
 EXVB["yakitemisyon-2"]="30 34 580 100";
 
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

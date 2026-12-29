@@ -430,6 +430,6 @@ const res=Math.max(...A.map((r,i)=>Math.abs(r.reduce((s,a,k)=>s+a*x[k],0)-b[i]))
 return {main:['Çözüm vektörü, x',fmtV(x,6),''],kpis:[['Determinant',det,'',-1],['rank(A)',rk,'',0]].concat(x.map((xi,j)=>[`x${j+1}`,xi,'',-1])),steps:st,table:Object.assign(matTab(Ai,5),{cap:'Ters matris A⁻¹'})}},
 theory:''});
 NEDEN.linsis=[['Boyut','Rank karşılaştırması çözümün tek mi, sonsuz mu, yoksa yok mu olduğunu söyler.'],['Determinant','Sıfırdan farklıysa çözüm tektir. Satır değiştirerek en büyük eleman üste alınır; yuvarlama hatası azalır.'],['Cramer','Her bilinmeyen için A’nın ilgili sütunu b ile değiştirilir ve determinantlar oranlanır.'],['Kontrol','Çözüm denklemlerde yerine konur; fark sıfıra yakınsa doğrudur.']];
-}</script><script defer src="../ortak.js?v=78d015409d"></script><script defer src="../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../ortak.js?v=e113fc2cbc"></script><script defer src="../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

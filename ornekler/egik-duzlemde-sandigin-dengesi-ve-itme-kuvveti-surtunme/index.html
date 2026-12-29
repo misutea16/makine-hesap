@@ -442,6 +442,6 @@ const A=yAr;
 const rd=Math.PI/180;
 const n1=x=>+(+x).toFixed(1);
 return [190,(V,T)=>{const a=V.th*rd,b=Math.min(340,130/Math.tan(a)),x0=40,y0=174,q=(s,h)=>[n1(x0+s*Math.cos(a)-h*Math.sin(a)),n1(y0-s*Math.sin(a)-h*Math.cos(a))],m=b/Math.cos(a)*.52,p=[q(m-30,0),q(m+30,0),q(m+30,42),q(m-30,42)],c=q(m,21),u=q(m+32,21),k=(V.th+V.al)*rd,e=[n1(u[0]+74*Math.cos(k)),n1(u[1]-74*Math.sin(k))],r=q(m+118,21+0);return P(`M${x0} ${y0}H${n1(x0+b)}V${n1(y0-b*Math.tan(a))}Z`,ink,2,l1)+P(`M${p.map(z=>z.join(' ')).join('L')}Z`,hot,2,l2)+T(c[0],c[1]+5,'m')+L(u[0],u[1],r[0],r[1],mut,1.2,'4 4')+A(u[0],u[1],e[0],e[1])+T(e[0]+8,e[1]+2,'P','start')+T(r[0]+6,r[1]+6,'α','start')+T(x0+64,y0-7,'θ')}]})();
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

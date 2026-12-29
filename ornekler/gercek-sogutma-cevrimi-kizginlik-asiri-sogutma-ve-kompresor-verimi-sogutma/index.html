@@ -459,6 +459,6 @@ parts:(()=>{const v=V=>({gir:'Basınçlarla',Pe:V.Pe,Pc:V.Pc,sh:V.sh,sc:V.sc,ek:
 {p:25,q:'Aynı basınçlar arasında ideal çevrimle karşılaştırıp COP’taki düşüşü bulunuz.',calc:(V,R)=>{const r=byIdT('sogutma').calc(Object.assign(tdef('sogutma'),{gir:'Basınçlarla',Pe:V.Pe,Pc:V.Pc,sh:0,sc:0,ek:1,dm:'Soğutma yükü',QL:V.QL,T0:25,TL:-5})),c0=r.main[1],c1=R[0].main[1];return {steps:[`İdeal çevrim (kızgınlık ve aşırı soğutma yok, η_k = 1): COP_ideal = ${fmt(c0,3)}`,`Gerçek çevrim: COP = ${fmt(c1,3)}`,`Düşüş: (COP_ideal − COP)/COP_ideal = ${fmt((c0-c1)/c0*100,1)} % (asıl neden kompresördeki tersinmezlik)`],kpis:[['İdeal çevrim COP’u',c0,'',3],['COP düşüşü',(c0-c1)/c0*100,'%',1]]}},a:['İdeal çevrim COP’u','COP düşüşü']}]})()});;const _e=EX.sogutma[0];EX.sogutma=_d;_d[1]=_e}
 EXVB["sogutma-2"]="98 -7 462 268";
 
-}</script><script defer src="../../sogutkan.js?v=84589685a4"></script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../sogutkan.js?v=84589685a4"></script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

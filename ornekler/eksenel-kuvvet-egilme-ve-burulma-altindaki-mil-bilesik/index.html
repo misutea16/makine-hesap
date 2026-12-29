@@ -417,6 +417,6 @@ cap:'Noktadaki gerilme durumu için Mohr çemberi.',
 draw(W,H){const m=40,xl=Math.min(0,s2)-R*.2,xh=Math.max(0,s1)+R*.2,sc=Math.min((W-2*m-80)/(xh-xl||1),(H-2*m)/(2.4*R||1)),ox=(W-(xh-xl)*sc)/2,X=s=>ox+(s-xl)*sc,cy=H/2,Y=q=>cy+q*sc;let o=`<line x1="${m}" x2="${W-m}" y1="${cy}" y2="${cy}" stroke="var(--ink)"/><line x1="${X(0)}" x2="${X(0)}" y1="14" y2="${H-14}" stroke="var(--ink)"/><circle cx="${X(c)}" cy="${cy}" r="${R*sc}" fill="var(--zone)" stroke="var(--co)" stroke-width="3"/><line x1="${X(sg)}" y1="${Y(tau)}" x2="${X(0)}" y2="${Y(-tau)}" stroke="var(--co)" stroke-width="2"/>`;const pt=(x,y,t,a,dx,dy)=>`<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="var(--co)"/>`+lbl(X(x)+dx,Y(y)+dy,t,a,'var(--ink)');return o+pt(sg,tau,`(${fmt(sg,1)}; ${fmt(tau,1)})`,'start',8,-6)+pt(s1,0,`σ₁ = ${fmt(s1,1)}`,'start',6,18)+pt(s2,0,`σ₂ = ${fmt(s2,1)}`,'end',-6,18)+lbl(W-m,cy-8,'σ','end','var(--ink)')+lbl(X(0)+8,H-16,'τ','start','var(--ink)')}}},
 theory:''});
 EX.bilesik=[];EX.bilesik[2]={"t":"Eksenel kuvvet, eğilme ve burulma altındaki mil","v":{"Do":40,"Di":0,"N":15000,"M":180,"T":250,"V":3000,"pt":"Eğilmenin en büyük olduğu nokta (çekme tarafı)","Sy":250}};
-}</script><script defer src="../../ortak.js?v=78d015409d"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
+}</script><script defer src="../../ortak.js?v=e113fc2cbc"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>
