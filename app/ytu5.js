@@ -67,8 +67,8 @@ base:{m:2,cc:460,h:20,A:0.06,Ti:25,y0:600,yh:100},
 dig:{cols:[['m','Kütle m [kg]',[1,1.5,2,2.5,3,3.5,4,1.2,1.8,2.2]],['h','Taşınım h [W/m²K]',[10,12,15,18,20,22,25,28,30,35]],['y0','Başlangıç sıcaklığı [°C]',[400,450,500,550,600,650,700,750,800,850]]]},
 qf:V=>`Kütlesi ${num_(V.m)} kg, yüzey alanı ${num_(V.A)} m² olan çelik bir parça (c = ${V.cc} J/kg·K) ${V.y0} °C sıcaklıkta kalıptan çıkarılıp ${V.Ti} °C’deki ortamda soğumaya bırakılıyor. Taşınım katsayısı h = ${V.h} W/m²·K’dir ve parçanın her noktası aynı sıcaklıkta kabul edilecektir.`,
 fig:(V,T)=>ykB(T,240,70,120,70,'T(t)')+[220,380].map(x=>`<path d="M${x} 60c-8 12 8 20 0 32s8 20 0 32" fill="none" stroke="var(--hot)" stroke-width="2"/>`).join('')+T(300,175,`ortam ${V.Ti} °C`,'middle'),
-giv:V=>[['Kütle; alan','m; A',`${num_(V.m)} kg; ${num_(V.A)} m²`,''],['Özgül ısı','c',V.cc,'J/kg·K'],['Taşınım','h',V.h,'W/m²K'],['Sıcaklıklar','T₀; T∞',`${V.y0}; ${V.Ti}`,'°C']],
-parts:(()=>{const S=V=>TC('ode1',{md:'Newton soğuma (h, A, m, c, T∞)',h:V.h,A:V.A,m:V.m,cc:V.cc,Ti:V.Ti,y0:V.y0,yh:V.yh,tm:0});return [
+giv:V=>[['Kütle; alan','m; A',`${num_(V.m)} kg; ${num_(V.A)} m²`,''],['Özgül ısı','c',V.cc,'J/kg·K'],['Taşınım','h',V.h,'W/m²K'],['Sıcaklıklar','T₀; T_∞',`${V.y0}; ${V.Ti}`,'°C']],
+parts:(()=>{const S=V=>TC('ode1',{md:'Newton soğuma (h, A, m, c, T_∞)',h:V.h,A:V.A,m:V.m,cc:V.cc,Ti:V.Ti,y0:V.y0,yh:V.yh,tm:0});return [
 {p:40,q:'Sıcaklığın zamanla değişimini veren diferansiyel denklemi kurup çözünüz; zaman sabitini bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(0,3),kpis:[KP(r,'Zaman sabiti','Zaman sabiti, τ')]}},a:['Zaman sabiti, τ']},
 {p:60,q:`Parçanın 100 °C’ye soğuması için geçen süreyi bulunuz.`,calc:V=>{const r=S(V);return {steps:r.steps.slice(3),kpis:[MP(r,'Soğuma süresi')]}},a:['Soğuma süresi']}]})()});
 
@@ -114,7 +114,7 @@ giv:V=>[['Direnç','R',V.R,'Ω'],['Endüktans','L',V.L,'mH'],['Kapasite','C',V.C
 parts:(()=>{const S=V=>TC('rlc',{bg:'Seri',V:V.V,f:V.f,R:V.R,L:V.L,C:V.C});return [
 {p:35,q:'Devrenin empedansını, akımını ve faz açısını bulunuz; devre endüktif mi kapasitif mi?',calc:V=>{const r=S(V);return {steps:r.steps.slice(0,4),kpis:[KP(r,'Empedans','Empedans, |Z|'),MP(r,'Akım, I'),KP(r,'Faz','Faz açısı, φ')]}},a:['Empedans, |Z|','Akım, I','Faz açısı, φ']},
 {p:35,q:'Aktif, reaktif ve görünür gücü ve güç faktörünü bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(4,5),kpis:[KP(r,'Aktif','Aktif güç, P'),KP(r,'Reaktif','Reaktif güç, Q'),KP(r,'Görünür','Görünür güç, S'),KP(r,'Güç faktörü','Güç faktörü')]}},a:['Aktif güç, P','Reaktif güç, Q','Görünür güç, S','Güç faktörü']},
-{p:30,q:'Bobin ve kondansatörde depolanan en büyük enerjileri ve devrenin rezonans frekansını bulunuz.',calc:V=>{const r=S(V),I=r.main[1],Im=I*Math.SQRT2,w=2*Math.PI*V.f,Vc=Im/(w*V.C*1e-6);return {steps:[`I_maks = √2·I = ${fmt(Im,4)} A ; E_L = ½L·I_maks² = ${fmt(.5*V.L/1000*Im*Im,4)} J`,`V_C,maks = I_maks/(ωC) = ${fmt(Vc,2)} V ; E_C = ½C·V_C,maks² = ${fmt(.5*V.C*1e-6*Vc*Vc,4)} J`,r.steps[5]],kpis:[['Bobinde en büyük enerji',.5*V.L/1000*Im*Im,'J',4],['Kondansatörde en büyük enerji',.5*V.C*1e-6*Vc*Vc,'J',4],KP(r,'Rezonans','Rezonans frekansı')]}},a:['Bobinde en büyük enerji','Kondansatörde en büyük enerji','Rezonans frekansı']}]})()});
+{p:30,q:'Bobin ve kondansatörde depolanan en büyük enerjileri ve devrenin rezonans frekansını bulunuz.',calc:V=>{const r=S(V),I=r.main[1],Im=I*Math.SQRT2,w=2*Math.PI*V.f,Vc=Im/(w*V.C*1e-6);return {steps:[`I_max = √2·I = ${fmt(Im,4)} A ; E_L = ½L·I_maks² = ${fmt(.5*V.L/1000*Im*Im,4)} J`,`V_C,max = I_max/(ωC) = ${fmt(Vc,2)} V ; E_C = ½C·V_C,max² = ${fmt(.5*V.C*1e-6*Vc*Vc,4)} J`,r.steps[5]],kpis:[['Bobinde en büyük enerji',.5*V.L/1000*Im*Im,'J',4],['Kondansatörde en büyük enerji',.5*V.C*1e-6*Vc*Vc,'J',4],KP(r,'Rezonans','Rezonans frekansı')]}},a:['Bobinde en büyük enerji','Kondansatörde en büyük enerji','Rezonans frekansı']}]})()});
 
 ytu('ucfaz',{t:'Fabrika yükünün kompanzasyonu',sure:30,figH:160,
 base:{P:120,pf1:0.7,pf2:0.96,V:400,f:50},
@@ -236,7 +236,7 @@ fig:(V,T)=>`<circle cx="160" cy="90" r="70" fill="none" stroke="var(--co)" strok
 giv:V=>[['Çark','D₂; b₂',`${V.D2}; ${V.b2}`,'mm'],['Kanat açısı','β₂',V.be2+'°',''],['İşletme','n; Q',`${V.n} d/dk; ${V.Q} m³/h`,'']],
 parts:(()=>{const S=V=>TC('pompaeuler',{D2:V.D2,b2:V.b2,be2:V.be2,n:V.n,Q:V.Q,sf:0.85,eh:82,et:72,rho:998});return [
 {p:40,q:'Çıkış hız üçgenini çiziniz; u₂, c_m2 ve c_u2 hızlarını bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(0,3),kpis:[KP(r,'Çevresel','u₂'),KP(r,'Meridyen','c_m2'),KP(r,'Mutlak hızın','c_u2')]}},a:['u₂','c_m2','c_u2']},
-{p:35,q:'Euler denklemiyle teorik basma yüksekliğini ve gerçek basma yüksekliğini bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(3,5),kpis:[KP(r,'Teorik','H_th∞'),MP(r,'Gerçek basma yüksekliği')]}},a:['H_th∞','Gerçek basma yüksekliği']},
+{p:35,q:'Euler denklemiyle teorik basma yüksekliğini ve gerçek basma yüksekliğini bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(3,5),kpis:[KP(r,'Teorik','H_{th∞}'),MP(r,'Gerçek basma yüksekliği')]}},a:['H_{th∞}','Gerçek basma yüksekliği']},
 {p:25,q:'Pompanın mil gücünü bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(5),kpis:[KP(r,'Mil','Mil gücü')]}},a:['Mil gücü']}]})()});
 
 ytu('motorperf',{t:'Dört zamanlı motor test sonuçlarının değerlendirilmesi',sure:30,figH:150,
@@ -298,8 +298,8 @@ ytu('toplu',{t:'Su verme öncesi çelik bilyenin soğuması (toplu kapasite)',su
 base:{D:20,h:40,Ti:850,Tinf:30,Th:200},
 dig:{cols:[['D','Bilye çapı D [mm]',[6,8,10,12,15,18,20,22,25,30]],['h','Taşınım h [W/m²K]',[20,25,30,35,40,45,50,60,70,80]],['Ti','Başlangıç sıcaklığı [°C]',[600,650,700,750,800,850,900,950,1000,550]]]},
 qf:V=>`Çapı ${V.D} mm olan çelik bilyeler (ρ = 7850 kg/m³, c = 460 J/kg·K, k = 45 W/m·K) ${V.Ti} °C’den ${V.Tinf} °C’deki havada soğutulmaktadır. Ortalama taşınım katsayısı ${V.h} W/m²·K’dir.`,
-fig:(V,T)=>`<circle cx="300" cy="80" r="40" fill="var(--hot)" opacity=".75"/>`+[220,380].map(x=>`<path d="M${x} 50c-8 12 8 20 0 32s8 20 0 32" fill="none" stroke="var(--co)" stroke-width="2"/>`).join('')+T(300,150,`T∞ = ${V.Tinf} °C`,'middle'),
-giv:V=>[['Çap','D',V.D,'mm'],['Malzeme','ρ; c; k','7850; 460; 45',''],['Taşınım','h',V.h,'W/m²K'],['Sıcaklıklar','T_i; T∞',`${V.Ti}; ${V.Tinf}`,'°C']],
+fig:(V,T)=>`<circle cx="300" cy="80" r="40" fill="var(--hot)" opacity=".75"/>`+[220,380].map(x=>`<path d="M${x} 50c-8 12 8 20 0 32s8 20 0 32" fill="none" stroke="var(--co)" stroke-width="2"/>`).join('')+T(300,150,`T_∞ = ${V.Tinf} °C`,'middle'),
+giv:V=>[['Çap','D',V.D,'mm'],['Malzeme','ρ; c; k','7850; 460; 45',''],['Taşınım','h',V.h,'W/m²K'],['Sıcaklıklar','T_i; T_∞',`${V.Ti}; ${V.Tinf}`,'°C']],
 parts:(()=>{const S=V=>TC('toplu',{sh:'Küre',D:V.D,rho:7850,cp:460,k:45,h:V.h,Ti:V.Ti,Tinf:V.Tinf,t:60,Th:V.Th});return [
 {p:30,q:'Biot sayısını hesaplayarak toplu kapasite yönteminin uygulanabilirliğini gösteriniz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(0,2),kpis:[KP(r,'Biot','Biot sayısı')]}},a:['Biot sayısı']},
 {p:40,q:'Bilyenin 200 °C’ye soğuması için geçen süreyi bulunuz.',calc:V=>{const r=S(V);return {steps:[r.steps[2],r.steps[4]],kpis:[KP(r,'Zaman sabiti','Zaman sabiti'),KP(r,'Hedefe','Soğuma süresi')]}},a:['Zaman sabiti','Soğuma süresi']},

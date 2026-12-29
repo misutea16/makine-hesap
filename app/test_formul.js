@@ -63,16 +63,16 @@ module.exports={oku};
 {const r=R('eksenel',{seg:'400 120 200',P:'12'});E('mukavemet/Eksenel uzama',0,{δ:r(/uzama/),F:12e3,L:400,E:200e3,A:120})}
 {const r=R('isilgerilme',{gap:0});E('mukavemet/Isıl uzama ve gerilme',1,{σ:r(/^Isıl gerilme/),E:200e3,α:12e-6,ΔT:60});E('mukavemet/Isıl uzama ve gerilme',0,{δ_T:r(/^Serbest/),α:12e-6,ΔT:60,L:2000})}
 {const r=R('pimbag'),d=r(/pim çapı/i);E('mukavemet/Pim ve levha',0,{τ:r(/^Pim kayma/),F:36e3,n:2,A_pim:Math.PI*d*d/4});E('mukavemet/Pim ve levha',1,{σ_b:r(/^Yatak/),F:36e3,d,t:8})}
-{const r=R('burulma'),J=r(/^Polar/),T=r(/^Burulma momenti/)*1e3,V={τ:r(/^En büyük kayma/),τ_maks:r(/^En büyük kayma/),T,r:25,J,φ:rad(r(/^Toplam/)),L:1200,G:80e3,d:50};E('mukavemet/Kayma gerilmesi ve dönme açısı',0,V);E('mukavemet/Kayma gerilmesi ve dönme açısı',1,V);E('mukavemet/Kutupsal atalet momenti',0,V);E('mukavemet/Dolu milde en büyük gerilme',0,V);E('mukavemet/Güçten tork',0,{T:T/1e3,P:40e3,ω:300*Math.PI/30,n:300})}
+{const r=R('burulma'),J=r(/^Polar/),T=r(/^Burulma momenti/)*1e3,V={τ:r(/^En büyük kayma/),τ_max:r(/^En büyük kayma/),T,r:25,J,φ:rad(r(/^Toplam/)),L:1200,G:80e3,d:50};E('mukavemet/Kayma gerilmesi ve dönme açısı',0,V);E('mukavemet/Kayma gerilmesi ve dönme açısı',1,V);E('mukavemet/Kutupsal atalet momenti',0,V);E('mukavemet/Dolu milde en büyük gerilme',0,V);E('mukavemet/Güçten tork',0,{T:T/1e3,P:40e3,ω:300*Math.PI/30,n:300})}
 {const r=R('burulma',{d:30});E('mukavemet/Kutupsal atalet momenti',1,{J:r(/^Polar/),D:50,d:30})}
 {const r=R('mohr');E('mukavemet/Asal gerilmeler',0,{σ_12:0,σ_x:80,σ_y:-20,τ_xy:40,...{['σ_1,2']:r(/σ₁/)}});E('mukavemet/von Mises',0,{σ_eş:r(/von Mises eş/),σ_1:r(/σ₁/),σ_2:r(/σ₂/),σ:0,τ:r(/von Mises eş/)/Math.sqrt(3)})}
 {const r=R('bilesik');E('mukavemet/Tresca',0,{σ_eş:r(/^Tresca eş/),σ:r(/^Normal gerilme/),τ:r(/^Kayma gerilmesi/)})}
-{const EI=210e6*1943e-8,k=o=>R('kiris',{P:0,w:0,...o}),v=(r,x)=>({M_maks:r(/^En büyük moment/),δ:r(/^En büyük sehim/)/1e3,L:4,'E':1,I:EI,...x});
+{const EI=210e6*1943e-8,k=o=>R('kiris',{P:0,w:0,...o}),v=(r,x)=>({M_max:r(/^En büyük moment/),δ:r(/^En büyük sehim/)/1e3,L:4,'E':1,I:EI,...x});
  let r=k({P:10,a:2}),V=v(r,{F:10});for(const p of [0,1])E('mukavemet/Basit kiriş, ortada tekil yük',p,V);
  r=k({w:5});V=v(r,{q:5});for(const p of [0,1])E('mukavemet/Basit kiriş, düzgün yayılı yük',p,V);
- r=k({sup:'Konsol (ankastre)',P:10,a:4});V=v(r,{F:10});V.M_maks=Math.abs(V.M_maks);for(const p of [0,1])E('mukavemet/Ankastre, uçta tekil yük',p,V);
- r=k({sup:'Konsol (ankastre)',w:5});V=v(r,{q:5});V.M_maks=Math.abs(V.M_maks);for(const p of [0,1])E('mukavemet/Ankastre, düzgün yayılı yük',p,V);
- r=R('kiris');E('mukavemet/Eğilme gerilmesi',1,{σ_maks:r(/gerilmesi$/),M:20e6,W:194.3e3})}
+ r=k({sup:'Konsol (ankastre)',P:10,a:4});V=v(r,{F:10});V.M_max=Math.abs(V.M_max);for(const p of [0,1])E('mukavemet/Ankastre, uçta tekil yük',p,V);
+ r=k({sup:'Konsol (ankastre)',w:5});V=v(r,{q:5});V.M_max=Math.abs(V.M_max);for(const p of [0,1])E('mukavemet/Ankastre, düzgün yayılı yük',p,V);
+ r=R('kiris');E('mukavemet/Eğilme gerilmesi',1,{σ_max:r(/gerilmesi$/),M:20e6,W:194.3e3})}
 {const r=R('kap');E('mukavemet/İnce cidarlı silindir',0,{σ_θ:r(/^Çevresel/),p:2.5,r:400,t:10});E('mukavemet/İnce cidarlı silindir',1,{σ_x:r(/^Eksenel/),p:2.5,r:400,t:10})}
 {const r=R('burkulma',{L:3});E('mukavemet/Euler burkulma yükü',0,{P_kr:r(/^Kritik burkulma/)*1e3,E:210e3,I:r(/^Atalet momenti/)*1e4,K:1,L:3000});E('mukavemet/Narinlik',0,{λ:r(/^Narinlik/),K:1,L:3000,r:r(/^Atalet yarıçapı/)});E('mukavemet/Narinlik',1,{r:r(/^Atalet yarıçapı/),I:r(/^Atalet momenti/)*1e4,A:r(/^Kesit alanı/)})}
 {const r=R('politropik'),k=r(/k = c/),V1=.287*300.15/100,V2=V1*r(/^Hacim/);E('termo/Politropik iş (P·Vⁿ sabit)',0,{W_b:r(/^Sınır/),P_2:800,V_2:V2,P_1:100,V_1:V1,n:1.3},4e-3);const cp=r(/^Entalpi d/)/(r(/^Son sıcaklık/)-27);E('termo/Entropi değişimi (ideal gaz)',0,{Δs:r(/^Entropi/),c_p:cp,T_2:r(/^Son sıcaklık/)+273.15,T_1:300.15,R:.287,P_2:800,P_1:100},5e-3)}
@@ -82,10 +82,10 @@ module.exports={oku};
 {const r=R('cevrim',{cyc:'Brayton'});E('termo/Brayton (ideal)',0,{η:r(/^Isıl/)/100,r_p:10,k:1.4})}
 {const r=R('rankine');E('termo/Rankine',0,{η:r(/^Isıl/)/100,w_T:r(/^Türbin işi/),w_P:r(/^Pompa işi/),q_g:r(/^Verilen/)});E('termo/Rankine',1,{w_P:r(/^Pompa işi/),v:.00101,P_2:3000,P_1:10},1e-2)}
 {const r=R('psiko');E('termo/Nemli hava',0,{ω:r(/ω/)/1e3,P_v:r(/^Buhar/),P:101.325});E('termo/Nemli hava',1,{φ:.6,P_v:r(/^Buhar/),P_g:r(/^Doyma/)})}
-{const r=R('isiuretim');E('isitr/Isı üretimli cisim',0,{ΔT_maks:r(/farkı/),ė:3e5,L:.1,k:25},2e-3,/ duvar$/)}
-{const r=R('kanatcik'),Lc=.04+1e-4/.104,m=r(/^m parametresi/);E('isitr/Kanatçık verimi',0,{η_f:r(/verimi/),m,L_c:Lc});E('isitr/Kanatçık (ucu yalıtılmış)',1,{m,h:25,p:.104,k:200,A_c:1e-4});E('isitr/Kanatçık (ucu yalıtılmış)',0,{Q̇:r(/ısı transferi/),h:25,p:.104,k:200,A_c:1e-4,T_b:100,'T∞':25,m,L:Lc},4e-3)}
+{const r=R('isiuretim');E('isitr/Isı üretimli cisim',0,{ΔT_max:r(/farkı/),ė:3e5,L:.1,k:25},2e-3,/ duvar$/)}
+{const r=R('kanatcik'),Lc=.04+1e-4/.104,m=r(/^m parametresi/);E('isitr/Kanatçık verimi',0,{η_f:r(/verimi/),m,L_c:Lc});E('isitr/Kanatçık (ucu yalıtılmış)',1,{m,h:25,p:.104,k:200,A_c:1e-4});E('isitr/Kanatçık (ucu yalıtılmış)',0,{Q̇:r(/ısı transferi/),h:25,p:.104,k:200,A_c:1e-4,T_b:100,'T_∞':25,m,L:Lc},4e-3)}
 {const r=R('tasinim',{g:'Düz levha (paralel akış)',L:.5,W:1});E('isitr/Düz levha, ortalama',0,{Nu:r(/^Nusselt/),Re:r(/^Reynolds/),Pr:r(/^Prandtl/)},2e-3,/ laminer$/)}
-{const r=R('toplu');E('isitr/Toplu kapasite',0,{T:r(/sonra/),'T∞':25,T_i:300,b:1/r(/^Zaman/),t:300});E('isitr/Toplu kapasite',1,{b:1/r(/^Zaman/),h:60,A_s:1,ρ:7850,V:.01/3,c_p:460})}
+{const r=R('toplu');E('isitr/Toplu kapasite',0,{T:r(/sonra/),'T_∞':25,T_i:300,b:1/r(/^Zaman/),t:300});E('isitr/Toplu kapasite',1,{b:1/r(/^Zaman/),h:60,A_s:1,ρ:7850,V:.01/3,c_p:460})}
 {const r=R('tekterim');E('isitr/Tek terim yaklaşımı',0,{θ_0:r(/θ₀/),A_1:r(/^A₁/),λ_1:r(/^λ₁/),Fo:r(/Fourier/)})}
 {const r=R('borutasinim');E('isitr/Sabit yüzey sıcaklığında çıkış',0,{T_ç:r(/^Çıkış/),T_s:80,T_g:15,h:r(/^Isı taşınım/),A_s:Math.PI*.025*6,ṁ:.1,c_p:4180})}
 {const r=R('isinim');E('isitr/Paralel levhalar',0,{Q̇:r(/^Net/),σ:5.67e-8,A:1,T_1:773.15,T_2:323.15,ε_1:.8,ε_2:.6})}
@@ -142,7 +142,7 @@ module.exports={oku};
 {const r=R('talasli');E('imalat/Kesme hızı ve devir',0,{V:r(/^Gerçek/),D:10,n:500});E('imalat/Kesme hızı ve devir',1,{n:r(/^Hesaplanan/),V:20,D:10});E('imalat/Tornalama süresi',0,{t:r(/^Esas/),L:21,i:1,f:.1,n:500})}
 {const r=R('kesmekuvveti');E('imalat/Talaş kaldırma hızı',0,{Q:r(/^Talaş kaldırma/),V:180,f:.3,a:3});E('imalat/Kesme gücü',0,{P:r(/^Kesme gücü/),F_c:r(/^Kesme kuvveti/),V:180})}
 {const r=R('puruz');E('imalat/Yüzey pürüzlülüğü',0,{R_a:r(/teorik Ra/)/1e3,f:.15,r:.8})}
-{const r=R('haddeleme');E('imalat/Haddelemede en büyük ezme',0,{d_maks:r(/^En büyük/),μ:.12,R:300});E('imalat/Haddelemede en büyük ezme',1,{L:r(/^Temas/),R:300,d:3})}
+{const r=R('haddeleme');E('imalat/Haddelemede en büyük ezme',0,{d_max:r(/^En büyük/),μ:.12,R:300});E('imalat/Haddelemede en büyük ezme',1,{L:r(/^Temas/),R:300,d:3})}
 {const r=R('sacbukum');E('imalat/Sac büküm payı',0,{BA:r(/^Büküm payı/),α:90,R:2,K:r(/^K faktörü/),t:2})}
 {const r=R('sackesme');E('imalat/Delme kuvveti',0,{F:r(/^Kesme kuvveti/)*1e3,U:r(/^Kesme çevresi/),t:3,τ_B:320})}
 {const r=R('ekstruzyon');E('imalat/Ekstrüzyon',0,{r_x:r(/^Ekstrüzyon oranı/),A_0:80*80,A_f:28*28})}

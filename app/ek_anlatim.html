@@ -636,9 +636,9 @@
 <h3>Örnek: soğuyan kahve</h3>
 <p>20 °C’lik odada 90 °C’deki kahve 10 dakikada 70 °C’ye inmiş olsun. p = ln[(90 − 20)/(70 − 20)]/10 = 0,0336 1/dk. 50 °C’ye inmesi için geçen toplam süre t = ln(70/30)/0,0336 ≈ <b>25 dakikadır</b>. İlk 20 derece 10 dakika, ikinci 20 derece 15 dakika sürer; soğuma gittikçe yavaşlar.</p>
 <h3>Aynı denklem, farklı sistemler</h3>
-<table><tr><th>Sistem</th><th>Zaman sabiti τ = 1/p</th><th>Ulaşılan değer q/p</th></tr><tr><td>Soğuyan ya da ısınan cisim</td><td>m·c/(h·A)</td><td>T∞</td></tr><tr><td>RC devresi (gerilim)</td><td>R·C</td><td>Kaynak gerilimi</td></tr><tr><td>RL devresi (akım)</td><td>L/R</td><td>V/R</td></tr><tr><td>Karıştırmalı tank (derişim)</td><td>Hacim/debi</td><td>Giren akımın derişimi</td></tr><tr><td>Sıcaklık algılayıcısı</td><td>Katalogda verilir</td><td>Ölçülen sıcaklık</td></tr></table>
+<table><tr><th>Sistem</th><th>Zaman sabiti τ = 1/p</th><th>Ulaşılan değer q/p</th></tr><tr><td>Soğuyan ya da ısınan cisim</td><td>m·c/(h·A)</td><td>T_∞</td></tr><tr><td>RC devresi (gerilim)</td><td>R·C</td><td>Kaynak gerilimi</td></tr><tr><td>RL devresi (akım)</td><td>L/R</td><td>V/R</td></tr><tr><td>Karıştırmalı tank (derişim)</td><td>Hacim/debi</td><td>Giren akımın derişimi</td></tr><tr><td>Sıcaklık algılayıcısı</td><td>Katalogda verilir</td><td>Ölçülen sıcaklık</td></tr></table>
 <h3>Bir ölçümden τ bulmak</h3>
-<p>Yanıt eğrisinde toplam değişimin %63,2’sine ulaşılan an τ’dur. İki noktadan da bulunur: τ = (t₂ − t₁)/ln[(y₁ − y∞)/(y₂ − y∞)].</p>
+<p>Yanıt eğrisinde toplam değişimin %63,2’sine ulaşılan an τ’dur. İki noktadan da bulunur: τ = (t₂ − t₁)/ln[(y₁ − y_∞)/(y₂ − y_∞)].</p>
 <h3>Sık yapılan hatalar</h3>
 <ul><li>Denklemi standart biçime getirmeden integral çarpanı aramak. y′’nün katsayısı 1 olmalıdır.</li><li>Sabiti yanlış yerde eklemek. İntegral sabiti μy = ∫μq dt + C satırında gelir, sonra bütün ifade μ’ye bölünür.</li><li>Newton soğumasını Biot sayısı büyük cisimde kullanmak. Bi &gt; 0,1 ise cismin içi tek sıcaklıkta değildir (<a href="../toplu-kapasite-yontemi-biot-sayisi/">Biot kontrolü</a>).</li></ul>
 
@@ -1574,7 +1574,7 @@
 <table><tr><th></th><th>Sıralı</th><th>Şaşırtmalı</th></tr><tr><td>Taşınım katsayısı</td><td>Biraz düşük</td><td>Biraz yüksek (düşük Re’de fark büyür)</td></tr><tr><td>Basınç düşüşü</td><td>Küçük</td><td>Büyük</td></tr><tr><td>Temizlik</td><td>Kolay, sıra araları açık</td><td>Zor, tozlu gazda tıkanabilir</td></tr></table>
 <p>Kazanların tozlu baca gazı tarafında bu yüzden sıralı, temiz havalı ısıtıcılarda şaşırtmalı dizilişe rastlanır.</p>
 <h3>Hesap sırası</h3>
-<ol><li>V_maks’ı en dar kesitten bul.</li><li>Re’yi V_maks ve dış çapla hesapla, tablodan C, m, n seç.</li><li>16 sıradan az ise F düzeltmesini uygula.</li><li>h ile çıkış sıcaklığını bul; ortalama sıcaklık baştaki kabulden çok farklıysa özellikleri yenile.</li><li>Basınç düşüşünü kontrol et; fan gücü = hacimsel debi·ΔP/verim.</li></ol>
+<ol><li>V_max’ı en dar kesitten bul.</li><li>Re’yi V_max ve dış çapla hesapla, tablodan C, m, n seç.</li><li>16 sıradan az ise F düzeltmesini uygula.</li><li>h ile çıkış sıcaklığını bul; ortalama sıcaklık baştaki kabulden çok farklıysa özellikleri yenile.</li><li>Basınç düşüşünü kontrol et; fan gücü = hacimsel debi·ΔP/verim.</li></ol>
 
 <!--@ kanaltasinim -->
 <h3>Laminer akışta kenar oranının etkisi</h3>

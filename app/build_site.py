@@ -52,6 +52,8 @@ def icindekiler(th):
     if len(liste)<4:return th,''
     return th,'<nav class="btoc" aria-label="Bu sayfadaki başlıklar"><b>Bu sayfada</b><ul>'+''.join(f'<li class="t{n}"><a href="#b-{k}">{ad}</a></li>' for n,k,ad in liste)+'</ul></nav>'
 
+# arama sonucu ve yapısal veri düz metindir: "T_s" gibi alt indisler "Ts" yazılır
+duzm=lambda s: re.sub(r'(?<=[^\W\d_]|[\u0300-\u036f])_(?:\{([^}]*)\}|(?=[^\W_]|∞))',lambda m:m.group(1) or '',s)
 def page(title, desc, body_main, *, site, base, start, canonical=None, theory='', search_meta=False, extra_head='', js_on=False, kod=None, light=False, active='', ads=True):
     cfg=f"const SITE={'true' if site else 'false'},BASE={json.dumps(base)},START={json.dumps(start)},ADSLOT='';"
     if site and (body_main is None or js_on):
@@ -60,6 +62,7 @@ def page(title, desc, body_main, *, site, base, start, canonical=None, theory=''
         js_tag=f'<script>{cfg}{ic}</script>'+''.join(f'<script defer src="{base}{n}?v={JSV[n]}"></script>' for n in ([VERIJS[v] for v in kod['veri']]+['ortak.js','cekirdek.js'] if kod else ['ana.js','cekirdek.js']))
     elif body_main is None or js_on: js_tag='<script>'+f"{{\n{cfg}\nconst STEAM={steam},IF97={if97},R134={r134};\n{lib}\n{tools}\n{core}\n}}"+'</script>'
     else: js_tag=''
+    title,desc=duzm(title),duzm(desc or '')
     head=[f'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>']
     if search_meta: head.append('<meta name="claude:search" content="Makine mühendisliği öğrencileri için Türkçe hesap uygulaması. Boru akışı, ısı değiştirici, ısıl direnç, buhar tablosu, gaz çevrimleri, kesit özellikleri, kiriş analizi, mil ve cıvata seçimi ile birim dönüştürücü araçları adım adım çözüm ve grafikle sonuç verir. Mavi başlık şeritli, teknik veri sayfası görünümünde bir mühendislik hesap sitesi.">')
     head.append(f'<meta name="description" content="{html.escape(desc)}">')
@@ -164,13 +167,15 @@ def tool_desc(t):
     return clip(d+tail) if len(d)+len(tail)<=155 else clip(d)
 def related(t):
     sz=[z for z in EXD['sz'] if z['course']==t['course']]
-    out=''.join(f'<p class="szlink"><a href="../{z["slug"]}/">{html.escape(z["title"])}</a>: dersin kısa konu özeti, çoktan seçmeli test ve açık uçlu sınav soruları.</p>' for z in sz)
+    out=''.join(f'<p class="szlink"><a href="../{z["slug"]}/">{html.escape(z["title"])}</a>: dersin kısa konu özeti, '+(f'<a href="../{z["slug"]}/#szformul">formül listesi</a>, ' if z['nf'] else '')+'çoktan seçmeli test ve açık uçlu sınav soruları.</p>' for z in sz)
     # aynı dersin araçlarından sıradaki 8 tanesi (sona gelince başa döner): her araca eşit sayıda iç bağlantı gelir
     L=[r for r in META if r['course']==t['course']]; k=[r['slug'] for r in L].index(t['slug']); rs=(L[k+1:]+L[:k])[:8]
     ya=[r for i in YAKIN.get(t['id'],[]) for r in META if r['id']==i and r['slug']!=t['slug']]; rs=(ya+[r for r in rs if r not in ya])[:10]
     if rs: out+='<h2>İlgili hesap araçları</h2><ul class="exlinks">'+''.join(f'<li><a href="../{r["slug"]}/">{html.escape(r["title"])}</a></li>' for r in rs)+'</ul>'
     return out
-ld=lambda d: '<script type="application/ld+json">'+json.dumps(d,ensure_ascii=False)+'</script>'
+def ld(d):
+    t=lambda x: {k:t(v) for k,v in x.items()} if isinstance(x,dict) else [t(v) for v in x] if isinstance(x,list) else duzm(x) if isinstance(x,str) and not x.startswith('http') else x
+    return '<script type="application/ld+json">'+json.dumps(t(d),ensure_ascii=False)+'</script>'
 def crumbs(*items):
     return ld({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":u} for i,(n,u) in enumerate(items)]})
 w('index.html',page('Makine Hesap: Makine Mühendisliği Hesap Araçları','Boru akışı, ısı değiştirici, buhar tablosu, kiriş, kesit, mil ve cıvata hesapları. Türkçe, adım adım çözümlü ve ücretsiz.','<main id="app"><section class="home"><h1>Makine mühendisliği hesapları, adım adım</h1><p class="lead">Ders kitabındaki formüllerle çalışan, sonucu ve çözüm adımlarını Türkçe gösteren ücretsiz hesap araçları.</p><ul>'+''.join(f'<li><a href="./{t["slug"]}/">{html.escape(t["title"])}</a></li>' for t in META)+'</ul></section></main>',site=True,base='./',start=None,canonical=DOMAIN+'/',js_on=True,light=True,extra_head=ld({"@context":"https://schema.org","@type":"WebSite","name":"Makine Hesap","alternateName":["makinehesap.com","Makinehesap"],"url":DOMAIN+'/',"inLanguage":"tr"})))

@@ -62,7 +62,7 @@ v:{ms:'1.2 90 30 120; 0.8 110 160 280; 1.5 70 250 380',aL:0,aR:450,rc:120,n:1200
 /* Turbo Makineler */
 ex2Add('pompaeuler',[
 {t:'Santrifüj pompa çarkının basma yüksekliği',q:'Bir santrifüj pompanın çark çıkış çapı 220 mm, çıkış genişliği 14 mm ve kanat çıkış açısı 22°. Pompa 2900 d/dk ile 70 m³/h su basıyor. Kayma faktörü 0,80, hidrolik verim %85, toplam verim %74. Euler denklemiyle teorik basma yüksekliğini, gerçek basma yüksekliğini ve mil gücünü hesapla.',
-v:{D2:220,b2:14,be2:22,n:2900,Q:70,sf:.8,eh:85,et:74,rho:998},a:['Çevresel hız, u₂','Teorik (sonsuz kanat) H_th∞','Mil gücü']}]);
+v:{D2:220,b2:14,be2:22,n:2900,Q:70,sf:.8,eh:85,et:74,rho:998},a:['Çevresel hız, u₂','Teorik (sonsuz kanat) H_{th∞}','Mil gücü']}]);
 ex2Add('ozgulhiz',[
 {t:'Sıcak su basan pompada NPSH payı',q:'70 °C su basan bir pompa 2900 d/dk ile 60 m³/h debide 48 m basma yüksekliği veriyor. Katalogdaki gerekli NPSH 2,8 m. Pompa, açık depodaki (101,3 kPa) su seviyesinin 1,8 m üstünde; emme hattı kayıpları 0,9 m. Özgül hızı ve çark tipini bul, mevcut NPSH’ı hesaplayarak kavitasyon olup olmayacağını belirle.',
 v:{Q:60,H:48,n:2900,st:1,NR:2.8,pa:101.3,T:70,zs:-1.8,hl:.9},a:['Özgül hız, n_q','Çark tipi','NPSH payı (A − R)']}]);

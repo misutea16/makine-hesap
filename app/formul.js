@@ -18,7 +18,7 @@ statik:[
 ['Daire','I = π·d⁴/64, J = π·d⁴/32','Ağırlık merkezine göre.','kesit'],
 ['Pappus–Guldinus','V = θ·ȳ·A, S = θ·ȳ·L','Tam turda θ = 2π; eksen kesiti kesmemeli.']]],
 ['Sürtünme',[
-['Kayma sınırı','F_maks = μ_s·N, F_k = μ_k·N','Cisim durgunken F ≤ μ_s·N.','surtunme'],
+['Kayma sınırı','F_max = μ_s·N, F_k = μ_k·N','Cisim durgunken F ≤ μ_s·N.','surtunme'],
 ['Sürtünme açısı','tanφ_s = μ_s','Eğik düzlemde kaymanın başladığı açı.','surtunme'],
 ['Kare dişli vida (kaldırma)','M = W·r·tan(φ_s + θ)','θ helis açısı. İndirmede tan(φ_s − θ); φ_s ≥ θ ise kilitlenir.'],
 ['Halat ve kayış','T_2/T_1 = e<sup>μ·β</sup>','β radyan, T_2 gergin kol.','halat']]]],
@@ -55,16 +55,16 @@ mukavemet:[
 ['Burulma',[
 ['Kayma gerilmesi ve dönme açısı','τ = T·r/J, φ = T·L/(G·J)','Dairesel kesit, φ radyan.','burulma'],
 ['Kutupsal atalet momenti','J = π·d⁴/32, J = π·(D⁴ − d⁴)/32','Dolu ve içi boş mil.','burulma'],
-['Dolu milde en büyük gerilme','τ_maks = 16·T/(π·d³)','','burulma'],
+['Dolu milde en büyük gerilme','τ_max = 16·T/(π·d³)','','burulma'],
 ['Güçten tork','T = P/ω = 60·P/(2π·n)','n d/dk; T [N·m] = 9550·P [kW]/n.','torkguc']]],
 ['Eğilme',[
 ['Yük, kesme ve moment','dV/dx = −q, dM/dx = V','V = 0 olan yerde moment uç değerdedir.','kiris'],
-['Eğilme gerilmesi','σ = M·y/I, σ_maks = M/W, W = I/c','c en dış life uzaklık.','kiris'],
+['Eğilme gerilmesi','σ = M·y/I, σ_max = M/W, W = I/c','c en dış life uzaklık.','kiris'],
 ['Kesme gerilmesi','τ = V·Q/(I·b)','Dikdörtgende en büyük değer 1,5·V/A.','kiris'],
-['Basit kiriş, ortada tekil yük','M_maks = F·L/4, δ = F·L³/(48·E·I)','','kiris'],
-['Basit kiriş, düzgün yayılı yük','M_maks = q·L²/8, δ = 5·q·L⁴/(384·E·I)','','kiris'],
-['Ankastre, uçta tekil yük','M_maks = F·L, δ = F·L³/(3·E·I)','','kiris'],
-['Ankastre, düzgün yayılı yük','M_maks = q·L²/2, δ = q·L⁴/(8·E·I)','','kiris']]],
+['Basit kiriş, ortada tekil yük','M_max = F·L/4, δ = F·L³/(48·E·I)','','kiris'],
+['Basit kiriş, düzgün yayılı yük','M_max = q·L²/8, δ = 5·q·L⁴/(384·E·I)','','kiris'],
+['Ankastre, uçta tekil yük','M_max = F·L, δ = F·L³/(3·E·I)','','kiris'],
+['Ankastre, düzgün yayılı yük','M_max = q·L²/2, δ = q·L⁴/(8·E·I)','','kiris']]],
 ['Bileşik gerilme ve akma',[
 ['Asal gerilmeler','σ_{1,2} = (σ_x + σ_y)/2 ± √(((σ_x − σ_y)/2)² + τ_{xy}²)','Asal düzlem: tan2θ = 2·τ_{xy}/(σ_x − σ_y).','mohr'],
 ['von Mises','σ_eş = √(σ_1² − σ_1·σ_2 + σ_2²) = √(σ² + 3·τ²)','İkinci biçim eğilme + burulma içindir.','bilesik'],
@@ -102,15 +102,15 @@ termo:[
 isitr:[
 ['Temel yasalar ve ısıl direnç',[
 ['İletim (düz duvar)','Q̇ = k·A·(T_1 − T_2)/L','','duvar'],
-['Taşınım','Q̇ = h·A·(T_s − T∞)','','tasinim'],
+['Taşınım','Q̇ = h·A·(T_s − T_∞)','','tasinim'],
 ['Işınım (küçük cisim, geniş çevre)','Q̇ = ε·σ·A·(T_s⁴ − T_ç⁴)','T kelvin, σ = 5,67·10⁻⁸ W/(m²·K⁴).','isinim'],
 ['Dirençler','R_duvar = L/(k·A), R_taşınım = 1/(h·A), R_silindir = ln(r_2/r_1)/(2π·k·L), R_küre = (r_2 − r_1)/(4π·k·r_1·r_2)','Q̇ = ΔT/R_toplam.','duvar'],
 ['Kritik yalıtım yarıçapı','r_kr = k/h (silindir), r_kr = 2·k/h (küre)','','duvar']]],
 ['Isı üretimi, kanatçık ve geçici iletim',[
-['Isı üretimli cisim','ΔT_maks = ė·L²/(2k) duvar, ė·r_o²/(4k) silindir, ė·r_o²/(6k) küre','Merkez ile yüzey farkı; L yarı kalınlık.','isiuretim'],
-['Kanatçık (ucu yalıtılmış)','Q̇ = √(h·p·k·A_c)·(T_b − T∞)·tanh(m·L), m = √(h·p/(k·A_c))','Taşınımlı uçta L_c = L + A_c/p.','kanatcik'],
+['Isı üretimli cisim','ΔT_max = ė·L²/(2k) duvar, ė·r_o²/(4k) silindir, ė·r_o²/(6k) küre','Merkez ile yüzey farkı; L yarı kalınlık.','isiuretim'],
+['Kanatçık (ucu yalıtılmış)','Q̇ = √(h·p·k·A_c)·(T_b − T_∞)·tanh(m·L), m = √(h·p/(k·A_c))','Taşınımlı uçta L_c = L + A_c/p.','kanatcik'],
 ['Kanatçık verimi','η_f = tanh(m·L_c)/(m·L_c)','Sabit kesitli kanatçık için.','kanatcik'],
-['Toplu kapasite','(T − T∞)/(T_i − T∞) = e<sup>−b·t</sup>, b = h·A_s/(ρ·V·c_p)','Bi = h·L_c/k ≤ 0,1, L_c = V/A_s.','toplu'],
+['Toplu kapasite','(T − T_∞)/(T_i − T_∞) = e<sup>−b·t</sup>, b = h·A_s/(ρ·V·c_p)','Bi = h·L_c/k ≤ 0,1, L_c = V/A_s.','toplu'],
 ['Tek terim yaklaşımı','θ_0 = A_1·e<sup>−λ_1²·Fo</sup>, Fo = α·t/L²','Fo > 0,2.','tekterim']]],
 ['Taşınım bağıntıları',[
 ['Boyutsuz sayılar','Re = V·L/ν, Nu = h·L/k, Pr = ν/α, Ra = g·β·ΔT·L³·Pr/ν²','','tasinim'],
@@ -119,7 +119,7 @@ isitr:[
 ['Boru, türbülanslı (Dittus–Boelter)','Nu = 0,023·Re<sup>0,8</sup>·Pr<sup>n</sup>','Re > 10.000; ısıtmada n = 0,4, soğutmada 0,3.','borutasinim'],
 ['Sabit yüzey sıcaklığında çıkış','T_ç = T_s − (T_s − T_g)·e<sup>−h·A_s/(ṁ·c_p)</sup>','T_g giriş, T_ç çıkış sıcaklığı.','borutasinim']]],
 ['Işınım ve ısı değiştirici',[
-['Wien yasası','λ_maks·T = 2898 μm·K',''],
+['Wien yasası','λ_max·T = 2898 μm·K',''],
 ['Görme faktörü','A_i·F_{ij} = A_j·F_{ji}, ΣF_{ij} = 1','','isinim'],
 ['Paralel levhalar','Q̇ = σ·A·(T_1⁴ − T_2⁴)/(1/ε_1 + 1/ε_2 − 1)','Aynı ε’lu N kalkan ısıyı N + 1’e böler.','isinim'],
 ['LMTD','Q̇ = U·A·F·ΔT_lm, ΔT_lm = (ΔT_1 − ΔT_2)/ln(ΔT_1/ΔT_2)','ΔT_1 ve ΔT_2 iki uçtaki farklardır. F düzeltme çarpanı, paralel ve ters akışta 1.','isi'],
@@ -168,7 +168,7 @@ kutle:[
 ['Taşınım','ṁ = h_kütle·ρ·A·(w_{A,s} − w_{A,∞})','','kbuharlasma'],
 ['Boyutsuz sayılar','Sc = ν/D_{AB}, Sh = h_kütle·L/D_{AB}, Le = α/D_{AB} = Sc/Pr','','kbuharlasma'],
 ['Chilton–Colburn benzeşimi','h_ısı/h_kütle = ρ·c_p·Le<sup>2/3</sup>','0,6 < Pr < 60, 0,6 < Sc < 3000.','kbuharlasma'],
-['Buharlaşmalı soğutma','T_s = T∞ − [h_fg/(c_p·Le<sup>2/3</sup>)]·(M_v/M)·(P_{v,s} − P_{v,∞})/P','Işınım yok; deneme yanılmayla çözülür.','kbuharlasma']]]],
+['Buharlaşmalı soğutma','T_s = T_∞ − [h_fg/(c_p·Le<sup>2/3</sup>)]·(M_v/M)·(P_{v,s} − P_{v,∞})/P','Işınım yok; deneme yanılmayla çözülür.','kbuharlasma']]]],
 makel:[
 ['Yorulma ve mil',[
 ['Sürekli mukavemet (çelik)','S_e′ ≈ 0,5·S_ut','S_ut ≤ 1400 MPa; yüzey, boyut ve güvenilirlik faktörleriyle çarpılır.','yorulma'],
@@ -202,7 +202,7 @@ mdinamik:[
 ['Piston hızı ve ivmesi','V ≈ r·ω·[sinθ + (λ/2)·sin2θ], a ≈ r·ω²·[cosθ + λ·cos2θ]','θ üst ölü noktadan.','krankbiyel']]],
 ['Kuvvet, volan ve balans',[
 ['Atalet kuvveti ve momenti','F = −m·a_G, M = −I_G·α','D’Alembert.'],
-['Volan','C_s = (ω_maks − ω_min)/ω_ort, I = ΔE/(C_s·ω_ort²)','','volan'],
+['Volan','C_s = (ω_max − ω_min)/ω_ort, I = ΔE/(C_s·ω_ort²)','','volan'],
 ['Merkezkaç kuvveti','F = m·r·ω²','','balans'],
 ['Balans','Σm·r = 0 statik; ek olarak Σm·r·l = 0 dinamik','Vektörel toplam.','balans'],
 ['Jiroskop momenti','M = I·ω·Ω','Ω dönme ekseninin dönme hızı.']]],
@@ -347,7 +347,7 @@ yenile:[
 ['Güneş',[
 ['Panel gücü','P = P_STC·(G/1000)·[1 + γ·(T_h − 25)]','γ ≈ −%0,3…−0,4/°C.','pv'],
 ['Hücre sıcaklığı','T_h = T_hava + (NOCT − 20)·G/800','G W/m².','pv'],
-['Dolum faktörü','FF = P_maks/(V_oc·I_sc)',''],
+['Dolum faktörü','FF = P_max/(V_oc·I_sc)',''],
 ['Yıllık üretim','E = P_kurulu·H·PR','H yıllık tepe güneş saati, PR ≈ 0,8.','pv'],
 ['Kolektör verimi','η = F_R·[(τα) − U_L·(T_i − T_a)/G]','','kolektor']]],
 ['Karşılaştırma',[
@@ -380,7 +380,7 @@ imalat:[
 ['Yüzey pürüzlülüğü','R_a ≈ f²/(32·r)','r uç yarıçapı.','puruz'],
 ['Kesme gücü','P = F_c·V/60000','F_c N, V m/dk, P kW.','kesmekuvveti']]],
 ['Plastik şekil verme',[
-['Haddelemede en büyük ezme','d_maks = μ²·R, L = √(R·d)','d = t_0 − t_f.','haddeleme'],
+['Haddelemede en büyük ezme','d_max = μ²·R, L = √(R·d)','d = t_0 − t_f.','haddeleme'],
 ['Sac büküm payı','BA = (π·α/180)·(R + K·t)','','sacbukum'],
 ['Delme kuvveti','F = U·t·τ_B','U kesme çevresi, τ_B ≈ 0,8·R_m.','sackesme'],
 ['Derin çekme oranı','DR = D_b/D_p','Tek çekmede ≈ 2’ye kadar.','derincekme'],
@@ -422,7 +422,7 @@ isg:[
 ['Gürültülerin toplamı','L = 10·log(Σ10<sup>L_i/10</sup>)','Eşit iki kaynak +3 dB.','gurultu'],
 ['Günlük maruziyet','L_{EX,8h} = L_{Aeq,T} + 10·log(T/8)','T saat.','gurultu']]]]};
 /* formül listesi olan sayfaların başlığı ve tanımı bunu da söyler */
-function szFormAd(L){for(const s of L)if(SZFORM[s.id]){s.nf=SZFORM[s.id].reduce((a,g)=>a+g[1].length,0);s.title=s.title.replace('Konu Özeti ve Sözel Test','Konu Özeti, Formüller ve Test');s.desc=s.desc.replace('dersi için konu özeti:','dersi için konu özeti ve formüller:')}return L}
+function szFormAd(L){for(const s of L)if(SZFORM[s.id]){s.nf=SZFORM[s.id].reduce((a,g)=>a+g[1].length,0);s.name='Konu özeti, formüller ve test';s.title=s.title.replace('Konu Özeti ve Sözel Test','Konu Özeti, Formüller ve Test');s.desc=s.desc.replace('dersi için konu özeti:','dersi için konu özeti ve formüller:')}return L}
 szFormAd(typeof SOZEL==='undefined'?[]:SOZEL);
 /* bölümün HTML'i; formülü olmayan derste boş döner */
 function szFormHTML(id,site,base){const G=SZFORM[id];if(!G)return '';const e=x=>String(x).replace(/<(?!\/?sup>)/g,'&lt;'),ad=(n,k)=>{const T=k&&typeof TOOLS!=='undefined'?TOOLS.find(x=>x.id===k):null;return T?`<a href="${site?base+T.slug+'/':'#'+T.id}" title="${T.name} aracını aç">${n}</a>`:n};

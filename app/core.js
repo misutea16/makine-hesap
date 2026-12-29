@@ -41,7 +41,7 @@ const th=$('#theory');if(th&&!SITE)th.innerHTML='';top0()}
 
 function field(t,f){const v=state[t.id][f.k];let o=f.o==='units'?Object.keys(UNITS[state[t.id].cat]):f.o;const id=`${t.id}-${f.k}`;
 const isT=(t.txt||[]).includes(f.k);const ctl=isT?`<input id="${id}" data-k="${f.k}" data-t="1" class="tx" value="${esc(v==null?'':String(v))}" autocomplete="off" spellcheck="false">`:o?`<select id="${id}" data-k="${f.k}">${o.map(x=>{const y=trn(x).replace(/_/g,'').replace('e^(bx)','eᵇˣ').replace('x^b','xᵇ').replace('e^(−kt)','e⁻ᵏᵗ');return `<option${y!==String(x)?` value="${esc(x)}"`:''}${x==v?' selected':''}>${esc(y)}</option>`}).join('')}</select>`:`<input id="${id}" data-k="${f.k}" inputmode="decimal" value="${esc(v===''||v==null?'':String(v).replace('.',','))}" autocomplete="off">`;
-let uh='';if(f.u&&FAM[f.u]&&!o){const cu=state[t.id]['_u_'+f.k]||f.u;uh=`<select class="us" data-u="${f.k}" aria-label="${esc(f.l)} birimi">${Object.keys(FAM[f.u]).map(u=>`<option${u===cu?' selected':''}>${esc(u)}</option>`).join('')}</select>`}else if(f.u)uh=`<span>${esc(f.u)}</span>`;
+let uh='';if(f.u&&FAM[f.u]&&!o){const cu=state[t.id]['_u_'+f.k]||f.u;uh=`<select class="us" data-u="${f.k}" aria-label="${esc(f.l).replace(/[_{}]+/g,' ')} birimi">${Object.keys(FAM[f.u]).map(u=>`<option${u===cu?' selected':''}>${esc(u)}</option>`).join('')}</select>`}else if(f.u)uh=`<span>${esc(f.u)}</span>`;
 const wide=o&&!isT&&o.some(x=>String(x).length>20);return `<div class="f${wide?' wide':''}"><label for="${id}">${sb(f.l)}</label><div class="box">${ctl}${uh}</div></div>`}
 
 function show(id,keepFocus){const t=byId(id);if(!t)return home();cur=t;nav(t.id);document.title=t.title+' | Makine Hesap';const vis=f=>!t.show||t.show(state[t.id],f.k);

@@ -152,7 +152,7 @@ for r in R:
     elif i == 'pompaeuler':
         u2 = math.pi * v['D2'] / 1000 * v['n'] / 60; Q = v['Q'] / 3600; cm = Q / (math.pi * v['D2'] / 1000 * v['b2'] / 1000)
         cu = u2 - cm / math.tan(math.radians(v['be2'])); Hinf = u2 * cu / g; Hh = v['sf'] * Hinf * v['eh'] / 100
-        near(K(r, 'Çevresel hız, u₂'), u2, m=tag); near(K(r, 'Teorik (sonsuz kanat) H_th∞'), Hinf, m=tag); near(M, Hh, m=tag)
+        near(K(r, 'Çevresel hız, u₂'), u2, m=tag); near(K(r, 'Teorik (sonsuz kanat) H_{th∞}'), Hinf, m=tag); near(M, Hh, m=tag)
         near(K(r, 'Mil gücü'), v['rho'] * g * Q * Hh / (v['et'] / 100) / 1000, m=tag)
     elif i == 'ozgulhiz':
         Q = v['Q'] / 3600; nq = v['n'] * math.sqrt(Q) / v['H'] ** 0.75

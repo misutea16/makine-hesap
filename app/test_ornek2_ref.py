@@ -50,7 +50,7 @@ for r in R:
         else:
             p = v['p']; yinf = v['q'] / v['p']
         t = -math.log((v['yh'] - yinf) / (v['y0'] - yinf)) / p
-        near(M, t, m=tag); near(K(r, 'Zaman sabiti, τ = 1/p'), 1 / p, m=tag); near(K(r, 'Kararlı değer, y∞ = q/p'), yinf, m=tag)
+        near(M, t, m=tag); near(K(r, 'Zaman sabiti, τ = 1/p'), 1 / p, m=tag); near(K(r, 'Kararlı değer, y_∞ = q/p'), yinf, m=tag)
         # sayısal integrasyonla da doğrula
         s = integrate.solve_ivp(lambda tt, y: [-p * (y[0] - yinf)], [0, t], [v['y0']], rtol=1e-10, atol=1e-10)
         near(s.y[0, -1], v['yh'], 1e-5, m=tag + ' ivp')

@@ -38,7 +38,7 @@ fig:(V,T)=>ykB(T,250,30,100,100,'')+yAr(350,80,420,80,'var(--hot)')+T(430,84,'σ
 giv:V=>[['Gerilme tansörü','σ',`[${V.sx} ${V.txy} 0; ${V.txy} ${V.sy} 0; 0 0 ${V.sz}]`,'MPa']],
 parts:(()=>{const S=V=>TC('ozdeger',{A:`${V.sx} ${V.txy} 0; ${V.txy} ${V.sy} 0; 0 0 ${V.sz}`});return [
 {p:60,q:'Karakteristik denklemi yazınız ve asal gerilmeleri bulunuz.',calc:V=>{const r=S(V),L=r.main[1].split(' ; ').map(nP);return {steps:r.steps.slice(0,3),kpis:[['σ₁',L[0],'MPa',3],['σ₂',L[1],'MPa',3],['σ₃',L[2],'MPa',3]]}},a:['σ₁','σ₂','σ₃']},
-{p:40,q:'En büyük kayma gerilmesini bulunuz.',calc:V=>{const L=S(V).main[1].split(' ; ').map(nP);return {steps:[`τ_maks = (σ₁ − σ₃)/2 = (${nz(L[0],5)} − ${nz(L[2],5)})/2`],kpis:[['En büyük kayma gerilmesi',(L[0]-L[2])/2,'MPa',3]]}},a:['En büyük kayma gerilmesi']}]})()});
+{p:40,q:'En büyük kayma gerilmesini bulunuz.',calc:V=>{const L=S(V).main[1].split(' ; ').map(nP);return {steps:[`τ_max = (σ₁ − σ₃)/2 = (${nz(L[0],5)} − ${nz(L[2],5)})/2`],kpis:[['En büyük kayma gerilmesi',(L[0]-L[2])/2,'MPa',3]]}},a:['En büyük kayma gerilmesi']}]})()});
 
 Q2('rcdevre',{t:'Flaş devresinde kondansatörün şarjı',sure:15,figH:120,base:{R:22,C:470,V:9},
 dig:{cols:[['R','Direnç R [kΩ]',[4.7,6.8,10,15,22,33,47,68,100,12]],['C','Kapasite C [µF]',[100,220,330,470,680,1000,150,220,470,330]]]},
@@ -179,7 +179,7 @@ Q2('tasinim',{t:'Çapraz akıştaki sıcak borudan ısı kaybı',sure:25,figH:12
 dig:{cols:[['D','Boru dış çapı D [m]',[0.03,0.04,0.05,0.06,0.08,0.1,0.12,0.15,0.2,0.25]],['V','Rüzgâr hızı [m/s]',[2,3,4,5,6,8,10,12,15,20]],['Ts','Yüzey sıcaklığı [°C]',[60,70,80,90,100,110,120,130,140,150]]]},
 qf:V=>`Dış çapı ${num_(V.D)} m, boyu ${V.L} m olan yalıtımsız bir buhar borusunun yüzey sıcaklığı ${V.Ts} °C’dir. Boruya dik yönde ${V.V} m/s hızla ${V.Tf} °C’de rüzgâr esmektedir.`,
 fig:(V,T)=>`<circle cx="330" cy="60" r="30" fill="var(--hot)" opacity=".8"/>`+[30,60,90].map(y=>yAr(140,y,280,y,'var(--co)')).join(''),
-giv:V=>[['Çap; boy','D; L',`${num_(V.D)} m; ${V.L} m`,''],['Rüzgâr','V; T∞',`${V.V} m/s; ${V.Tf} °C`,''],['Yüzey','T_s',V.Ts,'°C']],
+giv:V=>[['Çap; boy','D; L',`${num_(V.D)} m; ${V.L} m`,''],['Rüzgâr','V; T_∞',`${V.V} m/s; ${V.Tf} °C`,''],['Yüzey','T_s',V.Ts,'°C']],
 parts:(()=>{const S=V=>TC('tasinim',{g:'Silindir (çapraz akış)',L:V.D,W:V.L,fl:'Hava',V:V.V,Ts:V.Ts,Tf:V.Tf});return [
 {p:50,q:'Film sıcaklığında hava özelliklerini kullanarak Reynolds ve Nusselt sayılarını bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(0,3),kpis:[KP(r,'Reynolds','Reynolds sayısı'),KP(r,'Nusselt','Nusselt sayısı')]}},a:['Reynolds sayısı','Nusselt sayısı']},
 {p:50,q:'Taşınım katsayısını ve borudan ısı kaybını bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(3),kpis:[MP(r,'Taşınım katsayısı'),KP(r,'Isı transferi','Isı kaybı')]}},a:['Taşınım katsayısı','Isı kaybı']}]})()});

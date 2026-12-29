@@ -12,9 +12,9 @@ v:{a:1,b:.6,c:16,ft:'F₀·cos(ωt)',F0:5,w:3,y0:0,v0:0,tm:12},a:['Doğal frekan
 v:{a:1,b:9,c:8,ft:'0 (homojen)',y0:1,v0:0,tm:6},a:['Doğal frekans, ωₙ = √(c/a)','Sönüm oranı, ζ = b/(2√(ac))'],n:'ζ > 1 olduğu için kapı salınım yapmadan, yavaşça kapanır.'}]);
 ex2Add('ode1',[
 {t:'Çelik bilyenin havada soğuması',q:'300 °C’ye ısıtılmış, kütlesi 0,11 kg ve yüzey alanı 0,0028 m² olan çelik bir bilye (c = 460 J/kg·K) 25 °C’lik havada soğuyor. Isı taşınım katsayısı h = 30 W/m²·K. Bilye içinde sıcaklığı her yerde aynı kabul et. Bilyenin 100 °C’ye düşmesi ne kadar sürer?',
-v:{md:'Newton soğuma (h, A, m, c, T∞)',h:30,A:.0028,m:.11,cc:460,Ti:25,y0:300,yh:100,tm:0},a:['Zaman sabiti, τ = 1/p','Kararlı değer, y∞ = q/p']},
+v:{md:'Newton soğuma (h, A, m, c, T∞)',h:30,A:.0028,m:.11,cc:460,Ti:25,y0:300,yh:100,tm:0},a:['Zaman sabiti, τ = 1/p','Kararlı değer, y_∞ = q/p']},
 {t:'Kondansatörün dolma süresi',q:'Başlangıçta boş olan 500 µF’lık bir kondansatör, 100 kΩ’luk bir direnç üzerinden 100 V’luk bir kaynağa bağlanıyor. Kondansatör gerilimi için denklem dV/dt + V/(RC) = V_k/(RC), yani dV/dt + 0,02V = 2. Gerilimin 50 V’a ulaşması ne kadar sürer? Kondansatör sonunda hangi gerilime dolar?',
-v:{md:'Doğrudan (p, q)',p:.02,q:2,y0:0,yh:50,tm:0},a:['Zaman sabiti, τ = 1/p','Kararlı değer, y∞ = q/p'],n:'Zaman sabiti τ = RC = 100 000 · 0,0005 = 50 s’dir. Gerilim, yaklaşık 5τ sonra kaynak gerilimine çok yaklaşır.'}]);
+v:{md:'Doğrudan (p, q)',p:.02,q:2,y0:0,yh:50,tm:0},a:['Zaman sabiti, τ = 1/p','Kararlı değer, y_∞ = q/p'],n:'Zaman sabiti τ = RC = 100 000 · 0,0005 = 50 s’dir. Gerilim, yaklaşık 5τ sonra kaynak gerilimine çok yaklaşır.'}]);
 ex2Add('laplace',[
 {t:'Laplace dönüşümüyle basamak yanıtı',q:'y″ + 5y′ + 6y = 3·u(t) denklemini y(0) = 0, y′(0) = 0 başlangıç koşullarıyla Laplace dönüşümü kullanarak çöz. t = 1 s’deki değeri ve sistemin son değerini bul.',
 v:{a:1,b:5,c:6,y0:0,y1:0,ft:'Basamak K·u(t)',K:3,k:1,t:1},a:['Karakteristik kökler','Sistem','Son değer, y(∞)']},
