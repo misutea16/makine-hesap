@@ -192,7 +192,7 @@ w('tablolar/index.html',page('Tablolar ve Diyagramlar: Buhar Tablosu, Moody, IPE
 _tc={}
 for x in EXD['ex']: _tc[x['title']]=_tc.get(x['title'],0)+1
 for x in EXD['ex']:
-    w(f"ornekler/{x['slug']}/index.html",page(ornek_title(x['title']+(f", {x['tn']}" if _tc[x['title']]>1 else '')),clip(x['q']),'<main id="app">'+x['html']+'</main>',site=True,base='../../',start='ornek-'+x['id'],canonical=f"{DOMAIN}/ornekler/{x['slug']}/",js_on=True,kod=BOL['ornek'][x['id']],
+    w(f"ornekler/{x['slug']}/index.html",page(ornek_title(x['title']+(f", {x['tn']}" if _tc[x['title']]>1 else '')),(lambda d: d if len(d)>=95 else d.rstrip()+(' ' if d.rstrip()[-1:] in '.?!…' else '. ')+'Çözüm adım adım, kullanılan bağıntılar ve şekliyle.')(clip(x['q'])),'<main id="app">'+x['html']+'</main>',site=True,base='../../',start='ornek-'+x['id'],canonical=f"{DOMAIN}/ornekler/{x['slug']}/",js_on=True,kod=BOL['ornek'][x['id']],
       extra_head=crumbs(('Makine Hesap',DOMAIN+'/'),('Örnek sorular',DOMAIN+'/ornekler/'),(x['title'],f"{DOMAIN}/ornekler/{x['slug']}/"))))
 for s in EXD['sz']:
     w(f"{s['slug']}/index.html",page(s['title']+(MARKA if len(s['title'])+len(MARKA)<=65 else ''),clip(s['desc']),'<main id="app">'+s['html']+'</main>',site=True,base='../',start='sz-'+s['id'],canonical=f"{DOMAIN}/{s['slug']}/",js_on=True,light=True,

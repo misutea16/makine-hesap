@@ -1,8 +1,10 @@
 """Yazı tiplerini siteden sunmak için küçültülmüş woff2 dosyaları üretir.
 
-Kaynak: @fontsource-variable/inter ve @fontsource-variable/space-grotesk (npm, OFL lisanslı).
+Kaynak: @fontsource-variable/inter, @fontsource-variable/space-grotesk ve inter-ui (npm, OFL lisanslı).
 Her aralık dosyası (latin, latin-ext, greek) sitede kullanılan karakterlere göre küçültülür;
 Temel Latin, Latin-1 ve temel Yunan alfabesi her zaman tam tutulur.
+fontsource dosyalarında alt/üst simge rakamları (₂ ⁴), oklar, √ ≈ ≤ ∂ ∞ ve birleşen üst işaretler (θ̇ k̂) yoktur; bunlar Inter'in tam
+sürümünden (inter-ui, aynı 4.001 sürümü, opsz = 14) gelir: işaretler "math" dosyasına, birleşen işaretler her Inter dosyasına eklenir.
 Kullanım: python3 make_fonts.py <node_modules> <site-klasörü>
 Çıktı: bu klasöre *.woff2 ve fonts.css (core.css'in başına eklenir).
 Gerekenler: pip install fonttools brotli
@@ -10,6 +12,7 @@ Gerekenler: pip install fonttools brotli
 import os, sys, glob
 from fontTools import subset
 from fontTools.ttLib import TTFont
+from fontTools.varLib import instancer
 
 NM, SITE = sys.argv[1], sys.argv[2]
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -31,18 +34,54 @@ def ranges(cps):
     out.append((s, p))
     return ','.join(f'U+{a:04X}' if a == b else f'U+{a:04X}-{b:04X}' for a, b in out)
 
-css = []
-JOBS = [('Inter', 'inter', ['latin', 'latin-ext', 'greek'], '100 900'),
+# Inter'in tam sürümü; yalnız kalınlık ekseni bırakılır (fontsource dosyalarıyla aynı kesit)
+TAM = os.path.join(HERE, '_inter_tam.ttf')
+_f = TTFont(os.path.join(NM, 'inter-ui', 'variable', 'InterVariable.woff2')); _f = instancer.instantiateVariableFont(_f, {'opsz': 14}); _f.flavor = None; _f.save(TAM)
+TAMK = set(TTFont(TAM).getBestCmap()); BIRLESEN = {0x302, 0x304, 0x307, 0x308}
+GENIS = {'latin': BIRLESEN, 'latin-ext': BIRLESEN | {0x232}, 'greek': BIRLESEN}
+
+def baglanti(f):
+    """Inter'de θ, φ, σ gibi harflerin üst işaret bağlantı noktası yok; nokta harfin sağına kayıyor. Harfin ortasına, tepesine göre nokta eklenir."""
+    from fontTools.ttLib.tables import otTables as ot
+    from fontTools.pens.boundsPen import BoundsPen
+    cm = f.getBestCmap(); gs = f.getGlyphSet(); sira = f.getReverseGlyphMap()
+    # Inter'de Yunan yazısı için 'mark' özelliği tanımlı değil; genel yazıdaki tanım kopyalanır
+    S = {r.ScriptTag: r.Script.DefaultLangSys for r in f['GPOS'].table.ScriptList.ScriptRecord}; F = f['GPOS'].table.FeatureList.FeatureRecord
+    ek = [i for i in S['DFLT'].FeatureIndex if F[i].FeatureTag in ('mark', 'mkmk')]
+    if 'grek' in S: S['grek'].FeatureIndex = sorted(set(S['grek'].FeatureIndex) | set(ek)); S['grek'].FeatureCount = len(S['grek'].FeatureIndex)
+    def tepe(g): b = BoundsPen(gs); gs[g].draw(b); return b.bounds
+    for l in f['GPOS'].table.LookupList.Lookup:
+        for t in l.SubTable:
+            t = getattr(t, 'ExtSubTable', t)
+            if type(t).__name__ != 'MarkBasePos': continue
+            G = list(t.BaseCoverage.glyphs); R = list(t.BaseArray.BaseRecord); o = cm[0x3BF]; oa = R[G.index(o)].BaseAnchor[0]; oy = tepe(o)[3]
+            for c in range(0x3B1, 0x3CA):
+                g = cm.get(c)
+                if not g or g in G: continue
+                b = tepe(g); a = ot.Anchor(); a.Format = 1; a.XCoordinate = round((b[0] + b[2]) / 2); a.YCoordinate = round(oa.YCoordinate + b[3] - oy)
+                r = ot.BaseRecord(); r.BaseAnchor = [a] + [None] * (t.ClassCount - 1); G.append(g); R.append(r)
+            z = sorted(zip(G, R), key=lambda x: sira[x[0]]); t.BaseCoverage.glyphs = [x[0] for x in z]; t.BaseArray.BaseRecord = [x[1] for x in z]; t.BaseArray.BaseCount = len(z)
+
+css = []; verilen = set()
+JOBS = [('Inter', 'inter', ['latin', 'latin-ext', 'greek', 'math'], '100 900'),
         ('Space Grotesk', 'space-grotesk', ['latin', 'latin-ext'], '300 700')]
 for fam, pkg, parts, wr in JOBS:
     for part in parts:
-        src = os.path.join(NM, '@fontsource-variable', pkg, 'files', f'{pkg}-{part}-wght-normal.woff2')
-        cmap = set(TTFont(src).getBestCmap())
-        keep = cmap & want
+        if pkg == 'inter':
+            src = TAM
+            if part == 'math': keep = {c for c in TAMK & used if c > 0x2000 and c != 0x200B} - verilen
+            else: keep = (set(TTFont(os.path.join(NM, '@fontsource-variable', pkg, 'files', f'{pkg}-{part}-wght-normal.woff2')).getBestCmap()) & want) | (GENIS[part] & TAMK)
+            verilen |= keep
+        else:
+            src = os.path.join(NM, '@fontsource-variable', pkg, 'files', f'{pkg}-{part}-wght-normal.woff2')
+            keep = (set(TTFont(src).getBestCmap()) & want) - BIRLESEN  # Q̇, x̄ gibi yazımlar Inter'den gelsin: bu yazı tipinde bağlantı noktaları eksik
         if not keep: continue
         out = os.path.join(HERE, f'{pkg}-{part}.woff2')
-        opts = subset.Options(); opts.flavor = 'woff2'; opts.layout_features = ['*']; opts.name_IDs = ['*']; opts.notdef_outline = True
-        f = TTFont(src); s = subset.Subsetter(opts); s.populate(unicodes=keep); s.subset(f); f.flavor = 'woff2'; f.save(out)
+        opts = subset.Options(); opts.flavor = 'woff2'; opts.layout_features = ['kern', 'mark', 'mkmk', 'ccmp', 'locl', 'liga', 'calt', 'tnum'] if pkg == 'inter' else ['*']; opts.name_IDs = ['*']; opts.notdef_outline = True
+        f = TTFont(src); s = subset.Subsetter(opts); s.populate(unicodes=keep); s.subset(f)
+        if part == 'greek': baglanti(f)
+        f.flavor = 'woff2'; f.save(out)
         css.append(f"@font-face{{font-family:'{fam}';font-style:normal;font-display:swap;font-weight:{wr};src:url(/fonts/{pkg}-{part}.woff2) format('woff2');unicode-range:{ranges(keep)}}}")
         print(f'{pkg}-{part}: {len(keep)} karakter, {os.path.getsize(src)//1024} KB -> {os.path.getsize(out)//1024} KB')
 open(os.path.join(HERE, 'fonts.css'), 'w').write('\n'.join(css) + '\n')
+os.remove(TAM)

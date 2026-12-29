@@ -2,7 +2,7 @@
 // sınır durumları (pH, Fe-C) ve SEKIL2 çizimleri (her rakam çeşidinde NaN yok, etiketler çerçevede).
 const fs=require('fs');const D=__dirname+'/';const document={querySelectorAll:()=>[]};const localStorage={getItem:()=>null,setItem(){}};
 const J=f=>JSON.parse(fs.readFileSync(D+f));const STEAM=J('steam.json'),IF97=J('if97.json'),R134=J('r134a.json');
-const F=['lib.js','neden.js',...['',2,3,4,5,6,7,8,9,10].map(n=>'tools'+n+'.js'),'tables.js','examples.js',...['',2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(n=>'ytu'+n+'.js'),'sekil2.js','ornek2.js','ornek3.js','ornek4.js','ornek5.js','ornek6.js'];
+const F=['lib.js','neden.js',...['',2,3,4,5,6,7,8,9,10].map(n=>'tools'+n+'.js'),'tables.js','examples.js',...['',2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(n=>'ytu'+n+'.js'),'sekil2.js','ornek2.js','ornek3.js','ornek4.js','ornek5.js','ornek6.js','sozel.js'];
 eval(F.map(f=>fs.readFileSync(D+f,'utf8')).join('\n')+`
 let n=0,h=0;const chk=(ok,...a)=>{n++;if(!ok){h++;console.log('HATA',...a)}};const es=(a,b,ad)=>chk(a===b,ad,'beklenen',JSON.stringify(b),'gelen',JSON.stringify(a));
 const T=id=>TOOLS.find(t=>t.id===id),def=t=>Object.fromEntries(t.groups.flatMap(g=>g[1]).map(f=>[f.k,f.d])),calc=(id,o)=>{const t=T(id);return t.calc(Object.assign(def(t),o))};
@@ -24,6 +24,10 @@ for(const x of exAll())if(!x.e.ytu){let r;try{r=exSolve(x)}catch(e){}if(r)bak(x.
 chk(!eks.size,'nedeni yazılmamış adım',[...eks].slice(0,5))}
 es(stepWhy('Diş dolgunluğu','kilavuz'),'Açılan dişin, temel profildeki en büyük derinliğe oranıdır.','en uzun başlık eşleşmesi');
 chk(stepWhy('Metan oranı','biyogaz')!==stepWhy('Metan','biyogaz'),'metan oranı nedeni');
+es(simge('yorulma','<b>3Rm</b> 2σm Δσa'),'<b>3R<sub>m</sub></b> 2σ<sub>m</sub> Δσ<sub>a</sub>','rakam ve Δ sonrasında simge');
+es(szSim('termo','Σṁgiriş = Σṁçıkış, TH’de c’yf'),'Σṁ_{giriş} = Σṁ_{çıkış}, T_{H}’de c’yf','sözel soruda simge');
+for(const t of TOOLS)chk(!/undefined|NaN/.test(t.theory),'anlatımda undefined',t.id);
+for(const s of SOZEL)for(const q of [...s.quiz.flatMap(q=>[q[0],q[3],...q[1]]),...s.open.flat()])chk(!/undefined/.test(szSim(s.id,q)),'sözelde undefined',s.id);
 /* 4) adımlarda ham alt çizgi veya ham üs kalmaz */
 for(const t of TOOLS){const r=t.calc(def(t)),m=simge(t.id,trHTML(stepsHTML(r.steps,t.id))).replace(/<[^>]+>/g,'');chk(!/[A-Za-zα-ωΑ-Ω]_[A-Za-zα-ω0-9]/.test(m),'ham alt çizgi',t.id,(m.match(/.{12}_.{12}/)||[])[0]);chk(!/NaN|undefined|Infinity/.test(m),'NaN',t.id)}
 /* 5) sınır durumları */
