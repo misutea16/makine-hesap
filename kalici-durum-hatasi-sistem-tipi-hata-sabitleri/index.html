@@ -364,9 +364,9 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 .szq>li{counter-increment:q}
 .szq>li>p:first-child::before{content:counter(q) ". ";color:var(--co);font-weight:700}
 @media(min-width:760px){.szo{grid-template-columns:1fr 1fr}}
-#szreset{margin-top:6px}
+.szmod{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.szson{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
 .sz .crumb a{color:var(--mut)}
-@media print{.szscore{position:static;box-shadow:none}}
+@media print{.szscore{position:static;box-shadow:none}.szmod,.szson{display:none}}
 /* konu özeti kartları ve bağlantıları */
 .card.szc svg{color:var(--acc)}
 .card small{display:block;font-size:12px;color:var(--co);font-weight:600;margin-top:4px}
@@ -414,6 +414,17 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 @media (max-width:760px){.brandrow{gap:8px}.araac+.tema+.mnu{margin-left:0}}
 @media (max-width:480px){.mnu{padding:8px 0;width:42px}.mnu i{margin:0}.mnu b{display:none}}
 @media (max-width:345px){.tema{display:none}}
+/* konu özetlerindeki formül tabloları */
+.fmt{width:100%;border-collapse:collapse;margin:4px 0 20px}
+.fmt th,.fmt td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px;line-height:1.5}
+.fmt thead th{font-size:13px;font-weight:600;color:var(--mut);padding-bottom:6px}
+.fmt tbody th{width:25%;font-weight:500}
+.fmt .fm{width:45%;font-size:16px;font-weight:500}
+.fmt .fm span{display:inline-block;margin-right:6px}
+.fmt td:last-child{padding-right:0;font-size:14px;color:var(--mut)}
+#szformul h3{margin:22px 0 2px}
+@media (max-width:640px){.fmt thead{display:none}.fmt tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}.fmt tbody th,.fmt td,.fmt .fm{display:block;width:auto;padding:1px 0;border:0}.fmt td:empty{display:none}.fmt .fm{font-size:16.5px}}
+@media print{body.fyaz .sz>*:not(h1):not(#szformul){display:none!important}body.fyaz #szformul>p,body.fyaz #szformul>h2,body.fyaz .cerez{display:none!important}.fmt tr{break-inside:avoid}.fmt th,.fmt td{padding:3px 10px 3px 0;font-size:10.5pt}.fmt a{color:inherit;text-decoration:none}}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -426,7 +437,7 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <h3 id="b-hatayi-azaltmanin-bedeli">Hatayı azaltmanın bedeli</h3>
 <ul><li>Kazancı artırmak hatayı küçültür, ama kararlılık payını yer. Önce <a href="../routh-hurwitz-kararlilik-kriteri/">Routh</a> ile kazanç sınırına bak.</li><li>İntegratör eklemek basamak hatasını sıfırlar, buna karşılık 90° faz gecikmesi getirir ve sistemi yavaşlatır.</li></ul>
 <h3 id="b-sik-yapilan-hatalar">Sık yapılan hatalar</h3>
-<ul><li>Kapalı çevrimin paydasındaki s çarpanlarını saymak. Tip, <b>açık çevrim</b> G(s)’den belirlenir.</li><li>Kararsız sistemde hata hesaplamak. Son değer teoremi orada geçersizdir.</li><li>Geri beslemesi birim olmayan sistemde aynı tabloyu kullanmak. Önce eşdeğer birim geri beslemeli biçime getirilir.</li></ul><h2 id="b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/birim-geri-beslemeli-sistemde-kalici-hata-kalicihata/">Birim geri beslemeli sistemde kalıcı hata</a></li><li><a href="../ornekler/tip-1-sistemde-rampa-girisi-hatasi-kalicihata/">Tip 1 sistemde rampa girişi hatası</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p><p class="szlink"><a href="../otomatik-kontrol-konu-ozeti-sozel-test/">Otomatik Kontrol Konu Özeti ve Sözel Test</a>: dersin kısa konu özeti, çoktan seçmeli test ve açık uçlu sınav soruları.</p><h2 id="b-ilgili-hesap-araclari">İlgili hesap araçları</h2><ul class="exlinks"><li><a href="../laplace-donusumu-ile-diferansiyel-denklem-cozumu/">Laplace Dönüşümü ile Başlangıç Değer Problemi: a·y″ + b·y′ + c·y = f(t)</a></li><li><a href="../pid-kontrol-kutle-yay-sonumleyici-basamak-cevabi/">PID Kontrol: Kütle-Yay-Sönümleyici Sistemin Kapalı Çevrim Basamak Cevabı</a></li><li><a href="../ikinci-derece-sistem-basamak-cevabi-asim-yerlesme/">İkinci Derece Sistemin Birim Basamak Cevabı: Aşım, Yükselme, Tepe ve Yerleşme Süresi</a></li><li><a href="../routh-hurwitz-kararlilik-kriteri/">Routh-Hurwitz Kararlılık Ölçütü: Routh Tablosu ve Sağ Yarı Düzlemdeki Kökler</a></li></ul></article><nav class="btoc" aria-label="Bu sayfadaki başlıklar"><b>Bu sayfada</b><ul><li class="t2"><a href="#b-kalici-durum-hatasi">Kalıcı durum hatası</a></li><li class="t3"><a href="#b-tip-ve-girise-gore-hata-tablosu">Tip ve girişe göre hata tablosu</a></li><li class="t3"><a href="#b-ornek">Örnek</a></li><li class="t3"><a href="#b-hatayi-azaltmanin-bedeli">Hatayı azaltmanın bedeli</a></li><li class="t3"><a href="#b-sik-yapilan-hatalar">Sık yapılan hatalar</a></li><li class="t2"><a href="#b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</a></li><li class="t2"><a href="#b-ilgili-hesap-araclari">İlgili hesap araçları</a></li></ul></nav></section>
+<ul><li>Kapalı çevrimin paydasındaki s çarpanlarını saymak. Tip, <b>açık çevrim</b> G(s)’den belirlenir.</li><li>Kararsız sistemde hata hesaplamak. Son değer teoremi orada geçersizdir.</li><li>Geri beslemesi birim olmayan sistemde aynı tabloyu kullanmak. Önce eşdeğer birim geri beslemeli biçime getirilir.</li></ul><h2 id="b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/birim-geri-beslemeli-sistemde-kalici-hata-kalicihata/">Birim geri beslemeli sistemde kalıcı hata</a></li><li><a href="../ornekler/tip-1-sistemde-rampa-girisi-hatasi-kalicihata/">Tip 1 sistemde rampa girişi hatası</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p><p class="szlink"><a href="../otomatik-kontrol-konu-ozeti-sozel-test/">Otomatik Kontrol Konu Özeti, Formüller ve Test</a>: dersin kısa konu özeti, çoktan seçmeli test ve açık uçlu sınav soruları.</p><h2 id="b-ilgili-hesap-araclari">İlgili hesap araçları</h2><ul class="exlinks"><li><a href="../laplace-donusumu-ile-diferansiyel-denklem-cozumu/">Laplace Dönüşümü ile Başlangıç Değer Problemi: a·y″ + b·y′ + c·y = f(t)</a></li><li><a href="../pid-kontrol-kutle-yay-sonumleyici-basamak-cevabi/">PID Kontrol: Kütle-Yay-Sönümleyici Sistemin Kapalı Çevrim Basamak Cevabı</a></li><li><a href="../ikinci-derece-sistem-basamak-cevabi-asim-yerlesme/">İkinci Derece Sistemin Birim Basamak Cevabı: Aşım, Yükselme, Tepe ve Yerleşme Süresi</a></li><li><a href="../routh-hurwitz-kararlilik-kriteri/">Routh-Hurwitz Kararlılık Ölçütü: Routh Tablosu ve Sağ Yarı Düzlemdeki Kökler</a></li></ul></article><nav class="btoc" aria-label="Bu sayfadaki başlıklar"><b>Bu sayfada</b><ul><li class="t2"><a href="#b-kalici-durum-hatasi">Kalıcı durum hatası</a></li><li class="t3"><a href="#b-tip-ve-girise-gore-hata-tablosu">Tip ve girişe göre hata tablosu</a></li><li class="t3"><a href="#b-ornek">Örnek</a></li><li class="t3"><a href="#b-hatayi-azaltmanin-bedeli">Hatayı azaltmanın bedeli</a></li><li class="t3"><a href="#b-sik-yapilan-hatalar">Sık yapılan hatalar</a></li><li class="t2"><a href="#b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</a></li><li class="t2"><a href="#b-ilgili-hesap-araclari">İlgili hesap araçları</a></li></ul></nav></section>
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../">Hesap araçları</a> · <a href="../konu-ozetleri/">Konu özetleri</a> · <a href="../ornekler/">Örnek sorular</a> · <a href="../sinavlar/">Sınavlar</a> · <a href="../tablolar/">Tablolar</a></nav><a href="../hakkinda/">Hakkında</a> · <a href="../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
 <script>const SITE=true,BASE="../",START="kalicihata",ADSLOT='';
 function MHS(){
@@ -453,6 +464,6 @@ steps:[`G(s) = ${nz(v.K)}·(${pstr(N)})/(${pstr(D)})`,`Paydadaki s = 0 kutup say
 table:{head:['Giriş','Tip 0','Tip 1','Tip 2'],rows:[['Basamak A·u(t)','A/(1 + K_p)','0','0'],['Rampa A·t','∞','A/K_v','0'],['Parabol A·t²/2','∞','∞','A/K_a']]}}},
 theory:''});
 NEDEN.kalicihata=[['Kalıcı hatalar','Sistemin tipi (açık çevrimdeki integratör sayısı) hangi girdinin hatasız izleneceğini belirler.']];
-}</script><script defer src="../ortak.js?v=ba47dbe145"></script><script defer src="../cekirdek.js?v=e0354b2b6f"></script>
+}</script><script defer src="../ortak.js?v=7a220a8b36"></script><script defer src="../cekirdek.js?v=4cb6b0b7d8"></script>
 </body>
 </html>

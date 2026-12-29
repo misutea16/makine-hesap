@@ -364,9 +364,9 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 .szq>li{counter-increment:q}
 .szq>li>p:first-child::before{content:counter(q) ". ";color:var(--co);font-weight:700}
 @media(min-width:760px){.szo{grid-template-columns:1fr 1fr}}
-#szreset{margin-top:6px}
+.szmod{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.szson{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
 .sz .crumb a{color:var(--mut)}
-@media print{.szscore{position:static;box-shadow:none}}
+@media print{.szscore{position:static;box-shadow:none}.szmod,.szson{display:none}}
 /* konu özeti kartları ve bağlantıları */
 .card.szc svg{color:var(--acc)}
 .card small{display:block;font-size:12px;color:var(--co);font-weight:600;margin-top:4px}
@@ -414,6 +414,17 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 @media (max-width:760px){.brandrow{gap:8px}.araac+.tema+.mnu{margin-left:0}}
 @media (max-width:480px){.mnu{padding:8px 0;width:42px}.mnu i{margin:0}.mnu b{display:none}}
 @media (max-width:345px){.tema{display:none}}
+/* konu özetlerindeki formül tabloları */
+.fmt{width:100%;border-collapse:collapse;margin:4px 0 20px}
+.fmt th,.fmt td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px;line-height:1.5}
+.fmt thead th{font-size:13px;font-weight:600;color:var(--mut);padding-bottom:6px}
+.fmt tbody th{width:25%;font-weight:500}
+.fmt .fm{width:45%;font-size:16px;font-weight:500}
+.fmt .fm span{display:inline-block;margin-right:6px}
+.fmt td:last-child{padding-right:0;font-size:14px;color:var(--mut)}
+#szformul h3{margin:22px 0 2px}
+@media (max-width:640px){.fmt thead{display:none}.fmt tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}.fmt tbody th,.fmt td,.fmt .fm{display:block;width:auto;padding:1px 0;border:0}.fmt td:empty{display:none}.fmt .fm{font-size:16.5px}}
+@media print{body.fyaz .sz>*:not(h1):not(#szformul){display:none!important}body.fyaz #szformul>p,body.fyaz #szformul>h2,body.fyaz .cerez{display:none!important}.fmt tr{break-inside:avoid}.fmt th,.fmt td{padding:3px 10px 3px 0;font-size:10.5pt}.fmt a{color:inherit;text-decoration:none}}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -426,7 +437,7 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <h3 id="b-cozum-sirasi">Çözüm sırası</h3>
 <ol><li>Birleşme noktasının serbest cisim diyagramını çiz.</li><li>Her kablo için uç eksi birleşme noktası farkını al ve boyuna böl: birim vektör.</li><li>x, y, z için birer denge denklemi yaz.</li><li>3×3 sistemi çöz (<a href="../lineer-denklem-sistemi-determinant-ters-matris/">Gauss yok etme</a> ya da determinant).</li></ol>
 <h3 id="b-sik-yapilan-hatalar">Sık yapılan hatalar</h3>
-<ul><li>Koordinat farkını ters yönde almak. Kablo noktayı <b>kendine doğru</b> çeker; vektör birleşme noktasından kablo ucuna gider.</li><li>Birim vektöre bölmeden kuvvetle çarpmak.</li><li>Üç kablo aynı düzlemdeyken çözüm aramak. Düzleme dik bir yük dengelenemez, sistemin determinantı sıfır olur.</li></ul><h2 id="b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/uc-kabloyla-asili-kasa-kablo3b/">Üç kabloyla asılı kasa</a></li><li><a href="../ornekler/uc-kabloyla-asili-lamba-kablo3b/">Üç kabloyla asılı lamba</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p><p class="szlink"><a href="../statik-konu-ozeti-sozel-test/">Statik Konu Özeti ve Sözel Test</a>: dersin kısa konu özeti, çoktan seçmeli test ve açık uçlu sınav soruları.</p><h2 id="b-ilgili-hesap-araclari">İlgili hesap araçları</h2><ul class="exlinks"><li><a href="../vektor-islemleri-skaler-vektorel-carpim/">Vektör İşlemleri: Skaler ve Vektörel Çarpım, Açı, İzdüşüm, Karışık Çarpım</a></li><li><a href="../halat-kayis-surtunmesi-euler-capstan/">Halat ve Kayış Sürtünmesi: Euler–Eytelwein (Capstan) Bağıntısı</a></li><li><a href="../kafes-sistem-cubuk-kuvvetleri/">Düzlem Kafes Sistem: Çubuk Kuvvetleri ve Mesnet Tepkileri</a></li><li><a href="../kuvvet-bileskesi-moment-hesabi/">Düzlem Kuvvet Sisteminin Bileşkesi, Momenti ve Bileşke Doğrusu</a></li><li><a href="../egik-duzlem-surtunme-hesabi/">Eğik Düzlemde Sürtünme: Kayma Kontrolü, Gerekli Kuvvet ve İvme</a></li><li><a href="../uzay-kuvvet-sistemi-indirgeme-kuvvet-cifti/">Uzay Kuvvet Sistemini Bir Noktaya İndirgeme: Bileşke Kuvvet ve Kuvvet Çifti</a></li></ul></article><nav class="btoc" aria-label="Bu sayfadaki başlıklar"><b>Bu sayfada</b><ul><li class="t2"><a href="#b-uzayda-parcacigin-dengesi">Uzayda parçacığın dengesi</a></li><li class="t3"><a href="#b-ornek-aci-buyuyunce-kuvvet-nasil-artar">Örnek: açı büyüyünce kuvvet nasıl artar?</a></li><li class="t3"><a href="#b-cozum-sirasi">Çözüm sırası</a></li><li class="t3"><a href="#b-sik-yapilan-hatalar">Sık yapılan hatalar</a></li><li class="t2"><a href="#b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</a></li><li class="t2"><a href="#b-ilgili-hesap-araclari">İlgili hesap araçları</a></li></ul></nav></section>
+<ul><li>Koordinat farkını ters yönde almak. Kablo noktayı <b>kendine doğru</b> çeker; vektör birleşme noktasından kablo ucuna gider.</li><li>Birim vektöre bölmeden kuvvetle çarpmak.</li><li>Üç kablo aynı düzlemdeyken çözüm aramak. Düzleme dik bir yük dengelenemez, sistemin determinantı sıfır olur.</li></ul><h2 id="b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/uc-kabloyla-asili-kasa-kablo3b/">Üç kabloyla asılı kasa</a></li><li><a href="../ornekler/uc-kabloyla-asili-lamba-kablo3b/">Üç kabloyla asılı lamba</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p><p class="szlink"><a href="../statik-konu-ozeti-sozel-test/">Statik Konu Özeti, Formüller ve Test</a>: dersin kısa konu özeti, çoktan seçmeli test ve açık uçlu sınav soruları.</p><h2 id="b-ilgili-hesap-araclari">İlgili hesap araçları</h2><ul class="exlinks"><li><a href="../vektor-islemleri-skaler-vektorel-carpim/">Vektör İşlemleri: Skaler ve Vektörel Çarpım, Açı, İzdüşüm, Karışık Çarpım</a></li><li><a href="../halat-kayis-surtunmesi-euler-capstan/">Halat ve Kayış Sürtünmesi: Euler–Eytelwein (Capstan) Bağıntısı</a></li><li><a href="../kafes-sistem-cubuk-kuvvetleri/">Düzlem Kafes Sistem: Çubuk Kuvvetleri ve Mesnet Tepkileri</a></li><li><a href="../kuvvet-bileskesi-moment-hesabi/">Düzlem Kuvvet Sisteminin Bileşkesi, Momenti ve Bileşke Doğrusu</a></li><li><a href="../egik-duzlem-surtunme-hesabi/">Eğik Düzlemde Sürtünme: Kayma Kontrolü, Gerekli Kuvvet ve İvme</a></li><li><a href="../uzay-kuvvet-sistemi-indirgeme-kuvvet-cifti/">Uzay Kuvvet Sistemini Bir Noktaya İndirgeme: Bileşke Kuvvet ve Kuvvet Çifti</a></li></ul></article><nav class="btoc" aria-label="Bu sayfadaki başlıklar"><b>Bu sayfada</b><ul><li class="t2"><a href="#b-uzayda-parcacigin-dengesi">Uzayda parçacığın dengesi</a></li><li class="t3"><a href="#b-ornek-aci-buyuyunce-kuvvet-nasil-artar">Örnek: açı büyüyünce kuvvet nasıl artar?</a></li><li class="t3"><a href="#b-cozum-sirasi">Çözüm sırası</a></li><li class="t3"><a href="#b-sik-yapilan-hatalar">Sık yapılan hatalar</a></li><li class="t2"><a href="#b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</a></li><li class="t2"><a href="#b-ilgili-hesap-araclari">İlgili hesap araçları</a></li></ul></nav></section>
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../">Hesap araçları</a> · <a href="../konu-ozetleri/">Konu özetleri</a> · <a href="../ornekler/">Örnek sorular</a> · <a href="../sinavlar/">Sınavlar</a> · <a href="../tablolar/">Tablolar</a></nav><a href="../hakkinda/">Hakkında</a> · <a href="../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
 <script>const SITE=true,BASE="../",START="kablo3b",ADSLOT='';
 function MHS(){
@@ -453,6 +464,6 @@ return {main:['En büyük kablo kuvveti',Math.max(...T),'kN',3],kpis:T.map((t,i)
 steps:[...E.map((p,i)=>`Birim vektör u_A${'BCD'[i]} = (${'BCD'[i]} − A)/|${'BCD'[i]} − A| = (${u[i].map(x=>nz(x,4)).join(', ')}) ; |AB| = ${nz(vlen(vsub(p,A)),4)} m`),`Denge: T_AB·u_AB + T_AC·u_AC + T_AD·u_AD + F = 0, F = (${L.map(x=>nz(x)).join(', ')}) kN`,`ΣFx = 0, ΣFy = 0, ΣFz = 0 → 3 bilinmeyenli doğrusal sistem (det = ${nz(D,4)})`,`Çözüm: ${T.map((t,i)=>`T_A${'BCD'[i]} = ${nz(t,4)} kN`).join(' ; ')}`]}},
 theory:''});
 NEDEN.kablo3b=[['Denge','Her kablonun birim vektörü bulunur ve A düğümünde üç yönde denge yazılır.'],['Çözüm','Üç denklem üç kablo kuvvetini verir; eksi çıkan kablo gevşektir, çünkü kablo basma taşımaz.']];
-}</script><script defer src="../ortak.js?v=ba47dbe145"></script><script defer src="../cekirdek.js?v=e0354b2b6f"></script>
+}</script><script defer src="../ortak.js?v=7a220a8b36"></script><script defer src="../cekirdek.js?v=4cb6b0b7d8"></script>
 </body>
 </html>

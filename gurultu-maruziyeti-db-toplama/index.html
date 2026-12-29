@@ -364,9 +364,9 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 .szq>li{counter-increment:q}
 .szq>li>p:first-child::before{content:counter(q) ". ";color:var(--co);font-weight:700}
 @media(min-width:760px){.szo{grid-template-columns:1fr 1fr}}
-#szreset{margin-top:6px}
+.szmod{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.szson{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
 .sz .crumb a{color:var(--mut)}
-@media print{.szscore{position:static;box-shadow:none}}
+@media print{.szscore{position:static;box-shadow:none}.szmod,.szson{display:none}}
 /* konu özeti kartları ve bağlantıları */
 .card.szc svg{color:var(--acc)}
 .card small{display:block;font-size:12px;color:var(--co);font-weight:600;margin-top:4px}
@@ -414,6 +414,17 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 @media (max-width:760px){.brandrow{gap:8px}.araac+.tema+.mnu{margin-left:0}}
 @media (max-width:480px){.mnu{padding:8px 0;width:42px}.mnu i{margin:0}.mnu b{display:none}}
 @media (max-width:345px){.tema{display:none}}
+/* konu özetlerindeki formül tabloları */
+.fmt{width:100%;border-collapse:collapse;margin:4px 0 20px}
+.fmt th,.fmt td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px;line-height:1.5}
+.fmt thead th{font-size:13px;font-weight:600;color:var(--mut);padding-bottom:6px}
+.fmt tbody th{width:25%;font-weight:500}
+.fmt .fm{width:45%;font-size:16px;font-weight:500}
+.fmt .fm span{display:inline-block;margin-right:6px}
+.fmt td:last-child{padding-right:0;font-size:14px;color:var(--mut)}
+#szformul h3{margin:22px 0 2px}
+@media (max-width:640px){.fmt thead{display:none}.fmt tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}.fmt tbody th,.fmt td,.fmt .fm{display:block;width:auto;padding:1px 0;border:0}.fmt td:empty{display:none}.fmt .fm{font-size:16.5px}}
+@media print{body.fyaz .sz>*:not(h1):not(#szformul){display:none!important}body.fyaz #szformul>p,body.fyaz #szformul>h2,body.fyaz .cerez{display:none!important}.fmt tr{break-inside:avoid}.fmt th,.fmt td{padding:3px 10px 3px 0;font-size:10.5pt}.fmt a{color:inherit;text-decoration:none}}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -428,7 +439,7 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <ul><li>Sakin ofis: 45–50 dB(A)</li><li>Karşılıklı konuşma: 60 dB(A)</li><li>Matkap, freze: 80–90 dB(A)</li><li>Avuç taşlama: 95–105 dB(A)</li></ul>
 <p>Bir metre uzaktaki kişiyle konuşmak için sesini yükseltmen gerekiyorsa düzey büyük olasılıkla 85 dB(A)’nın üstündedir.</p>
 <h3 id="b-gurultuyu-azaltirken">Gürültüyü azaltırken</h3>
-<ul><li>Önce en gürültülü kaynağa bak. 95 ve 85 dB’lik iki makineden küçüğünü tamamen susturmak toplamı yalnız 0,4 dB düşürür.</li><li>Açık alanda noktasal kaynaktan uzaklık iki katına çıkarsa düzey 6 dB düşer; kapalı ve yansımalı mekânda kazanç daha azdır.</li><li>Yüksek düzeyli kısa bir iş, günün geri kalanı sessiz geçse bile sınırı aşabilir: 100 dB(A)’da 15 dakika bütün günlük dozu doldurur.</li></ul><h2 id="b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/atolyede-gunluk-gurultu-maruziyeti-gurultu/">Atölyede günlük gürültü maruziyeti</a></li><li><a href="../ornekler/atolye-calisaninin-gunluk-gurultu-maruziyeti-gurultu/">Atölye çalışanının günlük gürültü maruziyeti</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p><p class="szlink"><a href="../is-sagligi-ve-guvenligi-konu-ozeti-sozel-test/">İş Sağlığı ve Güvenliği Konu Özeti ve Sözel Test</a>: dersin kısa konu özeti, çoktan seçmeli test ve açık uçlu sınav soruları.</p><h2 id="b-ilgili-hesap-araclari">İlgili hesap araçları</h2><ul class="exlinks"><li><a href="../fine-kinney-risk-degerlendirme/">Fine-Kinney Risk Değerlendirmesi: Risk Skoru ve Eylem Önceliği</a></li><li><a href="../pompa-ozgul-hiz-npsh-kavitasyon/">Pompa Özgül Hızı ve Kavitasyon Kontrolü (NPSH)</a></li></ul></article><nav class="btoc" aria-label="Bu sayfadaki başlıklar"><b>Bu sayfada</b><ul><li class="t2"><a href="#b-gurultu-ve-desibel">Gürültü ve desibel</a></li><li class="t3"><a href="#b-iki-kaynagi-hizli-toplama-tablosu">İki kaynağı hızlı toplama tablosu</a></li><li class="t3"><a href="#b-85-db-a-gunluk-doza-denk-gelen-sureler">85 dB(A) günlük doza denk gelen süreler</a></li><li class="t3"><a href="#b-yaklasik-duzeyler">Yaklaşık düzeyler</a></li><li class="t3"><a href="#b-gurultuyu-azaltirken">Gürültüyü azaltırken</a></li><li class="t2"><a href="#b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</a></li><li class="t2"><a href="#b-ilgili-hesap-araclari">İlgili hesap araçları</a></li></ul></nav></section>
+<ul><li>Önce en gürültülü kaynağa bak. 95 ve 85 dB’lik iki makineden küçüğünü tamamen susturmak toplamı yalnız 0,4 dB düşürür.</li><li>Açık alanda noktasal kaynaktan uzaklık iki katına çıkarsa düzey 6 dB düşer; kapalı ve yansımalı mekânda kazanç daha azdır.</li><li>Yüksek düzeyli kısa bir iş, günün geri kalanı sessiz geçse bile sınırı aşabilir: 100 dB(A)’da 15 dakika bütün günlük dozu doldurur.</li></ul><h2 id="b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/atolyede-gunluk-gurultu-maruziyeti-gurultu/">Atölyede günlük gürültü maruziyeti</a></li><li><a href="../ornekler/atolye-calisaninin-gunluk-gurultu-maruziyeti-gurultu/">Atölye çalışanının günlük gürültü maruziyeti</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p><p class="szlink"><a href="../is-sagligi-ve-guvenligi-konu-ozeti-sozel-test/">İş Sağlığı ve Güvenliği Konu Özeti, Formüller ve Test</a>: dersin kısa konu özeti, çoktan seçmeli test ve açık uçlu sınav soruları.</p><h2 id="b-ilgili-hesap-araclari">İlgili hesap araçları</h2><ul class="exlinks"><li><a href="../fine-kinney-risk-degerlendirme/">Fine-Kinney Risk Değerlendirmesi: Risk Skoru ve Eylem Önceliği</a></li><li><a href="../pompa-ozgul-hiz-npsh-kavitasyon/">Pompa Özgül Hızı ve Kavitasyon Kontrolü (NPSH)</a></li></ul></article><nav class="btoc" aria-label="Bu sayfadaki başlıklar"><b>Bu sayfada</b><ul><li class="t2"><a href="#b-gurultu-ve-desibel">Gürültü ve desibel</a></li><li class="t3"><a href="#b-iki-kaynagi-hizli-toplama-tablosu">İki kaynağı hızlı toplama tablosu</a></li><li class="t3"><a href="#b-85-db-a-gunluk-doza-denk-gelen-sureler">85 dB(A) günlük doza denk gelen süreler</a></li><li class="t3"><a href="#b-yaklasik-duzeyler">Yaklaşık düzeyler</a></li><li class="t3"><a href="#b-gurultuyu-azaltirken">Gürültüyü azaltırken</a></li><li class="t2"><a href="#b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</a></li><li class="t2"><a href="#b-ilgili-hesap-araclari">İlgili hesap araçları</a></li></ul></nav></section>
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../">Hesap araçları</a> · <a href="../konu-ozetleri/">Konu özetleri</a> · <a href="../ornekler/">Örnek sorular</a> · <a href="../sinavlar/">Sınavlar</a> · <a href="../tablolar/">Tablolar</a></nav><a href="../hakkinda/">Hakkında</a> · <a href="../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
 <script>const SITE=true,BASE="../",START="gurultu",ADSLOT='';
 function MHS(){
@@ -446,6 +457,6 @@ return {main:['Günlük maruziyet, L_EX,8h',Lex,'dB(A)',1],tag:cl,kpis:[['Toplam
 steps:[`Günlük maruziyet: L_EX,8h = 10·log[(1/8)·Σ t_i·10^(L_i/10)]`].concat(E.map(([L,t])=>`${sig(L)} dB(A), ${sig(t)} saat → t·10^(L/10) = ${sig(t*10**(L/10),4)}`)).concat([`L_EX,8h = ${fmt(Lex,2)} dB(A)`,K.length?`Kaynak toplamı: L = 10·log(Σ10^(L_i/10)) = ${fmt(Lt,2)} dB (desibeller aritmetik toplanmaz; iki eşit kaynak +3 dB verir)`:'']).filter(Boolean)}},
 theory:''});
 NEDEN.gurultu=[['Günlük maruziyet','Farklı sürelerdeki düzeyler enerji olarak toplanır ve 8 saate yayılır.'],['Kaynak toplamı','Desibel logaritmiktir; önce ses enerjileri toplanır, sonra yeniden desibele çevrilir.']];
-}</script><script defer src="../ortak.js?v=ba47dbe145"></script><script defer src="../cekirdek.js?v=e0354b2b6f"></script>
+}</script><script defer src="../ortak.js?v=7a220a8b36"></script><script defer src="../cekirdek.js?v=4cb6b0b7d8"></script>
 </body>
 </html>

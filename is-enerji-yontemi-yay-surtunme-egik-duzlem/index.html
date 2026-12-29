@@ -364,9 +364,9 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 .szq>li{counter-increment:q}
 .szq>li>p:first-child::before{content:counter(q) ". ";color:var(--co);font-weight:700}
 @media(min-width:760px){.szo{grid-template-columns:1fr 1fr}}
-#szreset{margin-top:6px}
+.szmod{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.szson{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
 .sz .crumb a{color:var(--mut)}
-@media print{.szscore{position:static;box-shadow:none}}
+@media print{.szscore{position:static;box-shadow:none}.szmod,.szson{display:none}}
 /* konu özeti kartları ve bağlantıları */
 .card.szc svg{color:var(--acc)}
 .card small{display:block;font-size:12px;color:var(--co);font-weight:600;margin-top:4px}
@@ -414,6 +414,17 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 @media (max-width:760px){.brandrow{gap:8px}.araac+.tema+.mnu{margin-left:0}}
 @media (max-width:480px){.mnu{padding:8px 0;width:42px}.mnu i{margin:0}.mnu b{display:none}}
 @media (max-width:345px){.tema{display:none}}
+/* konu özetlerindeki formül tabloları */
+.fmt{width:100%;border-collapse:collapse;margin:4px 0 20px}
+.fmt th,.fmt td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px;line-height:1.5}
+.fmt thead th{font-size:13px;font-weight:600;color:var(--mut);padding-bottom:6px}
+.fmt tbody th{width:25%;font-weight:500}
+.fmt .fm{width:45%;font-size:16px;font-weight:500}
+.fmt .fm span{display:inline-block;margin-right:6px}
+.fmt td:last-child{padding-right:0;font-size:14px;color:var(--mut)}
+#szformul h3{margin:22px 0 2px}
+@media (max-width:640px){.fmt thead{display:none}.fmt tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}.fmt tbody th,.fmt td,.fmt .fm{display:block;width:auto;padding:1px 0;border:0}.fmt td:empty{display:none}.fmt .fm{font-size:16.5px}}
+@media print{body.fyaz .sz>*:not(h1):not(#szformul){display:none!important}body.fyaz #szformul>p,body.fyaz #szformul>h2,body.fyaz .cerez{display:none!important}.fmt tr{break-inside:avoid}.fmt th,.fmt td{padding:3px 10px 3px 0;font-size:10.5pt}.fmt a{color:inherit;text-decoration:none}}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -424,7 +435,7 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <h3 id="b-kisa-ornekler">Kısa örnekler</h3>
 <ul><li>3 m yükseklikten sürtünmesiz kayan cisim v = √(2·9,81·3) = 7,67 m/s hıza ulaşır; eğim açısı sonucu değiştirmez.</li><li>3 m/s hızlı 2 kg’lık blok k = 800 N/m’lik yayı x = 3·√(2/800) = 0,15 m sıkıştırır.</li><li><b>Fren mesafesi:</b> s = v²/(2μg). 90 km/h’de (25 m/s), μ = 0,7 için 45,5 m. Hız iki katına çıkarsa mesafe dört katına çıkar.</li></ul>
 <h3 id="b-sik-yapilan-hatalar">Sık yapılan hatalar</h3>
-<ul><li>Yay işini k·x·Δx gibi yazmak. Yay kuvveti değişkendir, iş ½k(x₁² − x₂²) olur.</li><li>Sürtünme işinde yer değiştirmeyi kullanmak. Gidip gelen cisimde <b>toplam yol</b> alınır.</li><li>Yayın sıkışması sırasında ağırlığın da iş yaptığını unutmak. Eğik düzlemde blok yay üzerinde de aşağı inmeye devam eder.</li><li>En büyük hızı yaya ilk değdiği anda aramak. Hız, ağırlık bileşeni ile yay ve sürtünme kuvvetinin eşitlendiği noktada en büyüktür.</li></ul><h2 id="b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/egik-duzlemde-kayan-blokun-yaya-carpmasi-isenerji/">Eğik düzlemde kayan blokun yaya çarpması</a></li><li><a href="../ornekler/egik-duzlemden-kayan-blok-yaya-carpiyor-isenerji/">Eğik düzlemden kayan blok yaya çarpıyor</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p><p class="szlink"><a href="../dinamik-konu-ozeti-sozel-test/">Dinamik Konu Özeti ve Sözel Test</a>: dersin kısa konu özeti, çoktan seçmeli test ve açık uçlu sınav soruları.</p><h2 id="b-ilgili-hesap-araclari">İlgili hesap araçları</h2><ul class="exlinks"><li><a href="../surus-direncleri-ve-motor-gucu/">Sürüş Dirençleri Hesaplama: Yuvarlanma, Hava, Yokuş ve İvme Direnci</a></li><li><a href="../helisel-yay-hesabi/">Helisel Basma Yayı Hesabı</a></li><li><a href="../egik-duzlemde-yuvarlanma-rijit-cisim/">Rijit Cisim: Eğik Düzlemde Kaymadan Yuvarlanma, İvme ve Gerekli Sürtünme</a></li><li><a href="../egik-merkezi-darbe-carpisma/">Eğik Merkezi Darbe: İki Küresel Cismin Düzlemde Çarpışması</a></li></ul></article><nav class="btoc" aria-label="Bu sayfadaki başlıklar"><b>Bu sayfada</b><ul><li class="t2"><a href="#b-is-enerji-ilkesi">İş–enerji ilkesi</a></li><li class="t3"><a href="#b-hangi-yontem">Hangi yöntem?</a></li><li class="t3"><a href="#b-kisa-ornekler">Kısa örnekler</a></li><li class="t3"><a href="#b-sik-yapilan-hatalar">Sık yapılan hatalar</a></li><li class="t2"><a href="#b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</a></li><li class="t2"><a href="#b-ilgili-hesap-araclari">İlgili hesap araçları</a></li></ul></nav></section>
+<ul><li>Yay işini k·x·Δx gibi yazmak. Yay kuvveti değişkendir, iş ½k(x₁² − x₂²) olur.</li><li>Sürtünme işinde yer değiştirmeyi kullanmak. Gidip gelen cisimde <b>toplam yol</b> alınır.</li><li>Yayın sıkışması sırasında ağırlığın da iş yaptığını unutmak. Eğik düzlemde blok yay üzerinde de aşağı inmeye devam eder.</li><li>En büyük hızı yaya ilk değdiği anda aramak. Hız, ağırlık bileşeni ile yay ve sürtünme kuvvetinin eşitlendiği noktada en büyüktür.</li></ul><h2 id="b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/egik-duzlemde-kayan-blokun-yaya-carpmasi-isenerji/">Eğik düzlemde kayan blokun yaya çarpması</a></li><li><a href="../ornekler/egik-duzlemden-kayan-blok-yaya-carpiyor-isenerji/">Eğik düzlemden kayan blok yaya çarpıyor</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p><p class="szlink"><a href="../dinamik-konu-ozeti-sozel-test/">Dinamik Konu Özeti, Formüller ve Test</a>: dersin kısa konu özeti, çoktan seçmeli test ve açık uçlu sınav soruları.</p><h2 id="b-ilgili-hesap-araclari">İlgili hesap araçları</h2><ul class="exlinks"><li><a href="../surus-direncleri-ve-motor-gucu/">Sürüş Dirençleri Hesaplama: Yuvarlanma, Hava, Yokuş ve İvme Direnci</a></li><li><a href="../helisel-yay-hesabi/">Helisel Basma Yayı Hesabı</a></li><li><a href="../egik-duzlemde-yuvarlanma-rijit-cisim/">Rijit Cisim: Eğik Düzlemde Kaymadan Yuvarlanma, İvme ve Gerekli Sürtünme</a></li><li><a href="../egik-merkezi-darbe-carpisma/">Eğik Merkezi Darbe: İki Küresel Cismin Düzlemde Çarpışması</a></li></ul></article><nav class="btoc" aria-label="Bu sayfadaki başlıklar"><b>Bu sayfada</b><ul><li class="t2"><a href="#b-is-enerji-ilkesi">İş–enerji ilkesi</a></li><li class="t3"><a href="#b-hangi-yontem">Hangi yöntem?</a></li><li class="t3"><a href="#b-kisa-ornekler">Kısa örnekler</a></li><li class="t3"><a href="#b-sik-yapilan-hatalar">Sık yapılan hatalar</a></li><li class="t2"><a href="#b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</a></li><li class="t2"><a href="#b-ilgili-hesap-araclari">İlgili hesap araçları</a></li></ul></nav></section>
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../">Hesap araçları</a> · <a href="../konu-ozetleri/">Konu özetleri</a> · <a href="../ornekler/">Örnek sorular</a> · <a href="../sinavlar/">Sınavlar</a> · <a href="../tablolar/">Tablolar</a></nav><a href="../hakkinda/">Hakkında</a> · <a href="../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
 <script>const SITE=true,BASE="../",START="isenerji",ADSLOT='';
 function MHS(){
@@ -440,6 +451,6 @@ return {main:['Yayın en büyük sıkışması, x_max',xm*1000,'mm',2],kpis:[['Y
 steps:[`Düzleme paralel net kuvvet (aşağı): F = mg(sinθ − μ_k cosθ) = ${sig(v.m)}·${sig(g)}·(${fmt(Math.sin(t),4)} − ${sig(v.mu)}·${fmt(Math.cos(t),4)}) = ${fmt(F,3)} N`,`1 → 2 (yaya kadar): ½mv₀² + F·d = ½mv₁² → v₁ = √(v₀² + 2Fd/m) = ${fmt(v1,3)} m/s`,`2 → 3 (en büyük sıkışma, v = 0): ½mv₁² + F·x = ½kx² → ½kx² − Fx − ½mv₁² = 0`,`x_max = [F + √(F² + 2k·½mv₁²)]/k = ${fmt(xm*1000,2)} mm ; yay kuvveti kx = ${fmt(v.k*xm,2)} N`,`Enerji dengesi: sürtünme işi μmg cosθ(d + x) = ${fmt(Wf,3)} J ; yay enerjisi ½kx² = ${fmt(.5*v.k*xm*xm,3)} J`]}},
 theory:''});
 NEDEN.isenerji=[['Düzleme paralel','Ağırlığın eğim yönündeki bileşeninden sürtünme çıkarılır.'],['1 → 2','Net kuvvetin yaptığı iş kinetik enerjideki değişime eşittir.'],['Enerji dengesi','Hareketin sonunda enerji yayda depolanır, bir bölümü de sürtünmeyle ısıya gider.']];
-}</script><script defer src="../ortak.js?v=ba47dbe145"></script><script defer src="../cekirdek.js?v=e0354b2b6f"></script>
+}</script><script defer src="../ortak.js?v=7a220a8b36"></script><script defer src="../cekirdek.js?v=4cb6b0b7d8"></script>
 </body>
 </html>

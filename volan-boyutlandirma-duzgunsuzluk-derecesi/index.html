@@ -364,9 +364,9 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 .szq>li{counter-increment:q}
 .szq>li>p:first-child::before{content:counter(q) ". ";color:var(--co);font-weight:700}
 @media(min-width:760px){.szo{grid-template-columns:1fr 1fr}}
-#szreset{margin-top:6px}
+.szmod{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.szson{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
 .sz .crumb a{color:var(--mut)}
-@media print{.szscore{position:static;box-shadow:none}}
+@media print{.szscore{position:static;box-shadow:none}.szmod,.szson{display:none}}
 /* konu özeti kartları ve bağlantıları */
 .card.szc svg{color:var(--acc)}
 .card small{display:block;font-size:12px;color:var(--co);font-weight:600;margin-top:4px}
@@ -414,6 +414,17 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 @media (max-width:760px){.brandrow{gap:8px}.araac+.tema+.mnu{margin-left:0}}
 @media (max-width:480px){.mnu{padding:8px 0;width:42px}.mnu i{margin:0}.mnu b{display:none}}
 @media (max-width:345px){.tema{display:none}}
+/* konu özetlerindeki formül tabloları */
+.fmt{width:100%;border-collapse:collapse;margin:4px 0 20px}
+.fmt th,.fmt td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px;line-height:1.5}
+.fmt thead th{font-size:13px;font-weight:600;color:var(--mut);padding-bottom:6px}
+.fmt tbody th{width:25%;font-weight:500}
+.fmt .fm{width:45%;font-size:16px;font-weight:500}
+.fmt .fm span{display:inline-block;margin-right:6px}
+.fmt td:last-child{padding-right:0;font-size:14px;color:var(--mut)}
+#szformul h3{margin:22px 0 2px}
+@media (max-width:640px){.fmt thead{display:none}.fmt tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}.fmt tbody th,.fmt td,.fmt .fm{display:block;width:auto;padding:1px 0;border:0}.fmt td:empty{display:none}.fmt .fm{font-size:16.5px}}
+@media print{body.fyaz .sz>*:not(h1):not(#szformul){display:none!important}body.fyaz #szformul>p,body.fyaz #szformul>h2,body.fyaz .cerez{display:none!important}.fmt tr{break-inside:avoid}.fmt th,.fmt td{padding:3px 10px 3px 0;font-size:10.5pt}.fmt a{color:inherit;text-decoration:none}}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -426,7 +437,7 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <h3 id="b-cevresel-hiz-siniri">Çevresel hız sınırı</h3>
 <p>Dönen halkada çekme gerilmesi σ ≈ ρ·v²’dir. Dökme demir volanda çevresel hız kabaca 30 m/s ile sınırlanır; daha hızlı dönenler çelikten yapılır. Volan parçalanması çok tehlikelidir, bu yüzden muhafazasız çalıştırılmaz.</p>
 <h3 id="b-sik-yapilan-hatalar">Sık yapılan hatalar</h3>
-<ul><li>δ yerine yüzdeyi yazmak: %2 = 0,02.</li><li>ω yerine d/dk kullanmak.</li><li>Volanın gücü artırdığını sanmak. Volan enerji üretmez, yalnız biriktirir ve düzgün dağıtır.</li></ul><h2 id="b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/pres-tahrikinde-volan-boyutlandirma-volan/">Pres tahrikinde volan boyutlandırma</a></li><li><a href="../ornekler/pres-volaninin-jant-boyutu-volan/">Pres volanının jant boyutu</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p><p class="szlink"><a href="../makine-dinamigi-konu-ozeti-sozel-test/">Makine Dinamiği Konu Özeti ve Sözel Test</a>: dersin kısa konu özeti, çoktan seçmeli test ve açık uçlu sınav soruları.</p><h2 id="b-ilgili-hesap-araclari">İlgili hesap araçları</h2><ul class="exlinks"><li><a href="../krank-biyel-mekanizmasi-piston-hizi-ivmesi/">Krank-Biyel Mekanizması: Piston Konumu, Hızı ve İvmesi</a></li><li><a href="../tork-guc-devir-hesaplama/">Tork, Güç ve Devir Hesaplama: kW, Beygir, N·m ve Redüktör Çıkışı</a></li><li><a href="../sac-kesme-zimba-kuvveti-hesaplama/">Sac Kesme ve Delme Hesabı: Zımba Kuvveti, Kesme Boşluğu ve Pres Tonajı</a></li><li><a href="../donen-kutlelerin-balansi-iki-duzlem/">Dönen Kütlelerin Balansı: Statik (Tek Düzlem) ve Dinamik (İki Düzlem) Dengeleme</a></li></ul></article><nav class="btoc" aria-label="Bu sayfadaki başlıklar"><b>Bu sayfada</b><ul><li class="t2"><a href="#b-volan">Volan</a></li><li class="t3"><a href="#b-e-nereden-gelir">ΔE nereden gelir?</a></li><li class="t3"><a href="#b-volani-kucultmenin-iki-yolu">Volanı küçültmenin iki yolu</a></li><li class="t3"><a href="#b-cevresel-hiz-siniri">Çevresel hız sınırı</a></li><li class="t3"><a href="#b-sik-yapilan-hatalar">Sık yapılan hatalar</a></li><li class="t2"><a href="#b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</a></li><li class="t2"><a href="#b-ilgili-hesap-araclari">İlgili hesap araçları</a></li></ul></nav></section>
+<ul><li>δ yerine yüzdeyi yazmak: %2 = 0,02.</li><li>ω yerine d/dk kullanmak.</li><li>Volanın gücü artırdığını sanmak. Volan enerji üretmez, yalnız biriktirir ve düzgün dağıtır.</li></ul><h2 id="b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/pres-tahrikinde-volan-boyutlandirma-volan/">Pres tahrikinde volan boyutlandırma</a></li><li><a href="../ornekler/pres-volaninin-jant-boyutu-volan/">Pres volanının jant boyutu</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p><p class="szlink"><a href="../makine-dinamigi-konu-ozeti-sozel-test/">Makine Dinamiği Konu Özeti, Formüller ve Test</a>: dersin kısa konu özeti, çoktan seçmeli test ve açık uçlu sınav soruları.</p><h2 id="b-ilgili-hesap-araclari">İlgili hesap araçları</h2><ul class="exlinks"><li><a href="../krank-biyel-mekanizmasi-piston-hizi-ivmesi/">Krank-Biyel Mekanizması: Piston Konumu, Hızı ve İvmesi</a></li><li><a href="../tork-guc-devir-hesaplama/">Tork, Güç ve Devir Hesaplama: kW, Beygir, N·m ve Redüktör Çıkışı</a></li><li><a href="../sac-kesme-zimba-kuvveti-hesaplama/">Sac Kesme ve Delme Hesabı: Zımba Kuvveti, Kesme Boşluğu ve Pres Tonajı</a></li><li><a href="../donen-kutlelerin-balansi-iki-duzlem/">Dönen Kütlelerin Balansı: Statik (Tek Düzlem) ve Dinamik (İki Düzlem) Dengeleme</a></li></ul></article><nav class="btoc" aria-label="Bu sayfadaki başlıklar"><b>Bu sayfada</b><ul><li class="t2"><a href="#b-volan">Volan</a></li><li class="t3"><a href="#b-e-nereden-gelir">ΔE nereden gelir?</a></li><li class="t3"><a href="#b-volani-kucultmenin-iki-yolu">Volanı küçültmenin iki yolu</a></li><li class="t3"><a href="#b-cevresel-hiz-siniri">Çevresel hız sınırı</a></li><li class="t3"><a href="#b-sik-yapilan-hatalar">Sık yapılan hatalar</a></li><li class="t2"><a href="#b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</a></li><li class="t2"><a href="#b-ilgili-hesap-araclari">İlgili hesap araçları</a></li></ul></nav></section>
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../">Hesap araçları</a> · <a href="../konu-ozetleri/">Konu özetleri</a> · <a href="../ornekler/">Örnek sorular</a> · <a href="../sinavlar/">Sınavlar</a> · <a href="../tablolar/">Tablolar</a></nav><a href="../hakkinda/">Hakkında</a> · <a href="../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
 <script>const SITE=true,BASE="../",START="volan",ADSLOT='';
 function MHS(){
@@ -442,6 +453,6 @@ return {main:['Gerekli atalet momenti, I',I,'kg·m²',3],kpis:[['Volan kütlesi'
 steps:[`ω_ort = 2πn/60 = ${fmt(w,3)} rad/s`,`Enerji dengesi: ΔE = ½I(ω_max² − ω_min²) = I·δ·ω_ort² → I = ΔE/(δ·ω²) = ${sig(v.dE)}/(${sig(v.dl)}·${fmt(w,3)}²) = ${fmt(I,3)} kg·m²`,disk?`Dolu disk: I = mR²/2 → m = 2I/R² = ${fmt(m,2)} kg ; kalınlık b = m/(ρπR²) = ${fmt(b*1000,1)} mm`:`İnce çember: I ≈ mR² → m = ${fmt(m,2)} kg`,`Çevresel hız v = ωR = ${fmt(vt,2)} m/s ; ${disk?'dönen diskte merkezde σ = (3 + ν)/8·ρv²':'çemberde σ = ρv²'} ≈ ${fmt(sg,2)} MPa (dökme demir için v ≲ 30–40 m/s)`]}},
 theory:''});
 NEDEN.volan=[['Enerji dengesi','Volan, fazla enerjiyi hızlanarak depolar ve eksik kaldığında yavaşlayarak verir.'],['Dolu disk','Kütle eksene yakın olduğundan aynı atalet için daha ağır olur.'],['İnce çember','Kütle eksenden uzaktadır; aynı ataleti yarı kütleyle sağlar.']];
-}</script><script defer src="../ortak.js?v=ba47dbe145"></script><script defer src="../cekirdek.js?v=e0354b2b6f"></script>
+}</script><script defer src="../ortak.js?v=7a220a8b36"></script><script defer src="../cekirdek.js?v=4cb6b0b7d8"></script>
 </body>
 </html>

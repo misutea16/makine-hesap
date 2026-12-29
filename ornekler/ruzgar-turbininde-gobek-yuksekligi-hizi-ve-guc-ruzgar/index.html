@@ -364,9 +364,9 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 .szq>li{counter-increment:q}
 .szq>li>p:first-child::before{content:counter(q) ". ";color:var(--co);font-weight:700}
 @media(min-width:760px){.szo{grid-template-columns:1fr 1fr}}
-#szreset{margin-top:6px}
+.szmod{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.szson{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
 .sz .crumb a{color:var(--mut)}
-@media print{.szscore{position:static;box-shadow:none}}
+@media print{.szscore{position:static;box-shadow:none}.szmod,.szson{display:none}}
 /* konu özeti kartları ve bağlantıları */
 .card.szc svg{color:var(--acc)}
 .card small{display:block;font-size:12px;color:var(--co);font-weight:600;margin-top:4px}
@@ -414,6 +414,17 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 @media (max-width:760px){.brandrow{gap:8px}.araac+.tema+.mnu{margin-left:0}}
 @media (max-width:480px){.mnu{padding:8px 0;width:42px}.mnu i{margin:0}.mnu b{display:none}}
 @media (max-width:345px){.tema{display:none}}
+/* konu özetlerindeki formül tabloları */
+.fmt{width:100%;border-collapse:collapse;margin:4px 0 20px}
+.fmt th,.fmt td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px;line-height:1.5}
+.fmt thead th{font-size:13px;font-weight:600;color:var(--mut);padding-bottom:6px}
+.fmt tbody th{width:25%;font-weight:500}
+.fmt .fm{width:45%;font-size:16px;font-weight:500}
+.fmt .fm span{display:inline-block;margin-right:6px}
+.fmt td:last-child{padding-right:0;font-size:14px;color:var(--mut)}
+#szformul h3{margin:22px 0 2px}
+@media (max-width:640px){.fmt thead{display:none}.fmt tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}.fmt tbody th,.fmt td,.fmt .fm{display:block;width:auto;padding:1px 0;border:0}.fmt td:empty{display:none}.fmt .fm{font-size:16.5px}}
+@media print{body.fyaz .sz>*:not(h1):not(#szformul){display:none!important}body.fyaz #szformul>p,body.fyaz #szformul>h2,body.fyaz .cerez{display:none!important}.fmt tr{break-inside:avoid}.fmt th,.fmt td{padding:3px 10px 3px 0;font-size:10.5pt}.fmt a{color:inherit;text-decoration:none}}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -421,7 +432,7 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <main id="app"><div class="ttl"><p class="crumb"><a href="../../ornekler/">Örnek sorular</a> › Yenilenebilir Enerji › <a href="../../ruzgar-turbini-guc-hesabi-betz/">Rüzgâr türbini gücü</a></p><h1>Rüzgâr türbininde göbek yüksekliği hızı ve güç</h1></div>
 <div class="exwrap"><section class="exq"><h2>Soru</h2><p class="qtext">Rotor çapı 120 m ve göbek yüksekliği 100 m olan 4,2 MW’lık bir rüzgâr türbini kuruluyor. 10 m yükseklikte ölçülen ortalama rüzgâr hızı 5,8 m/s, pürüzlülük üssü 0,16, hava sıcaklığı 8 °C. Güç katsayısı 0,44, kapasite faktörü %32. Göbek yüksekliğindeki hızı, rüzgârdaki gücü, türbin gücünü ve yıllık üretimi hesapla.</p><div class="qgrid"><div class="qbox"><h3>Verilenler</h3><ul><li><span>Rotor çapı</span><b>120 m</b></li><li><span>Göbek yüksekliği</span><b>100 m</b></li><li><span>Güç katsayısı</span><b>C<sub>p</sub> = 0,44</b></li><li><span>Anma gücü</span><b>4.200 kW</b></li><li><span>Ölçülen ortalama hız</span><b>5,8 m/s</b></li><li><span>Ölçüm yüksekliği</span><b>10 m</b></li><li><span>Pürüzlülük üssü</span><b>α = 0,16</b></li><li><span>Hava sıcaklığı</span><b>8 °C</b></li><li><span>Kapasite faktörü</span><b>%32</b></li></ul></div><div class="qbox"><h3>İstenenler</h3><ul class="want"><li><span>Türbin gücü (bu hızda)</span><b>?</b></li><li><span>Göbek yüksekliğinde hız</span><b>?</b></li><li><span>Rüzgârdaki güç</span><b>?</b></li><li><span>Yıllık üretim (kapasite faktörüyle)</span><b>?</b></li></ul></div></div><p class="tip">Önce kendin çözmeyi dene. Takılırsan aşağıdan çözüme bak.</p></section>
 <details class="sol"><summary><span class="c">Çözümü göster</span><span class="o">Çözümü gizle</span></summary><section><h2>Çözüm</h2><ol class="stp"><li><div class="stt">Hız profili (üstel yasa)</div><p class="why">Yere yakın hava sürtünmeyle yavaşlar; hız yükseklikle artar.</p><div class="eqs"><div class="eqg"><span class="l">v₂</span><span class="r">= v₁(h₂/<wbr>h₁)<sup>α</sup></span><span class="l"></span><span class="r">= 5,8·<wbr>(100/<wbr>10)<sup>0,16</sup></span><span class="l"></span><span class="r">= <b>8,38 m/<wbr>s</b></span></div></div></li><li><div class="eqs"><div class="eqg"><span class="l">ρ</span><span class="r">= P/<wbr>(RT)</span><span class="l"></span><span class="r">= <b>1,256 kg/<wbr>m³</b></span></div><div class="eqg"><span class="l">A</span><span class="r">= πD²/<wbr>4</span><span class="l"></span><span class="r">= <b>11.310 m²</b></span></div></div></li><li><div class="stt">Rüzgâr gücü</div><p class="why">Süpürülen alandan geçen havanın kinetik enerjisi; hızın küpüyle büyür.</p><div class="eqs"><div class="eqg"><span class="l">P</span><span class="r">= ½ρAv³</span><span class="l"></span><span class="r">= <b>4.184,1 kW</b></span></div></div></li><li><div class="stt">Betz sınırı</div><p class="why">Hava türbinin arkasında durmak zorunda kalmasın diye enerjinin en çok %59,3’ü alınabilir.</p><div class="eqs"><div class="eqg"><span class="l">C<sub>p,max</sub></span><span class="r">= 16/<wbr>27</span><span class="l"></span><span class="r">= <b>0,593</b></span></div><div class="eqn"><span class="ar">⇒</span> 2.479,5 kW</div></div></li><li><div class="stt">Türbin</div><p class="why">Kanat ve aktarma kayıpları C<sub>p</sub> içindedir.</p><div class="eqs"><div class="eqg"><span class="l">P</span><span class="r">= C<sub>p</sub>·<wbr>½ρAv³</span><span class="l"></span><span class="r">= <b>1.841,0 kW</b></span></div></div></li><li><div class="stt">Yıllık enerji</div><p class="why">Rüzgâr hep aynı esmez; kapasite faktörü yıl boyunca ortalama yüklenmeyi verir.</p><div class="eqs"><div class="eqg"><span class="l">P<sub>anma</sub>·8760 h·KF</span><span class="r">= <b>11.773 MWh</b></span></div></div></li></ol><h3>Cevap</h3><ul class="anslist"><li>Türbin gücü (bu hızda): <b>1.841,0 kW</b></li><li>Göbek yüksekliğinde hız: <b>8,38 m/s</b></li><li>Rüzgârdaki güç: <b>4.184,1 kW</b></li><li>Yıllık üretim (kapasite faktörüyle): <b>11.773 MWh/yıl</b></li></ul><p><button class="btn pri" type="button" data-ex="ruzgar:1">Bu değerlerle araçta aç</button></p></section></details>
-<p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../yenilenebilir-enerji-konu-ozeti-sozel-test/">Yenilenebilir Enerji Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/ruzgar-turbini-gucu-ve-yillik-uretim-ruzgar/">← Rüzgâr türbini gücü ve yıllık üretim</a><a class="btn" href="../../ornekler/duzlemsel-gunes-kolektorunun-verimi-kolektor/">Düzlemsel güneş kolektörünün verimi →</a></nav></div></main>
+<p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../yenilenebilir-enerji-konu-ozeti-sozel-test/">Yenilenebilir Enerji Konu Özeti, Formüller ve Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/ruzgar-turbini-gucu-ve-yillik-uretim-ruzgar/">← Rüzgâr türbini gücü ve yıllık üretim</a><a class="btn" href="../../ornekler/duzlemsel-gunes-kolektorunun-verimi-kolektor/">Düzlemsel güneş kolektörünün verimi →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
 <script>const SITE=true,BASE="../../",START="ornek-ruzgar-2",ADSLOT='';
@@ -439,6 +450,6 @@ steps:[`Hız profili (üstel yasa): v₂ = v₁(h₂/h₁)^α = ${sig(v.v1)}·($
 theory:''});
 NEDEN.ruzgar=[['Hız profili','Yere yakın hava sürtünmeyle yavaşlar; hız yükseklikle artar.'],['Rüzgâr gücü','Süpürülen alandan geçen havanın kinetik enerjisi; hızın küpüyle büyür.'],['Betz sınırı','Hava türbinin arkasında durmak zorunda kalmasın diye enerjinin en çok %59,3’ü alınabilir.'],['Türbin','Kanat ve aktarma kayıpları C_p içindedir.'],['Yıllık enerji','Rüzgâr hep aynı esmez; kapasite faktörü yıl boyunca ortalama yüklenmeyi verir.']];
 EX.ruzgar=[];EX.ruzgar[1]={"t":"Rüzgâr türbininde göbek yüksekliği hızı ve güç","v":{"D":120,"hh":100,"Cp":0.44,"Pr":4200,"v1":5.8,"h1":10,"al":0.16,"T":8,"cf":32}};
-}</script><script defer src="../../ortak.js?v=ba47dbe145"></script><script defer src="../../cekirdek.js?v=e0354b2b6f"></script>
+}</script><script defer src="../../ortak.js?v=7a220a8b36"></script><script defer src="../../cekirdek.js?v=4cb6b0b7d8"></script>
 </body>
 </html>

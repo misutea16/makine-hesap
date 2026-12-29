@@ -364,9 +364,9 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 .szq>li{counter-increment:q}
 .szq>li>p:first-child::before{content:counter(q) ". ";color:var(--co);font-weight:700}
 @media(min-width:760px){.szo{grid-template-columns:1fr 1fr}}
-#szreset{margin-top:6px}
+.szmod{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.szson{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
 .sz .crumb a{color:var(--mut)}
-@media print{.szscore{position:static;box-shadow:none}}
+@media print{.szscore{position:static;box-shadow:none}.szmod,.szson{display:none}}
 /* konu özeti kartları ve bağlantıları */
 .card.szc svg{color:var(--acc)}
 .card small{display:block;font-size:12px;color:var(--co);font-weight:600;margin-top:4px}
@@ -414,6 +414,17 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 @media (max-width:760px){.brandrow{gap:8px}.araac+.tema+.mnu{margin-left:0}}
 @media (max-width:480px){.mnu{padding:8px 0;width:42px}.mnu i{margin:0}.mnu b{display:none}}
 @media (max-width:345px){.tema{display:none}}
+/* konu özetlerindeki formül tabloları */
+.fmt{width:100%;border-collapse:collapse;margin:4px 0 20px}
+.fmt th,.fmt td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px;line-height:1.5}
+.fmt thead th{font-size:13px;font-weight:600;color:var(--mut);padding-bottom:6px}
+.fmt tbody th{width:25%;font-weight:500}
+.fmt .fm{width:45%;font-size:16px;font-weight:500}
+.fmt .fm span{display:inline-block;margin-right:6px}
+.fmt td:last-child{padding-right:0;font-size:14px;color:var(--mut)}
+#szformul h3{margin:22px 0 2px}
+@media (max-width:640px){.fmt thead{display:none}.fmt tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}.fmt tbody th,.fmt td,.fmt .fm{display:block;width:auto;padding:1px 0;border:0}.fmt td:empty{display:none}.fmt .fm{font-size:16.5px}}
+@media print{body.fyaz .sz>*:not(h1):not(#szformul){display:none!important}body.fyaz #szformul>p,body.fyaz #szformul>h2,body.fyaz .cerez{display:none!important}.fmt tr{break-inside:avoid}.fmt th,.fmt td{padding:3px 10px 3px 0;font-size:10.5pt}.fmt a{color:inherit;text-decoration:none}}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -427,7 +438,7 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <h3 id="b-hizli-kontrol">Hızlı kontrol</h3>
 <ul><li>Paranın iki katına çıkma süresi yaklaşık 72/i yıldır. %10’da 72/10 = 7,2 yıl (gerçeği 7,3). Oran büyüdükçe yaklaşım kabalaşır: %36’da 2 yerine 2,25 yıl.</li><li>(P/A) hiçbir zaman n’den büyük, 1/i’den de büyük olamaz.</li></ul>
 <h3 id="b-sik-yapilan-hatalar">Sık yapılan hatalar</h3>
-<ul><li>Eşit serinin ilk ödemesini bugüne koymak. (P/A) faktöründe ilk ödeme <b>1. dönemin sonundadır</b>. Peşin ödemeli seride sonuç (1 + i) ile çarpılır.</li><li>Aritmetik seride artışı 1. yıldan başlatmak. İlk G, 2. yılın sonundadır.</li><li>Geometrik seride i = g iken genel formülü kullanmak; payda sıfır olur.</li></ul><h2 id="b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/frekans-konvertoru-kabul-edilebilir-en-yuksek-yatirim-tutari-ekfaktor/">Frekans konvertörü: kabul edilebilir en yüksek yatırım tutarı</a></li><li><a href="../ornekler/aritmetik-artan-bakim-giderlerinin-bugunku-degeri-ekfaktor/">Aritmetik artan bakım giderlerinin bugünkü değeri</a></li><li><a href="../ornekler/esit-yillik-birikimin-gelecek-degeri-ekfaktor/">Eşit yıllık birikimin gelecek değeri</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p><p class="szlink"><a href="../muhendislik-ekonomisi-konu-ozeti-sozel-test/">Mühendislik Ekonomisi Konu Özeti ve Sözel Test</a>: dersin kısa konu özeti, çoktan seçmeli test ve açık uçlu sınav soruları.</p><h2 id="b-ilgili-hesap-araclari">İlgili hesap araçları</h2><ul class="exlinks"><li><a href="../nakit-akisi-bugunku-deger-geri-odeme/">Nakit Akışı Analizi: Bugünkü Değer, Geri Ödeme Süresi ve Geri Ödeme Oranı (İKO)</a></li><li><a href="../kredi-taksit-hesaplama-odeme-plani/">Kredi Taksit Hesabı ve Ödeme Planı (Eşit Taksitli)</a></li><li><a href="../faiz-orani-donusumu-reel-faiz/">Faiz Oranı Dönüşümü: Dönemsel, Efektif Yıllık ve Reel Oran</a></li></ul></article><nav class="btoc" aria-label="Bu sayfadaki başlıklar"><b>Bu sayfada</b><ul><li class="t2"><a href="#b-paranin-zaman-degeri">Paranın zaman değeri</a></li><li class="t3"><a href="#b-ornek-700-tl-ile-baslayip-her-yil-100-tl-artan-s">Örnek: 700 TL ile başlayıp her yıl 100 TL artan seri</a></li><li class="t3"><a href="#b-hangi-faktoru-ne-zaman">Hangi faktörü ne zaman?</a></li><li class="t3"><a href="#b-hizli-kontrol">Hızlı kontrol</a></li><li class="t3"><a href="#b-sik-yapilan-hatalar">Sık yapılan hatalar</a></li><li class="t2"><a href="#b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</a></li><li class="t2"><a href="#b-ilgili-hesap-araclari">İlgili hesap araçları</a></li></ul></nav></section>
+<ul><li>Eşit serinin ilk ödemesini bugüne koymak. (P/A) faktöründe ilk ödeme <b>1. dönemin sonundadır</b>. Peşin ödemeli seride sonuç (1 + i) ile çarpılır.</li><li>Aritmetik seride artışı 1. yıldan başlatmak. İlk G, 2. yılın sonundadır.</li><li>Geometrik seride i = g iken genel formülü kullanmak; payda sıfır olur.</li></ul><h2 id="b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/frekans-konvertoru-kabul-edilebilir-en-yuksek-yatirim-tutari-ekfaktor/">Frekans konvertörü: kabul edilebilir en yüksek yatırım tutarı</a></li><li><a href="../ornekler/aritmetik-artan-bakim-giderlerinin-bugunku-degeri-ekfaktor/">Aritmetik artan bakım giderlerinin bugünkü değeri</a></li><li><a href="../ornekler/esit-yillik-birikimin-gelecek-degeri-ekfaktor/">Eşit yıllık birikimin gelecek değeri</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p><p class="szlink"><a href="../muhendislik-ekonomisi-konu-ozeti-sozel-test/">Mühendislik Ekonomisi Konu Özeti, Formüller ve Test</a>: dersin kısa konu özeti, çoktan seçmeli test ve açık uçlu sınav soruları.</p><h2 id="b-ilgili-hesap-araclari">İlgili hesap araçları</h2><ul class="exlinks"><li><a href="../nakit-akisi-bugunku-deger-geri-odeme/">Nakit Akışı Analizi: Bugünkü Değer, Geri Ödeme Süresi ve Geri Ödeme Oranı (İKO)</a></li><li><a href="../kredi-taksit-hesaplama-odeme-plani/">Kredi Taksit Hesabı ve Ödeme Planı (Eşit Taksitli)</a></li><li><a href="../faiz-orani-donusumu-reel-faiz/">Faiz Oranı Dönüşümü: Dönemsel, Efektif Yıllık ve Reel Oran</a></li></ul></article><nav class="btoc" aria-label="Bu sayfadaki başlıklar"><b>Bu sayfada</b><ul><li class="t2"><a href="#b-paranin-zaman-degeri">Paranın zaman değeri</a></li><li class="t3"><a href="#b-ornek-700-tl-ile-baslayip-her-yil-100-tl-artan-s">Örnek: 700 TL ile başlayıp her yıl 100 TL artan seri</a></li><li class="t3"><a href="#b-hangi-faktoru-ne-zaman">Hangi faktörü ne zaman?</a></li><li class="t3"><a href="#b-hizli-kontrol">Hızlı kontrol</a></li><li class="t3"><a href="#b-sik-yapilan-hatalar">Sık yapılan hatalar</a></li><li class="t2"><a href="#b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</a></li><li class="t2"><a href="#b-ilgili-hesap-araclari">İlgili hesap araçları</a></li></ul></nav></section>
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../">Hesap araçları</a> · <a href="../konu-ozetleri/">Konu özetleri</a> · <a href="../ornekler/">Örnek sorular</a> · <a href="../sinavlar/">Sınavlar</a> · <a href="../tablolar/">Tablolar</a></nav><a href="../hakkinda/">Hakkında</a> · <a href="../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
 <script>const SITE=true,BASE="../",START="ekfaktor",ADSLOT='';
 function MHS(){
@@ -459,6 +470,6 @@ return {main:['Bugünkü değer, P',P,'TL',2],kpis:[['Gelecek değer, F',F_,'TL'
 table:{head:['Dönem','Nakit akışı [TL]','Bugünkü değeri [TL]'],rows:Array.from({length:Math.min(n,60)},(_,k)=>{const t=k+1;let c=0;if(tip.startsWith('Tek'))c=t===n?F_:0;else if(tip.startsWith('Eşit'))c=X;else if(tip.startsWith('Aritmetik'))c=(t-1)*X;else c=X*(1+(tip.includes('azalan')?-g:g))**(t-1);return [t,EKTL(c),EKTL(c*ekPF(i,t))]})}}},
 theory:''});
 NEDEN.ekfaktor=[['Seri','Ödemelerin zaman içinde nasıl değiştiği hangi faktörün kullanılacağını belirler; önce nakit akış çizgisini çiz.'],['Bugünkü değer','Bütün ödemeler 0. ana indirgenip toplanır.'],['Gelecek değer','Bugünkü değer dönem sayısı kadar faizle ileri taşınır.'],['Eşdeğer seri','Aynı bugünkü değeri veren eşit ödemedir; seçenekleri yıllık tutarla karşılaştırmaya yarar.']];
-}</script><script defer src="../ortak.js?v=ba47dbe145"></script><script defer src="../cekirdek.js?v=e0354b2b6f"></script>
+}</script><script defer src="../ortak.js?v=7a220a8b36"></script><script defer src="../cekirdek.js?v=4cb6b0b7d8"></script>
 </body>
 </html>

@@ -364,9 +364,9 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 .szq>li{counter-increment:q}
 .szq>li>p:first-child::before{content:counter(q) ". ";color:var(--co);font-weight:700}
 @media(min-width:760px){.szo{grid-template-columns:1fr 1fr}}
-#szreset{margin-top:6px}
+.szmod{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.szson{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
 .sz .crumb a{color:var(--mut)}
-@media print{.szscore{position:static;box-shadow:none}}
+@media print{.szscore{position:static;box-shadow:none}.szmod,.szson{display:none}}
 /* konu özeti kartları ve bağlantıları */
 .card.szc svg{color:var(--acc)}
 .card small{display:block;font-size:12px;color:var(--co);font-weight:600;margin-top:4px}
@@ -414,6 +414,17 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 @media (max-width:760px){.brandrow{gap:8px}.araac+.tema+.mnu{margin-left:0}}
 @media (max-width:480px){.mnu{padding:8px 0;width:42px}.mnu i{margin:0}.mnu b{display:none}}
 @media (max-width:345px){.tema{display:none}}
+/* konu özetlerindeki formül tabloları */
+.fmt{width:100%;border-collapse:collapse;margin:4px 0 20px}
+.fmt th,.fmt td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px;line-height:1.5}
+.fmt thead th{font-size:13px;font-weight:600;color:var(--mut);padding-bottom:6px}
+.fmt tbody th{width:25%;font-weight:500}
+.fmt .fm{width:45%;font-size:16px;font-weight:500}
+.fmt .fm span{display:inline-block;margin-right:6px}
+.fmt td:last-child{padding-right:0;font-size:14px;color:var(--mut)}
+#szformul h3{margin:22px 0 2px}
+@media (max-width:640px){.fmt thead{display:none}.fmt tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}.fmt tbody th,.fmt td,.fmt .fm{display:block;width:auto;padding:1px 0;border:0}.fmt td:empty{display:none}.fmt .fm{font-size:16.5px}}
+@media print{body.fyaz .sz>*:not(h1):not(#szformul){display:none!important}body.fyaz #szformul>p,body.fyaz #szformul>h2,body.fyaz .cerez{display:none!important}.fmt tr{break-inside:avoid}.fmt th,.fmt td{padding:3px 10px 3px 0;font-size:10.5pt}.fmt a{color:inherit;text-decoration:none}}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -457,6 +468,6 @@ draw(W,H){const x0=70,x1=W-24,y0=H-40,y1=26,ns=[n,n2],Ts=[T,T2],nl=Math.min(...n
 return izg(X,Y,logT(nl,nh,W<480?[1,5]:[1,2,5]),logT(tl,th),x0,x1,y0,y1)+`<line x1="${X(a)}" y1="${Y(c/a)}" x2="${X(b)}" y2="${Y(c/b)}" stroke="var(--co)" stroke-width="3"/>`+dot(X(n),Y(T))+lbl(X(n)-12,Y(T)+20,'motor mili','end')+(v.i!==1||et!==1?dot(X(n2),Y(T2))+lbl(X(n2)+13,Y(T2)-6,'çıkış mili','start'):'')+lbl(x1,H-6,'devir [d/dk], logaritmik','end')+lbl(x0+6,y1-8,'tork [N·m]')}}},
 theory:''});
 NEDEN.torkguc=[['Açısal hız','Güç bağıntısı radyan bölü saniye ister; dakikadaki devir 2π/60 ile çevrilir.'],['Tork','Güç, torkla açısal hızın çarpımıdır; tork için güç açısal hıza bölünür.'],['Güç','Dönen milde birim zamanda yapılan iş, torkla açısal hızın çarpımıdır.'],['Devir','Açısal hız bulunduktan sonra dakikadaki devire geri çevrilir.'],['Kısa yol','60·1000/(2π) = 9549,3 sayısı 9550’ye yuvarlanır; birimler kW, d/dk ve N·m olmalıdır.'],['Beygir gücü','Eski kataloglarda güç beygirle verilir. Metrik ve İngiliz beygiri birbirinden %1,4 farklıdır.'],['Çıkış devri','Çevrim oranı giriş devrinin çıkış devrine oranıdır.'],['Çıkış torku','Devir i kat düşerken tork i kat artar; sürtünme kaybı verimle düşülür.'],['Çıkış gücü','Redüktör güç üretmez; çıkış gücü giriş gücünün verim kadarıdır.']];
-}</script><script defer src="../ortak.js?v=ba47dbe145"></script><script defer src="../cekirdek.js?v=e0354b2b6f"></script>
+}</script><script defer src="../ortak.js?v=7a220a8b36"></script><script defer src="../cekirdek.js?v=4cb6b0b7d8"></script>
 </body>
 </html>

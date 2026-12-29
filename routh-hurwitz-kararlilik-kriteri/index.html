@@ -364,9 +364,9 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 .szq>li{counter-increment:q}
 .szq>li>p:first-child::before{content:counter(q) ". ";color:var(--co);font-weight:700}
 @media(min-width:760px){.szo{grid-template-columns:1fr 1fr}}
-#szreset{margin-top:6px}
+.szmod{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.szson{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
 .sz .crumb a{color:var(--mut)}
-@media print{.szscore{position:static;box-shadow:none}}
+@media print{.szscore{position:static;box-shadow:none}.szmod,.szson{display:none}}
 /* konu özeti kartları ve bağlantıları */
 .card.szc svg{color:var(--acc)}
 .card small{display:block;font-size:12px;color:var(--co);font-weight:600;margin-top:4px}
@@ -414,6 +414,17 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 @media (max-width:760px){.brandrow{gap:8px}.araac+.tema+.mnu{margin-left:0}}
 @media (max-width:480px){.mnu{padding:8px 0;width:42px}.mnu i{margin:0}.mnu b{display:none}}
 @media (max-width:345px){.tema{display:none}}
+/* konu özetlerindeki formül tabloları */
+.fmt{width:100%;border-collapse:collapse;margin:4px 0 20px}
+.fmt th,.fmt td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px;line-height:1.5}
+.fmt thead th{font-size:13px;font-weight:600;color:var(--mut);padding-bottom:6px}
+.fmt tbody th{width:25%;font-weight:500}
+.fmt .fm{width:45%;font-size:16px;font-weight:500}
+.fmt .fm span{display:inline-block;margin-right:6px}
+.fmt td:last-child{padding-right:0;font-size:14px;color:var(--mut)}
+#szformul h3{margin:22px 0 2px}
+@media (max-width:640px){.fmt thead{display:none}.fmt tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}.fmt tbody th,.fmt td,.fmt .fm{display:block;width:auto;padding:1px 0;border:0}.fmt td:empty{display:none}.fmt .fm{font-size:16.5px}}
+@media print{body.fyaz .sz>*:not(h1):not(#szformul){display:none!important}body.fyaz #szformul>p,body.fyaz #szformul>h2,body.fyaz .cerez{display:none!important}.fmt tr{break-inside:avoid}.fmt th,.fmt td{padding:3px 10px 3px 0;font-size:10.5pt}.fmt a{color:inherit;text-decoration:none}}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -424,7 +435,7 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <h3 id="b-tablo-kurmadan-karar">Tablo kurmadan karar</h3>
 <ul><li>Bir katsayı eksik ya da işareti farklıysa sistem kararlı değildir.</li><li>İkinci derece: üç katsayının aynı işaretli olması yeter.</li><li>Üçüncü derece a₃s³ + a₂s² + a₁s + a₀ için: katsayılar pozitif ve <b>a₂·a₁ &gt; a₃·a₀</b>.</li><li>Dördüncü derece ve sonrası için tablo gerekir. Bütün katsayıların pozitif olması yetmez; varsayılan 1 2 3 4 5 örneği bunu gösterir.</li></ul>
 <h3 id="b-sik-yapilan-hatalar">Sık yapılan hatalar</h3>
-<ul><li>Açık çevrim paydasını kullanmak. Routh, <b>kapalı çevrim</b> paydasına (1 + G·H = 0) uygulanır.</li><li>Eksik terimin yerine 0 yazmadan tabloyu kurmak.</li><li>Kararlı çıkan sistemi iyi sistem sanmak. Routh ne kadar kararlı olduğunu söylemez; aşım ve yerleşme süresi ayrıca incelenir.</li></ul><h2 id="b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/routh-olcutuyle-kazancin-kararlilik-siniri-routh/">Routh ölçütüyle kazancın kararlılık sınırı</a></li><li><a href="../ornekler/dorduncu-dereceden-karakteristik-denklemde-kararlilik-routh/">Dördüncü dereceden karakteristik denklemde kararlılık</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p><p class="szlink"><a href="../otomatik-kontrol-konu-ozeti-sozel-test/">Otomatik Kontrol Konu Özeti ve Sözel Test</a>: dersin kısa konu özeti, çoktan seçmeli test ve açık uçlu sınav soruları.</p><h2 id="b-ilgili-hesap-araclari">İlgili hesap araçları</h2><ul class="exlinks"><li><a href="../kok-bulma-newton-raphson-ikiye-bolme/">Kök Bulma: İkiye Bölme, Regula Falsi, Newton-Raphson ve Kiriş Yöntemleri</a></li><li><a href="../kalici-durum-hatasi-sistem-tipi-hata-sabitleri/">Kalıcı Durum Hatası: Sistem Tipi, Konum, Hız ve İvme Hata Sabitleri</a></li><li><a href="../pid-kontrol-kutle-yay-sonumleyici-basamak-cevabi/">PID Kontrol: Kütle-Yay-Sönümleyici Sistemin Kapalı Çevrim Basamak Cevabı</a></li><li><a href="../ikinci-derece-sistem-basamak-cevabi-asim-yerlesme/">İkinci Derece Sistemin Birim Basamak Cevabı: Aşım, Yükselme, Tepe ve Yerleşme Süresi</a></li></ul></article><nav class="btoc" aria-label="Bu sayfadaki başlıklar"><b>Bu sayfada</b><ul><li class="t2"><a href="#b-routh-hurwitz-olcutu">Routh-Hurwitz ölçütü</a></li><li class="t3"><a href="#b-ornek-kazanc-sinirini-bulmak">Örnek: kazanç sınırını bulmak</a></li><li class="t3"><a href="#b-tablo-kurmadan-karar">Tablo kurmadan karar</a></li><li class="t3"><a href="#b-sik-yapilan-hatalar">Sık yapılan hatalar</a></li><li class="t2"><a href="#b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</a></li><li class="t2"><a href="#b-ilgili-hesap-araclari">İlgili hesap araçları</a></li></ul></nav></section>
+<ul><li>Açık çevrim paydasını kullanmak. Routh, <b>kapalı çevrim</b> paydasına (1 + G·H = 0) uygulanır.</li><li>Eksik terimin yerine 0 yazmadan tabloyu kurmak.</li><li>Kararlı çıkan sistemi iyi sistem sanmak. Routh ne kadar kararlı olduğunu söylemez; aşım ve yerleşme süresi ayrıca incelenir.</li></ul><h2 id="b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/routh-olcutuyle-kazancin-kararlilik-siniri-routh/">Routh ölçütüyle kazancın kararlılık sınırı</a></li><li><a href="../ornekler/dorduncu-dereceden-karakteristik-denklemde-kararlilik-routh/">Dördüncü dereceden karakteristik denklemde kararlılık</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p><p class="szlink"><a href="../otomatik-kontrol-konu-ozeti-sozel-test/">Otomatik Kontrol Konu Özeti, Formüller ve Test</a>: dersin kısa konu özeti, çoktan seçmeli test ve açık uçlu sınav soruları.</p><h2 id="b-ilgili-hesap-araclari">İlgili hesap araçları</h2><ul class="exlinks"><li><a href="../kok-bulma-newton-raphson-ikiye-bolme/">Kök Bulma: İkiye Bölme, Regula Falsi, Newton-Raphson ve Kiriş Yöntemleri</a></li><li><a href="../kalici-durum-hatasi-sistem-tipi-hata-sabitleri/">Kalıcı Durum Hatası: Sistem Tipi, Konum, Hız ve İvme Hata Sabitleri</a></li><li><a href="../pid-kontrol-kutle-yay-sonumleyici-basamak-cevabi/">PID Kontrol: Kütle-Yay-Sönümleyici Sistemin Kapalı Çevrim Basamak Cevabı</a></li><li><a href="../ikinci-derece-sistem-basamak-cevabi-asim-yerlesme/">İkinci Derece Sistemin Birim Basamak Cevabı: Aşım, Yükselme, Tepe ve Yerleşme Süresi</a></li></ul></article><nav class="btoc" aria-label="Bu sayfadaki başlıklar"><b>Bu sayfada</b><ul><li class="t2"><a href="#b-routh-hurwitz-olcutu">Routh-Hurwitz ölçütü</a></li><li class="t3"><a href="#b-ornek-kazanc-sinirini-bulmak">Örnek: kazanç sınırını bulmak</a></li><li class="t3"><a href="#b-tablo-kurmadan-karar">Tablo kurmadan karar</a></li><li class="t3"><a href="#b-sik-yapilan-hatalar">Sık yapılan hatalar</a></li><li class="t2"><a href="#b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</a></li><li class="t2"><a href="#b-ilgili-hesap-araclari">İlgili hesap araçları</a></li></ul></nav></section>
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../">Hesap araçları</a> · <a href="../konu-ozetleri/">Konu özetleri</a> · <a href="../ornekler/">Örnek sorular</a> · <a href="../sinavlar/">Sınavlar</a> · <a href="../tablolar/">Tablolar</a></nav><a href="../hakkinda/">Hakkında</a> · <a href="../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
 <script>const SITE=true,BASE="../",START="routh",ADSLOT='';
 function MHS(){
@@ -446,6 +457,6 @@ steps:[`Gerekli koşul: tüm katsayılar aynı işaretli ve sıfırdan farklı �
 table:{head:['Satır'].concat(Array.from({length:w},(_,j)=>`${j+1}`)),rows:R.slice(0,n+1).map((r,i)=>[`s${sup(n-i)}`].concat(r.map(x=>nz(x,5))))}}},
 theory:''});
 NEDEN.routh=[['Gerekli koşul','Eksik ya da ters işaretli katsayı varsa sistem kararlı olamaz; tersi her zaman doğru değildir.'],['Routh tablosu','Kökleri bulmadan sağ yarı düzlemdeki kutup sayısını verir.'],['Birinci sütun','İşaret değişimi sayısı, kararsız kutupların sayısıdır.']];
-}</script><script defer src="../ortak.js?v=ba47dbe145"></script><script defer src="../cekirdek.js?v=e0354b2b6f"></script>
+}</script><script defer src="../ortak.js?v=7a220a8b36"></script><script defer src="../cekirdek.js?v=4cb6b0b7d8"></script>
 </body>
 </html>

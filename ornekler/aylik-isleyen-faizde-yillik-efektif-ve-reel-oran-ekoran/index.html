@@ -364,9 +364,9 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 .szq>li{counter-increment:q}
 .szq>li>p:first-child::before{content:counter(q) ". ";color:var(--co);font-weight:700}
 @media(min-width:760px){.szo{grid-template-columns:1fr 1fr}}
-#szreset{margin-top:6px}
+.szmod{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.szson{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
 .sz .crumb a{color:var(--mut)}
-@media print{.szscore{position:static;box-shadow:none}}
+@media print{.szscore{position:static;box-shadow:none}.szmod,.szson{display:none}}
 /* konu özeti kartları ve bağlantıları */
 .card.szc svg{color:var(--acc)}
 .card small{display:block;font-size:12px;color:var(--co);font-weight:600;margin-top:4px}
@@ -414,6 +414,17 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 @media (max-width:760px){.brandrow{gap:8px}.araac+.tema+.mnu{margin-left:0}}
 @media (max-width:480px){.mnu{padding:8px 0;width:42px}.mnu i{margin:0}.mnu b{display:none}}
 @media (max-width:345px){.tema{display:none}}
+/* konu özetlerindeki formül tabloları */
+.fmt{width:100%;border-collapse:collapse;margin:4px 0 20px}
+.fmt th,.fmt td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px;line-height:1.5}
+.fmt thead th{font-size:13px;font-weight:600;color:var(--mut);padding-bottom:6px}
+.fmt tbody th{width:25%;font-weight:500}
+.fmt .fm{width:45%;font-size:16px;font-weight:500}
+.fmt .fm span{display:inline-block;margin-right:6px}
+.fmt td:last-child{padding-right:0;font-size:14px;color:var(--mut)}
+#szformul h3{margin:22px 0 2px}
+@media (max-width:640px){.fmt thead{display:none}.fmt tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}.fmt tbody th,.fmt td,.fmt .fm{display:block;width:auto;padding:1px 0;border:0}.fmt td:empty{display:none}.fmt .fm{font-size:16.5px}}
+@media print{body.fyaz .sz>*:not(h1):not(#szformul){display:none!important}body.fyaz #szformul>p,body.fyaz #szformul>h2,body.fyaz .cerez{display:none!important}.fmt tr{break-inside:avoid}.fmt th,.fmt td{padding:3px 10px 3px 0;font-size:10.5pt}.fmt a{color:inherit;text-decoration:none}}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -421,7 +432,7 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <main id="app"><div class="ttl"><p class="crumb"><a href="../../ornekler/">Örnek sorular</a> › Mühendislik Ekonomisi › <a href="../../faiz-orani-donusumu-reel-faiz/">Faiz oranı dönüşümü</a></p><h1>Aylık işleyen faizde yıllık efektif ve reel oran</h1></div>
 <div class="exwrap"><section class="exq"><h2>Soru</h2><p class="qtext">Bir banka yıllık %42 nominal faizi aylık bileşik olarak işletiyor. Yıllık enflasyon %38. Aylık faiz oranını, yıllık efektif faiz oranını ve yıllık reel faiz oranını hesapla.</p><div class="qgrid"><div class="qbox"><h3>Verilenler</h3><ul><li><span>Oran</span><b>%42</b></li><li><span>Oranın dönemi</span><b>12 ay</b></li><li><span>Bileşik vade (faiz işletme aralığı)</span><b>1 ay</b></li><li><span>İstenen dönem</span><b>12 ay</b></li><li><span>Yıllık enflasyon</span><b>%38</b></li></ul></div><div class="qbox"><h3>İstenenler</h3><ul class="want"><li><span>12,00 aylık efektif oran</span><b>?</b></li><li><span>Bileşik vade başına oran</span><b>j = ?</b></li><li><span>Yıllık efektif (bileşik) oran</span><b>?</b></li><li><span>Yıllık reel oran</span><b>?</b></li></ul></div></div><p class="tip">Önce kendin çözmeyi dene. Takılırsan aşağıdan çözüme bak.</p></section>
 <details class="sol"><summary><span class="c">Çözümü göster</span><span class="o">Çözümü gizle</span></summary><section><h2>Çözüm</h2><ol class="stp"><li><div class="stt">Vade başına oran</div><p class="why">Nominal oran, faizin işletildiği dönem sayısına bölünür.</p><div class="eqs"><div class="eqg"><span class="l">j</span><span class="r">= i·<wbr>(m/<wbr>p)</span><span class="l"></span><span class="r">= %42·<wbr>(1/<wbr>12)</span><span class="l"></span><span class="r">= <b>%3,5 (1 ayda bir faiz işletilir)</b></span></div></div></li><li><div class="stt">İstenen dönem</div><p class="why">Dönemler arası geçiş bileşik yapılır; faiz faize işler.</p><div class="eqs"><div class="eqg"><span class="l">i<sub>T</sub></span><span class="r">= (1 + j)<sup>T/m</sup> − 1</span><span class="l"></span><span class="r">= (1 + 0,035)<sup>12/1</sup> − 1</span><span class="l"></span><span class="r">= <b>%51,1069</b></span></div></div></li><li><div class="stt">Efektif yıllık</div><p class="why">Farklı vadeli teklifler ancak yıllık efektif orana çevrilince karşılaştırılabilir.</p><div class="eqs"><div class="eqg"><span class="l">i<sub>y</sub></span><span class="r">= (1 + j)<sup>12/m</sup> − 1</span><span class="l"></span><span class="r">= <b>%51,1069</b></span></div></div></li><li><div class="stt">Reel oran</div><p class="why">Paranın alım gücündeki artıştır; enflasyon bölünerek arındırılır.</p><div class="eqs"><div class="eqg"><span class="l">(1 + i)</span><span class="r">= (1 + r)(1 + f)</span></div><div class="eqg"><span class="l"><span class="ar">⇒</span> r</span><span class="r">= (1 + 0,511069)/<wbr>(1 + 0,38) − 1</span><span class="l"></span><span class="r">= <b>%9,4977</b></span></div></div></li></ol><h3>Cevap</h3><ul class="anslist"><li>12,00 aylık efektif oran: <b>%51,1069</b></li><li>Bileşik vade başına oran, j: <b>%3,5000</b></li><li>Yıllık efektif (bileşik) oran: <b>%51,1069</b></li><li>Yıllık reel oran: <b>%9,4977</b></li></ul><p><button class="btn pri" type="button" data-ex="ekoran:1">Bu değerlerle araçta aç</button></p></section></details>
-<p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../muhendislik-ekonomisi-konu-ozeti-sozel-test/">Mühendislik Ekonomisi Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/bireysel-emeklilik-birikimi-bilesik-oran-birikim-ve-reel-getiri-ekoran/">← Bireysel emeklilik birikimi: bileşik oran, birikim ve reel getiri</a><a class="btn" href="../../ornekler/frekans-konvertoru-kabul-edilebilir-en-yuksek-yatirim-tutari-ekfaktor/">Frekans konvertörü: kabul edilebilir en yüksek yatırım tutarı →</a></nav></div></main>
+<p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../muhendislik-ekonomisi-konu-ozeti-sozel-test/">Mühendislik Ekonomisi Konu Özeti, Formüller ve Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/bireysel-emeklilik-birikimi-bilesik-oran-birikim-ve-reel-getiri-ekoran/">← Bireysel emeklilik birikimi: bileşik oran, birikim ve reel getiri</a><a class="btn" href="../../ornekler/frekans-konvertoru-kabul-edilebilir-en-yuksek-yatirim-tutari-ekfaktor/">Frekans konvertörü: kabul edilebilir en yüksek yatırım tutarı →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
 <script>const SITE=true,BASE="../../",START="ornek-ekoran-2",ADSLOT='';
@@ -441,6 +452,6 @@ steps:[`Vade başına oran: j = i·(m/p) = %${sig(v.i0)}·(${sig(v.m)}/${sig(v.p
 theory:''});
 NEDEN.ekoran=[['Vade başına','Nominal oran, faizin işletildiği dönem sayısına bölünür.'],['İstenen dönem','Dönemler arası geçiş bileşik yapılır; faiz faize işler.'],['Efektif yıllık','Farklı vadeli teklifler ancak yıllık efektif orana çevrilince karşılaştırılabilir.'],['Reel oran','Paranın alım gücündeki artıştır; enflasyon bölünerek arındırılır.']];
 EX.ekoran=[];EX.ekoran[1]={"t":"Aylık işleyen faizde yıllık efektif ve reel oran","v":{"i0":42,"p0":12,"m":1,"T":12,"f":38}};
-}</script><script defer src="../../ortak.js?v=ba47dbe145"></script><script defer src="../../cekirdek.js?v=e0354b2b6f"></script>
+}</script><script defer src="../../ortak.js?v=7a220a8b36"></script><script defer src="../../cekirdek.js?v=4cb6b0b7d8"></script>
 </body>
 </html>

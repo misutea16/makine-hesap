@@ -364,9 +364,9 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 .szq>li{counter-increment:q}
 .szq>li>p:first-child::before{content:counter(q) ". ";color:var(--co);font-weight:700}
 @media(min-width:760px){.szo{grid-template-columns:1fr 1fr}}
-#szreset{margin-top:6px}
+.szmod{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.szson{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
 .sz .crumb a{color:var(--mut)}
-@media print{.szscore{position:static;box-shadow:none}}
+@media print{.szscore{position:static;box-shadow:none}.szmod,.szson{display:none}}
 /* konu özeti kartları ve bağlantıları */
 .card.szc svg{color:var(--acc)}
 .card small{display:block;font-size:12px;color:var(--co);font-weight:600;margin-top:4px}
@@ -414,6 +414,17 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 @media (max-width:760px){.brandrow{gap:8px}.araac+.tema+.mnu{margin-left:0}}
 @media (max-width:480px){.mnu{padding:8px 0;width:42px}.mnu i{margin:0}.mnu b{display:none}}
 @media (max-width:345px){.tema{display:none}}
+/* konu özetlerindeki formül tabloları */
+.fmt{width:100%;border-collapse:collapse;margin:4px 0 20px}
+.fmt th,.fmt td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px;line-height:1.5}
+.fmt thead th{font-size:13px;font-weight:600;color:var(--mut);padding-bottom:6px}
+.fmt tbody th{width:25%;font-weight:500}
+.fmt .fm{width:45%;font-size:16px;font-weight:500}
+.fmt .fm span{display:inline-block;margin-right:6px}
+.fmt td:last-child{padding-right:0;font-size:14px;color:var(--mut)}
+#szformul h3{margin:22px 0 2px}
+@media (max-width:640px){.fmt thead{display:none}.fmt tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}.fmt tbody th,.fmt td,.fmt .fm{display:block;width:auto;padding:1px 0;border:0}.fmt td:empty{display:none}.fmt .fm{font-size:16.5px}}
+@media print{body.fyaz .sz>*:not(h1):not(#szformul){display:none!important}body.fyaz #szformul>p,body.fyaz #szformul>h2,body.fyaz .cerez{display:none!important}.fmt tr{break-inside:avoid}.fmt th,.fmt td{padding:3px 10px 3px 0;font-size:10.5pt}.fmt a{color:inherit;text-decoration:none}}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -472,6 +483,6 @@ const P=(d,c=co,w=2,f='none',da)=>`<path d="${d}" fill="${f}" stroke="${c}" stro
 const A=yAr;
 const n1=x=>+(+x).toFixed(1);
 return [186,(V,T)=>{const v=s=>String(s).trim().split(/\s+/).map(Number),a=v(V.A),b=v(V.B),p=q=>[-q[0]*.55+q[1],q[0]*.38-q[2]],S=[[0,0,0],a,b].map(p),xs=S.map(z=>z[0]),ys=S.map(z=>z[1]),k=Math.min(230/Math.max(1,Math.max(...xs)-Math.min(...xs)),118/Math.max(1,Math.max(...ys)-Math.min(...ys))),ox=200-k*(Math.max(...xs)+Math.min(...xs))/2,oy=88-k*(Math.max(...ys)+Math.min(...ys))/2,w=z=>[n1(ox+k*z[0]),n1(oy+k*z[1])],[O,Aq,Bq]=S.map(w),e=(d,t)=>{const u=p(d),m=Math.hypot(...u),z=[n1(O[0]+34*u[0]/m),n1(O[1]+34*u[1]/m)];return A(O[0],O[1],z[0],z[1],mut,1.4)+T(n1(z[0]+9*u[0]/m),n1(z[1]+9*u[1]/m+4),t)},y=z=>T(z[0]+(z[0]>=O[0]?10:-10),z[1]+(z[1]>O[1]?12:-2),z===Aq?'A':'B',z[0]>=O[0]?'start':'end',1);return P(`M${O.join(' ')}L${Aq.join(' ')}L${Bq.join(' ')}Z`,mut,1,l1)+e([1,0,0],'x')+e([0,1,0],'y')+e([0,0,1],'z')+A(...O,...Aq)+A(...O,...Bq,co)+y(Aq)+y(Bq)}]})();
-}</script><script defer src="../../ortak.js?v=ba47dbe145"></script><script defer src="../../cekirdek.js?v=e0354b2b6f"></script>
+}</script><script defer src="../../ortak.js?v=7a220a8b36"></script><script defer src="../../cekirdek.js?v=4cb6b0b7d8"></script>
 </body>
 </html>

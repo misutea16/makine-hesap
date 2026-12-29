@@ -364,9 +364,9 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 .szq>li{counter-increment:q}
 .szq>li>p:first-child::before{content:counter(q) ". ";color:var(--co);font-weight:700}
 @media(min-width:760px){.szo{grid-template-columns:1fr 1fr}}
-#szreset{margin-top:6px}
+.szmod{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.szson{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
 .sz .crumb a{color:var(--mut)}
-@media print{.szscore{position:static;box-shadow:none}}
+@media print{.szscore{position:static;box-shadow:none}.szmod,.szson{display:none}}
 /* konu özeti kartları ve bağlantıları */
 .card.szc svg{color:var(--acc)}
 .card small{display:block;font-size:12px;color:var(--co);font-weight:600;margin-top:4px}
@@ -414,6 +414,17 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 @media (max-width:760px){.brandrow{gap:8px}.araac+.tema+.mnu{margin-left:0}}
 @media (max-width:480px){.mnu{padding:8px 0;width:42px}.mnu i{margin:0}.mnu b{display:none}}
 @media (max-width:345px){.tema{display:none}}
+/* konu özetlerindeki formül tabloları */
+.fmt{width:100%;border-collapse:collapse;margin:4px 0 20px}
+.fmt th,.fmt td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px;line-height:1.5}
+.fmt thead th{font-size:13px;font-weight:600;color:var(--mut);padding-bottom:6px}
+.fmt tbody th{width:25%;font-weight:500}
+.fmt .fm{width:45%;font-size:16px;font-weight:500}
+.fmt .fm span{display:inline-block;margin-right:6px}
+.fmt td:last-child{padding-right:0;font-size:14px;color:var(--mut)}
+#szformul h3{margin:22px 0 2px}
+@media (max-width:640px){.fmt thead{display:none}.fmt tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}.fmt tbody th,.fmt td,.fmt .fm{display:block;width:auto;padding:1px 0;border:0}.fmt td:empty{display:none}.fmt .fm{font-size:16.5px}}
+@media print{body.fyaz .sz>*:not(h1):not(#szformul){display:none!important}body.fyaz #szformul>p,body.fyaz #szformul>h2,body.fyaz .cerez{display:none!important}.fmt tr{break-inside:avoid}.fmt th,.fmt td{padding:3px 10px 3px 0;font-size:10.5pt}.fmt a{color:inherit;text-decoration:none}}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -421,7 +432,7 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <main id="app"><div class="ttl"><p class="crumb"><a href="../../ornekler/">Örnek sorular</a> › Otomatik Kontrol › <a href="../../kalici-durum-hatasi-sistem-tipi-hata-sabitleri/">Kalıcı durum hatası</a></p><h1>Tip 1 sistemde rampa girişi hatası</h1></div>
 <div class="exwrap"><section class="exq"><h2>Soru</h2><p class="qtext">Birim geri beslemeli bir sistemin açık çevrim transfer fonksiyonu G(s) = 15(s + 2)/[s(s² + 9s + 20)]. Sistemin tipini, hata sabitlerini ve genliği 2 olan basamak ile rampa girişlerinde kalıcı durum hatasını bul.</p><div class="qgrid"><div class="qbox"><h3>Verilenler</h3><ul><li><span>Kazanç</span><b>K = 15</b></li><li><span>Pay N(s) katsayıları</span><b>1 2</b></li><li><span>Payda D(s) katsayıları</span><b>1 9 20 0</b></li><li><span>Giriş genliği</span><b>A = 2</b></li></ul></div><div class="qbox"><h3>İstenenler</h3><ul class="want"><li><span>Sistem tipi</span><b>?</b></li><li><span>K<sub>v</sub> (hız)</span><b>?</b></li><li><span>Basamak girişi hatası</span><b>?</b></li><li><span>Rampa girişi hatası</span><b>?</b></li></ul></div></div><p class="tip">Önce kendin çözmeyi dene. Takılırsan aşağıdan çözüme bak.</p></section>
 <details class="sol"><summary><span class="c">Çözümü göster</span><span class="o">Çözümü gizle</span></summary><section><h2>Çözüm</h2><ol class="stp"><li><div class="eqs"><div class="eqg"><span class="l">G(s)</span><span class="r">= 15·<wbr>(s + 2)/<wbr>(s<sup>3</sup> + 9s<sup>2</sup> + 20s)</span></div></div></li><li><div class="eqs"><div class="eqg"><span class="l">Paydadaki s</span><span class="r">= 0 kutup sayısı</span></div><div class="eqn"><span class="ar">⇒</span> sistem tipi 1</div></div></li><li><div class="eqs"><div class="eqg"><span class="l">K<sub>p</sub></span><span class="r">= lim G(s)</span><span class="l"></span><span class="r">= <b>∞</b></span></div><div class="eqg"><span class="l">K<sub>v</sub></span><span class="r">= lim s·<wbr>G(s)</span><span class="l"></span><span class="r">= <b>1,5</b></span></div><div class="eqg"><span class="l">K<sub>a</sub></span><span class="r">= lim s²·<wbr>G(s)</span><span class="l"></span><span class="r">= <b>0 (s → 0)</b></span></div></div></li><li><div class="stt">Kalıcı hatalar</div><p class="why">Sistemin tipi (açık çevrimdeki integratör sayısı) hangi girdinin hatasız izleneceğini belirler.</p><div class="eqs"><div class="eqg"><span class="l">basamak e</span><span class="r">= A/<wbr>(1 + K<sub>p</sub>)</span><span class="l"></span><span class="r">= <b>0</b></span></div><div class="eqg"><span class="l">rampa e</span><span class="r">= A/<wbr>K<sub>v</sub></span><span class="l"></span><span class="r">= <b>1,3333</b></span></div><div class="eqg"><span class="l">parabol e</span><span class="r">= A/<wbr>K<sub>a</sub></span><span class="l"></span><span class="r">= <b>∞</b></span></div></div></li><li><div class="eqs"><div class="eqg"><span class="l">Karakteristik denklem 1 + G(s)</span><span class="r">= <b>0</b></span></div><div class="eqg"><span class="l"><span class="ar">⇒</span> s<sup>3</sup> + 9s<sup>2</sup> + 35s + 30</span><span class="r">= <b>0</b></span></div><div class="eqn">kökler: −1,157</div><div class="eqn">−3,921±3,248i</div></div></li></ol><h3>Cevap</h3><ul class="anslist"><li>Faz: <b>Kapalı çevrim kararlı</b></li><li>Sistem tipi: <b>1</b></li><li>K<sub>v</sub> (hız): <b>1,5</b></li><li>Basamak girişi hatası: <b>0</b></li><li>Rampa girişi hatası: <b>1,3333</b></li></ul><p><button class="btn pri" type="button" data-ex="kalicihata:1">Bu değerlerle araçta aç</button></p></section></details>
-<p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../otomatik-kontrol-konu-ozeti-sozel-test/">Otomatik Kontrol Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/birim-geri-beslemeli-sistemde-kalici-hata-kalicihata/">← Birim geri beslemeli sistemde kalıcı hata</a><a class="btn" href="../../ornekler/kutle-yay-sistemine-pi-denetleyici-pid/">Kütle-yay sistemine PI denetleyici →</a></nav></div></main>
+<p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../otomatik-kontrol-konu-ozeti-sozel-test/">Otomatik Kontrol Konu Özeti, Formüller ve Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/birim-geri-beslemeli-sistemde-kalici-hata-kalicihata/">← Birim geri beslemeli sistemde kalıcı hata</a><a class="btn" href="../../ornekler/kutle-yay-sistemine-pi-denetleyici-pid/">Kütle-yay sistemine PI denetleyici →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
 <script>const SITE=true,BASE="../../",START="ornek-kalicihata-2",ADSLOT='';
@@ -450,6 +461,6 @@ table:{head:['Giriş','Tip 0','Tip 1','Tip 2'],rows:[['Basamak A·u(t)','A/(1 + 
 theory:''});
 NEDEN.kalicihata=[['Kalıcı hatalar','Sistemin tipi (açık çevrimdeki integratör sayısı) hangi girdinin hatasız izleneceğini belirler.']];
 EX.kalicihata=[];EX.kalicihata[1]={"t":"Tip 1 sistemde rampa girişi hatası","v":{"K":15,"N":"1 2","D":"1 9 20 0","A":2}};
-}</script><script defer src="../../ortak.js?v=ba47dbe145"></script><script defer src="../../cekirdek.js?v=e0354b2b6f"></script>
+}</script><script defer src="../../ortak.js?v=7a220a8b36"></script><script defer src="../../cekirdek.js?v=4cb6b0b7d8"></script>
 </body>
 </html>

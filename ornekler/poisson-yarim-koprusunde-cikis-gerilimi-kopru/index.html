@@ -364,9 +364,9 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 .szq>li{counter-increment:q}
 .szq>li>p:first-child::before{content:counter(q) ". ";color:var(--co);font-weight:700}
 @media(min-width:760px){.szo{grid-template-columns:1fr 1fr}}
-#szreset{margin-top:6px}
+.szmod{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.szson{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
 .sz .crumb a{color:var(--mut)}
-@media print{.szscore{position:static;box-shadow:none}}
+@media print{.szscore{position:static;box-shadow:none}.szmod,.szson{display:none}}
 /* konu özeti kartları ve bağlantıları */
 .card.szc svg{color:var(--acc)}
 .card small{display:block;font-size:12px;color:var(--co);font-weight:600;margin-top:4px}
@@ -414,6 +414,17 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 @media (max-width:760px){.brandrow{gap:8px}.araac+.tema+.mnu{margin-left:0}}
 @media (max-width:480px){.mnu{padding:8px 0;width:42px}.mnu i{margin:0}.mnu b{display:none}}
 @media (max-width:345px){.tema{display:none}}
+/* konu özetlerindeki formül tabloları */
+.fmt{width:100%;border-collapse:collapse;margin:4px 0 20px}
+.fmt th,.fmt td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px;line-height:1.5}
+.fmt thead th{font-size:13px;font-weight:600;color:var(--mut);padding-bottom:6px}
+.fmt tbody th{width:25%;font-weight:500}
+.fmt .fm{width:45%;font-size:16px;font-weight:500}
+.fmt .fm span{display:inline-block;margin-right:6px}
+.fmt td:last-child{padding-right:0;font-size:14px;color:var(--mut)}
+#szformul h3{margin:22px 0 2px}
+@media (max-width:640px){.fmt thead{display:none}.fmt tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}.fmt tbody th,.fmt td,.fmt .fm{display:block;width:auto;padding:1px 0;border:0}.fmt td:empty{display:none}.fmt .fm{font-size:16.5px}}
+@media print{body.fyaz .sz>*:not(h1):not(#szformul){display:none!important}body.fyaz #szformul>p,body.fyaz #szformul>h2,body.fyaz .cerez{display:none!important}.fmt tr{break-inside:avoid}.fmt th,.fmt td{padding:3px 10px 3px 0;font-size:10.5pt}.fmt a{color:inherit;text-decoration:none}}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -421,7 +432,7 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <main id="app"><div class="ttl"><p class="crumb"><a href="../../ornekler/">Örnek sorular</a> › Ölçme Tekniği › <a href="../../wheatstone-koprusu-gerinim-olcer/">Gerinim ölçer köprüsü</a></p><h1>Poisson yarım köprüsünde çıkış gerilimi</h1></div>
 <div class="exwrap"><section class="exq"><h2>Soru</h2><p class="qtext">Çekme çubuğuna eksenel ve enine iki gerinim ölçer yarım köprü olarak bağlanmış (k = 2,1, ν = 0,3). Uyarma gerilimi 5 V. Çubukta 800 µm/m eksenel şekil değişimi oluştuğunda köprü çıkışı ne olur?</p><div class="qgrid"><div class="qbox"><h3>Verilenler</h3><ul><li><span>Köprü düzeni</span><b>Yarım köprü (Poisson, ε ve −νε)</b></li><li><span>Ölçer faktörü</span><b>k = 2,1</b></li><li><span>Uyarma gerilimi</span><b>5 V</b></li><li><span>Poisson oranı</span><b>ν = 0,3</b></li><li><span>Hesap</span><b>Şekil değişiminden gerilim</b></li><li><span>Şekil değişimi</span><b>800 µm/m</b></li><li><span>Elastisite modülü</span><b>210 GPa</b></li></ul></div><div class="qbox"><h3>İstenenler</h3><ul class="want"><li><span>Çıkış gerilimi</span><b>V<sub>o</sub> = ?</b></li><li><span>Köprü katsayısı (aktif kol eşdeğeri)</span><b>?</b></li><li><span>Duyarlılık</span><b>?</b></li></ul></div></div><p class="tip">Önce kendin çözmeyi dene. Takılırsan aşağıdan çözüme bak.</p></section>
 <details class="sol"><summary><span class="c">Çözümü göster</span><span class="o">Çözümü gizle</span></summary><section><h2>Çözüm</h2><ol class="stp"><li><div class="stt">Gerinim ölçer</div><p class="why">Ölçerin direnci, bağlı olduğu yüzeyin geriniminin k katı kadar değişir.</p><div class="eqs"><div class="eqg"><span class="l">ΔR/R</span><span class="r">= k·<wbr>ε</span></div></div></li><li><div class="stt">Köprü çıkışı (küçük değişimler)</div><p class="why">Komşu kollar birbirini çıkarır, karşı kollar toplar; ölçerler buna göre yerleştirilir.</p><div class="eqs"><div class="eqg"><span class="l">V<sub>o</sub>/V<sub>ex</sub> ≈ (k/4)·(ε₁ − ε₂ + ε₃ − ε₄)</span><span class="r">= (k/<wbr>4)·<wbr>1,3·<wbr>ε</span></div></div></li><li><div class="eqs"><div class="eqg"><span class="l">V<sub>o</sub></span><span class="r">= 5·<wbr>2,1·<wbr>1,3·<wbr>8×10⁻⁴/<wbr>4</span><span class="l"></span><span class="r">= <b>2,73 mV</b></span></div></div></li><li><div class="stt">Gerilme (tek eksenli)</div><p class="why">Tek eksenli gerilmede Hooke yasası yeter; iki eksenli durumda Poisson oranı da gerekir.</p><div class="eqs"><div class="eqg"><span class="l">σ</span><span class="r">= E·<wbr>ε</span><span class="l"></span><span class="r">= 210·<wbr>10³·<wbr>8×10⁻⁴</span><span class="l"></span><span class="r">= <b>168 MPa</b></span></div></div></li></ol><h3>Cevap</h3><ul class="anslist"><li>Çıkış gerilimi, V<sub>o</sub>: <b>2,7300 mV</b></li><li>Köprü katsayısı (aktif kol eşdeğeri): <b>1,300</b></li><li>Duyarlılık: <b>0,00341 mV/(µm/m)</b></li></ul><p><button class="btn pri" type="button" data-ex="kopru:2">Bu değerlerle araçta aç</button></p></section></details>
-<p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../olcme-teknigi-konu-ozeti-sozel-test/">Ölçme Tekniği Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/tam-kopruden-sekil-degisimi-kopru/">← Tam köprüden şekil değişimi</a><a class="btn" href="../../ornekler/seri-uretimde-tolerans-disi-parca-orani-normal/">Seri üretimde tolerans dışı parça oranı →</a></nav></div></main>
+<p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../olcme-teknigi-konu-ozeti-sozel-test/">Ölçme Tekniği Konu Özeti, Formüller ve Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/tam-kopruden-sekil-degisimi-kopru/">← Tam köprüden şekil değişimi</a><a class="btn" href="../../ornekler/seri-uretimde-tolerans-disi-parca-orani-normal/">Seri üretimde tolerans dışı parça oranı →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
 <script>const SITE=true,BASE="../../",START="ornek-kopru-3",ADSLOT='';
@@ -441,6 +452,6 @@ steps:[`Gerinim ölçer: ΔR/R = k·ε`,`Köprü çıkışı (küçük değişim
 theory:''});
 NEDEN.kopru=[['Gerinim ölçer','Ölçerin direnci, bağlı olduğu yüzeyin geriniminin k katı kadar değişir.'],['Köprü çıkışı','Komşu kollar birbirini çıkarır, karşı kollar toplar; ölçerler buna göre yerleştirilir.'],['Gerilme','Tek eksenli gerilmede Hooke yasası yeter; iki eksenli durumda Poisson oranı da gerekir.']];
 EX.kopru=[];EX.kopru[2]={"t":"Poisson yarım köprüsünde çıkış gerilimi","v":{"tp":"Yarım köprü (Poisson, ε ve −νε)","GF":2.1,"Vx":5,"nu":0.3,"yon":"Şekil değişiminden gerilim","eps":800,"Vo":2.6,"E":210}};
-}</script><script defer src="../../ortak.js?v=ba47dbe145"></script><script defer src="../../cekirdek.js?v=e0354b2b6f"></script>
+}</script><script defer src="../../ortak.js?v=7a220a8b36"></script><script defer src="../../cekirdek.js?v=4cb6b0b7d8"></script>
 </body>
 </html>

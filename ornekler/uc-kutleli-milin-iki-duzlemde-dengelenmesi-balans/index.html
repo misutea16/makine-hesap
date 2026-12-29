@@ -364,9 +364,9 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 .szq>li{counter-increment:q}
 .szq>li>p:first-child::before{content:counter(q) ". ";color:var(--co);font-weight:700}
 @media(min-width:760px){.szo{grid-template-columns:1fr 1fr}}
-#szreset{margin-top:6px}
+.szmod{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.szson{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
 .sz .crumb a{color:var(--mut)}
-@media print{.szscore{position:static;box-shadow:none}}
+@media print{.szscore{position:static;box-shadow:none}.szmod,.szson{display:none}}
 /* konu özeti kartları ve bağlantıları */
 .card.szc svg{color:var(--acc)}
 .card small{display:block;font-size:12px;color:var(--co);font-weight:600;margin-top:4px}
@@ -414,6 +414,17 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 @media (max-width:760px){.brandrow{gap:8px}.araac+.tema+.mnu{margin-left:0}}
 @media (max-width:480px){.mnu{padding:8px 0;width:42px}.mnu i{margin:0}.mnu b{display:none}}
 @media (max-width:345px){.tema{display:none}}
+/* konu özetlerindeki formül tabloları */
+.fmt{width:100%;border-collapse:collapse;margin:4px 0 20px}
+.fmt th,.fmt td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px;line-height:1.5}
+.fmt thead th{font-size:13px;font-weight:600;color:var(--mut);padding-bottom:6px}
+.fmt tbody th{width:25%;font-weight:500}
+.fmt .fm{width:45%;font-size:16px;font-weight:500}
+.fmt .fm span{display:inline-block;margin-right:6px}
+.fmt td:last-child{padding-right:0;font-size:14px;color:var(--mut)}
+#szformul h3{margin:22px 0 2px}
+@media (max-width:640px){.fmt thead{display:none}.fmt tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}.fmt tbody th,.fmt td,.fmt .fm{display:block;width:auto;padding:1px 0;border:0}.fmt td:empty{display:none}.fmt .fm{font-size:16.5px}}
+@media print{body.fyaz .sz>*:not(h1):not(#szformul){display:none!important}body.fyaz #szformul>p,body.fyaz #szformul>h2,body.fyaz .cerez{display:none!important}.fmt tr{break-inside:avoid}.fmt th,.fmt td{padding:3px 10px 3px 0;font-size:10.5pt}.fmt a{color:inherit;text-decoration:none}}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -421,7 +432,7 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <main id="app"><div class="ttl"><p class="crumb"><a href="../../ornekler/">Örnek sorular</a> › Makine Dinamiği › <a href="../../donen-kutlelerin-balansi-iki-duzlem/">Dönen kütlelerin balansı</a></p><h1>Üç kütleli milin iki düzlemde dengelenmesi</h1></div>
 <div class="exwrap"><section class="exq"><h2>Soru</h2><p class="qtext">Bir mil üzerinde üç dengesiz kütle var: 1,2 kg (yarıçap 90 mm, açı 30°, konum 120 mm), 0,8 kg (110 mm, 160°, 280 mm) ve 1,5 kg (70 mm, 250°, 380 mm). Dengeleme düzlemleri 0 ve 450 mm’de, dengeleme kütleleri 120 mm yarıçapa konacak. Mil 1200 d/dk ile dönüyor. Statik dengesizliği, dengesiz merkezkaç kuvvetini ve iki düzlemdeki dengeleme kütlelerini bul.</p><div class="qgrid"><div class="qbox"><h3>Verilenler</h3><ul><li><span>Kütleler (m r açı konum)</span><b>1,2 90 30 120; 0,8 110 160 280; 1,5 70 250 380</b></li><li><span>1. düzlem (L) konumu</span><b>0 mm</b></li><li><span>2. düzlem (R) konumu</span><b>450 mm</b></li><li><span>Dengeleme yarıçapı</span><b>120 mm</b></li><li><span>Devir (kuvvet için)</span><b>1.200 d/dk</b></li></ul></div><div class="qbox"><h3>İstenenler</h3><ul class="want"><li><span>İki düzlem dengeleme kütleleri</span><b>?</b></li><li><span>Statik dengesizlik</span><b>|Σm·r| = ?</b></li><li><span>Dengesiz merkezkaç kuvveti</span><b>?</b></li></ul></div></div><p class="tip">Önce kendin çözmeyi dene. Takılırsan aşağıdan çözüme bak.</p></section>
 <details class="sol"><summary><span class="c">Çözümü göster</span><span class="o">Çözümü gizle</span></summary><section><h2>Çözüm</h2><ol class="stp"><li><div class="stt">Her kütle için dengesizlik vektörü</div><p class="why">Dengesizlik kütle × yarıçaptır; kuvveti bulmak için ω² ile çarpılır, denge için gerekmez.</p><div class="eqs"><div class="eqg"><span class="l">Uᵢ</span><span class="r">= mᵢ·<wbr>rᵢ∠θᵢ</span></div></div></li><li><div class="eqs"><div class="eqg"><span class="l">U1</span><span class="r">= (93,5, 54) kg·<wbr>mm, konum 120 mm</span></div></div></li><li><div class="eqs"><div class="eqg"><span class="l">U2</span><span class="r">= (−82,7, 30,1) kg·<wbr>mm, konum 280 mm</span></div></div></li><li><div class="eqs"><div class="eqg"><span class="l">U3</span><span class="r">= (−35,9, −98,7) kg·<wbr>mm, konum 380 mm</span></div></div></li><li><div class="stt">Statik</div><p class="why">Vektörlerin toplamı sıfırsa ağırlık merkezi eksendedir; mil dururken dengededir.</p><div class="eqs"><div class="eqg"><span class="l">ΣU</span><span class="r">= (−25,1, −14,6)</span></div><div class="eqn"><span class="ar">⇒</span> tek düzlemde 29 kg·<wbr>mm zıt yönde eklenir</div></div></li><li><div class="stt">Dinamik</div><p class="why">Kütleler farklı düzlemlerdeyse dönerken yatakları sallayan bir moment kalır; bunun için iki düzlem gerekir.</p><div class="eqs"><div class="eqg"><span class="l">L düzlemine göre moment ΣUᵢ(zᵢ − z<sub>L</sub>) + U<sub>R</sub>(z<sub>R</sub> − z<sub>L</sub>)</span><span class="r">= <b>0</b></span></div><div class="eqg"><span class="l"><span class="ar">⇒</span> U<sub>R</sub></span><span class="r">= (56,8, 50,2)</span></div></div></li><li><div class="stt">Kuvvet dengesi</div><p class="why">İkinci düzlemdeki düzeltme kuvvetlerin toplamını sıfırlar.</p><div class="eqs"><div class="eqg"><span class="l">U<sub>L</sub></span><span class="r">= −ΣU − U<sub>R</sub></span><span class="l"></span><span class="r">= <b>(−31,8, −35,6)</b></span></div></div></li><li><div class="stt">Kütleler</div><p class="why">Gereken dengesizlik, ağırlığın takılacağı yarıçapa bölünür.</p><div class="eqs"><div class="eqg"><span class="l">m</span><span class="r">= |U|/<wbr>r<sub>c</sub></span></div><div class="eqn"><span class="ar">⇒</span> L: 0,398 kg, R: 0,632 kg</div></div></li></ol><h3>Cevap</h3><ul class="anslist"><li>İki düzlem dengeleme kütleleri: <b>L: 0,398 kg @ 228,3° ; R: 0,632 kg @ 41,4°</b></li><li>Statik dengesizlik, |Σm·r|: <b>29,0 kg·mm</b></li><li>Dengesiz merkezkaç kuvveti: <b>458,0 N</b></li></ul><p><button class="btn pri" type="button" data-ex="balans:1">Bu değerlerle araçta aç</button></p></section></details>
-<p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../makine-dinamigi-konu-ozeti-sozel-test/">Makine Dinamiği Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/mil-uzerindeki-uc-kutlenin-iki-duzlemde-dengelenmesi-balans/">← Mil üzerindeki üç kütlenin iki düzlemde dengelenmesi</a><a class="btn" href="../../ornekler/logaritmik-azalma-ile-sonum-oraninin-deneysel-bulunmasi-serbest/">Logaritmik azalma ile sönüm oranının deneysel bulunması →</a></nav></div></main>
+<p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../makine-dinamigi-konu-ozeti-sozel-test/">Makine Dinamiği Konu Özeti, Formüller ve Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/mil-uzerindeki-uc-kutlenin-iki-duzlemde-dengelenmesi-balans/">← Mil üzerindeki üç kütlenin iki düzlemde dengelenmesi</a><a class="btn" href="../../ornekler/logaritmik-azalma-ile-sonum-oraninin-deneysel-bulunmasi-serbest/">Logaritmik azalma ile sönüm oranının deneysel bulunması →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
 <script>const SITE=true,BASE="../../",START="ornek-balans-2",ADSLOT='';
@@ -440,6 +451,6 @@ steps:[`Her kütle için dengesizlik vektörü: Uᵢ = mᵢ·rᵢ∠θᵢ`].conc
 theory:''});
 NEDEN.balans=[['Her kütle','Dengesizlik kütle × yarıçaptır; kuvveti bulmak için ω² ile çarpılır, denge için gerekmez.'],['Statik','Vektörlerin toplamı sıfırsa ağırlık merkezi eksendedir; mil dururken dengededir.'],['Dinamik','Kütleler farklı düzlemlerdeyse dönerken yatakları sallayan bir moment kalır; bunun için iki düzlem gerekir.'],['Kuvvet dengesi','İkinci düzlemdeki düzeltme kuvvetlerin toplamını sıfırlar.'],['Kütleler','Gereken dengesizlik, ağırlığın takılacağı yarıçapa bölünür.']];
 EX.balans=[];EX.balans[1]={"t":"Üç kütleli milin iki düzlemde dengelenmesi","v":{"ms":"1.2 90 30 120; 0.8 110 160 280; 1.5 70 250 380","aL":0,"aR":450,"rc":120,"n":1200}};
-}</script><script defer src="../../ortak.js?v=ba47dbe145"></script><script defer src="../../cekirdek.js?v=e0354b2b6f"></script>
+}</script><script defer src="../../ortak.js?v=7a220a8b36"></script><script defer src="../../cekirdek.js?v=4cb6b0b7d8"></script>
 </body>
 </html>

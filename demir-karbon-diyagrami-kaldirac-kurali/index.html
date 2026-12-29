@@ -364,9 +364,9 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 .szq>li{counter-increment:q}
 .szq>li>p:first-child::before{content:counter(q) ". ";color:var(--co);font-weight:700}
 @media(min-width:760px){.szo{grid-template-columns:1fr 1fr}}
-#szreset{margin-top:6px}
+.szmod{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.szson{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
 .sz .crumb a{color:var(--mut)}
-@media print{.szscore{position:static;box-shadow:none}}
+@media print{.szscore{position:static;box-shadow:none}.szmod,.szson{display:none}}
 /* konu özeti kartları ve bağlantıları */
 .card.szc svg{color:var(--acc)}
 .card small{display:block;font-size:12px;color:var(--co);font-weight:600;margin-top:4px}
@@ -414,6 +414,17 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 @media (max-width:760px){.brandrow{gap:8px}.araac+.tema+.mnu{margin-left:0}}
 @media (max-width:480px){.mnu{padding:8px 0;width:42px}.mnu i{margin:0}.mnu b{display:none}}
 @media (max-width:345px){.tema{display:none}}
+/* konu özetlerindeki formül tabloları */
+.fmt{width:100%;border-collapse:collapse;margin:4px 0 20px}
+.fmt th,.fmt td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px;line-height:1.5}
+.fmt thead th{font-size:13px;font-weight:600;color:var(--mut);padding-bottom:6px}
+.fmt tbody th{width:25%;font-weight:500}
+.fmt .fm{width:45%;font-size:16px;font-weight:500}
+.fmt .fm span{display:inline-block;margin-right:6px}
+.fmt td:last-child{padding-right:0;font-size:14px;color:var(--mut)}
+#szformul h3{margin:22px 0 2px}
+@media (max-width:640px){.fmt thead{display:none}.fmt tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}.fmt tbody th,.fmt td,.fmt .fm{display:block;width:auto;padding:1px 0;border:0}.fmt td:empty{display:none}.fmt .fm{font-size:16.5px}}
+@media print{body.fyaz .sz>*:not(h1):not(#szformul){display:none!important}body.fyaz #szformul>p,body.fyaz #szformul>h2,body.fyaz .cerez{display:none!important}.fmt tr{break-inside:avoid}.fmt th,.fmt td{padding:3px 10px 3px 0;font-size:10.5pt}.fmt a{color:inherit;text-decoration:none}}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -426,7 +437,7 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <h3 id="b-karbon-arttikca-dayanim">Karbon arttıkça dayanım</h3>
 <p>Normalize edilmiş çelikte %0,2 C yaklaşık 440 MPa, %0,4 C yaklaşık 590 MPa, %0,8 C yaklaşık 1.000 MPa çekme dayanımı verir. Sertlikten kestirim için çeliklerde R<sub>m</sub> ≈ 3,45·HB kullanılabilir.</p>
 <h3 id="b-diyagram-ne-zaman-gecersizdir">Diyagram ne zaman geçersizdir?</h3>
-<ul><li>Yalnız <b>çok yavaş soğumada</b> geçerlidir. Su verilen çelikte martensit oluşur; bu yapı diyagramda yoktur, TTT ya da CCT eğrilerine bakılır.</li><li>Krom, nikel, mangan gibi alaşım elementleri ötektoid noktayı kaydırır.</li><li>Dökme demirde silisyum yüksekse karbon sementit yerine <b>grafit</b> olarak ayrışır.</li></ul><h2 id="b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/otektoid-alti-ve-ustu-celiklerde-mikroyapi-oranlari-fec/">Ötektoid altı ve üstü çeliklerde mikroyapı oranları</a></li><li><a href="../ornekler/0-25-karbonlu-celigin-oda-sicakligindaki-yapisi-fec/">%0,25 karbonlu çeliğin oda sıcaklığındaki yapısı</a></li><li><a href="../ornekler/otektoid-ustu-celikte-sementit-agi-fec/">Ötektoid üstü çelikte sementit ağı</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p><p class="szlink"><a href="../malzeme-bilimi-konu-ozeti-sozel-test/">Malzeme Bilimi Konu Özeti ve Sözel Test</a>: dersin kısa konu özeti, çoktan seçmeli test ve açık uçlu sınav soruları.</p><h2 id="b-ilgili-hesap-araclari">İlgili hesap araçları</h2><ul class="exlinks"><li><a href="../zamana-bagli-kutle-yayinimi-sementasyon/">Zamana Bağlı Kütle Yayınımı: Yarı Sonsuz Ortam ve Sementasyon (erfc)</a></li><li><a href="../celik-muadilleri-tablosu/">Çelik Muadilleri Tablosu: EN, DIN (St37, Ck45), AISI ve Malzeme No</a></li><li><a href="../kaynak-baglantisi-hesabi/">Kaynak Bağlantısı Hesabı: Alın ve Köşe Kaynağı (DIN / Türk usulü)</a></li><li><a href="../cekme-deneyi-akma-cekme-dayanimi-uzama/">Çekme Deneyi Değerlendirmesi: Akma ve Çekme Dayanımı, Kopma Uzaması, Kesit Daralması</a></li></ul></article><nav class="btoc" aria-label="Bu sayfadaki başlıklar"><b>Bu sayfada</b><ul><li class="t2"><a href="#b-demir-sementit-faz-diyagrami">Demir-sementit faz diyagramı</a></li><li class="t3"><a href="#b-ornek-0-30-karbonlu-celik">Örnek: %0,30 karbonlu çelik</a></li><li class="t3"><a href="#b-karbona-gore-oda-sicakligi-yapisi">Karbona göre oda sıcaklığı yapısı</a></li><li class="t3"><a href="#b-karbon-arttikca-dayanim">Karbon arttıkça dayanım</a></li><li class="t3"><a href="#b-diyagram-ne-zaman-gecersizdir">Diyagram ne zaman geçersizdir?</a></li><li class="t2"><a href="#b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</a></li><li class="t2"><a href="#b-ilgili-hesap-araclari">İlgili hesap araçları</a></li></ul></nav></section>
+<ul><li>Yalnız <b>çok yavaş soğumada</b> geçerlidir. Su verilen çelikte martensit oluşur; bu yapı diyagramda yoktur, TTT ya da CCT eğrilerine bakılır.</li><li>Krom, nikel, mangan gibi alaşım elementleri ötektoid noktayı kaydırır.</li><li>Dökme demirde silisyum yüksekse karbon sementit yerine <b>grafit</b> olarak ayrışır.</li></ul><h2 id="b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/otektoid-alti-ve-ustu-celiklerde-mikroyapi-oranlari-fec/">Ötektoid altı ve üstü çeliklerde mikroyapı oranları</a></li><li><a href="../ornekler/0-25-karbonlu-celigin-oda-sicakligindaki-yapisi-fec/">%0,25 karbonlu çeliğin oda sıcaklığındaki yapısı</a></li><li><a href="../ornekler/otektoid-ustu-celikte-sementit-agi-fec/">Ötektoid üstü çelikte sementit ağı</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p><p class="szlink"><a href="../malzeme-bilimi-konu-ozeti-sozel-test/">Malzeme Bilimi Konu Özeti, Formüller ve Test</a>: dersin kısa konu özeti, çoktan seçmeli test ve açık uçlu sınav soruları.</p><h2 id="b-ilgili-hesap-araclari">İlgili hesap araçları</h2><ul class="exlinks"><li><a href="../zamana-bagli-kutle-yayinimi-sementasyon/">Zamana Bağlı Kütle Yayınımı: Yarı Sonsuz Ortam ve Sementasyon (erfc)</a></li><li><a href="../celik-muadilleri-tablosu/">Çelik Muadilleri Tablosu: EN, DIN (St37, Ck45), AISI ve Malzeme No</a></li><li><a href="../kaynak-baglantisi-hesabi/">Kaynak Bağlantısı Hesabı: Alın ve Köşe Kaynağı (DIN / Türk usulü)</a></li><li><a href="../cekme-deneyi-akma-cekme-dayanimi-uzama/">Çekme Deneyi Değerlendirmesi: Akma ve Çekme Dayanımı, Kopma Uzaması, Kesit Daralması</a></li></ul></article><nav class="btoc" aria-label="Bu sayfadaki başlıklar"><b>Bu sayfada</b><ul><li class="t2"><a href="#b-demir-sementit-faz-diyagrami">Demir-sementit faz diyagramı</a></li><li class="t3"><a href="#b-ornek-0-30-karbonlu-celik">Örnek: %0,30 karbonlu çelik</a></li><li class="t3"><a href="#b-karbona-gore-oda-sicakligi-yapisi">Karbona göre oda sıcaklığı yapısı</a></li><li class="t3"><a href="#b-karbon-arttikca-dayanim">Karbon arttıkça dayanım</a></li><li class="t3"><a href="#b-diyagram-ne-zaman-gecersizdir">Diyagram ne zaman geçersizdir?</a></li><li class="t2"><a href="#b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</a></li><li class="t2"><a href="#b-ilgili-hesap-araclari">İlgili hesap araçları</a></li></ul></nav></section>
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../">Hesap araçları</a> · <a href="../konu-ozetleri/">Konu özetleri</a> · <a href="../ornekler/">Örnek sorular</a> · <a href="../sinavlar/">Sınavlar</a> · <a href="../tablolar/">Tablolar</a></nav><a href="../hakkinda/">Hakkında</a> · <a href="../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
 <script>const SITE=true,BASE="../",START="fec",ADSLOT='';
 function MHS(){
@@ -450,6 +461,6 @@ return {main:['Mikroyapı',txt,''],kpis:[['Ferrit (α) oranı (faz)',p(fa),'%',2
 steps:[tek?'Fazlar (727 °C altı): C ≤ %0,022 olduğundan yalnız ferrit vardır, W_α = 1':`Fazlar (727 °C altı): kaldıraç kuralı ile W_α = (6,70 − C)/(6,70 − 0,022) = (6,70 − ${nz(C)})/6,678 = ${nz(fa,4)} ; W_Fe₃C = ${nz(fc,4)}`,mk,...(C>ca&&C<=cg?[`Perlit kendisi ferrit + sementit lamelleridir (yaklaşık %88,9 α + %11,1 Fe₃C)`]:[])]}},
 theory:''});
 NEDEN.fec=[['Fazlar','Kaldıraç kuralı: faz oranı, bileşimin öteki faza uzaklığının iki faz arasındaki uzaklığa oranıdır.'],['Mikroyapı','727 °C’nin hemen üstündeki östenitin tamamı soğurken perlite dönüşür.']];
-}</script><script defer src="../ortak.js?v=ba47dbe145"></script><script defer src="../cekirdek.js?v=e0354b2b6f"></script>
+}</script><script defer src="../ortak.js?v=7a220a8b36"></script><script defer src="../cekirdek.js?v=4cb6b0b7d8"></script>
 </body>
 </html>

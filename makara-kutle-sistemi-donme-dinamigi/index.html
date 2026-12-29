@@ -364,9 +364,9 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 .szq>li{counter-increment:q}
 .szq>li>p:first-child::before{content:counter(q) ". ";color:var(--co);font-weight:700}
 @media(min-width:760px){.szo{grid-template-columns:1fr 1fr}}
-#szreset{margin-top:6px}
+.szmod{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.szson{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
 .sz .crumb a{color:var(--mut)}
-@media print{.szscore{position:static;box-shadow:none}}
+@media print{.szscore{position:static;box-shadow:none}.szmod,.szson{display:none}}
 /* konu özeti kartları ve bağlantıları */
 .card.szc svg{color:var(--acc)}
 .card small{display:block;font-size:12px;color:var(--co);font-weight:600;margin-top:4px}
@@ -414,6 +414,17 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 @media (max-width:760px){.brandrow{gap:8px}.araac+.tema+.mnu{margin-left:0}}
 @media (max-width:480px){.mnu{padding:8px 0;width:42px}.mnu i{margin:0}.mnu b{display:none}}
 @media (max-width:345px){.tema{display:none}}
+/* konu özetlerindeki formül tabloları */
+.fmt{width:100%;border-collapse:collapse;margin:4px 0 20px}
+.fmt th,.fmt td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px;line-height:1.5}
+.fmt thead th{font-size:13px;font-weight:600;color:var(--mut);padding-bottom:6px}
+.fmt tbody th{width:25%;font-weight:500}
+.fmt .fm{width:45%;font-size:16px;font-weight:500}
+.fmt .fm span{display:inline-block;margin-right:6px}
+.fmt td:last-child{padding-right:0;font-size:14px;color:var(--mut)}
+#szformul h3{margin:22px 0 2px}
+@media (max-width:640px){.fmt thead{display:none}.fmt tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}.fmt tbody th,.fmt td,.fmt .fm{display:block;width:auto;padding:1px 0;border:0}.fmt td:empty{display:none}.fmt .fm{font-size:16.5px}}
+@media print{body.fyaz .sz>*:not(h1):not(#szformul){display:none!important}body.fyaz #szformul>p,body.fyaz #szformul>h2,body.fyaz .cerez{display:none!important}.fmt tr{break-inside:avoid}.fmt th,.fmt td{padding:3px 10px 3px 0;font-size:10.5pt}.fmt a{color:inherit;text-decoration:none}}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -445,6 +456,6 @@ return {main:['İvme, a',a,'m/s²',4],kpis:[['Asılı taraftaki ip gerilmesi, T�
 steps:[`Eylemsizlik momenti: I = ${v.tip.startsWith('Dolu')?'MR²/2':v.tip.startsWith('İnce')?'MR²':'0'} = ${sig(I,4)} kg·m²`,`m₁: m₁g − T₁ = m₁a${v.m2>0?` ; m₂: T₂ − μm₂g = m₂a`:''} ; makara: (T₁ − ${v.m2>0?'T₂':'0'})R = Iα = I·a/R`,`Toplanırsa: a = (m₁g − ${v.m2>0?'μm₂g':'0'})/(m₁ + ${v.m2>0?'m₂ + ':''}I/R²) = ${fmt(net,4)}/${fmt(me,4)} = ${fmt(a,4)} m/s²`,`T₁ = m₁(g − a) = ${fmt(T1,3)} N${v.m2>0?` ; T₂ = μm₂g + m₂a = ${fmt(T2,3)} N (T₁ ≠ T₂ çünkü makara kütleli)`:''}`,`α = a/R = ${fmt(al,3)} rad/s² ; h = ${sig(v.h)} m sonra v = √(2ah) = ${fmt(vh,4)} m/s`,`Enerji kontrolü: m₁gh − μm₂gh = ½(m₁ + m₂)v² + ½Iω² → ${fmt(net*v.h,3)} J = ${fmt(.5*(v.m1+v.m2)*vh*vh+(R>0?.5*I*(vh/R)**2:0),3)} J`]}},
 theory:''});
 NEDEN.makara=[['Eylemsizlik momenti','Makaranın kütlesi varsa iki yandaki ip gerilmeleri eşit değildir.'],['m₁','Her cisim için ayrı denklem yazılır; ip uzamadığından ivmeler aynıdır.'],['Toplanırsa','İp gerilmeleri birbirini götürür; ivme net kuvvet / etkin kütle olur.'],['Enerji kontrolü','Aynı sonuç enerji korunumuyla da çıkıyorsa çözüm doğrudur.']];
-}</script><script defer src="../ortak.js?v=ba47dbe145"></script><script defer src="../cekirdek.js?v=e0354b2b6f"></script>
+}</script><script defer src="../ortak.js?v=7a220a8b36"></script><script defer src="../cekirdek.js?v=4cb6b0b7d8"></script>
 </body>
 </html>

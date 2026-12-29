@@ -364,9 +364,9 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 .szq>li{counter-increment:q}
 .szq>li>p:first-child::before{content:counter(q) ". ";color:var(--co);font-weight:700}
 @media(min-width:760px){.szo{grid-template-columns:1fr 1fr}}
-#szreset{margin-top:6px}
+.szmod{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.szson{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
 .sz .crumb a{color:var(--mut)}
-@media print{.szscore{position:static;box-shadow:none}}
+@media print{.szscore{position:static;box-shadow:none}.szmod,.szson{display:none}}
 /* konu özeti kartları ve bağlantıları */
 .card.szc svg{color:var(--acc)}
 .card small{display:block;font-size:12px;color:var(--co);font-weight:600;margin-top:4px}
@@ -414,6 +414,17 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 @media (max-width:760px){.brandrow{gap:8px}.araac+.tema+.mnu{margin-left:0}}
 @media (max-width:480px){.mnu{padding:8px 0;width:42px}.mnu i{margin:0}.mnu b{display:none}}
 @media (max-width:345px){.tema{display:none}}
+/* konu özetlerindeki formül tabloları */
+.fmt{width:100%;border-collapse:collapse;margin:4px 0 20px}
+.fmt th,.fmt td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px;line-height:1.5}
+.fmt thead th{font-size:13px;font-weight:600;color:var(--mut);padding-bottom:6px}
+.fmt tbody th{width:25%;font-weight:500}
+.fmt .fm{width:45%;font-size:16px;font-weight:500}
+.fmt .fm span{display:inline-block;margin-right:6px}
+.fmt td:last-child{padding-right:0;font-size:14px;color:var(--mut)}
+#szformul h3{margin:22px 0 2px}
+@media (max-width:640px){.fmt thead{display:none}.fmt tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}.fmt tbody th,.fmt td,.fmt .fm{display:block;width:auto;padding:1px 0;border:0}.fmt td:empty{display:none}.fmt .fm{font-size:16.5px}}
+@media print{body.fyaz .sz>*:not(h1):not(#szformul){display:none!important}body.fyaz #szformul>p,body.fyaz #szformul>h2,body.fyaz .cerez{display:none!important}.fmt tr{break-inside:avoid}.fmt th,.fmt td{padding:3px 10px 3px 0;font-size:10.5pt}.fmt a{color:inherit;text-decoration:none}}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -426,7 +437,7 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <h3 id="b-tasarimda-bakilanlar">Tasarımda bakılanlar</h3>
 <ul><li><b>D/d<sub>j</sub> oranı</b> 10–15 arası tutulur. Küçülürse kovalar çarka sığmaz, büyürse çark gereksiz ağırlaşır.</li><li><b>Jet sayısı</b> artırılınca aynı debi daha küçük jetlere bölünür, çark küçülür ve devir artar. Yatay milde en çok 2, düşey milde 6 jet kullanılır.</li><li><b>Ambalman:</b> yük birden kalkarsa çark anma devrinin yaklaşık 1,8 katına çıkabilir. Jet saptırıcı suyu hemen kovalardan uzaklaştırır; iğne vana ise su darbesi olmasın diye yavaş kapanır.</li></ul>
 <h3 id="b-sik-yapilan-hatalar">Sık yapılan hatalar</h3>
-<ul><li>Güçte V₁ yerine bağıl hızı V₁ − u kullanmamak.</li><li>Kova sapma açısını 180° almak. Su arkadaki kovaya çarpar; 160–165° gerçekçidir.</li><li>Brüt düşüyle hesaplamak. Cebri borudaki kayıplar düşülür, net düşü kullanılır.</li></ul><h2 id="b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/hidroelektrik-santralde-pelton-turbini-pelton/">Hidroelektrik santralde Pelton türbini</a></li><li><a href="../ornekler/yuksek-dusulu-pelton-turbini-pelton/">Yüksek düşülü Pelton türbini</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p><p class="szlink"><a href="../turbo-makineler-konu-ozeti-sozel-test/">Turbo Makineler Konu Özeti ve Sözel Test</a>: dersin kısa konu özeti, çoktan seçmeli test ve açık uçlu sınav soruları.</p><h2 id="b-ilgili-hesap-araclari">İlgili hesap araçları</h2><ul class="exlinks"><li><a href="../tork-guc-devir-hesaplama/">Tork, Güç ve Devir Hesaplama: kW, Beygir, N·m ve Redüktör Çıkışı</a></li><li><a href="../dirsek-momentum-kuvveti/">Momentum Denklemi: Dirseğe Etkiyen Kuvvet</a></li><li><a href="../santrifuj-pompa-hiz-ucgeni-euler-denklemi/">Santrifüj Pompa: Hız Üçgenleri ve Euler Türbomakine Denklemi</a></li><li><a href="../pompa-ozgul-hiz-npsh-kavitasyon/">Pompa Özgül Hızı ve Kavitasyon Kontrolü (NPSH)</a></li><li><a href="../pompa-sistem-calisma-noktasi-seri-paralel/">Pompa ve Sistem Eğrisi: Çalışma Noktası, Seri ve Paralel Bağlı Pompalar</a></li></ul></article><nav class="btoc" aria-label="Bu sayfadaki başlıklar"><b>Bu sayfada</b><ul><li class="t2"><a href="#b-pelton-turbini">Pelton türbini</a></li><li class="t3"><a href="#b-dusuye-gore-turbin-secimi-yaklasik">Düşüye göre türbin seçimi (yaklaşık)</a></li><li class="t3"><a href="#b-neden-kova-hizi-jet-hizinin-yarisi">Neden kova hızı jet hızının yarısı?</a></li><li class="t3"><a href="#b-tasarimda-bakilanlar">Tasarımda bakılanlar</a></li><li class="t3"><a href="#b-sik-yapilan-hatalar">Sık yapılan hatalar</a></li><li class="t2"><a href="#b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</a></li><li class="t2"><a href="#b-ilgili-hesap-araclari">İlgili hesap araçları</a></li></ul></nav></section>
+<ul><li>Güçte V₁ yerine bağıl hızı V₁ − u kullanmamak.</li><li>Kova sapma açısını 180° almak. Su arkadaki kovaya çarpar; 160–165° gerçekçidir.</li><li>Brüt düşüyle hesaplamak. Cebri borudaki kayıplar düşülür, net düşü kullanılır.</li></ul><h2 id="b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/hidroelektrik-santralde-pelton-turbini-pelton/">Hidroelektrik santralde Pelton türbini</a></li><li><a href="../ornekler/yuksek-dusulu-pelton-turbini-pelton/">Yüksek düşülü Pelton türbini</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p><p class="szlink"><a href="../turbo-makineler-konu-ozeti-sozel-test/">Turbo Makineler Konu Özeti, Formüller ve Test</a>: dersin kısa konu özeti, çoktan seçmeli test ve açık uçlu sınav soruları.</p><h2 id="b-ilgili-hesap-araclari">İlgili hesap araçları</h2><ul class="exlinks"><li><a href="../tork-guc-devir-hesaplama/">Tork, Güç ve Devir Hesaplama: kW, Beygir, N·m ve Redüktör Çıkışı</a></li><li><a href="../dirsek-momentum-kuvveti/">Momentum Denklemi: Dirseğe Etkiyen Kuvvet</a></li><li><a href="../santrifuj-pompa-hiz-ucgeni-euler-denklemi/">Santrifüj Pompa: Hız Üçgenleri ve Euler Türbomakine Denklemi</a></li><li><a href="../pompa-ozgul-hiz-npsh-kavitasyon/">Pompa Özgül Hızı ve Kavitasyon Kontrolü (NPSH)</a></li><li><a href="../pompa-sistem-calisma-noktasi-seri-paralel/">Pompa ve Sistem Eğrisi: Çalışma Noktası, Seri ve Paralel Bağlı Pompalar</a></li></ul></article><nav class="btoc" aria-label="Bu sayfadaki başlıklar"><b>Bu sayfada</b><ul><li class="t2"><a href="#b-pelton-turbini">Pelton türbini</a></li><li class="t3"><a href="#b-dusuye-gore-turbin-secimi-yaklasik">Düşüye göre türbin seçimi (yaklaşık)</a></li><li class="t3"><a href="#b-neden-kova-hizi-jet-hizinin-yarisi">Neden kova hızı jet hızının yarısı?</a></li><li class="t3"><a href="#b-tasarimda-bakilanlar">Tasarımda bakılanlar</a></li><li class="t3"><a href="#b-sik-yapilan-hatalar">Sık yapılan hatalar</a></li><li class="t2"><a href="#b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</a></li><li class="t2"><a href="#b-ilgili-hesap-araclari">İlgili hesap araçları</a></li></ul></nav></section>
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../">Hesap araçları</a> · <a href="../konu-ozetleri/">Konu özetleri</a> · <a href="../ornekler/">Örnek sorular</a> · <a href="../sinavlar/">Sınavlar</a> · <a href="../tablolar/">Tablolar</a></nav><a href="../hakkinda/">Hakkında</a> · <a href="../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
 <script>const SITE=true,BASE="../",START="pelton",ADSLOT='';
 function MHS(){
@@ -448,6 +459,6 @@ steps:[`Jet hızı: V₁ = C_v√(2gH) = ${sig(v.Cv)}·√(2·9,81·${sig(v.H)})
 cap:'Hidrolik verimin hız oranı u/V₁ ile değişimi.',draw(W,H){const P_=[];for(let i=0;i<=100;i++){const r=i/100;P_.push([r,2*r*(1-r)*(1-v.k*Math.cos(b))*v.Cv**2*100])}return gplot(W,H,[{pts:P_}],{xl:'u/V₁',yl:'η_h [%]',y0:1,mark:[[v.phi,eta*100]]})}}},
 theory:''});
 NEDEN.pelton=[['Jet hızı','Suyun bütün basıncı memede hıza çevrilir; küçük kayıp C_v ile alınır.'],['Jet çapı','Debi jet sayısına bölünür, alan debi / hız olur.'],['Kova hızı','En yüksek verim için kova, jetin yaklaşık yarı hızında döner.'],['Euler','Kova jeti geri çevirir; güç, momentum değişiminin kova hızıyla çarpımıdır.'],['Hidrolik verim','Çarkın aldığı gücün, suyun taşıdığı güce oranı.'],['Çark çapı','Kova hızı ve devir belli olduğunda çap kendiliğinden bulunur.']];
-}</script><script defer src="../ortak.js?v=ba47dbe145"></script><script defer src="../cekirdek.js?v=e0354b2b6f"></script>
+}</script><script defer src="../ortak.js?v=7a220a8b36"></script><script defer src="../cekirdek.js?v=4cb6b0b7d8"></script>
 </body>
 </html>

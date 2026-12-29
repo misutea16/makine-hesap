@@ -364,9 +364,9 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 .szq>li{counter-increment:q}
 .szq>li>p:first-child::before{content:counter(q) ". ";color:var(--co);font-weight:700}
 @media(min-width:760px){.szo{grid-template-columns:1fr 1fr}}
-#szreset{margin-top:6px}
+.szmod{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.szson{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
 .sz .crumb a{color:var(--mut)}
-@media print{.szscore{position:static;box-shadow:none}}
+@media print{.szscore{position:static;box-shadow:none}.szmod,.szson{display:none}}
 /* konu özeti kartları ve bağlantıları */
 .card.szc svg{color:var(--acc)}
 .card small{display:block;font-size:12px;color:var(--co);font-weight:600;margin-top:4px}
@@ -414,6 +414,17 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 @media (max-width:760px){.brandrow{gap:8px}.araac+.tema+.mnu{margin-left:0}}
 @media (max-width:480px){.mnu{padding:8px 0;width:42px}.mnu i{margin:0}.mnu b{display:none}}
 @media (max-width:345px){.tema{display:none}}
+/* konu özetlerindeki formül tabloları */
+.fmt{width:100%;border-collapse:collapse;margin:4px 0 20px}
+.fmt th,.fmt td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px;line-height:1.5}
+.fmt thead th{font-size:13px;font-weight:600;color:var(--mut);padding-bottom:6px}
+.fmt tbody th{width:25%;font-weight:500}
+.fmt .fm{width:45%;font-size:16px;font-weight:500}
+.fmt .fm span{display:inline-block;margin-right:6px}
+.fmt td:last-child{padding-right:0;font-size:14px;color:var(--mut)}
+#szformul h3{margin:22px 0 2px}
+@media (max-width:640px){.fmt thead{display:none}.fmt tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}.fmt tbody th,.fmt td,.fmt .fm{display:block;width:auto;padding:1px 0;border:0}.fmt td:empty{display:none}.fmt .fm{font-size:16.5px}}
+@media print{body.fyaz .sz>*:not(h1):not(#szformul){display:none!important}body.fyaz #szformul>p,body.fyaz #szformul>h2,body.fyaz .cerez{display:none!important}.fmt tr{break-inside:avoid}.fmt th,.fmt td{padding:3px 10px 3px 0;font-size:10.5pt}.fmt a{color:inherit;text-decoration:none}}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -427,7 +438,7 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <h3 id="b-kayma-baslarsa">Kayma başlarsa</h3>
 <p>v = ω·r bağı kopar. Öteleme a = g(sin θ − μ<sub>k</sub>·cos θ), dönme α = μ<sub>k</sub>·m·g·cos θ·r/I ile <b>ayrı ayrı</b> hesaplanır. Bu durumda sürtünme iş yapar ve mekanik enerji korunmaz.</p>
 <h3 id="b-sik-yapilan-hatalar">Sık yapılan hatalar</h3>
-<ul><li>Kaymadan yuvarlanmada sürtünmeyi μ·N almak. Sürtünme burada bilinmeyendir ve moment denkleminden çıkar.</li><li>Kinetik enerjide yalnız ½mv² yazmak; ½Iω² terimi de vardır.</li><li>Yükseklik yerine yol uzunluğunu kullanmak: h = L·sin θ.</li></ul><h2 id="b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/egik-duzlemde-yuvarlanan-silindir-ve-kure-yuvarlanma/">Eğik düzlemde yuvarlanan silindir ve küre</a></li><li><a href="../ornekler/egik-duzlemde-yuvarlanan-dolu-kure-yuvarlanma/">Eğik düzlemde yuvarlanan dolu küre</a></li><li><a href="../ornekler/rampadan-inen-boru-yuvarlanma/">Rampadan inen boru</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p><p class="szlink"><a href="../dinamik-konu-ozeti-sozel-test/">Dinamik Konu Özeti ve Sözel Test</a>: dersin kısa konu özeti, çoktan seçmeli test ve açık uçlu sınav soruları.</p><h2 id="b-ilgili-hesap-araclari">İlgili hesap araçları</h2><ul class="exlinks"><li><a href="../egik-duzlem-surtunme-hesabi/">Eğik Düzlemde Sürtünme: Kayma Kontrolü, Gerekli Kuvvet ve İvme</a></li><li><a href="../egik-merkezi-darbe-carpisma/">Eğik Merkezi Darbe: İki Küresel Cismin Düzlemde Çarpışması</a></li><li><a href="../is-enerji-yontemi-yay-surtunme-egik-duzlem/">İş–Enerji Yöntemi: Eğik Düzlemde Kayan Blok, Yay ve Sürtünme</a></li></ul></article><nav class="btoc" aria-label="Bu sayfadaki başlıklar"><b>Bu sayfada</b><ul><li class="t2"><a href="#b-kaymadan-yuvarlanma">Kaymadan yuvarlanma</a></li><li class="t3"><a href="#b-sekle-gore-ivme-ve-gereken-surtunme">Şekle göre ivme ve gereken sürtünme</a></li><li class="t3"><a href="#b-ornek">Örnek</a></li><li class="t3"><a href="#b-kayma-baslarsa">Kayma başlarsa</a></li><li class="t3"><a href="#b-sik-yapilan-hatalar">Sık yapılan hatalar</a></li><li class="t2"><a href="#b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</a></li><li class="t2"><a href="#b-ilgili-hesap-araclari">İlgili hesap araçları</a></li></ul></nav></section>
+<ul><li>Kaymadan yuvarlanmada sürtünmeyi μ·N almak. Sürtünme burada bilinmeyendir ve moment denkleminden çıkar.</li><li>Kinetik enerjide yalnız ½mv² yazmak; ½Iω² terimi de vardır.</li><li>Yükseklik yerine yol uzunluğunu kullanmak: h = L·sin θ.</li></ul><h2 id="b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/egik-duzlemde-yuvarlanan-silindir-ve-kure-yuvarlanma/">Eğik düzlemde yuvarlanan silindir ve küre</a></li><li><a href="../ornekler/egik-duzlemde-yuvarlanan-dolu-kure-yuvarlanma/">Eğik düzlemde yuvarlanan dolu küre</a></li><li><a href="../ornekler/rampadan-inen-boru-yuvarlanma/">Rampadan inen boru</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p><p class="szlink"><a href="../dinamik-konu-ozeti-sozel-test/">Dinamik Konu Özeti, Formüller ve Test</a>: dersin kısa konu özeti, çoktan seçmeli test ve açık uçlu sınav soruları.</p><h2 id="b-ilgili-hesap-araclari">İlgili hesap araçları</h2><ul class="exlinks"><li><a href="../egik-duzlem-surtunme-hesabi/">Eğik Düzlemde Sürtünme: Kayma Kontrolü, Gerekli Kuvvet ve İvme</a></li><li><a href="../egik-merkezi-darbe-carpisma/">Eğik Merkezi Darbe: İki Küresel Cismin Düzlemde Çarpışması</a></li><li><a href="../is-enerji-yontemi-yay-surtunme-egik-duzlem/">İş–Enerji Yöntemi: Eğik Düzlemde Kayan Blok, Yay ve Sürtünme</a></li></ul></article><nav class="btoc" aria-label="Bu sayfadaki başlıklar"><b>Bu sayfada</b><ul><li class="t2"><a href="#b-kaymadan-yuvarlanma">Kaymadan yuvarlanma</a></li><li class="t3"><a href="#b-sekle-gore-ivme-ve-gereken-surtunme">Şekle göre ivme ve gereken sürtünme</a></li><li class="t3"><a href="#b-ornek">Örnek</a></li><li class="t3"><a href="#b-kayma-baslarsa">Kayma başlarsa</a></li><li class="t3"><a href="#b-sik-yapilan-hatalar">Sık yapılan hatalar</a></li><li class="t2"><a href="#b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</a></li><li class="t2"><a href="#b-ilgili-hesap-araclari">İlgili hesap araçları</a></li></ul></nav></section>
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../">Hesap araçları</a> · <a href="../konu-ozetleri/">Konu özetleri</a> · <a href="../ornekler/">Örnek sorular</a> · <a href="../sinavlar/">Sınavlar</a> · <a href="../tablolar/">Tablolar</a></nav><a href="../hakkinda/">Hakkında</a> · <a href="../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
 <script>const SITE=true,BASE="../",START="yuvarlanma",ADSLOT='';
 function MHS(){
@@ -447,6 +458,6 @@ steps:[`Atalet momenti: I = k²·m·r², k²/r² = ${nz(kr,4)}`,`Hareket denklem
 table:{head:['Şekil','k²/r²','İvme a/g (θ = 30°)'],rows:ROLL.slice(0,5).map(r=>[r[0],nz(r[1],4),nz(.5/(1+r[1]),4)])}}},
 theory:''});
 NEDEN.yuvarlanma=[['Atalet momenti','k²/r² oranı şekle bağlıdır: dolu silindirde 0,5, kürede 0,4, çemberde 1.'],['Hareket denklemleri','Öteleme, dönme ve kaymama koşulu birlikte yazılır.'],['Gereken sürtünme','Cismi döndüren sürtünmedir; zemin bunu sağlayamazsa cisim kayar.'],['Hız','Sabit ivmeli hareket bağıntıları kullanılır.']];
-}</script><script defer src="../ortak.js?v=ba47dbe145"></script><script defer src="../cekirdek.js?v=e0354b2b6f"></script>
+}</script><script defer src="../ortak.js?v=7a220a8b36"></script><script defer src="../cekirdek.js?v=4cb6b0b7d8"></script>
 </body>
 </html>

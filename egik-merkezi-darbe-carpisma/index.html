@@ -364,9 +364,9 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 .szq>li{counter-increment:q}
 .szq>li>p:first-child::before{content:counter(q) ". ";color:var(--co);font-weight:700}
 @media(min-width:760px){.szo{grid-template-columns:1fr 1fr}}
-#szreset{margin-top:6px}
+.szmod{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.szson{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
 .sz .crumb a{color:var(--mut)}
-@media print{.szscore{position:static;box-shadow:none}}
+@media print{.szscore{position:static;box-shadow:none}.szmod,.szson{display:none}}
 /* konu özeti kartları ve bağlantıları */
 .card.szc svg{color:var(--acc)}
 .card small{display:block;font-size:12px;color:var(--co);font-weight:600;margin-top:4px}
@@ -414,6 +414,17 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 @media (max-width:760px){.brandrow{gap:8px}.araac+.tema+.mnu{margin-left:0}}
 @media (max-width:480px){.mnu{padding:8px 0;width:42px}.mnu i{margin:0}.mnu b{display:none}}
 @media (max-width:345px){.tema{display:none}}
+/* konu özetlerindeki formül tabloları */
+.fmt{width:100%;border-collapse:collapse;margin:4px 0 20px}
+.fmt th,.fmt td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px;line-height:1.5}
+.fmt thead th{font-size:13px;font-weight:600;color:var(--mut);padding-bottom:6px}
+.fmt tbody th{width:25%;font-weight:500}
+.fmt .fm{width:45%;font-size:16px;font-weight:500}
+.fmt .fm span{display:inline-block;margin-right:6px}
+.fmt td:last-child{padding-right:0;font-size:14px;color:var(--mut)}
+#szformul h3{margin:22px 0 2px}
+@media (max-width:640px){.fmt thead{display:none}.fmt tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}.fmt tbody th,.fmt td,.fmt .fm{display:block;width:auto;padding:1px 0;border:0}.fmt td:empty{display:none}.fmt .fm{font-size:16.5px}}
+@media print{body.fyaz .sz>*:not(h1):not(#szformul){display:none!important}body.fyaz #szformul>p,body.fyaz #szformul>h2,body.fyaz .cerez{display:none!important}.fmt tr{break-inside:avoid}.fmt th,.fmt td{padding:3px 10px 3px 0;font-size:10.5pt}.fmt a{color:inherit;text-decoration:none}}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -426,7 +437,7 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <h3 id="b-bilardo-kurali">Bilardo kuralı</h3>
 <p>Kütleleri eşit, e ≈ 1 olan iki bilyeden biri duruyorsa çarpışmadan sonra iki bilye birbirine yaklaşık <b>90°</b> açıyla ayrılır. Duran bilye her zaman n doğrultusunda gider.</p>
 <h3 id="b-sik-yapilan-hatalar">Sık yapılan hatalar</h3>
-<ul><li>Sekme katsayısını toplam hızlara uygulamak. e yalnız n bileşenlerine aittir.</li><li>Açıları x ekseninden ölçülmüş sanmak. Araçta açılar n ekseninden ölçülür.</li><li>Enerji kaybını yalnız bir cisim için hesaplamak. İki cismin toplam kinetik enerjisi karşılaştırılır.</li></ul><h2 id="b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/iki-bilyenin-egik-merkezi-carpismasi-darbe2d/">İki bilyenin eğik merkezi çarpışması</a></li><li><a href="../ornekler/duran-topa-egik-carpma-darbe2d/">Duran topa eğik çarpma</a></li><li><a href="../ornekler/karsilikli-gelen-iki-diskin-carpismasi-darbe2d/">Karşılıklı gelen iki diskin çarpışması</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p><p class="szlink"><a href="../dinamik-konu-ozeti-sozel-test/">Dinamik Konu Özeti ve Sözel Test</a>: dersin kısa konu özeti, çoktan seçmeli test ve açık uçlu sınav soruları.</p><h2 id="b-ilgili-hesap-araclari">İlgili hesap araçları</h2><ul class="exlinks"><li><a href="../carpisma-momentum-sekme-katsayisi/">Tek Boyutlu Çarpışma: Momentumun Korunumu ve Sekme Katsayısı</a></li><li><a href="../is-enerji-yontemi-yay-surtunme-egik-duzlem/">İş–Enerji Yöntemi: Eğik Düzlemde Kayan Blok, Yay ve Sürtünme</a></li><li><a href="../egik-duzlemde-yuvarlanma-rijit-cisim/">Rijit Cisim: Eğik Düzlemde Kaymadan Yuvarlanma, İvme ve Gerekli Sürtünme</a></li></ul></article><nav class="btoc" aria-label="Bu sayfadaki başlıklar"><b>Bu sayfada</b><ul><li class="t2"><a href="#b-egik-merkezi-darbe">Eğik merkezi darbe</a></li><li class="t3"><a href="#b-ornek-yere-egik-carpan-top">Örnek: yere eğik çarpan top</a></li><li class="t3"><a href="#b-cozum-sirasi">Çözüm sırası</a></li><li class="t3"><a href="#b-bilardo-kurali">Bilardo kuralı</a></li><li class="t3"><a href="#b-sik-yapilan-hatalar">Sık yapılan hatalar</a></li><li class="t2"><a href="#b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</a></li><li class="t2"><a href="#b-ilgili-hesap-araclari">İlgili hesap araçları</a></li></ul></nav></section>
+<ul><li>Sekme katsayısını toplam hızlara uygulamak. e yalnız n bileşenlerine aittir.</li><li>Açıları x ekseninden ölçülmüş sanmak. Araçta açılar n ekseninden ölçülür.</li><li>Enerji kaybını yalnız bir cisim için hesaplamak. İki cismin toplam kinetik enerjisi karşılaştırılır.</li></ul><h2 id="b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/iki-bilyenin-egik-merkezi-carpismasi-darbe2d/">İki bilyenin eğik merkezi çarpışması</a></li><li><a href="../ornekler/duran-topa-egik-carpma-darbe2d/">Duran topa eğik çarpma</a></li><li><a href="../ornekler/karsilikli-gelen-iki-diskin-carpismasi-darbe2d/">Karşılıklı gelen iki diskin çarpışması</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p><p class="szlink"><a href="../dinamik-konu-ozeti-sozel-test/">Dinamik Konu Özeti, Formüller ve Test</a>: dersin kısa konu özeti, çoktan seçmeli test ve açık uçlu sınav soruları.</p><h2 id="b-ilgili-hesap-araclari">İlgili hesap araçları</h2><ul class="exlinks"><li><a href="../carpisma-momentum-sekme-katsayisi/">Tek Boyutlu Çarpışma: Momentumun Korunumu ve Sekme Katsayısı</a></li><li><a href="../is-enerji-yontemi-yay-surtunme-egik-duzlem/">İş–Enerji Yöntemi: Eğik Düzlemde Kayan Blok, Yay ve Sürtünme</a></li><li><a href="../egik-duzlemde-yuvarlanma-rijit-cisim/">Rijit Cisim: Eğik Düzlemde Kaymadan Yuvarlanma, İvme ve Gerekli Sürtünme</a></li></ul></article><nav class="btoc" aria-label="Bu sayfadaki başlıklar"><b>Bu sayfada</b><ul><li class="t2"><a href="#b-egik-merkezi-darbe">Eğik merkezi darbe</a></li><li class="t3"><a href="#b-ornek-yere-egik-carpan-top">Örnek: yere eğik çarpan top</a></li><li class="t3"><a href="#b-cozum-sirasi">Çözüm sırası</a></li><li class="t3"><a href="#b-bilardo-kurali">Bilardo kuralı</a></li><li class="t3"><a href="#b-sik-yapilan-hatalar">Sık yapılan hatalar</a></li><li class="t2"><a href="#b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</a></li><li class="t2"><a href="#b-ilgili-hesap-araclari">İlgili hesap araçları</a></li></ul></nav></section>
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../">Hesap araçları</a> · <a href="../konu-ozetleri/">Konu özetleri</a> · <a href="../ornekler/">Örnek sorular</a> · <a href="../sinavlar/">Sınavlar</a> · <a href="../tablolar/">Tablolar</a></nav><a href="../hakkinda/">Hakkında</a> · <a href="../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
 <script>const SITE=true,BASE="../",START="darbe2d",ADSLOT='';
 function MHS(){
@@ -443,6 +454,6 @@ return {main:['Çarpışma sonrası hızlar',`v₁′ = ${fmt(V1,3)} ; v₂′ =
 steps:[`Bileşenler: v₁ₙ = ${nz(n1,5)}, v₁ₜ = ${nz(t1,5)} ; v₂ₙ = ${nz(n2,5)}, v₂ₜ = ${nz(t2,5)} m/s`,`t doğrultusu: sürtünme yok → her cismin teğet hızı değişmez`,`n doğrultusu momentum: m₁v₁ₙ + m₂v₂ₙ = m₁v₁ₙ′ + m₂v₂ₙ′ ; sekme: v₂ₙ′ − v₁ₙ′ = e(v₁ₙ − v₂ₙ)`,`Çözüm: v₁ₙ′ = ${nz(u1,5)}, v₂ₙ′ = ${nz(u2,5)} m/s`,`Büyüklük: v₁′ = √(v₁ₙ′² + v₁ₜ²) = ${nz(V1,5)} ; v₂′ = ${nz(V2,5)} m/s`]}},
 theory:''});
 NEDEN.darbe2d=[['Bileşenler','Hızlar çarpma doğrultusuna (n) ve ona dik doğrultuya (t) ayrılır.'],['t doğrultusu','Bu yönde kuvvet yoktur.'],['n doğrultusu','Momentum ve sekme bağıntısı yalnız çarpma doğrultusunda yazılır.'],['Çözüm','İki denklem iki bilinmeyen normal hızı verir.'],['Büyüklük','Normal ve teğet bileşenler yeniden birleştirilir.']];
-}</script><script defer src="../ortak.js?v=ba47dbe145"></script><script defer src="../cekirdek.js?v=e0354b2b6f"></script>
+}</script><script defer src="../ortak.js?v=7a220a8b36"></script><script defer src="../cekirdek.js?v=4cb6b0b7d8"></script>
 </body>
 </html>

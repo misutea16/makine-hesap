@@ -364,9 +364,9 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 .szq>li{counter-increment:q}
 .szq>li>p:first-child::before{content:counter(q) ". ";color:var(--co);font-weight:700}
 @media(min-width:760px){.szo{grid-template-columns:1fr 1fr}}
-#szreset{margin-top:6px}
+.szmod{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.szson{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
 .sz .crumb a{color:var(--mut)}
-@media print{.szscore{position:static;box-shadow:none}}
+@media print{.szscore{position:static;box-shadow:none}.szmod,.szson{display:none}}
 /* konu özeti kartları ve bağlantıları */
 .card.szc svg{color:var(--acc)}
 .card small{display:block;font-size:12px;color:var(--co);font-weight:600;margin-top:4px}
@@ -414,6 +414,17 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 @media (max-width:760px){.brandrow{gap:8px}.araac+.tema+.mnu{margin-left:0}}
 @media (max-width:480px){.mnu{padding:8px 0;width:42px}.mnu i{margin:0}.mnu b{display:none}}
 @media (max-width:345px){.tema{display:none}}
+/* konu özetlerindeki formül tabloları */
+.fmt{width:100%;border-collapse:collapse;margin:4px 0 20px}
+.fmt th,.fmt td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px;line-height:1.5}
+.fmt thead th{font-size:13px;font-weight:600;color:var(--mut);padding-bottom:6px}
+.fmt tbody th{width:25%;font-weight:500}
+.fmt .fm{width:45%;font-size:16px;font-weight:500}
+.fmt .fm span{display:inline-block;margin-right:6px}
+.fmt td:last-child{padding-right:0;font-size:14px;color:var(--mut)}
+#szformul h3{margin:22px 0 2px}
+@media (max-width:640px){.fmt thead{display:none}.fmt tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}.fmt tbody th,.fmt td,.fmt .fm{display:block;width:auto;padding:1px 0;border:0}.fmt td:empty{display:none}.fmt .fm{font-size:16.5px}}
+@media print{body.fyaz .sz>*:not(h1):not(#szformul){display:none!important}body.fyaz #szformul>p,body.fyaz #szformul>h2,body.fyaz .cerez{display:none!important}.fmt tr{break-inside:avoid}.fmt th,.fmt td{padding:3px 10px 3px 0;font-size:10.5pt}.fmt a{color:inherit;text-decoration:none}}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -421,7 +432,7 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <main id="app"><div class="ttl"><p class="crumb"><a href="../../ornekler/">Örnek sorular</a> › Mekanik Titreşimler › <a href="../../sonumlu-serbest-titresim-tek-serbestlik/">Sönümlü serbest titreşim</a></p><h1>Başlangıç hızıyla bırakılan sönümlü sistem</h1></div>
 <div class="exwrap"><section class="exq"><h2>Soru</h2><p class="qtext">Kütlesi 25 kg ve yay katsayısı 18 kN/m olan bir sistemin sönüm oranı 0,04. Kütle denge konumundan 6 mm uzaklaştırılıp 120 mm/s hızla bırakılıyor. Doğal frekansı, sönümlü frekansı, logaritmik azalmayı ve ilk genliği hesapla.</p><div class="qgrid"><div class="qbox"><h3>Verilenler</h3><ul><li><span>Kütle</span><b>m = 25 kg</b></li><li><span>Yay katsayısı</span><b>k = 18.000 N/m</b></li><li><span>Sönüm girişi</span><b>Sönüm oranı ζ</b></li><li><span>Sönüm oranı</span><b>ζ = 0,04</b></li><li><span>x(0)</span><b>6 mm</b></li><li><span>ẋ(0)</span><b>120 mm/s</b></li></ul></div><div class="qbox"><h3>İstenenler</h3><ul class="want"><li><span>Doğal frekans</span><b>f<sub>n</sub> = ?</b></li><li><span>Sönümlü frekans</span><b>ω<sub>d</sub> = ?</b></li><li><span>Logaritmik azalma</span><b>δ = ?</b></li><li><span>Genlik (t = 0)</span><b>?</b></li></ul></div></div><p class="tip">Önce kendin çözmeyi dene. Takılırsan aşağıdan çözüme bak.</p></section>
 <details class="sol"><summary><span class="c">Çözümü göster</span><span class="o">Çözümü gizle</span></summary><section><h2>Çözüm</h2><ol class="stp"><li><div class="eqs"><div class="eqg"><span class="l">ωₙ</span><span class="r">= √(k/<wbr>m)</span><span class="l"></span><span class="r">= √(18.000/<wbr>25)</span><span class="l"></span><span class="r">= <b>26,8328 rad/<wbr>s</b></span></div><div class="eqg"><span class="l"><span class="ar">⇒</span> fₙ</span><span class="r">= <b>4,2706 Hz</b></span></div></div></li><li><div class="eqs"><div class="eqg"><span class="l">c<sub>c</sub></span><span class="r">= 2√(km)</span><span class="l"></span><span class="r">= <b>1.341,64 N·<wbr>s/<wbr>m</b></span></div><div class="eqg"><span class="l">ζ</span><span class="r">= c/<wbr>c<sub>c</sub></span><span class="l"></span><span class="r">= <b>0,04</b></span></div><div class="eqn"><span class="ar">⇒</span> Eksik sönümlü (salınımlı)</div></div></li><li><div class="eqs"><div class="eqg"><span class="l">ω<sub>d</sub></span><span class="r">= ωₙ√(1 − ζ²)</span><span class="l"></span><span class="r">= <b>26,8113 rad/<wbr>s</b></span></div></div></li><li><div class="stt">Cevap</div><p class="why">Salınım sönümlü frekansta olur, genliği üstel olarak azalır.</p><div class="eqs"><div class="eqg"><span class="l">x(t)</span><span class="r">= e<sup>−ζωₙt</sup>[x₀cos ω<sub>d</sub> t + (ẋ₀ + ζωₙx₀)/<wbr>ω<sub>d</sub> · sin ω<sub>d</sub> t]</span></div></div></li><li><div class="stt">Logaritmik azalma</div><p class="why">Ardışık iki tepe ölçülerek sönüm oranı deneyle bulunabilir.</p><div class="eqs"><div class="eqg"><span class="l">δ</span><span class="r">= ln(xₙ/<wbr>xₙ₊₁)</span><span class="l"></span><span class="r">= 2πζ/<wbr>√(1 − ζ²)</span><span class="l"></span><span class="r">= <b>0,2515 (ardışık genlik oranı 1,2860)</b></span></div></div></li></ol><h3>Cevap</h3><ul class="anslist"><li>Faz: <b>Eksik sönümlü (salınımlı)</b></li><li>Doğal frekans, f<sub>n</sub>: <b>4,2706 Hz</b></li><li>Sönümlü frekans, ω<sub>d</sub>: <b>26,8113 rad/s</b></li><li>Logaritmik azalma, δ: <b>0,2515</b></li><li>Genlik (t = 0): <b>7,632 mm</b></li></ul><div class="fig" id="exfig"><svg id="exsvg" role="img" aria-label="Serbest titreşim cevabı ve üstel sönüm zarfı."></svg></div><p class="figcap" id="excap">Serbest titreşim cevabı ve üstel sönüm zarfı.</p><p><button class="btn pri" type="button" data-ex="serbest:1">Bu değerlerle araçta aç</button></p></section></details>
-<p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../mekanik-titresimler-konu-ozeti-sozel-test/">Mekanik Titreşimler Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/logaritmik-azalma-ile-sonum-oraninin-deneysel-bulunmasi-serbest/">← Logaritmik azalma ile sönüm oranının deneysel bulunması</a><a class="btn" href="../../ornekler/dengesiz-kutleli-makinenin-titresim-izolasyonu-zorlanmis/">Dengesiz kütleli makinenin titreşim izolasyonu →</a></nav></div></main>
+<p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../mekanik-titresimler-konu-ozeti-sozel-test/">Mekanik Titreşimler Konu Özeti, Formüller ve Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/logaritmik-azalma-ile-sonum-oraninin-deneysel-bulunmasi-serbest/">← Logaritmik azalma ile sönüm oranının deneysel bulunması</a><a class="btn" href="../../ornekler/dengesiz-kutleli-makinenin-titresim-izolasyonu-zorlanmis/">Dengesiz kütleli makinenin titreşim izolasyonu →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
 <script>const SITE=true,BASE="../../",START="ornek-serbest-2",ADSLOT='';
@@ -447,6 +458,6 @@ cap:'Serbest titreşim cevabı ve üstel sönüm zarfı.',draw(W,H){const P=[],E
 theory:''});
 NEDEN.serbest=[['Cevap','Salınım sönümlü frekansta olur, genliği üstel olarak azalır.'],['Logaritmik azalma','Ardışık iki tepe ölçülerek sönüm oranı deneyle bulunabilir.']];
 EX.serbest=[];EX.serbest[1]={"t":"Başlangıç hızıyla bırakılan sönümlü sistem","v":{"m":25,"k":18000,"gs":"Sönüm oranı ζ","z":0.04,"x0":6,"v0":120}};
-}</script><script defer src="../../ortak.js?v=ba47dbe145"></script><script defer src="../../cekirdek.js?v=e0354b2b6f"></script>
+}</script><script defer src="../../ortak.js?v=7a220a8b36"></script><script defer src="../../cekirdek.js?v=4cb6b0b7d8"></script>
 </body>
 </html>

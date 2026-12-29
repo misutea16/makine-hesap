@@ -364,9 +364,9 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 .szq>li{counter-increment:q}
 .szq>li>p:first-child::before{content:counter(q) ". ";color:var(--co);font-weight:700}
 @media(min-width:760px){.szo{grid-template-columns:1fr 1fr}}
-#szreset{margin-top:6px}
+.szmod{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 4px}.szson{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}
 .sz .crumb a{color:var(--mut)}
-@media print{.szscore{position:static;box-shadow:none}}
+@media print{.szscore{position:static;box-shadow:none}.szmod,.szson{display:none}}
 /* konu özeti kartları ve bağlantıları */
 .card.szc svg{color:var(--acc)}
 .card small{display:block;font-size:12px;color:var(--co);font-weight:600;margin-top:4px}
@@ -414,6 +414,17 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 @media (max-width:760px){.brandrow{gap:8px}.araac+.tema+.mnu{margin-left:0}}
 @media (max-width:480px){.mnu{padding:8px 0;width:42px}.mnu i{margin:0}.mnu b{display:none}}
 @media (max-width:345px){.tema{display:none}}
+/* konu özetlerindeki formül tabloları */
+.fmt{width:100%;border-collapse:collapse;margin:4px 0 20px}
+.fmt th,.fmt td{padding:9px 14px 9px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:15px;line-height:1.5}
+.fmt thead th{font-size:13px;font-weight:600;color:var(--mut);padding-bottom:6px}
+.fmt tbody th{width:25%;font-weight:500}
+.fmt .fm{width:45%;font-size:16px;font-weight:500}
+.fmt .fm span{display:inline-block;margin-right:6px}
+.fmt td:last-child{padding-right:0;font-size:14px;color:var(--mut)}
+#szformul h3{margin:22px 0 2px}
+@media (max-width:640px){.fmt thead{display:none}.fmt tr{display:block;padding:9px 0;border-bottom:1px solid var(--line)}.fmt tbody th,.fmt td,.fmt .fm{display:block;width:auto;padding:1px 0;border:0}.fmt td:empty{display:none}.fmt .fm{font-size:16.5px}}
+@media print{body.fyaz .sz>*:not(h1):not(#szformul){display:none!important}body.fyaz #szformul>p,body.fyaz #szformul>h2,body.fyaz .cerez{display:none!important}.fmt tr{break-inside:avoid}.fmt th,.fmt td{padding:3px 10px 3px 0;font-size:10.5pt}.fmt a{color:inherit;text-decoration:none}}
 </style><script data-goatcounter="https://makinehesap.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
@@ -452,6 +463,6 @@ steps:[`Piston alanı: A₁ = π·D²/4 = π·${nn(v.D)}²/4 = ${fmt(A1,1)} mm²
 cap:'Silindirin ölçekli kesiti. Mavi taraf itmede, turuncu taraf çekmede basınçlanır.',draw(W,H){const k=Math.min((H-130)/v.D,1.4),D=v.D*k,d=v.d*k,cy=H/2-6,x0=54,x1=W*.68,xp=x0+(x1-x0)*.46,pt=Math.max(12,D*.18);return dk10(x0,cy-D/2,xp-x0,D,'var(--l1)','none')+dk10(xp+pt,cy-D/2,x1-xp-pt,D,'var(--l2)','none')+`<rect x="${x0}" y="${cy-D/2}" width="${x1-x0}" height="${D}" fill="none" stroke="var(--ink)" stroke-width="5"/>`+dk10(xp,cy-D/2+2,pt,D-4,'var(--mut)','var(--ink)')+dk10(xp+pt,cy-d/2,W-110-xp-pt,d,'var(--bg)','var(--ink)')+ok10(x0+26,cy-D/2-34,x0+26,cy-D/2-4,'var(--co)')+lbl(x0+36,cy-D/2-20,W<520?'yağ':'itmede yağ girişi')+ok10(x1-26,cy-D/2-4,x1-26,cy-D/2-34,'var(--hot)')+lbl(x1-36,cy-D/2-20,W<520?'dönüş':'tanka dönüş','end')+ok10(W-104,cy,W-52,cy)+lbl(W-100,cy-14,'F_i = '+fmt(F1,0)+' kN')+lbl((x0+xp)/2,cy+5,'A₁','middle')+lbl((xp+pt+x1)/2,cy+D/2-Math.max(6,(D-d)/4-5),'A₂','middle')+lbl(W/2,cy+D/2+26,`D = ${nn(v.D)} mm · d = ${nn(v.d)} mm · strok ${nn(v.s)} mm`,'middle')+lbl(W/2,cy+D/2+46,`itme ${fmt(v1,3)} m/s · çekme ${fmt(v2,3)} m/s`,'middle')}}},
 theory:''});
 NEDEN.hidrolik=[['Piston alanı','İtmede yağ pistonun tamamına basar.'],['Halka alan','Çekmede mil kesiti basınç almaz; piston alanından düşülür.'],['Basınç','Alan mm² olduğu için basınç N/mm²’ye çevrilir: 10 bar = 1 N/mm².'],['İtme kuvveti','Basınç alanla çarpılır; keçe sürtünmesi verimle düşülür.'],['Çekme kuvveti','Aynı basınç daha küçük olan halka alana etkir.'],['İlerleme hızı','Pompanın verdiği yağ pistonun önünde yer açar; hız, debinin alana bölümüdür.'],['Geri dönüş hızı','Alan küçük olduğu için aynı debi pistonu daha hızlı geri çeker.'],['Tank hattı debisi','Çekmede pistonun öbür yanındaki büyük hacim boşalır; dönüş hattından pompa debisinden çok yağ geçer.'],['Hidrolik güç','Akışkanın gücü basınçla debinin çarpımıdır; 600, bar ve L/dk birimlerinden gelir.'],['Motor gücü','Pompadaki kaçak ve sürtünme yüzünden motor daha çok güç vermelidir.']];
-}</script><script defer src="../ortak.js?v=ba47dbe145"></script><script defer src="../cekirdek.js?v=e0354b2b6f"></script>
+}</script><script defer src="../ortak.js?v=7a220a8b36"></script><script defer src="../cekirdek.js?v=4cb6b0b7d8"></script>
 </body>
 </html>
