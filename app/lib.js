@@ -5,16 +5,44 @@ const fmt=(x,d=3)=>!isFinite(x)?'—':x.toLocaleString('tr-TR',{minimumFractionD
 const sig=(x,n=4)=>{if(!isFinite(x))return '—';if(x===0)return '0';const a=Math.abs(x);if(a>=1e6||a<1e-3){const e=Math.floor(Math.log10(a));return fmt(x/10**e,Math.max(0,n-2))+'×10'+sup(e)}const d=Math.max(0,n-1-Math.floor(Math.log10(a)));return fmt(x,Math.min(d,6))};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* Alt indis: "w_net", "T_∞", "R_p0,2", "G_cG_p" gibi gösterimleri <sub> ile yazar (metin önce kaçışlanır). */
-const SBRE=/([A-Za-zÇĞİÖŞÜçğıöşüΑ-Ωα-ωΔ∆∞′])_(p0,2|[A-Z0-9]+(?![a-zçğıöşü])|[A-Z][a-zçğıöşü0-9]+|[a-zçğıöşü0-9]+|[α-ωΑ-Ω∞])/g;
-const sbx=h=>h.replace(SBRE,'$1<sub>$2</sub>');
-const sb=s=>sbx(esc(s));
+/* Metne ham JS sayısı olarak giren ondalık noktayı virgüle çevirir. Binlik ayraç (12.000), cıvata sınıfı (8.8) ve çelik malzeme numarası (1.0503, 0.6025) olduğu gibi kalır. */
+const TRKAL=/^(?:3\.6|4\.[68]|5\.[68]|6\.8|8\.8|9\.8|10\.9|12\.9|1\.\d{4}|0\.[6-9]\d{3})$/;
+const trn=s=>String(s).replace(/(^|[^\p{L}\d.,])(\d+)\.(\d+)(?![.,]?\d)/gu,(m,p,a,b)=>(b.length===3&&a!=='0')||TRKAL.test(a+'.'+b)?m:p+a+','+b);
+/* Yazım: "2,67 %" → "%2,67", "+ -3" → "− 3", sayı önündeki kısa çizgi → eksi işareti. */
+const dzl=s=>/[%-]/.test(s)?s.replace(/(\d[\d.,]*)\s%(?![\d\p{L}])/gu,'%$1').replace(/%[-−](?=\d)/g,'−%').replace(/\+ [-−](?=\d)/g,'− ').replace(/(^|[\s(\[=;:·×\/|,≈→<>])-(?=%?\d)/g,'$1−'):s;
+/* Sonuç kutusunda yüzde işareti Türkçe yazımdaki gibi sayının önünde durur. */
+const yzd=(t,u,c='')=>u==='%'&&/\d/.test(t)?t.replace(/^([-−]?)/,(m,e)=>(e?'−':'')+'<small class="on">%</small>'):t+(u?`<small>${esc(u)}</small>`:'');
+const trHTML=h=>h.replace(/>([^<>]+)</g,(m,t)=>/\d\.\d/.test(t)?'>'+dzl(trn(t))+'<':'>'+dzl(t)+'<');
+/* Beş ve daha çok basamaklı ayraçsız tam sayılara binlik nokta koyar (30000 N → 30.000 N); standart numaraları (ISO 14040) korunur. */
+const binlik=s=>s.replace(/(^|[^\p{L}\d.,\/#])(\d{5,})(?![.,]?\d)/gu,(m,p,a,i)=>/(?:ISO|DIN|EN|TS|IEC|AISI|SAE|ASTM)\s?$/.test(s.slice(0,i)+p)?m:p+a.replace(/\B(?=(\d{3})+$)/g,'.'));
+const exMetin=h=>bicim(h.replace(/>([^<>]+)</g,(m,t)=>/\d\.\d|\d{5}/.test(t)?'>'+dzl(binlik(trn(t)))+'<':'>'+dzl(t)+'<'));
+/* Düz yazılmış simgeleri (Ft, σa, Rm…) ekranda gerçek alt indisle gösterir; liste araca özeldir, çünkü "Re" bir araçta akma dayanımı, ötekinde Reynolds sayısıdır. */
+const SIMGE={boru:'Hp hL',isi:'Th,g Th,ç Tc,g Tc,ç cp,h cp,c Cmin Cmax Cr Ch Cc Th Tc cp ṁh ṁc',cevrim:'cp cv wnet Ẇnet',rankine:'wnet Ẇnet hf hfg',buhar:'hf hg hfg sf sg sfg uf ug ufg vf vg vfg',kesit:'Wx Wy Ix Iy Wp',mil:'As Sp Sy',civata:'As Sp Fp Fi Fb Fm Fa σb',yorulma:'σa σm σD σmax σmin σort τa τm τD τmax τmin Rm Re Rz Kt Kf βk',milyor:'σa σm σD σmax τa τm Rm Re Rz Kt,eğ Kt,bur Kt,τ Kt Kf βk,τ βk Ma Mm Ta Tm Ft',rulman:'Fr Fa',kama:'Ft Kt Re',disli:'Ft Fr Fn Fa Rm Re Kt,τ Kt Kf βk,τ βk σa σm σD τa τm Ma Mm Ta Tm Wp',yay:'Rm',kaynak:'Re Rm',kaynakek:'Re Ft',burkulma:'Re Lk',kap:'Di Re σr σL ri ro',mohr:'σx σy σort τmax τx τxy θp',ozdeger:'σx σy τxy',celik:'Re Rm',kafes:'Fx Fy',fem2d:'Fx Fy',kuvvet3b:'Fx Fy Fz Mx My Mz',kablo3b:'Fx Fy Fz',isenerji:'Fx',bileske:'Fx Fy Fz',dirsek:'Fx Fy Fz',vektor:'Ax Ay Az Bx By Bz',duvar:'Pv',psiko:'Pv',cozelti:'Ka',kanatcik:'Lc Lk'};
+const simRe={};const simBul=id=>SIMGE[id]?(simRe[id]=simRe[id]||new RegExp('(^|[^\\p{L}\\d_])('+SIMGE[id].split(' ').sort((a,b)=>b.length-a.length).join('|')+')(?![\\p{L}\\d_])','gu')):null;
+const simge=(id,h)=>{const re=simBul(id);if(!re)return h;let sv=0,et=0;return h.split(/(<[^>]*>)/).map(p=>{if(p[0]==='<'){if(/^<svg\b/.test(p))sv++;else if(p==='</svg>')sv--;else if(/^<(option|title)\b/.test(p))et++;else if(/^<\/(option|title)>/.test(p))et--;return p}return et||!p?p:p.replace(re,(m,a,b)=>sv?a+altS(b[0]+'_'+b.slice(1)):a+b[0]+'<sub>'+b.slice(1)+'</sub>')}).join('')};
+const SBRE=/([\p{L}\u0307\u0304Δ∆∞′″)\]])_(?:\{([^{}]*)\}|((?:p0,2|[A-Z0-9]+(?![a-zçğıöşü])|[A-Z][a-zçğıöşü0-9]+|[a-zçğıöşü0-9]+|[α-ωΑ-Ω∞∥⊥])(?:,[\p{L}∞\d]+)?))/gu;
+const sbx=h=>h.includes('_')?h.replace(SBRE,(m,a,b,c)=>a+'<sub>'+(b===undefined?c:b)+'</sub>'):h;
+/* Üs: e^(−t/τ), r^0,4, d^2 gibi yazımlar <sup> olur. */
+const USRE=/\^(?:\(((?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\)|([−-]?\d+(?:[.,]\d+)?|[½⅓¼⅔¾⅕⅖⅗⅘⅜⅝⅞]|[A-Za-zα-ω]+))/g;
+const usx=h=>h.includes('^')?h.replace(USRE,(m,a,b)=>'<sup>'+(a===undefined?b:usx(a))+'</sup>'):h;
+const sb=s=>sbx(usx(esc(s)));
 /* Denklem satırı: yalnız "·" ve "/" sonrasında satır kırılabilir; sayıların ortası bölünmez. */
-const eqb=s=>sbx(esc(s).replace(/([·\/])(?=\S)/g,'$1<wbr>'));
+/* Hazır HTML'deki görünen yazıda kalan "w_net", "e^(−bt)" gibi gösterimleri çevirir; etiketlere, SVG'ye, <code> ve <option> içine dokunmaz. */
+const US2=/\^(?:\(((?:[^()\uE002]|\((?:[^()\uE002]|\([^()\uE002]*\))*\))*)\)|([−-]?\d+(?:[.,]\d+)?|[½⅓¼⅔¾⅕⅖⅗⅘⅜⅝⅞]|[A-Za-zα-ω]+))/g;
+const us2=x=>x.replace(US2,(m,a,b)=>'<sup>'+(a===undefined?b:us2(a))+'</sup>');
+const svgUs=t=>t.replace(US2,(m,a,b)=>'<tspan dy="-5" font-size=".78em">'+(a===undefined?b:a)+'</tspan><tspan dy="5">\u200b</tspan>');
+const svgAlt=h=>h.replace(/(<text\b[^>]*>)([^<]*[_^][^<]*)(<\/text>)/g,(m,a,t,c)=>a+svgUs(altS(t))+c);
+const bicim=h=>{const T=[],s=h.replace(/<svg[\s\S]*?<\/svg>|<(option|title|textarea|script|style|code|pre)\b[\s\S]*?<\/\1>|<[^>]*>/g,m=>{T.push(m[1]==='s'&&m[2]==='v'?svgAlt(m):m);return (/^<\/?(?:sub|sup|i|b|em|strong|wbr|var)\b/.test(m)?'\uE000':'\uE002')+(T.length-1)+'\uE001'});return /[\^_]/.test(h)?sbx(us2(s)).replace(/[\uE000\uE002](\d+)\uE001/g,(m,i)=>T[i]):h};
+const eqb=s=>sbx(usx(esc(s)).replace(/<sup>.*?<\/sup>|([·\/])(?=[^\s>])/g,(m,a)=>a?a+'<wbr>':m));
+/* Canlı grafikteki (svg içi) yazılarda araca özel simge ve alt çizgi gösterimi */
+const cizim=(id,h)=>svgAlt(simge(id,'<svg>'+h+'</svg>')).slice(5,-6);
+/* CO2 → CO₂ */
+const kfs=f=>String(f).replace(/([A-Za-z)])(\d+)/g,(m,a,d)=>a+d.split('').map(c=>'₀₁₂₃₄₅₆₇₈₉'[c]).join(''));
 const num=v=>parseFloat(String(v).replace(/\s/g,'').replace(',','.'));
 const ax=(v,lo,hi,a,b,log)=>log?a+(Math.log10(v)-Math.log10(lo))/(Math.log10(hi)-Math.log10(lo))*(b-a):a+(v-lo)/(hi-lo)*(b-a);
 const decades=(lo,hi)=>{const o=[];for(let e=Math.floor(Math.log10(lo));e<=Math.ceil(Math.log10(hi));e++)if(10**e>=lo*.999&&10**e<=hi*1.001)o.push(e);return o};
 const nice=(lo,hi,n=5)=>{const r=hi-lo||1,s0=r/n,p=10**Math.floor(Math.log10(s0)),m=s0/p,st=(m<1.5?1:m<3?2:m<7?5:10)*p,o=[];for(let t=Math.ceil(lo/st)*st;t<=hi+st*1e-9;t+=st)o.push(+t.toFixed(10));return o};
-const altS=s=>s.replace(/_([\p{L}\d]+)/gu,'<tspan dy="4" font-size=".78em">$1</tspan><tspan dy="-4">\u200b</tspan>');
+const altS=s=>s.replace(/_([\p{L}\d∞]+(?:,[\p{L}\d∞]+)?)/gu,'<tspan dy="4" font-size=".78em">$1</tspan><tspan dy="-4">\u200b</tspan>');
 const lbl=(x,y,t,anchor='start',ink)=>`<text x="${x}" y="${y}" text-anchor="${anchor}"${ink?` style="fill:${ink};font-weight:600"`:''}>${altS(esc(t))}</text>`;
 const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="7" fill="var(--acc)" stroke="var(--bg)" stroke-width="3"/>`;
 const pathOf=pts=>pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+','+p[1].toFixed(1)).join('');
@@ -81,130 +109,128 @@ const tmax=P<=p23(863.15)?1073.15:bisect(t=>p23(t)-P,623.15,863.15);if(val>reg2(
 function topSplit(s,sep){const out=[];let d=0,cur='';for(let i=0;i<s.length;i++){const c=s[i];if('([{'.includes(c))d++;else if(')]}'.includes(c))d=Math.max(0,d-1);if(d===0&&s.startsWith(sep,i)){out.push(cur);cur='';i+=sep.length-1;continue}cur+=c}out.push(cur);return out.map(x=>x.trim()).filter(x=>x!=='')}
 function stepParts(s){let title='',rest=s;const m=s.match(/^([^=:;]{1,48}?):\s(.+)$/);if(m&&!/[=<>≥≤]/.test(m[1])){title=m[1].trim();rest=m[2];if(/^\d+$/.test(title))title='Durum '+title}
 rest=rest.replace(/ \(kontrol: (.+?)\)(?=$| ; )/g,' ; Kontrol: $1');const rows=[];for(const part of topSplit(rest,' ; ')){topSplit(part,' → ').forEach((seg,j)=>{for(const sub of topSplit(seg,', ').reduce((a,x)=>{(a.length&&!/\s=\s/.test(x))?a[a.length-1]+=', '+x:a.push(x);return a},[])){const ch=topSplit(sub,' = ');rows.push({arrow:j>0&&!rows._f,ch});rows._f=j>0}rows._f=false})}return {title,rows}}
-function stepsHTML(steps){return `<ol class="stp">${steps.map(s=>{const {title,rows}=stepParts(s);return `<li>${title?`<div class="stt">${sb(title)}</div>${stepWhy(title)?`<p class="why">${sb(stepWhy(title))}</p>`:''}`:''}<div class="eqs">${rows.map(r=>{if(r.ch.length<2)return `<div class="eqn">${r.arrow?'<span class="ar">⇒</span> ':''}${eqb(r.ch[0])}</div>`;const last=r.ch.length-1;return `<div class="eqg">${r.ch.slice(1).map((p,i)=>`<span class="l">${i===0?`${r.arrow?'<span class="ar">⇒</span> ':''}${sb(r.ch[0])}`:''}</span><span class="r">=\u00a0${i+1===last&&(last>1||/^[−-]?[\d.,]+(×10\S*)?( [^\s=()·+−]+)?$/.test(p))?`<b>${eqb(p)}</b>`:eqb(p)}</span>`).join('')}</div>`}).join('')}</div></li>`}).join('')}</ol>`}
+/* Sondaki sıfırlar: "3,000·20,00" binlik sanılmasın diye "3·20" yazılır; sonuçta yalnız tamamı sıfır olan kesir atılır (20,00 → 20, 60,0 kalır). */
+const srf=s=>s.replace(/(\d),(\d*?)0+(?!\d)/g,(m,a,b)=>b?a+','+b:a),srf0=s=>s.replace(/(\d),00+(?!\d)/g,'$1');
+function stepsHTML(steps,id){return `<ol class="stp">${steps.map(s=>{const {title,rows}=stepParts(s);return `<li>${title?`<div class="stt">${sb(srf(title))}</div>${stepWhy(title,id)?`<p class="why">${sb(stepWhy(title,id))}</p>`:''}`:''}<div class="eqs">${rows.map(r=>{if(r.ch.length<2)return `<div class="eqn">${r.arrow?'<span class="ar">⇒</span> ':''}${eqb(srf(r.ch[0]))}</div>`;const last=r.ch.length-1;return `<div class="eqg">${r.ch.slice(1).map((p,i)=>`<span class="l">${i===0?`${r.arrow?'<span class="ar">⇒</span> ':''}${sb(srf(r.ch[0]))}`:''}</span><span class="r">=\u00a0${i+1===last&&(last>1||/^[−-]?[\d.,]+(×10\S*)?( [^\s=()·+−]+)?$/.test(p))?`<b>${eqb(srf0(p))}</b>`:eqb(srf(p))}</span>`).join('')}</div>`}).join('')}</div></li>`}).join('')}</ol>`}
 
 function cmpHTML(c){return c?`<section class="cmp"><h3>${sb(c.title)}</h3><div class="scroll"><table class="dtab"><thead><tr>${c.head.map(h=>`<th>${sb(h)}</th>`).join('')}</tr></thead><tbody>${c.rows.map(r=>`<tr>${r.map((x,i)=>i?`<td>${sb(x)}</td>`:`<th scope="row">${sb(x)}</th>`).join('')}</tr>`).join('')}</tbody></table></div><p class="figcap">${esc(c.note)}</p></section>`:''}
 const STEPWHY=[
-[/^Durum 1 \(.*doymuş sıvı/,'Pompa girişinde su kondenserden doymuş sıvı olarak çıkar; h ve v değerleri bu basınçtaki doyma tablosundan okunur.'],
-[/^Durum 1 \(Doymuş buhar/,'Kompresöre giren soğutucu akışkan evaporatörden doymuş buhar olarak çıkar; h₁ ve s₁ doyma tablosundan alınır.'],
-[/^Durum 3 \(Doymuş sıvı/,'Kondenser çıkışında akışkan doymuş sıvıdır; kısılma vanası sabit entalpili olduğundan h₄ = h₃ olur.'],
-[/^Durum 3 \(.*ısıtıcı çıkışı/,'Açık besleme suyu ısıtıcısından su, ısıtıcı basıncında doymuş sıvı olarak çıkar.'],
-[/^Durum \d+ \(.*kızgın buhar|^Durum 5 \(\d/,'Türbin girişi: basınç ve sıcaklık bilindiği için h ve s kızgın buhar tablosundan okunur.'],
-[/^Durum 5 \(ara ısıtma/,'Buhar kazana geri gönderilip yeniden ısıtılır; bu durumun h ve s değeri kızgın buhar tablosundan okunur.'],
-[/^Durum 6 \(buhar alma/,'Türbinden ısıtıcı basıncında buhar çekilir; izentropik genişleme (s₆ = s₅) kabulüyle h₆ bulunur.'],
-[/^Durum 7 \(kondenser/,'Son genişleme kondenser basıncına kadar izentropiktir; s₇ = s₅ ile kuruluk derecesi ve h₇ hesaplanır.'],
-[/^Pompa( \d)?$|^Pompa işi/,'Pompa sıvıyı sıkıştırır; sıvı neredeyse sıkıştırılamaz olduğundan iş w = v·ΔP ile bulunur.'],
-[/^Pompa gücü/,'Akışkanı yükseltmek ve kayıpları yenmek için gereken güç: debi × toplam basınç farkı, pompa verimine bölünür.'],
-[/^Türbin( \(|$)|^Türbin işi/,'Türbinde buhar genişler; izentropik çıkış hali bulunur, gerçek çıkış türbin verimi ile düzeltilir.'],
-[/^Giren ısı ve türbin işi|^Verilen ısı|^Toplam verilen ısı/,'Kazanda (veya yanmada) akışkana verilen ısı, giriş ve çıkış entalpileri farkıdır.'],
-[/^Çıkan ısı ve net iş|^Net iş/,'Net iş = türbin işi − pompa/kompresör işi; atılan ısı kondenserde (soğutucuda) çevreye verilir.'],
-[/^Verim ve buhar debisi/,'Verim bulunduktan sonra istenen net güç için gerekli buhar debisi ṁ = Ẇnet / wnet ile hesaplanır.'],
-[/^Isıl verim|^Verim( |$)/,'Verim = elde edilen net iş / harcanan ısı. Ne kadar enerjinin işe dönüştüğünü gösterir.'],
-[/^Isıtıcı enerji dengesi/,'Açık ısıtıcıda karışım olur; enerji dengesinden türbinden çekilmesi gereken buhar oranı (y) bulunur.'],
-[/^Kızgın buhar/,'Verilen sıcaklık doyma sıcaklığından büyük olduğu için su kızgın buhardır; değerler kızgın buhar tablosundan okunur.'],
-[/^Sıkıştırılmış sıvı/,'Sıcaklık doyma sıcaklığından küçük, yani su sıkıştırılmış sıvıdır; özellikler sıkıştırılmış sıvı tablosundan alınır.'],
-[/^Bu basınçta doyma/,'Önce verilen basıncın doyma sıcaklığı bulunur; T bu değerle karşılaştırılarak fazın ne olduğu anlaşılır.'],
-[/^Entalpi|^Özgül hacim/,'Faz belli olduktan sonra kuruluk derecesi ile karışım özellikleri: y = yf + x·yfg.'],
-[/^1→2 (izentropik )?sıkıştırma/,'Sıkıştırma izentropik kabul edilir: T₂ = T₁·r^(k−1), P₂ = P₁·r^k bağıntıları kullanılır.'],
-[/^2→3 sabit hacimde/,'Otto çevriminde yanma piston üst ölü noktadayken çok hızlı olur, bu yüzden ısı sabit hacimde verilir.'],
-[/^2→3 sabit basınçta|^3→4 sabit basınçta/,'Dizel çevriminde yakıt püskürtülürken piston aşağı iner; ısı sabit basınçta verilir, hacim kesme oranı kadar artar.'],
-[/^3→4 (izentropik )?genişleme|^4→5 izentropik/,'Genişleme izentropik kabul edilir; sıcaklık hacim oranının (k−1). kuvveti ile düşer.'],
-[/^4→1 sabit hacimde|^5→1 sabit hacimde/,'Egzoz zamanı sabit hacimde ısı atımı olarak modellenir: q_çıkan = cv·(T_son − T₁).'],
-[/^Net iş ve ortalama efektif basınç/,'Ortalama efektif basınç (OEB), net işin strok hacmine bölümüdür; motorları karşılaştırmak için kullanılır.'],
-[/^Kompresör ve türbin işi/,'Brayton çevriminde kompresör işi türbin işinin bir kısmını tüketir; aradaki fark net iştir.'],
-[/^COP/,'Soğutma tesir katsayısı = çekilen ısı / harcanan iş. 1’den büyük olabilir, verim değildir.'],
-[/^İkinci yasa verimi/,'Gerçek verimin, aynı sıcaklıklar arasında çalışan Carnot (tersinir) verimine oranıdır.'],
-[/^Reynolds sayısı/,'Reynolds sayısı akışın laminer (Re < 2300) mı türbülanslı mı olduğunu söyler; sürtünme katsayısı formülü buna göre seçilir.'],
-[/^Sürtünme katsayısı \(laminer/,'Laminer akışta sürtünme katsayısı yalnız Re’ye bağlıdır: f = 64/Re.'],
-[/^Sürtünme katsayısı \(Colebrook/,'Türbülanslı akışta f hem Re hem bağıl pürüzlülüğe bağlıdır; Colebrook denklemi iteratif çözülür (Moody diyagramıyla aynı sonuç).'],
-[/^Bağıl pürüzlülük/,'Pürüzlülüğün boru çapına oranı ε/D; Moody diyagramında hangi eğrinin kullanılacağını belirler.'],
-[/^Ortalama hız/,'Ortalama hız debinin kesit alanına bölünmesiyle bulunur: V = Q / A.'],
-[/^Sürtünme kaybı/,'Darcy–Weisbach denklemi: borudaki sürtünme kaybı boy/çap oranı ve dinamik basınçla orantılıdır.'],
-[/^Yerel kayıplar/,'Dirsek, vana gibi elemanların kaybı K katsayısı × V²/2g ile bulunur ve sürtünme kaybına eklenir.'],
-[/^Toplam kayıp|^Toplam direnç/,'Seri bağlı kayıplar/dirençler toplanır; toplam değer sistemin ihtiyacını belirler.'],
-[/^Debi|^Süreklilik/,'Kütle korunumu: sürekli akışta her kesitten geçen debi aynıdır, ρ·A·V = sabit.'],
-[/^Bernoulli/,'Sürtünmesiz akışta bir akım çizgisi boyunca basınç + kinetik + potansiyel enerji toplamı sabittir.'],
-[/^x yönü momentum|^z yönü momentum/,'Kontrol hacmine momentum denklemi uygulanır: dış kuvvetler toplamı = çıkan − giren momentum debisi.'],
-[/^Bileşke/,'Bileşke kuvvet, bileşenlerden Pisagor ile; yönü ise tan⁻¹(Fz/Fx) ile bulunur.'],
-[/^Basınçlar/,'Hidrostatik basınç derinlikle doğrusal artar: P = ρ·g·h.'],
-[/^Sol kuvvet|^Sağ kuvvet/,'Düz yüzeye etkiyen kuvvet = ağırlık merkezindeki basınç × alan.'],
-[/^Sol kuvvetin tabandan yüksekliği|^Menteşeye göre momentler/,'Basınç merkezi ağırlık merkezinin altındadır; kapağın açılmaması için menteşeye göre moment dengesi yazılır.'],
-[/^Hızlar|^Türevler|^Girdap|^Hız potansiyeli/,'Akım fonksiyonunun türevleri hız bileşenlerini verir: u = ∂ψ/∂y, v = −∂ψ/∂x. Girdap sıfırsa akış dönümsüzdür.'],
-[/^Euler/,'Viskoz olmayan akışta basınç gradyanı, akışkanı ivmelendiren kuvvettir: −∇P = ρ·a.'],
-[/^İvme(?!lenme)/,'Sürekli akışta da hız konumla değiştiği için konvektif ivme oluşur: a = u·∂V/∂x + v·∂V/∂y.'],
-[/^\d\. katman/,'Her katman bir ısıl direnç gibidir: düz duvarda R = L/(kA), silindirde ln(r₂/r₁)/(2πkL).'],
-[/^İç taşınım|^Dış taşınım/,'Yüzey ile akışkan arasındaki taşınım da bir dirençtir: R = 1/(hA).'],
-[/^Isı kaybı|^Isı transferi( |$)/,'Ohm yasasına benzer: ısı akışı = sıcaklık farkı / toplam ısıl direnç.'],
-[/^Ara yüzey sıcaklıkları|^Yüzey sıcaklığı|^Uç sıcaklığı/,'Isı akışı her dirençten aynı geçtiği için, her katmandaki sıcaklık düşüşü q·R ile bulunur.'],
-[/^Kritik yalıtım yarıçapı/,'Silindirde yalıtım bir noktaya kadar ısı kaybını artırır; r_kr = k/h’den büyük yarıçapta yalıtım işe yarar.'],
-[/^En yüksek sıcaklık/,'Isı üretimli duvarda en yüksek sıcaklık simetri düzleminde (ortada) oluşur.'],
-[/^Isı kapasite debileri/,'C = ṁ·cp; küçük olan C_min akışkanı daha çok sıcaklık değiştirir ve en büyük olası ısı transferini sınırlar.'],
-[/^Transfer birimi sayısı/,'NTU = UA / C_min; ısı değiştiricinin “büyüklüğünü” gösteren boyutsuz sayıdır.'],
-[/^Etkenlik|^Etkinlik/,'Etkenlik gerçek ısı transferinin olası en büyük ısı transferine oranıdır; akış düzenine göre formül seçilir.'],
-[/^Çıkış sıcaklıkları/,'Bulunan ısı akışı q, her akışkanın enerji dengesinde yerine konarak çıkış sıcaklıkları elde edilir.'],
-[/^Isı transferi \(taşınımlı uç/,'Kanatçık ucunda da taşınım olduğu kabul edilir; uç düzeltmeli formül kullanılır.'],
-[/^Kesit ve çevre/,'Kanatçık parametresi m = √(hP/kA) için çevre ve kesit alanı gerekir.'],
-[/^Özgül nem|^Buhar kısmi basıncı/,'Bağıl nem ile su buharının kısmi basıncı, ondan da özgül nem ω = 0,622·Pv/(P−Pv) bulunur.'],
-[/^Çiy noktası/,'Hava sabit basınçta soğutulursa buhar, kısmi basıncına karşılık gelen doyma sıcaklığında yoğuşmaya başlar.'],
-[/^Yaş termometre/,'Yaş termometre sıcaklığı adyabatik doyma enerji dengesinin iteratif çözümüyle bulunur.'],
-[/^Birim kütle başına/,'Değerler kuru hava kütlesi başına verilir; nemli havanın entalpisi kuru hava + su buharı entalpisidir.'],
-[/^Ağırlık merkezi/,'Kesit basit parçalara ayrılır; ağırlık merkezi alanların momentleri toplamı / toplam alan.'],
-[/^Atalet momenti \(Steiner|^Atalet momenti/,'Her parçanın kendi atalet momentine Steiner terimi (A·d²) eklenir; d parçanın merkezinin tarafsız eksene uzaklığıdır.'],
-[/^Kesit \d dikdörtgene/,'Karmaşık kesit dikdörtgenlere ayrılır; her birinin alanı ve merkezi ayrı ayrı yazılır.'],
-[/^Mukavemet momenti/,'W = I / y_max; eğilme gerilmesi σ = M / W ile doğrudan bulunur.'],
-[/^Atalet yarıçapı/,'i = √(I/A); burkulmada narinliği hesaplamak için kullanılır.'],
-[/^Denge/,'Statik denge: ΣF = 0 ve ΣM = 0 yazılarak mesnet tepkileri bulunur.'],
-[/^Eğilme momenti|^En büyük gerilme/,'En büyük eğilme momenti kesme kuvvetinin sıfır olduğu yerde oluşur; σ = M·y/I ile gerilme hesaplanır.'],
-[/^Eğilme rijitliği/,'Sehim E·I ile ters orantılıdır; rijitlik büyüdükçe kiriş daha az eğilir.'],
-[/^İstenen konumda/,'Kesit yöntemi: kirişi istenen noktadan kesip sol parçanın dengesinden V ve M bulunur.'],
-[/^Narinlik|^Geçiş narinliği/,'Narinlik λ = Lk/i. Geçiş narinliğinden büyükse Euler, küçükse Johnson (veya Tetmajer) formülü kullanılır.'],
-[/^Burkulma boyu|^Düzeltilmiş boy/,'Mesnet şekline göre efektif boy Lk = K·L alınır (iki ucu mafsallı K = 1).'],
-[/^Kritik gerilme \(Euler|^Kritik yük/,'Euler formülü elastik burkulma içindir: F_kr = π²EI / Lk².'],
-[/^Kritik gerilme \(Johnson/,'Kısa çubuklarda malzeme akmaya yakınken burkulur; Johnson parabolü kullanılır.'],
-[/^Gerilme bileşenleri|^Çember merkezi|^Yarıçap/,'Mohr çemberinin merkezi ortalama normal gerilme, yarıçapı en büyük kayma gerilmesidir.'],
-[/^Asal gerilmeler|^Asal açı/,'Asal gerilmeler kayma gerilmesinin sıfır olduğu düzlemlerdeki normal gerilmelerdir: σ₁,₂ = merkez ± yarıçap.'],
-[/^En büyük kayma/,'En büyük kayma gerilmesi Mohr çemberinin yarıçapına eşittir ve asal düzlemlere 45° açıdadır.'],
-[/^von Mises|^Eşdeğer gerilme|^Eşdeğer gerilmeler/,'Çok eksenli gerilme hali tek bir eşdeğer gerilmeye çevrilir ve akma dayanımı ile karşılaştırılır.'],
-[/^Tresca/,'Tresca (en büyük kayma) hipotezi von Mises’ten biraz daha emniyetli (tutucu) sonuç verir.'],
-[/^Çevresel gerilme|^Eksenel gerilme/,'İnce cidarlı kapta çevresel gerilme Pr/t, eksenel gerilme Pr/2t’dir; çevresel olan iki kat büyüktür.'],
-[/^Lamé/,'Kalın cidarlı kapta gerilme cidar boyunca değişir; en büyük değer iç yüzeyde oluşur.'],
-[/^Gereken et kalınlığı/,'İstenen güvenlik katsayısını sağlayan en küçük cidar kalınlığı, eşdeğer gerilme formülünden çekilir.'],
-[/^Malzeme sürekli mukavemeti|^Sürekli mukavemet sınırı \(deney/,'Deney çubuğunun sürekli mukavemeti yaklaşık σ_D ≈ 0,5·Rm alınır (çelikler için).'],
-[/^Yüzey faktörü|^Yüzey ve güvenilirlik/,'Pürüzlü yüzeyde çatlak daha kolay başlar; yüzey faktörü sürekli mukavemeti düşürür.'],
-[/^Boyut faktörü/,'Büyük çaplı parçalarda kusur bulunma olasılığı artar; bu yüzden sürekli mukavemet azaltılır.'],
-[/^Güvenilirlik/,'İstenen güvenilirlik arttıkça (%90 → %99) kullanılan sürekli mukavemet değeri küçültülür.'],
-[/^Yükleme faktörü/,'Deney çubuğu dönen eğilmeyle denenir; eksenel ve burulma yüklemede sürekli mukavemet farklıdır.'],
-[/^Çentik hassasiyeti|^Çentik etki/,'Geometrik çentik faktörü Kt, malzemenin çentik hassasiyeti q ile yorulma çentik faktörü Kf’ye çevrilir.'],
-[/^Parçanın sürekli mukavemet sınırı/,'Tüm düzeltme faktörleri deney çubuğu değeriyle çarpılarak parçanın gerçek sürekli mukavemeti bulunur.'],
-[/^Goodman|^Gerber|^Soderberg|^Yorulma güvenliği/,'Ortalama ve genlik gerilmesi birlikte değerlendirilir; Goodman doğrusu en yaygın kullanılan kriterdir.'],
-[/^Güvenlik \(yalnız genlik/,'Ortalama gerilme yoksa güvenlik doğrudan sürekli mukavemet / genlik gerilmesi olur.'],
-[/^Güvenlik|^Akma kontrolü|^Kontrol|^Yük güvenliği/,'Güvenlik katsayısı = dayanım / oluşan gerilme. 1’den büyük olmalı; tasarımda genelde 1,5–3 istenir.'],
-[/^Eşdeğer momentler|^Mil çapı|^Gerekli çap/,'Eğilme ve burulma momenti birlikte hesaba katılır; formülden çap çekilip bir üst standart çap seçilir.'],
-[/^Standart çap/,'Hesaplanan çap genelde standart değil; bir üst standart mil çapı seçilir ve kontrol bununla yapılır.'],
-[/^Kama seçimi/,'Kama kesiti (b×h) mil çapına göre DIN 6885 tablosundan seçilir.'],
-[/^Ezilme|^Gereken boy|^Taşıyan boy/,'Kama yan yüzeyi ezilmeye karşı kontrol edilir; yüzey basıncı malzemenin emniyetli basıncını aşmamalıdır.'],
-[/^Kesme/,'Kama veya cıvata kesme alanı üzerinde τ = F / A kayma gerilmesi oluşur.'],
-[/^Cıvata seçimi|^Cıvata$/,'Gerilme alanı As tablodan alınır (çekirdek değil gerilme kesiti); kuvvet bu alana bölünür.'],
-[/^Ön gerilme|^Sınama yükü/,'Cıvatayı sıkınca oluşan ön gerilme, birleşimin ayrılmasını önler; genelde sınama yükünün %75’i alınır.'],
-[/^Sıkma momenti/,'Gereken sıkma momenti T = K·F·d bağıntısıyla bulunur (K ≈ 0,2 kuru çelik için).'],
-[/^Dış yük paylaşımı|^Ayrılma güvenliği/,'Dış yükün bir kısmını cıvata, kalanını sıkıştırılmış parçalar taşır; rijitlik oranı C ile paylaşılır.'],
-[/^Eşdeğer yük/,'Rulmana gelen radyal ve eksenel yük, X ve Y katsayılarıyla tek bir eşdeğer yüke çevrilir.'],
-[/^Nominal ömür|^Saat olarak|^Hedef ömür|^Hedef [\d.,]+ saat/,'Rulman ömrü L10 = (C/P)^p milyon devir (bilyalıda p = 3); sonra devir sayısıyla saate çevrilir.'],
-[/^Pinyon momenti|^Çevresel kuvvet|^Kuvvet bileşenleri|^Kuvvetler/,'Moment ve bölüm dairesi çapından teğetsel kuvvet bulunur; radyal kuvvet basınç açısıyla Ft·tan α’dır.'],
-[/^Çevre hızı|^Dinamik faktör/,'Dişli hızlandıkça darbeler artar; dinamik faktör bu etkiyi gerilmeye ekler.'],
-[/^Diş dibi gerilmesi/,'Lewis formülü dişi bir konsol kiriş gibi alır; Y form faktörü diş sayısına bağlıdır.'],
-[/^Yay indeksi|^Wahl faktörü/,'Yay indeksi C = D/d; Wahl faktörü telin eğriliğinden gelen ek kayma gerilmesini düzeltir.'],
-[/^Yay katsayısı|^Çökme/,'Yay katsayısı k = Gd⁴/(8D³n); yük / k ile çökme miktarı bulunur.'],
-[/^Tel dayanımı/,'Yay telinin çekme dayanımı çapa bağlıdır; kayma dayanımı bunun bir oranı olarak alınır.'],
-[/^Boğaz kalınlığı|^Dikiş kalınlığı|^Kaynak alanı/,'Köşe kaynağında yük, boğaz kesitinden (a ≈ 0,707·s) taşınır.'],
-[/^Burulmadan|^Normal kuvvetten|^Eğilmeden/,'Her yükün oluşturduğu gerilme ayrı hesaplanır, sonra en kritik noktada birleştirilir.'],
-[/^Net moment/,'Eksantrik yük, ağırlık merkezine taşınınca bir kuvvet + bir moment olur.'],
-[/^Emniyet gerilmesi|^Emniyetli gerilme|^Gerekli alan/,'Emniyet gerilmesi = dayanım / güvenlik katsayısı; gereken alan yük / emniyet gerilmesi.'],
-[/^Kayma gerilmesi|^Normal gerilme|^Gerilme$/,'Gerilme = kuvvet / alan (veya moment / mukavemet momenti); bulunan değer emniyet gerilmesiyle karşılaştırılır.'],
-[/^Kesit alanı|^Toplam alan|^Kesit$|^Geometri|^Ölçüler/,'Hesaba başlamadan önce kesitin alan ve ölçüleri yazılır.'],
-[/^Verilen$/,'Soruda verilen değerler SI birimlerine çevrilerek yazılır.'],
-[/^Güçler/,'Güç = debi × özgül iş; kW cinsinden yazılır.'],
-[/^Enerji dengesi/,'Kontrol hacmi için birinci yasa: giren enerji = çıkan enerji (sürekli akış).'],
-[/^Çevirme oranı|^Burulma dayanımları|^Mukavemet ve kutupsal/,'Burulmada τ = T / Wp; dolu milde Wp = πd³/16.'],
+[/^Durum 1 \(.*doymuş sıvı/,'Pompa girişinde su kondenserden doymuş sıvı olarak çıkar; h ve v değerleri bu basınçtaki doyma tablosundan okunur.','rankine rejen'],
+[/^Durum 1 \(Doymuş buhar/,'Kompresöre giren soğutucu akışkan evaporatörden doymuş buhar olarak çıkar; h₁ ve s₁ doyma tablosundan alınır.','sogutma'],
+[/^Durum 3 \(Doymuş sıvı/,'Kondenser çıkışında akışkan doymuş sıvıdır; kısılma vanası sabit entalpili olduğundan h₄ = h₃ olur.','sogutma'],
+[/^Durum 3 \(.*ısıtıcı çıkışı/,'Açık besleme suyu ısıtıcısından su, ısıtıcı basıncında doymuş sıvı olarak çıkar.','rejen'],
+[/^Durum \d+ \(.*kızgın buhar|^Durum 5 \(\d/,'Türbin girişi: basınç ve sıcaklık bilindiği için h ve s kızgın buhar tablosundan okunur.','rankine rejen'],
+[/^Durum 5 \(ara ısıtma/,'Buhar kazana geri gönderilip yeniden ısıtılır; bu durumun h ve s değeri kızgın buhar tablosundan okunur.','rankine'],
+[/^Durum 6 \(buhar alma/,'Türbinden ısıtıcı basıncında buhar çekilir; izentropik genişleme (s₆ = s₅) kabulüyle h₆ bulunur.','rejen'],
+[/^Durum 7 \(kondenser/,'Son genişleme kondenser basıncına kadar izentropiktir; s₇ = s₅ ile kuruluk derecesi ve h₇ hesaplanır.','rejen'],
+[/^Pompa( \d)?$|^Pompa işi/,'Pompa sıvıyı sıkıştırır; sıvı neredeyse sıkıştırılamaz olduğundan iş w = v·ΔP ile bulunur.','rankine rejen'],
+[/^Pompa gücü/,'Akışkanı yükseltmek ve kayıpları yenmek için gereken güç: debi × toplam basınç farkı, pompa verimine bölünür.','boru'],
+[/^Türbin( \(|$)|^Türbin işi/,'Türbinde buhar genişler; izentropik çıkış hali bulunur, gerçek çıkış türbin verimi ile düzeltilir.','rankine rejen'],
+[/^Giren ısı ve türbin işi|^Verilen ısı|^Toplam verilen ısı/,'Kazanda (veya yanmada) akışkana verilen ısı, giriş ve çıkış entalpileri farkıdır.','rankine rejen cevrim'],
+[/^Çıkan ısı ve net iş|^Net iş/,'Net iş = türbin işi − pompa/kompresör işi; atılan ısı kondenserde (soğutucuda) çevreye verilir.','rankine'],
+[/^Verim ve buhar debisi/,'Verim bulunduktan sonra istenen net güç için gerekli buhar debisi ṁ = Ẇnet / wnet ile hesaplanır.','rankine'],
+[/^Isıl verim|^Verim( |$)/,'Verim = elde edilen net iş / harcanan ısı. Ne kadar enerjinin işe dönüştüğünü gösterir.','cevrim rejen'],
+[/^Isıtıcı enerji dengesi/,'Açık ısıtıcıda karışım olur; enerji dengesinden türbinden çekilmesi gereken buhar oranı (y) bulunur.','rejen'],
+[/^Kızgın buhar/,'Verilen sıcaklık doyma sıcaklığından büyük olduğu için su kızgın buhardır; değerler kızgın buhar tablosundan okunur.','buhar'],
+[/^Sıkıştırılmış sıvı/,'Sıcaklık doyma sıcaklığından küçük, yani su sıkıştırılmış sıvıdır; özellikler sıkıştırılmış sıvı tablosundan alınır.','buhar'],
+[/^Bu basınçta doyma/,'Önce verilen basıncın doyma sıcaklığı bulunur; T bu değerle karşılaştırılarak fazın ne olduğu anlaşılır.','buhar'],
+[/^1→2 (izentropik )?sıkıştırma/,'Sıkıştırma izentropik kabul edilir: T₂ = T₁·r^(k−1), P₂ = P₁·r^k bağıntıları kullanılır.','cevrim'],
+[/^2→3 sabit hacimde/,'Otto çevriminde yanma piston üst ölü noktadayken çok hızlı olur, bu yüzden ısı sabit hacimde verilir.','cevrim'],
+[/^2→3 sabit basınçta|^3→4 sabit basınçta/,'Dizel çevriminde yakıt püskürtülürken piston aşağı iner; ısı sabit basınçta verilir, hacim kesme oranı kadar artar.','cevrim'],
+[/^3→4 (izentropik )?genişleme|^4→5 izentropik/,'Genişleme izentropik kabul edilir; sıcaklık hacim oranının (k−1). kuvveti ile düşer.','cevrim'],
+[/^4→1 sabit hacimde|^5→1 sabit hacimde/,'Egzoz zamanı sabit hacimde ısı atımı olarak modellenir: q_çıkan = cv·(T_son − T₁).','cevrim'],
+[/^Net iş ve ortalama efektif basınç/,'Ortalama efektif basınç (OEB), net işin strok hacmine bölümüdür; motorları karşılaştırmak için kullanılır.','cevrim'],
+[/^Kompresör ve türbin işi/,'Brayton çevriminde kompresör işi türbin işinin bir kısmını tüketir; aradaki fark net iştir.','cevrim'],
+[/^COP/,'Soğutma tesir katsayısı = çekilen ısı / harcanan iş. 1’den büyük olabilir, verim değildir.','sogutma'],
+[/^İkinci yasa verimi/,'Gerçek verimin, aynı sıcaklıklar arasında çalışan Carnot (tersinir) verimine oranıdır.','sogutma'],
+[/^Reynolds sayısı/,'Reynolds sayısı akışın laminer (Re < 2300) mı türbülanslı mı olduğunu söyler; sürtünme katsayısı formülü buna göre seçilir.','boru'],
+[/^Sürtünme katsayısı \(laminer/,'Laminer akışta sürtünme katsayısı yalnız Re’ye bağlıdır: f = 64/Re.','boru'],
+[/^Sürtünme katsayısı \(Colebrook/,'Türbülanslı akışta f hem Re hem bağıl pürüzlülüğe bağlıdır; Colebrook denklemi iteratif çözülür (Moody diyagramıyla aynı sonuç).','boru'],
+[/^Bağıl pürüzlülük/,'Pürüzlülüğün boru çapına oranı ε/D; Moody diyagramında hangi eğrinin kullanılacağını belirler.','boru'],
+[/^Ortalama hız/,'Ortalama hız debinin kesit alanına bölünmesiyle bulunur: V = Q / A.','boru boruolcu'],
+[/^Sürtünme kaybı/,'Darcy–Weisbach denklemi: borudaki sürtünme kaybı boy/çap oranı ve dinamik basınçla orantılıdır.','boru'],
+[/^Yerel kayıplar/,'Dirsek, vana gibi elemanların kaybı K katsayısı × V²/2g ile bulunur ve sürtünme kaybına eklenir.','boru'],
+[/^Toplam kayıp|^Toplam direnç/,'Seri bağlı kayıplar/dirençler toplanır; toplam değer sistemin ihtiyacını belirler.','boru duvar'],
+[/^Debi|^Süreklilik/,'Kütle korunumu: sürekli akışta her kesitten geçen debi aynıdır, ρ·A·V = sabit.','dirsek'],
+[/^Bernoulli/,'Sürtünmesiz akışta bir akım çizgisi boyunca basınç + kinetik + potansiyel enerji toplamı sabittir.','dirsek venturi'],
+[/^x yönü momentum|^z yönü momentum/,'Kontrol hacmine momentum denklemi uygulanır: dış kuvvetler toplamı = çıkan − giren momentum debisi.','dirsek'],
+[/^Bileşke/,'Bileşke kuvvet, bileşenlerden Pisagor ile; yönü ise tan⁻¹(Fz/Fx) ile bulunur.','dirsek'],
+[/^Sol kuvvet|^Sağ kuvvet/,'Düz yüzeye etkiyen kuvvet = ağırlık merkezindeki basınç × alan.','kapak'],
+[/^Sol kuvvetin tabandan yüksekliği|^Menteşeye göre momentler/,'Basınç merkezi ağırlık merkezinin altındadır; kapağın açılmaması için menteşeye göre moment dengesi yazılır.','kapak'],
+[/^Hızlar|^Türevler|^Girdap|^Hız potansiyeli/,'Akım fonksiyonunun türevleri hız bileşenlerini verir: u = ∂ψ/∂y, v = −∂ψ/∂x. Girdap sıfırsa akış dönümsüzdür.','akim'],
+[/^Euler/,'Viskoz olmayan akışta basınç gradyanı, akışkanı ivmelendiren kuvvettir: −∇P = ρ·a.','akim'],
+[/^İvme(?!lenme)/,'Sürekli akışta da hız konumla değiştiği için konvektif ivme oluşur: a = u·∂V/∂x + v·∂V/∂y.','akim'],
+[/^\d\. katman/,'Her katman bir ısıl direnç gibidir: düz duvarda R = L/(kA), silindirde ln(r₂/r₁)/(2πkL).','duvar'],
+[/^İç taşınım|^Dış taşınım/,'Yüzey ile akışkan arasındaki taşınım da bir dirençtir: R = 1/(hA).','duvar'],
+[/^Isı kaybı|^Isı transferi( |$)/,'Ohm yasasına benzer: ısı akışı = sıcaklık farkı / toplam ısıl direnç.','duvar'],
+[/^Ara yüzey sıcaklıkları|^Yüzey sıcaklığı|^Uç sıcaklığı/,'Isı akışı her dirençten aynı geçtiği için, her katmandaki sıcaklık düşüşü q·R ile bulunur.','duvar'],
+[/^Kritik yalıtım yarıçapı/,'Silindirde yalıtım bir noktaya kadar ısı kaybını artırır; r_kr = k/h’den büyük yarıçapta yalıtım işe yarar.','duvar'],
+[/^En yüksek sıcaklık/,'Isı üretimli duvarda en yüksek sıcaklık simetri düzleminde (ortada) oluşur.','isiuretim'],
+[/^Isı kapasite debileri/,'C = ṁ·cp; küçük olan C_min akışkanı daha çok sıcaklık değiştirir ve en büyük olası ısı transferini sınırlar.','isi'],
+[/^Transfer birimi sayısı/,'NTU = UA / C_min; ısı değiştiricinin “büyüklüğünü” gösteren boyutsuz sayıdır.','isi'],
+[/^Etkenlik|^Etkinlik/,'Etkenlik gerçek ısı transferinin olası en büyük ısı transferine oranıdır; akış düzenine göre formül seçilir.','isi'],
+[/^Çıkış sıcaklıkları/,'Bulunan ısı akışı q, her akışkanın enerji dengesinde yerine konarak çıkış sıcaklıkları elde edilir.','isi'],
+[/^Isı transferi \(taşınımlı uç/,'Kanatçık ucunda da taşınım olduğu kabul edilir; uç düzeltmeli formül kullanılır.','kanatcik'],
+[/^Kesit ve çevre/,'Kanatçık parametresi m = √(hP/kA) için çevre ve kesit alanı gerekir.','kanatcik'],
+[/^Özgül nem|^Buhar kısmi basıncı/,'Bağıl nem ile su buharının kısmi basıncı, ondan da özgül nem ω = 0,622·Pv/(P−Pv) bulunur.','psiko'],
+[/^Çiy noktası/,'Hava sabit basınçta soğutulursa buhar, kısmi basıncına karşılık gelen doyma sıcaklığında yoğuşmaya başlar.','psiko'],
+[/^Yaş termometre/,'Yaş termometre sıcaklığı adyabatik doyma enerji dengesinin iteratif çözümüyle bulunur.','psiko'],
+[/^Ağırlık merkezi/,'Kesit basit parçalara ayrılır; ağırlık merkezi alanların momentleri toplamı / toplam alan.','kesit'],
+[/^Atalet momenti \(Steiner|^Atalet momenti/,'Her parçanın kendi atalet momentine Steiner terimi (A·d²) eklenir; d parçanın merkezinin tarafsız eksene uzaklığıdır.','kesit'],
+[/^Kesit \d dikdörtgene/,'Karmaşık kesit dikdörtgenlere ayrılır; her birinin alanı ve merkezi ayrı ayrı yazılır.','kesit'],
+[/^Mukavemet momenti/,'W = I / y_max; eğilme gerilmesi σ = M / W ile doğrudan bulunur.','kesit'],
+[/^Atalet yarıçapı/,'i = √(I/A); burkulmada narinliği hesaplamak için kullanılır.','burkulma'],
+[/^Denge/,'Statik denge: ΣF = 0 ve ΣM = 0 yazılarak mesnet tepkileri bulunur.','kiris'],
+[/^Eğilme momenti|^En büyük gerilme/,'En büyük eğilme momenti kesme kuvvetinin sıfır olduğu yerde oluşur; σ = M·y/I ile gerilme hesaplanır.','kiris'],
+[/^Eğilme rijitliği/,'Sehim E·I ile ters orantılıdır; rijitlik büyüdükçe kiriş daha az eğilir.','kiris'],
+[/^Narinlik|^Geçiş narinliği/,'Narinlik λ = Lk/i. Geçiş narinliğinden büyükse Euler, küçükse Johnson (veya Tetmajer) formülü kullanılır.','burkulma'],
+[/^Burkulma boyu|^Düzeltilmiş boy/,'Mesnet şekline göre efektif boy Lk = K·L alınır (iki ucu mafsallı K = 1).','burkulma'],
+[/^Kritik gerilme \(Euler|^Kritik yük/,'Euler formülü elastik burkulma içindir: F_kr = π²EI / Lk².','burkulma'],
+[/^Kritik gerilme \(Johnson/,'Kısa çubuklarda malzeme akmaya yakınken burkulur; Johnson parabolü kullanılır.','burkulma'],
+[/^Gerilme bileşenleri|^Çember merkezi|^Yarıçap/,'Mohr çemberinin merkezi ortalama normal gerilme, yarıçapı en büyük kayma gerilmesidir.','mohr'],
+[/^Asal gerilmeler|^Asal açı/,'Asal gerilmeler kayma gerilmesinin sıfır olduğu düzlemlerdeki normal gerilmelerdir: σ₁,₂ = merkez ± yarıçap.','mohr bilesik'],
+[/^En büyük kayma/,'En büyük kayma gerilmesi Mohr çemberinin yarıçapına eşittir ve asal düzlemlere 45° açıdadır.','mohr'],
+[/^von Mises|^Eşdeğer gerilme|^Eşdeğer gerilmeler/,'Çok eksenli gerilme hali tek bir eşdeğer gerilmeye çevrilir ve akma dayanımı ile karşılaştırılır.','mil milyor mohr bilesik kap kaynakek'],
+[/^Tresca/,'Tresca (en büyük kayma) hipotezi von Mises’ten biraz daha emniyetli (tutucu) sonuç verir.','bilesik mohr'],
+[/^Çevresel gerilme|^Eksenel gerilme/,'İnce cidarlı kapta çevresel gerilme Pr/t, eksenel gerilme Pr/2t’dir; çevresel olan iki kat büyüktür.','kap'],
+[/^Lamé/,'Kalın cidarlı kapta gerilme cidar boyunca değişir; en büyük değer iç yüzeyde oluşur.','kap'],
+[/^Gereken et kalınlığı/,'İstenen güvenlik katsayısını sağlayan en küçük cidar kalınlığı, eşdeğer gerilme formülünden çekilir.','kap'],
+[/^Malzeme sürekli mukavemeti|^Sürekli mukavemet sınırı \(deney/,'Deney çubuğunun sürekli mukavemeti yaklaşık σ_D ≈ 0,5·Rm alınır (çelikler için).','yorulma milyor'],
+[/^Yüzey faktörü|^Yüzey ve güvenilirlik/,'Pürüzlü yüzeyde çatlak daha kolay başlar; yüzey faktörü sürekli mukavemeti düşürür.','yorulma milyor'],
+[/^Boyut faktörü/,'Büyük çaplı parçalarda kusur bulunma olasılığı artar; bu yüzden sürekli mukavemet azaltılır.','yorulma'],
+[/^Güvenilirlik/,'İstenen güvenilirlik arttıkça (%90 → %99) kullanılan sürekli mukavemet değeri küçültülür.','yorulma'],
+[/^Yükleme faktörü/,'Deney çubuğu dönen eğilmeyle denenir; eksenel ve burulma yüklemede sürekli mukavemet farklıdır.','yorulma'],
+[/^Çentik hassasiyeti|^Çentik etki/,'Geometrik çentik faktörü Kt, malzemenin çentik hassasiyeti q ile yorulma çentik faktörü Kf’ye çevrilir.','yorulma milyor'],
+[/^Parçanın sürekli mukavemet sınırı/,'Tüm düzeltme faktörleri deney çubuğu değeriyle çarpılarak parçanın gerçek sürekli mukavemeti bulunur.','yorulma'],
+[/^Goodman|^Gerber|^Soderberg|^Yorulma güvenliği/,'Ortalama ve genlik gerilmesi birlikte değerlendirilir; Goodman doğrusu en yaygın kullanılan kriterdir.','yorulma milyor'],
+[/^Güvenlik \(yalnız genlik/,'Ortalama gerilme yoksa güvenlik doğrudan sürekli mukavemet / genlik gerilmesi olur.','yorulma'],
+[/^Güvenlik|^Akma kontrolü|^Kontrol|^Yük güvenliği/,'Güvenlik katsayısı = dayanım / oluşan gerilme. 1’den büyük olmalı; tasarımda genelde 1,5–3 istenir.','yorulma milyor civata yay burkulma kaynak'],
+[/^Eşdeğer momentler|^Mil çapı|^Gerekli çap/,'Eğilme ve burulma momenti birlikte hesaba katılır; formülden çap çekilip bir üst standart çap seçilir.','mil milyor'],
+[/^Standart çap/,'Hesaplanan çap genelde standart değil; bir üst standart mil çapı seçilir ve kontrol bununla yapılır.','mil milyor'],
+[/^Kama seçimi/,'Kama kesiti (b×h) mil çapına göre DIN 6885 tablosundan seçilir.','kama'],
+[/^Ezilme|^Gereken boy|^Taşıyan boy/,'Kama yan yüzeyi ezilmeye karşı kontrol edilir; yüzey basıncı malzemenin emniyetli basıncını aşmamalıdır.','kama'],
+[/^Kesme/,'Kama veya cıvata kesme alanı üzerinde τ = F / A kayma gerilmesi oluşur.','kama'],
+[/^Cıvata seçimi|^Cıvata$/,'Gerilme alanı As tablodan alınır (çekirdek değil gerilme kesiti); kuvvet bu alana bölünür.','mil civata'],
+[/^Ön gerilme|^Sınama yükü/,'Cıvatayı sıkınca oluşan ön gerilme, birleşimin ayrılmasını önler; genelde sınama yükünün %75’i alınır.','civata'],
+[/^Sıkma momenti/,'Gereken sıkma momenti T = K·F·d bağıntısıyla bulunur (K ≈ 0,2 kuru çelik için).','civata'],
+[/^Dış yük paylaşımı|^Ayrılma güvenliği/,'Dış yükün bir kısmını cıvata, kalanını sıkıştırılmış parçalar taşır; rijitlik oranı C ile paylaşılır.','civata'],
+[/^Eşdeğer yük/,'Rulmana gelen radyal ve eksenel yük, X ve Y katsayılarıyla tek bir eşdeğer yüke çevrilir.','rulman'],
+[/^Nominal ömür|^Saat olarak|^Hedef ömür|^Hedef [\d.,]+ saat/,'Rulman ömrü L10 = (C/P)^p milyon devir (bilyalıda p = 3); sonra devir sayısıyla saate çevrilir.','rulman'],
+[/^Pinyon momenti|^Çevresel kuvvet|^Kuvvet bileşenleri|^Kuvvetler/,'Moment ve bölüm dairesi çapından teğetsel kuvvet bulunur; radyal kuvvet basınç açısıyla Ft·tan α’dır.','kama disli'],
+[/^Çevre hızı|^Dinamik faktör/,'Dişli hızlandıkça darbeler artar; dinamik faktör bu etkiyi gerilmeye ekler.','disli'],
+[/^Diş dibi gerilmesi/,'Lewis formülü dişi bir konsol kiriş gibi alır; Y form faktörü diş sayısına bağlıdır.','disli'],
+[/^Yay indeksi|^Wahl faktörü/,'Yay indeksi C = D/d; Wahl faktörü telin eğriliğinden gelen ek kayma gerilmesini düzeltir.','yay'],
+[/^Yay katsayısı|^Çökme/,'Yay katsayısı k = Gd⁴/(8D³n); yük / k ile çökme miktarı bulunur.','yay'],
+[/^Tel dayanımı/,'Yay telinin çekme dayanımı çapa bağlıdır; kayma dayanımı bunun bir oranı olarak alınır.','yay'],
+[/^Boğaz kalınlığı|^Dikiş kalınlığı|^Kaynak alanı/,'Köşe kaynağında yük, boğaz kesitinden (a ≈ 0,707·s) taşınır.','kaynak'],
+[/^Burulmadan|^Normal kuvvetten|^Eğilmeden/,'Her yükün oluşturduğu gerilme ayrı hesaplanır, sonra en kritik noktada birleştirilir.','bilesik'],
+[/^Emniyet gerilmesi|^Emniyetli gerilme|^Gerekli alan/,'Emniyet gerilmesi = dayanım / güvenlik katsayısı; gereken alan yük / emniyet gerilmesi.','kaynak kaynakek'],
+[/^Kayma gerilmesi|^Normal gerilme|^Gerilme$/,'Gerilme = kuvvet / alan (veya moment / mukavemet momenti); bulunan değer emniyet gerilmesiyle karşılaştırılır.','kaynak kaynakek'],
+[/^Kesit alanı|^Toplam alan|^Kesit$|^Geometri|^Ölçüler/,'Hesaba başlamadan önce kesitin alan ve ölçüleri yazılır.','boru agirlik kesit burkulma bilesik cekme acikkanal kanaltasinim isiuretim'],
+[/^Verilen$/,'Soruda verilen değerler SI birimlerine çevrilerek yazılır.','buhar'],
+[/^Güçler/,'Güç = debi × özgül iş; kW cinsinden yazılır.','rankine'],
+[/^Enerji dengesi/,'Kontrol hacmi için birinci yasa: giren enerji = çıkan enerji (sürekli akış).','isiuretim'],
+[/^Çevirme oranı|^Burulma dayanımları|^Mukavemet ve kutupsal/,'Burulmada τ = T / Wp; dolu milde Wp = πd³/16.','kesit'],
 ];
-function stepWhy(t){for(const [re,s] of STEPWHY)if(re.test(t))return s;return ''}
+const _sw=STEPWHY.map(([r,s,a])=>[r,s,a.split(' ')]);
+function stepWhy(t,id){const n=typeof NEDEN==='undefined'?0:NEDEN[id];if(n)for(const [p,s] of n)if(typeof p==='string'?t.startsWith(p):p.test(t))return s;for(const [re,s,a] of _sw)if(a.includes(id)&&re.test(t))return s;return ''}

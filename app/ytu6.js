@@ -285,7 +285,7 @@ parts:(()=>{const S=V=>TC('pv',{Pp:V.Pp,N:V.N,gam:-0.34,noct:44,G:V.G,Ta:V.Ta,Hy
 Q2('kolektor',{t:'Düzlemsel güneş kolektörünün verimi',sure:20,figH:120,base:{G:850,Ti:45,Ta:20,m:180},
 dig:{cols:[['G','Işınım [W/m²]',[500,600,650,700,750,800,850,900,950,1000]],['Ti','Giriş sıcaklığı [°C]',[25,30,35,40,45,50,55,60,65,70]]]},
 qf:V=>`Optik verimi 0,75, ısı kaybı katsayısı 4,5 W/m²K olan 4 m² alanlı düzlemsel bir kolektöre ${V.G} W/m² ışınım düşmektedir. Kolektöre ${V.Ti} °C’de ${V.m} kg/h su girmekte, hava sıcaklığı ${V.Ta} °C’dir.`,
-fig:boxFig('kolektör'),giv:V=>[['Kolektör','F_R(τα); F_RU_L; A','0,75; 4,5; 4 m²',''],['Işınım','G',V.G,'W/m²'],['Sıcaklıklar','T_i; T_a',`${V.Ti}; ${V.Ta}`,'°C']],
+fig:boxFig('kolektör'),giv:V=>[['Kolektör','F_R(τα); F_R·U_L; A','0,75; 4,5; 4 m²',''],['Işınım','G',V.G,'W/m²'],['Sıcaklıklar','T_i; T_a',`${V.Ti}; ${V.Ta}`,'°C']],
 parts:(()=>{const S=V=>TC('kolektor',{eo:0.75,ul:4.5,A:4,G:V.G,Ti:V.Ti,Ta:V.Ta,m:V.m,cp:4.18});return [
 {p:50,q:'Kolektör verimini ve faydalı ısıyı bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(0,2),kpis:[MP(r,'Verim'),KP(r,'Faydalı','Faydalı ısı')]}},a:['Verim','Faydalı ısı']},
 {p:50,q:'Suyun çıkış sıcaklığını ve durgunluk sıcaklığını bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(2),kpis:[KP(r,'Çıkış','Çıkış sıcaklığı'),KP(r,'Durgunluk','Durgunluk sıcaklığı')]}},a:['Çıkış sıcaklığı','Durgunluk sıcaklığı']}]})()});

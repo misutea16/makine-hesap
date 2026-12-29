@@ -3,7 +3,7 @@ const KY=(r,s,lab)=>{const k=[r.main,...r.kpis].find(k=>k[0].startsWith(s));if(!
 
 ytu('linsis',{t:'Cramer kuralıyla 3×3 denklem sistemi',sure:20,figH:110,base:{},
 dig:{cols:[['k','a₁₁ katsayısı',[2,3,1,4,2,3,5,1,2,4]],['m','a₂₃ katsayısı',[2,1,-1,3,-2,4,1,2,5,-3]],['b1','b₁',[3,5,4,7,2,6,8,1,9,5]]]},
-qf:V=>`${V.k}x + y − z = ${V.b1} ; x + 3y ${V.m<0?'−':'+'} ${Math.abs(V.m)}z = 13 ; 3x − y + 4z = 11 denklem sistemi veriliyor.`,
+qf:V=>`${V.k===1?'':V.k}x + y − z = ${V.b1} ; x + 3y ${V.m<0?'−':'+'} ${Math.abs(V.m)===1?'':Math.abs(V.m)}z = 13 ; 3x − y + 4z = 11 denklem sistemi veriliyor.`,
 fig:(V,T)=>T(300,60,`[ ${V.k} 1 −1 ; 1 3 ${V.m} ; 3 −1 4 ] · x = [ ${V.b1} ; 13 ; 11 ]`,'middle'),
 giv:V=>[['Katsayı matrisi','A',`[${V.k} 1 −1; 1 3 ${V.m}; 3 −1 4]`,''],['Sağ taraf','b',`[${V.b1}; 13; 11]`,'']],
 parts:(()=>{const S=V=>TC('linsis',{A:`${V.k} 1 -1; 1 3 ${V.m}; 3 -1 4`,b:`${V.b1}; 13; 11`});return [

@@ -1,9 +1,10 @@
 /* Sınav tarzı Mühendislik Ekonomisi soruları (arşivdeki konu dağılımına göre, özgün değerlerle) */
 const ekM=x=>fmt(x,2),ekP=x=>fmt(x*100,4),ekN=x=>Number(x).toLocaleString('tr-TR');
 /* nakit akış diyagramı: it=[[t,değer,etiket]], n son dönem */
-const yCF=(T,it,n,birim='yıl',x0=40,x1=600,ym=120)=>{const mx=Math.max(...it.map(z=>Math.abs(z[1])))||1,sc=80/mx,X=t=>x0+(x1-x0)*t/n;let o=`<line x1="${x0-10}" x2="${x1+10}" y1="${ym}" y2="${ym}" stroke="var(--ink)" stroke-width="2"/>`;for(let t=0;t<=n;t++)o+=`<line x1="${X(t)}" x2="${X(t)}" y1="${ym-4}" y2="${ym+4}" stroke="var(--ink)"/>`;o+=T(x1+12,ym+18,birim,'end');
+/* 12 dönemden uzun seride yalnız baştaki 0–3 ve sondaki n−1, n gösterilir; arası kesik çizilir */
+const yCF=(T,it,n,birim='yıl',x0=40,x1=570,ym=120)=>{const uz=n>12,mx=Math.max(...it.map(z=>Math.abs(z[1])))||1,sc=80/mx,X=t=>uz?(t<=3?x0+62*t:x1-62*(n-t)):x0+(x1-x0)*t/n;let o=`<line x1="${x0-10}" x2="${x1+10}" y1="${ym}" y2="${ym}" stroke="var(--ink)" stroke-width="2"/>`;for(let t=0;t<=n;t++)if(!uz||t<=3||t>=n-1)o+=`<line x1="${X(t)}" x2="${X(t)}" y1="${ym-4}" y2="${ym+4}" stroke="var(--ink)"/>`;o+=T(x1+16,ym+5,birim,'start');if(uz)o+=`<rect x="${(X(3)+X(n-1))/2-22}" y="${ym-6}" width="44" height="12" fill="var(--bg)"/>`+T((X(3)+X(n-1))/2,ym+5,'…','middle',1);
 for(const [t,v,l] of it){const x=X(t),h=Math.max(18,Math.abs(v)*sc),up=v>0,col=up?'var(--co)':'var(--hot)';o+=yAr(x,ym,x,up?ym-h:ym+h,col,2.5)+(l?T(x,up?ym-h-6:ym+h+16,l,'middle'):'')}
-const lab=[0,1,2,n-1,n].filter((v,i,a)=>v>=0&&a.indexOf(v)===i);for(const t of lab)o+=T(X(t)+(t===n-1&&n>4?0:0),ym+(it.some(z=>z[0]===t&&z[1]<0)?-8:18),t===n-1&&n>4?'n−1':t===n&&n>4?'n':String(t),'middle');if(n>4)o+=T(X(n/2),ym+18,'…','middle');return o};
+const lab=[0,1,2,n-1,n].filter((v,i,a)=>v>=0&&a.indexOf(v)===i);for(const t of lab){const az=it.some(z=>z[0]===t&&z[1]<0),ar=it.some(z=>z[0]===t&&z[1]>0);o+=T(X(t)+(az&&ar?8:0),ym+(az&&!ar?-8:18),t===n-1&&n>4?'n−1':t===n&&n>4?'n':String(t),az&&ar?'start':'middle')};if(n>4&&!uz)o+=T(X(n/2),ym+18,'…','middle');return o};
 
 /* ===== 1. BES / düzenli birikim ve reel getiri ===== */
 ytu('ekoran',{t:'Bireysel emeklilik birikimi: bileşik oran, birikim ve reel getiri',sure:35,figH:230,

@@ -55,8 +55,8 @@ parts:(()=>{const S=V=>TC('manyetik',{mod:'Akım ilmeği (dipol)',B:V.B,N:1,I:V.
 
 ytu('molkutle',{t:'Gaz yoğunluğu ve izotop bolluğu',sure:15,figH:100,base:{},
 dig:{cols:[['f','Gaz',['CO2','N2O','SO2','CH4','C3H8','NO2','Cl2','NH3','C2H6','O2']],['T','Sıcaklık [°C]',[-15,0,25,40,-10,10,30,50,20,5]],['P','Basınç [mmHg]',[728,760,700,780,740,720,750,690,770,730]]]},
-qf:V=>`${V.T} °C ve ${V.P} mmHg’de bulunan ${V.f} gazı için hesap yapılacaktır (C: 12,011; H: 1,008; N: 14,007; O: 15,999; S: 32,06; Cl: 35,45 g/mol; R = 0,08206 L·atm/mol·K).`,
-fig:boxFig('PV = nRT'),giv:V=>[['Gaz','',V.f,''],['Sıcaklık','T',V.T,'°C'],['Basınç','P',V.P,'mmHg']],
+qf:V=>`${V.T} °C ve ${V.P} mmHg’de bulunan ${kfs(V.f)} gazı için hesap yapılacaktır (C: 12,011; H: 1,008; N: 14,007; O: 15,999; S: 32,06; Cl: 35,45 g/mol; R = 0,08206 L·atm/mol·K).`,
+fig:boxFig('PV = nRT'),giv:V=>[['Gaz','',kfs(V.f),''],['Sıcaklık','T',V.T,'°C'],['Basınç','P',V.P,'mmHg']],
 parts:(()=>{const S=V=>TC('molkutle',{mod:'Mol kütlesi ve gaz',f:V.f,m:10,T:V.T,P:V.P,Pu:'mmHg (Torr)'});return [
 {p:40,q:'Gazın mol kütlesini bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(0,1),kpis:[MP(r,'Mol kütlesi')]}},a:['Mol kütlesi']},
 {p:60,q:'Gazın bu koşullardaki yoğunluğunu ve 10 g gazın hacmini bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(2),kpis:[KN(r,'Gaz yoğ','Yoğunluk'),KN(r,'Gaz hacmi','Hacim')]}},a:['Yoğunluk','Hacim']}]})()});
@@ -90,8 +90,8 @@ parts:(()=>{const S=(V,e)=>TC('intuyg',{fx:`${V.k}*sqrt(x)`,gx:'0',a:0,b:V.b,ek:
 
 ytu('cokdeg',{t:'Gradyent ve yönlü türev',sure:20,figH:100,base:{},
 dig:{cols:[['a','x²y katsayısı',[1,2,3,1,2,3,1,2,1,3]],['p','P noktası',['1 2','2 1','1 -1','-1 2','2 -1','1 1','3 1','-2 1','2 3','1 -2']],['u','Yön vektörü',['3 4','4 -3','1 1','-3 4','5 12','1 -1','12 5','4 3','-1 1','3 -4']]]},
-qf:V=>`f(x, y) = ${V.a}x²y + xy² − 2y fonksiyonu ve P(${V.p.replace(' ',', ')}) noktası veriliyor. u = (${V.u.replace(' ',', ')}) yönü dikkate alınacaktır.`,
-fig:boxFig('∇f · û'),giv:V=>[['Fonksiyon','f',`${V.a}x²y + xy² − 2y`,''],['Nokta','P',`(${V.p.replace(' ',', ')})`,''],['Yön','u',`(${V.u.replace(' ',', ')})`,'']],
+qf:V=>`f(x, y) = ${V.a===1?'':V.a}x²y + xy² − 2y fonksiyonu ve P(${V.p.replace(' ',', ')}) noktası veriliyor. u = (${V.u.replace(' ',', ')}) yönü dikkate alınacaktır.`,
+fig:boxFig('∇f · û'),giv:V=>[['Fonksiyon','f',`${V.a===1?'':V.a}x²y + xy² − 2y`,''],['Nokta','P',`(${V.p.replace(' ',', ')})`,''],['Yön','u',`(${V.u.replace(' ',', ')})`,'']],
 parts:(()=>{const S=V=>TC('cokdeg',{fx:`${V.a}*x^2*y + x*y^2 - 2*y`,p:V.p,u:V.u});return [
 {p:50,q:'P noktasında kısmi türevleri ve gradyentin büyüklüğünü bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(1,3),kpis:[KN(r,'∂f/∂x'),KN(r,'∂f/∂y'),KN(r,'|∇f|','|∇f|')]}},a:['∂f/∂x','∂f/∂y','|∇f|']},
 {p:50,q:'u yönündeki yönlü türevi bulunuz ve P’deki teğet düzlemin denklemini yazınız.',calc:V=>{const r=S(V);return {steps:r.steps.slice(3,5),kpis:[MP(r,'Yönlü türev'),KN(r,'f(P)','f(P)')]}},a:['Yönlü türev','f(P)']}]})()});

@@ -99,7 +99,7 @@ parts:(()=>{return [
 {p:50,q:'PI denetleyicide kapalı çevrim karakteristik denklemini yazınız; kalıcı hatayı ve yüzde aşmayı bulunuz.',calc:V=>{const r=TC('pid',{m:1,c:10,k:V.k,Kp:V.Kp,Ki:100,Kd:0});return {steps:r.steps.slice(1,5),kpis:[MP(r,'Kalıcı hata (PI)'),KX(r,'Yüzde aşma','Yüzde aşma (PI)')]}},a:['Kalıcı hata (PI)','Yüzde aşma (PI)']}]})()});
 
 ytu('interp',{t:'Ölçüm tablosundan Newton interpolasyonu',sure:20,figH:100,base:{},
-dig:{cols:[['Y','y değerleri (x = 1, 2, 4, 5)',['0 3 15 24','1 4 22 41','2 5 11 14','-1 2 20 35','3 7 27 43','0 6 30 48','1 9 49 81','2 3 9 14','5 8 20 29','4 10 46 76']],['xp','Hesap noktası x',[3,3,3,3.5,2.5,3,4.5,1.5,3,2]]]},
+dig:{cols:[['Y','y değerleri (x = 1, 2, 4, 5)',['0 3 15 24','1 4 22 41','2 5 11 14','-1 2 20 35','3 7 27 43','0 6 30 48','1 9 49 81','2 3 9 14','5 8 20 29','4 10 46 76']],['xp','Hesap noktası x',[3,3,3,3.5,2.5,3,4.5,1.5,3,3]]]},
 qf:V=>`Bir deneyde x = 1, 2, 4, 5 için ölçülen değerler sırasıyla y = ${V.Y.replace(/ /g,', ')} bulunmuştur.`,
 fig:boxFig('f[x₀, …, xₙ]'),giv:V=>[['x','','1, 2, 4, 5',''],['y','',V.Y.replace(/ /g,', '),''],['Hesap noktası','x',V.xp,'']],
 parts:(()=>{const S=V=>TC('interp',{X:'1 2 4 5',Y:V.Y,xp:V.xp,np:0});return [

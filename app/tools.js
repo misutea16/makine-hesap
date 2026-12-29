@@ -356,7 +356,7 @@ o+=`<path d="${pathOf(ger)}" fill="none" stroke="var(--hot)" stroke-width="2"/>`
 o+=`<line x1="${X(0)}" y1="${Y(c.sD)}" x2="${X(c.Yt)}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="1.8"/>`+lbl(X(c.Yt*.55)-6,Y(c.sD*.45)+16,'Soderberg','end','var(--ink)');
 o+=`<line x1="${X(0)}" y1="${Y(c.sD)}" x2="${X(c.Rt)}" y2="${Y(0)}" stroke="var(--co)" stroke-width="3"/>`+lbl(X(c.Rt*.78)+6,Y(c.sD*.22)-8,'Goodman','start','var(--co)');
 if(c.sm>0){const k=c.sa/c.sm,xe=Math.min(xh,yh/k);o+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(xe)}" y2="${Y(k*xe)}" stroke="var(--acc)" stroke-width="1.6" stroke-dasharray="5 4"/>`}else o+=`<line x1="${X(c.sm)}" y1="${Y(0)}" x2="${X(c.sm)}" y2="${y1}" stroke="var(--acc)" stroke-width="1.6" stroke-dasharray="5 4"/>`;
-o+=dot(X(c.sm),Y(c.sa))+lbl(X(c.sm)+12,Y(c.sa)+18,`(${fmt(c.sm,0)}; ${fmt(c.sa,0)})`,'start','var(--ink)')+lbl(x0+6,Y(c.sD)-6,`${s}D = ${fmt(c.sD,0)}`,'start','var(--co)');
+o+=dot(X(c.sm),Y(c.sa))+lbl(X(c.sm)+12,Y(c.sa)+(c.sm>0?18:4),`(${fmt(c.sm,0)}; ${fmt(c.sa,0)})`,'start','var(--ink)')+lbl(x0+6,Y(c.sD)-6,`${s}D = ${fmt(c.sD,0)}`,'start','var(--co)');
 return o+lbl((x0+x1)/2,H-4,`ortalama gerilme ${s}m [MPa]`,'middle')+lbl(x0+6,y1-8,`${s}a [MPa]`,'start')}}},
 theory:`<h2>Yorulma: değişken gerilme altında dayanım</h2><p>Bir makine parçası, statik olarak taşıyabileceği yükün çok altındaki yüklerle bile, yük sürekli değişirse zamanla çatlayıp kırılabilir. Buna <b>yorulma</b> denir. Dönen miller, yaylar, dişliler ve bağlantı elemanları yorulmaya göre boyutlandırılır.</p>
 <h3>Gerilme türleri</h3><div class="eq">σm = (σmax + σmin)/2 &nbsp;&nbsp; σa = (σmax − σmin)/2 &nbsp;&nbsp; R = σmin/σmax</div>
@@ -773,7 +773,7 @@ calc(v){let se,sc_;if(v.gir==='Sıcaklıklarla'){se=r134Sat(v.Te);sc_=r134Sat(v.
 const Pe=se.P,Pc=sc_.P,s1=v.sh>0?r134P(Pe,'T',se.T+v.sh):{P:Pe,T:se.T,h:se.hg,s:se.sg,v:se.vg,x:1,ph:'Doymuş buhar'};if(s1.err)return {err:s1.err};const s2s=r134P(Pc,'s',s1.s);if(s2s.err)return {err:s2s.err};const h2=s1.h+(s2s.h-s1.h)/v.ek,s2=r134P(Pc,'h',h2);if(s2.err)return {err:s2.err};
 const T3=sc_.T-v.sc,L3=r134Sat(T3);if(!L3)return {err:'Aşırı soğutma çok büyük.'};const s3={P:Pc,T:T3,h:L3.hf,s:L3.sf,x:v.sc>0?null:0,ph:v.sc>0?'Sıkıştırılmış sıvı (≈ doymuş sıvı)':'Doymuş sıvı'},s4=r134P(Pe,'h',s3.h);if(s4.err)return {err:s4.err};
 const qL=s1.h-s4.h,w=s2.h-s1.h,qH=s2.h-s3.h,md=v.dm==='Kütlesel debi'?v.md:v.QL/qL,QL=md*qL,W=md*w,QH=md*qH,cop=qL/w,T0=v.T0+273.15,TL=v.TL+273.15;
-const Xc=T0*md*(s2.s-s1.s),Xk=T0*(md*(s3.s-s2.s)+QH/T0),Xv=T0*md*(s4.s-s3.s),Xe=T0*(md*(s1.s-s4.s)-QL/TL),XQ=QL*(T0/TL-1),Xt=Xc+Xk+Xv+Xe,eII=XQ/W,copC=TL/(T0-TL);
+const Xc=(z=>Math.abs(z)<5e-4*W?0:z)(T0*md*(s2.s-s1.s)),Xk=T0*(md*(s3.s-s2.s)+QH/T0),Xv=T0*md*(s4.s-s3.s),Xe=T0*(md*(s1.s-s4.s)-QL/TL),XQ=QL*(T0/TL-1),Xt=Xc+Xk+Xv+Xe,eII=XQ/W,copC=TL/(T0-TL);
 const S=[{n:1,...s1},{n:2,...s2},{n:3,...s3},{n:4,...s4}];
 const warn=[TL>=T0?'Soğutulan ortam çevreden sıcak olamaz.':'',se.T>=v.TL?'Evaporatör sıcaklığı soğutulan ortam sıcaklığından düşük olmalı (ısı ortamdan soğutucu akışkana geçmeli).':'',sc_.T<=v.T0?'Kondenser sıcaklığı çevre sıcaklığından yüksek olmalı.':''].filter(Boolean).join(' ');
 return {raw:{S,qL,w,qH,md},main:['Soğutma etkinlik katsayısı, COP_S',cop,'',3],tag:`Q̇_L = ${fmt(QL,2)} kW · Ẇ = ${fmt(W,2)} kW`,
@@ -794,7 +794,9 @@ theory:`<h2>Buhar sıkıştırmalı soğutma çevrimi</h2><p>Buzdolapları, klim
 
 /* 12b. Akım fonksiyonu ve potansiyel akış */
 const EXPR_OK=/^[0-9xyrθ+\-*/^().,\s a-zA-Z_]*$/,EXPR_ID=new Set(['x','y','sin','cos','tan','exp','sqrt','log','ln','abs','atan','atan2','sinh','cosh','tanh','pi','PI','pow','r','theta','e']);
-function mkExpr(s){s=String(s).trim();if(!s)return null;if(!EXPR_OK.test(s))return null;const ids=s.match(/[a-zA-Z_]+/g)||[];if(ids.some(i=>!EXPR_ID.has(i)))return null;for(let k=0;k<4;k++)s=s.replace(/\s+/g,'').replace(/--/g,'+').replace(/\+-|-\+/g,'-').replace(/\+\+/g,'+');let j=s.replace(/\^/g,'**').replace(/\bln\b/g,'log').replace(/\b(sin|cos|tan|exp|sqrt|log|abs|atan2|atan|sinh|cosh|tanh|pow)\b/g,'Math.$1').replace(/\b(pi|PI)\b/g,'Math.PI').replace(/\be\b/g,'Math.E');try{const f=new Function('x','y','const r=Math.hypot(x,y),theta=Math.atan2(y,x);return ('+j+');');f(0.3,0.7);return f}catch(err){return null}}
+/* "2,5·x" gibi ondalık virgülü noktaya çevirir; pow(x,2) ve atan2(y,x) içindeki virgül ayraç olarak kalır */
+function virgulNokta(s){let o='';const y=[];for(let i=0;i<s.length;i++){const c=s[i];if(c==='('){const m=o.match(/([a-zA-Z]\w*)\s*$/);y.push(m?m[1]:'');o+=c}else if(c===')'){y.pop();o+=c}else if(c===','&&/\d/.test(s[i-1]||'')&&/\d/.test(s[i+1]||'')&&!/^(pow|atan2)$/.test(y[y.length-1]||''))o+='.';else o+=c}return o}
+function mkExpr(s){s=virgulNokta(String(s).trim());if(!s)return null;if(!EXPR_OK.test(s))return null;const ids=s.match(/[a-zA-Z_]+/g)||[];if(ids.some(i=>!EXPR_ID.has(i)))return null;for(let k=0;k<4;k++)s=s.replace(/\s+/g,'').replace(/--/g,'+').replace(/\+-|-\+/g,'-').replace(/\+\+/g,'+');let j=s.replace(/\^/g,'**').replace(/\bln\b/g,'log').replace(/\b(sin|cos|tan|exp|sqrt|log|abs|atan2|atan|sinh|cosh|tanh|pow)\b/g,'Math.$1').replace(/\b(pi|PI)\b/g,'Math.PI').replace(/\be\b/g,'Math.E');try{const f=new Function('x','y','const r=Math.hypot(x,y),theta=Math.atan2(y,x);return ('+j+');');f(0.3,0.7);return f}catch(err){return null}}
 TOOLS.push({id:'akim',slug:'akim-fonksiyonu-potansiyel-akis',name:'Akım fonksiyonu',course:0,
 title:'Akım Fonksiyonu, Süreklilik ve Dönümsüzlük Kontrolü',
 desc:'İki boyutlu sıkıştırılamaz akışta hız bileşenleri veya akım fonksiyonu verildiğinde süreklilik ve dönümsüzlük kontrolü, girdap, ivme, Euler denkleminden basınç gradyanı, akım çizgileri ve hız potansiyeli.',
@@ -1000,7 +1002,7 @@ intro:'Listeden çeliği seç; yeni EN adı, malzeme numarası, eski DIN adı, A
 icon:'<path d="M8 36V12h10l6 10 6-10h10v24" fill="none" stroke="var(--co)" stroke-width="3"/>',
 groups:[['Malzeme',[F('st','Çelik','',stLab(STEELS[8]),STEELS.map(stLab))]]],
 calc(v){const s=STEELS.find(z=>stLab(z)===v.st)||STEELS[8];const kp=[['Akma dayanımı, Re (min.)',s[6]==null?NaN:s[6],'MPa',0],['Emniyetli statik gerilme (n = 2, Re/2)',s[6]==null?NaN:s[6]/2,'MPa',0]].filter(k=>!isNaN(k[1]));
-return {main:[s[5]==null?`${s[0]}: dayanım ısıl işleme bağlı`:`${s[0]} çekme dayanımı (min.)`,s[5]==null?NaN:s[5],'MPa',0],kpis:kp,
+return {main:[s[5]==null?`${s[0]}: dayanım ısıl işleme bağlı`:`${s[0]} çekme dayanımı (min.)`,s[5]==null?'—':s[5],s[5]==null?'':'MPa',0],kpis:kp,
 steps:[`EN adı: ${s[0]} (malzeme no ${s[1]})`,`Eski DIN adı: ${s[2]}`,`AISI/SAE karşılığı: ${s[3]}`,`Grup: ${s[4]}`,`Değerlerin geçerli olduğu durum: ${s[7]}`],
 warn:'Muadiller yakın karşılıklardır; kimyasal bileşim ve garanti edilen değerler standartlar arasında birebir aynı değildir. Kritik parçada ilgili standarda ve malzeme sertifikasına bak.',
 table:{head:['EN adı','Malz. no','Eski DIN','AISI/SAE','Grup','Rm min [MPa]','Re min [MPa]'],rows:STEELS.map(z=>[z[0],z[1],z[2],z[3],z[4],z[5]==null?'—':z[5],z[6]==null?'—':z[6]])}}},
@@ -1105,7 +1107,7 @@ title:'Nakit Akışı Analizi: Bugünkü Değer, Geri Ödeme Süresi ve Geri Öd
 desc:'Yıllık net nakit akışlarından bugünkü değer (BDY), gelecek ve yıllık değer, basit ve dinamik geri ödeme süresi ile geri ödeme oranı (iç kârlılık oranı).',
 intro:'Net nakit akışlarını 0. yıldan başlayarak noktalı virgülle yaz (yatırım eksi işaretli). Tekrar eden değerler için 1500*4 yazabilirsin. Tüm değerlendirme yöntemleri ve nakit akış diyagramı birlikte hesaplanır.',
 icon:'<path d="M6 26h40" stroke="var(--ink)" stroke-width="2"/><path d="M8 26v14M18 26V12M28 26V14M38 26V10" stroke="var(--co)" stroke-width="3"/><path d="M8 40l-3-4h6z" fill="var(--hot)"/>',
-groups:[['Nakit akışı',[F('nk','Net nakit akışları (0., 1., 2. yıl …)','','-3500; 1800; 1680; 560; 1450; 1340; 1230',null)]],['Oran',[F('i','İskonto (sermaye maliyeti) oranı, i','%',20)]]],
+groups:[['Nakit akışı',[F('nk','Net nakit akışları (yıl 0’dan başlayarak sırayla)','','-3500; 1800; 1680; 560; 1450; 1340; 1230',null)]],['Oran',[F('i','İskonto (sermaye maliyeti) oranı, i','%',20)]]],
 txt:['nk'],
 calc(v){const cf=ekParse(v.nk),i=v.i/100,n=cf.length-1;if(cf.length<2||cf.some(isNaN))return {err:'Nakit akışlarını sayı olarak ve noktalı virgülle ayırarak yaz, örnek: -1000; 400; 400; 400'};
 const npv=ekNPV(cf,i),fw=npv*ekFP(i,n),aw=npv*ekAP(i,n),irr=ekIRR(cf),pbs=ekPayback(cf,null),pbd=ekPayback(cf,i);let cum=0,cumd=0;

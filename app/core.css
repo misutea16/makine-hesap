@@ -368,4 +368,15 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 @media(min-width:761px){.steps>header h2{white-space:nowrap;flex:none}.hbtns .btn{min-height:38px;padding:0 12px;font-size:14px}}
 @media(min-width:761px) and (max-width:1160px){.steps>header{flex-direction:column;align-items:flex-start;padding:10px 14px}.hbtns{justify-content:flex-start}}
 /* Konu özeti şekilleri telefonda okunur kalsın: şekil kutu içinde yana kayar */
-@media(max-width:600px){.sz .thfig{overflow-x:auto;scrollbar-width:thin}.sz .thfig svg{width:540px;max-width:none}.sz .thfig figcaption{position:sticky;left:0;width:calc(100vw - 2*max(4vw,16px) - 32px);box-sizing:border-box}.sz .thfig figcaption::after{content:" (Yana kaydırabilirsin.)";color:var(--co)}}
+@media(max-width:600px){.thfig{overflow-x:auto;scrollbar-width:thin}.thfig svg{width:540px;max-width:none}.thfig figcaption{position:sticky;left:0;width:calc(100vw - 2*max(4vw,16px) - 32px);box-sizing:border-box}.theory .thfig figcaption{width:calc(100vw - 2*max(4vw,16px) - 22px)}.thfig figcaption::after{content:" (Yana kaydırabilirsin.)";color:var(--co)}}
+/* Araç sayfası anlatımı: geniş ekranda sağda sabit duran başlık listesi */
+.theory h2[id],.theory h3[id]{scroll-margin-top:76px}
+.theory td,.theory th{padding:7px 22px 7px 0}
+.btoc{display:none}
+@media(min-width:1100px){.ikili{display:grid;grid-template-columns:minmax(0,78ch) minmax(0,1fr);column-gap:56px}.btoc{display:block;position:sticky;top:76px;align-self:start;margin-top:44px;padding:16px 0 0 18px;border-left:1px solid var(--line);font-size:14px;line-height:1.4;max-height:calc(100vh - 96px);overflow:auto}.btoc b{font-family:"Space Grotesk",Inter,sans-serif;font-size:14px}.btoc ul{list-style:none;margin:8px 0 0;padding:0}.btoc li{margin:0 0 7px}.btoc .t3{padding-left:12px}.btoc a{color:var(--mut);text-decoration:none}.btoc a:hover,.btoc a:focus-visible{color:var(--co);text-decoration:underline}}
+@media print{.btoc{display:none!important}}
+.stp sup,.stp sub,.kpi sup,.qtext sup,.qsub sup,.qbox sup,.dtab sup,.why sup{line-height:0}.stp sup{font-size:.78em}
+.num small.on{margin:0 3px 0 0!important}
+.exfig svg.s2{margin:0 auto}
+@media(max-width:600px){.exfig{overflow-x:auto;scrollbar-width:thin}.exfig svg:not(.s2){width:540px;max-width:none}.exfig figcaption{position:sticky;left:0}}
+.fnav{margin-bottom:6px}
