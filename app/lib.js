@@ -74,6 +74,7 @@ const UNITS={'Uzunluk':{m:1,mm:1e-3,cm:1e-2,km:1e3,in:.0254,ft:.3048,yd:.9144,mi
 const FAM={
 'm³/s':{'m³/s':1,'L/s':1e-3,'m³/h':1/3600,'L/min':1/60000,'gpm':.003785411784/60},
 'm':{m:1,cm:.01,mm:.001,in:.0254,ft:.3048},
+'d/dk':{'d/dk':1,'rad/s':30/Math.PI,'d/s':60},
 'mm':{mm:1,cm:10,m:1000,in:25.4},
 'm²':{'m²':1,'cm²':1e-4,'ft²':.09290304},
 'kg/m³':{'kg/m³':1,'g/cm³':1000,'lbm/ft³':16.01846337396},
@@ -125,7 +126,7 @@ const STEPWHY=[
 [/^Durum 7 \(kondenser/,'Son genişleme kondenser basıncına kadar izentropiktir; s₇ = s₅ ile kuruluk derecesi ve h₇ hesaplanır.','rejen'],
 [/^Pompa( \d)?$|^Pompa işi/,'Pompa sıvıyı sıkıştırır; sıvı neredeyse sıkıştırılamaz olduğundan iş w = v·ΔP ile bulunur.','rankine rejen'],
 [/^Pompa gücü/,'Akışkanı yükseltmek ve kayıpları yenmek için gereken güç: debi × toplam basınç farkı, pompa verimine bölünür.','boru'],
-[/^Türbin( \(|$)|^Türbin işi/,'Türbinde buhar genişler; izentropik çıkış hali bulunur, gerçek çıkış türbin verimi ile düzeltilir.','rankine rejen'],
+[/^Türbin( \(|$)|^Türbin işi/,'Türbinde buhar genişler; izentropik çıkış hâli bulunur, gerçek çıkış türbin verimi ile düzeltilir.','rankine rejen'],
 [/^Giren ısı ve türbin işi|^Verilen ısı|^Toplam verilen ısı/,'Kazanda (veya yanmada) akışkana verilen ısı, giriş ve çıkış entalpileri farkıdır.','rankine rejen cevrim'],
 [/^Çıkan ısı ve net iş|^Net iş/,'Net iş = türbin işi − pompa/kompresör işi; atılan ısı kondenserde (soğutucuda) çevreye verilir.','rankine'],
 [/^Verim ve buhar debisi/,'Verim bulunduktan sonra istenen net güç için gerekli buhar debisi ṁ = Ẇnet / wnet ile hesaplanır.','rankine'],
@@ -190,7 +191,7 @@ const STEPWHY=[
 [/^Gerilme bileşenleri|^Çember merkezi|^Yarıçap/,'Mohr çemberinin merkezi ortalama normal gerilme, yarıçapı en büyük kayma gerilmesidir.','mohr'],
 [/^Asal gerilmeler|^Asal açı/,'Asal gerilmeler kayma gerilmesinin sıfır olduğu düzlemlerdeki normal gerilmelerdir: σ₁,₂ = merkez ± yarıçap.','mohr bilesik'],
 [/^En büyük kayma/,'En büyük kayma gerilmesi Mohr çemberinin yarıçapına eşittir ve asal düzlemlere 45° açıdadır.','mohr'],
-[/^von Mises|^Eşdeğer gerilme|^Eşdeğer gerilmeler/,'Çok eksenli gerilme hali tek bir eşdeğer gerilmeye çevrilir ve akma dayanımı ile karşılaştırılır.','mil milyor mohr bilesik kap kaynakek'],
+[/^von Mises|^Eşdeğer gerilme|^Eşdeğer gerilmeler/,'Çok eksenli gerilme hâli tek bir eşdeğer gerilmeye çevrilir ve akma dayanımı ile karşılaştırılır.','mil milyor mohr bilesik kap kaynakek'],
 [/^Tresca/,'Tresca (en büyük kayma) hipotezi von Mises’ten biraz daha emniyetli (tutucu) sonuç verir.','bilesik mohr'],
 [/^Çevresel gerilme|^Eksenel gerilme/,'İnce cidarlı kapta çevresel gerilme Pr/t, eksenel gerilme Pr/2t’dir; çevresel olan iki kat büyüktür.','kap'],
 [/^Lamé/,'Kalın cidarlı kapta gerilme cidar boyunca değişir; en büyük değer iç yüzeyde oluşur.','kap'],
@@ -215,7 +216,7 @@ const STEPWHY=[
 [/^Sıkma momenti/,'Gereken sıkma momenti T = K·F·d bağıntısıyla bulunur (K ≈ 0,2 kuru çelik için).','civata'],
 [/^Dış yük paylaşımı|^Ayrılma güvenliği/,'Dış yükün bir kısmını cıvata, kalanını sıkıştırılmış parçalar taşır; rijitlik oranı C ile paylaşılır.','civata'],
 [/^Eşdeğer yük/,'Rulmana gelen radyal ve eksenel yük, X ve Y katsayılarıyla tek bir eşdeğer yüke çevrilir.','rulman'],
-[/^Nominal ömür|^Saat olarak|^Hedef ömür|^Hedef [\d.,]+ saat/,'Rulman ömrü L10 = (C/P)^p milyon devir (bilyalıda p = 3); sonra devir sayısıyla saate çevrilir.','rulman'],
+[/^Nominal ömür|^Saat olarak|^Hedef ömür|^Hedef [\d.,]+ saat/,'Rulman ömrü L10 = (C/P)^p milyon devir (bilyelide p = 3); sonra devir sayısıyla saate çevrilir.','rulman'],
 [/^Pinyon momenti|^Çevresel kuvvet|^Kuvvet bileşenleri|^Kuvvetler/,'Moment ve bölüm dairesi çapından teğetsel kuvvet bulunur; radyal kuvvet basınç açısıyla Ft·tan α’dır.','kama disli'],
 [/^Çevre hızı|^Dinamik faktör/,'Dişli hızlandıkça darbeler artar; dinamik faktör bu etkiyi gerilmeye ekler.','disli'],
 [/^Diş dibi gerilmesi/,'Lewis formülü dişi bir konsol kiriş gibi alır; Y form faktörü diş sayısına bağlıdır.','disli'],
@@ -234,3 +235,17 @@ const STEPWHY=[
 ];
 const _sw=STEPWHY.map(([r,s,a])=>[r,s,a.split(' ')]);
 function stepWhy(t,id){const n=typeof NEDEN==='undefined'?0:NEDEN[id];if(n){let b=null;for(const r of n){const p=r[0];if(typeof p==='string'?!t.startsWith(p):!p.test(t))continue;if(!b){b=r;if(typeof p!=='string')break}else if(typeof p==='string'&&p.length>b[0].length)b=r}if(b)return b[1]}for(const [re,s,a] of _sw)if(a.includes(id)&&re.test(t))return s;return ''}
+
+/* ---------- arama ---------- */
+/* Türkçe karakter, büyük-küçük harf, alt/üst simge ve noktalama farkını yok sayar: "Kâğıt (A₄)" → "kagit a4" */
+const araNorm=s=>String(s).replace(/<[^>]+>/g,' ').toLocaleLowerCase('tr').normalize('NFKD').replace(/[\u0300-\u036f'’‘]/g,'').replace(/ı/g,'i').replace(/([a-z])[-–](\d)/g,'$1$2').replace(/[^a-z0-9α-ω.%/=]+/g,' ').replace(/\.(?!\d)/g,' ').replace(/ +/g,' ').trim();
+/* aramada ayırt edici olmayan sözcükler; yalnız bunlar yazılmışsa atılmaz */
+const ARADUR=new Set('hesap hesabi hesaplama hesaplamasi hesapla hesaplayici hesaplari nasil nedir ne ve ile icin formulu formul formulleri online araci arac bir bu sorusu sorulari soru sorular ornek ornegi ornekler ornekleri cozumlu cozumu konusu konu ozeti ozet'.split(' '));
+const araSoz=q=>{const a=araNorm(q).split(' ').filter(Boolean),b=a.filter(w=>!ARADUR.has(w));return b.length?b:a};
+/* bir sözcüğün puanı: addaki ve sözcük başındaki eşleşme daha değerlidir; sözcük içi eşleşme en az 4 harf ister. Çoğul ve iyelik eki atılmış hâli de denenir (kirişler → kiriş). */
+const araPuan1=(ad,an,w)=>ad.includes(' '+w+' ')?(ad.startsWith(' '+w)?10:9):ad.includes(' '+w)?(ad.startsWith(' '+w)?8:7):w.length>3&&ad.includes(w)?4:an.includes(' '+w+' ')?3:w.length>1&&an.includes(' '+w)?2:w.length>3&&an.includes(w)?1:0;
+const araEkat=w=>{const k=w.replace(/(l[ea]r(i|in|ini|inin|de|da)?|s[iu](n[iu]n)?|n[iu]n|[iu])$/,'');return k.length>3?k:w};
+const araPuan=(ad,an,w)=>{const p=araPuan1(ad,an,w),k=araEkat(w);return k===w||p>8?p:Math.max(p,.8*araPuan1(ad,an,k))};
+/* L: {n: ad, a: anahtar sözcükler} (ikisi de araNorm'dan geçmiş). Bütün sözcükleri içerenler puana göre döner; yoksa sözcükler kısaltılır, yine yoksa en çok sözcüğü içerenler. */
+const araBul=(L,q)=>{const W=araSoz(q);if(!W.length)return [];const dene=W=>{let en=0;const r=[];L.forEach((x,i)=>{const ad=' '+x.n+' ',an=' '+x.a+' ';let c=0,p=0;for(const w of W){const t=araPuan(ad,an,w);if(t){c++;p+=t}}if(c){if(ad===' '+W.join(' ')+' ')p+=9;en=Math.max(en,c);r.push([c,p,i,x])}});return [en,r.filter(z=>z[0]===en).sort((a,b)=>b[1]-a[1]||a[2]-b[2]).map(z=>z[3])]};
+const A=dene(W);if(A[0]===W.length)return A[1];const B=dene(W.map(w=>w.length<6?w:w.slice(0,Math.max(4,Math.floor(w.length*.65)))));if(B[0]===W.length)return B[1];const C=B[0]>A[0]?B:A;return C[0]*2>=W.length&&C[0]>0&&W.length>1?C[1]:[]};

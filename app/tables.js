@@ -52,7 +52,7 @@ const TABLES=[
  h:()=>tTab(['T<br>°C','P<sub>doyma</sub><br>kPa',...SATH],STEAM.T.map(r=>[tN(r[0],r[0]%1?2:0),sig(r[1],5),...satRow(r)]))},
 {id:'doymus-P',k:'Tablo',c:2,t:'Doymuş su: basınç tablosu',d:'Doyma basıncına göre özellikler. Rankine çevriminde kazan ve kondenser basınçları için bu tablo kullanılır.',
  h:()=>tTab(['P<br>kPa','T<sub>doyma</sub><br>°C',...SATH],STEAM.P.map(r=>[fmt(r[0],r[0]<10?2:0).replace(/,00$/,''),tN(r[1],2),...satRow(r)]))},
-{id:'kizgin',k:'Tablo',c:2,t:'Kızgın su buharı',d:'Doyma sıcaklığının üstündeki buhar için v, u, h ve s. Ara değerler için doğrusal enterpolasyon yapılır.',h:superheatHTML},
+{id:'kizgin',k:'Tablo',c:2,t:'Kızgın su buharı',d:'Doyma sıcaklığının üstündeki buhar için v, u, h ve s. Ara değerler için doğrusal interpolasyon yapılır.',h:superheatHTML},
 {id:'sikistirilmis',k:'Tablo',c:2,t:'Sıkıştırılmış sıvı su',d:'Doyma sıcaklığının altındaki sıvı. Basınç etkisi küçük olduğundan çoğu problemde h ≈ h<sub>f</sub>(T) alınabilir; bu tablo farkı gösterir.',h:compressedHTML},
 {id:'su-ts',k:'Diyagram',c:2,t:'Suyun T–s diyagramı',d:'Doyma kubbesi, sabit basınç eğrileri (mavi) ve sabit kuruluk çizgileri (kesikli). Rankine çevrimi bu diyagram üzerinde çizilir.',h:()=>steamSvg('ts')},
 {id:'su-hs',k:'Diyagram',c:2,t:'Suyun h–s (Mollier) diyagramı',d:'Türbin ve kompresör hesaplarında kullanılır: izentropik süreç dikey bir çizgidir, dikey mesafe doğrudan entalpi farkıdır.',h:()=>steamSvg('hs')},
@@ -107,7 +107,7 @@ REFS.burkulma=['malzeme','ipe'];REFS.mohr=['malzeme'];REFS.kap=['malzeme'];REFS.
 
 TABLES.push({id:'r134-sat',k:'Tablo',c:2,t:'Doymuş R-134a: sıcaklık tablosu',d:'Soğutucu akışkan R-134a için doyma özellikleri (ASHRAE referansı: −40 °C doymuş sıvıda h = 0, s = 0).',
  h:()=>tTab(['T<br>°C','P<sub>doyma</sub><br>kPa','v<sub>f</sub><br>m³/kg','v<sub>g</sub><br>m³/kg','h<sub>f</sub><br>kJ/kg','h<sub>fg</sub><br>kJ/kg','h<sub>g</sub><br>kJ/kg','s<sub>f</sub><br>kJ/kg·K','s<sub>g</sub><br>kJ/kg·K'],R134.sat.filter(r=>r[0]%2===0).map(r=>[String(r[0]),fmt(r[1],2),sig(r[6],4),sig(r[7],4),fmt(r[2],2),fmt(r[3]-r[2],2),fmt(r[3],2),fmt(r[4],5),fmt(r[5],5)]))},
-{id:'r134-sup',k:'Tablo',c:2,t:'Kızgın R-134a buharı',d:'Seçilmiş basınçlarda kızgın buhar özellikleri. Ara değerler doğrusal enterpolasyonla bulunur.',
+{id:'r134-sup',k:'Tablo',c:2,t:'Kızgın R-134a buharı',d:'Seçilmiş basınçlarda kızgın buhar özellikleri. Ara değerler doğrusal interpolasyonla bulunur.',
  h:()=>[60,100,140,200,280,320,400,500,600,700,800,900,1000,1200,1400,1600].map((P,i)=>{const st=r134SatP(P),rows=[[`Doymuş (${fmt(st.T,2)})`,sig(st.vg,4),fmt(st.hg,2),fmt(st.sg,5)]];for(let T=Math.ceil((st.T+1)/10)*10;T<=st.T+110;T+=10){const q=r134P(P,'T',T);if(!q.err)rows.push([String(T),sig(q.v,4),fmt(q.h,2),fmt(q.s,5)])}return `<details class="tacc"${i===8?' open':''}><summary>P = ${fmt(P,0)} kPa &nbsp;·&nbsp; T<sub>doyma</sub> = ${fmt(st.T,2)} °C</summary>${tTab(['T [°C]','v [m³/kg]','h [kJ/kg]','s [kJ/kg·K]'],rows)}</details>`}).join('')});
 TABLES.forEach((t,i)=>{t.no=TABLES.slice(0,i+1).filter(z=>z.k===t.k).length});
 REFS.sogutma=['r134-sat','r134-sup'];REFS.akim=[];REFS.kaynakek=['malzeme'];REFS.kapak=[];REFS.dirsek=[];REFS.isiuretim=['iletkenlik'];REFS.bilesik=['malzeme'];

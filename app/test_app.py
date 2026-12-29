@@ -153,10 +153,10 @@ for _ in range(15):
 # ---- rulman
 A1={'%90':1,'%95':.64,'%96':.55,'%97':.47,'%98':.37,'%99':.25}
 for _ in range(15):
-    tip=random.choice(['Bilyalı (p = 3)','Makaralı (p = 10/3)']); p=3 if tip[0]=='B' else 10/3; C=random.uniform(5,300); Fr=random.uniform(.5,50); Fa=random.uniform(0,20); X=random.uniform(.4,1); Y=random.uniform(0,2); fd=random.uniform(1,2); n=random.uniform(50,6000); gv=random.choice(list(A1)); Lh=random.uniform(1000,100000)
+    tip=random.choice(['Bilyeli (p = 3)','Makaralı (p = 10/3)']); p=3 if tip[0]=='B' else 10/3; C=random.uniform(5,300); Fr=random.uniform(.5,50); Fa=random.uniform(0,20); X=random.uniform(.4,1); Y=random.uniform(0,2); fd=random.uniform(1,2); n=random.uniform(50,6000); gv=random.choice(list(A1)); Lh=random.uniform(1000,100000)
     P=fd*(X*Fr+Y*Fa); L=A1[gv]*(C/P)**p*1e6/(60*n); Cr=brentq(lambda c:A1[gv]*(c/P)**p*1e6/(60*n)-Lh,1e-6,1e9,xtol=1e-12)
     add('rulman',dict(tip=tip,C=C,Fr=Fr,Fa=Fa,X=X,Y=Y,fd=fd,n=n,gv=gv,Lh=Lh),{'main':L,'Gereken dinamik yük sayısı':Cr},1e-8)
-# ---- dişli (Lewis tablosu ile doğrusal enterpolasyon)
+# ---- dişli (Lewis tablosu ile doğrusal interpolasyon)
 LW=[(12,.245),(13,.261),(14,.277),(15,.290),(16,.296),(17,.303),(18,.309),(19,.314),(20,.322),(21,.328),(22,.331),(24,.337),(26,.346),(28,.353),(30,.359),(34,.371),(38,.384),(43,.397),(50,.409),(60,.422),(75,.435),(100,.447),(150,.460),(300,.472),(400,.480)]
 for _ in range(15):
     Pw=random.uniform(.5,200); n1=random.uniform(100,3000); m=random.choice([1,1.5,2,2.5,3,4,5,6,8]); z1=random.randint(12,60); z2=random.randint(z1,200); al=random.choice([14.5,20,25]); b=random.uniform(8,16)*m; pr=random.choice(['Frezelenmiş','Azdırılmış / planyalanmış','Taşlanmış']); sem=random.uniform(80,300)

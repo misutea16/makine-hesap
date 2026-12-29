@@ -1,7 +1,7 @@
 {
 "/": {
-"d": "2026-12-29",
-"h": "9e6ac43038ff267f"
+"d": "2026-12-30",
+"h": "9abefa76473edc15"
 },
 "/acik-kanal-akisi-manning-kritik-derinlik-hidrolik-sicrama/": {
 "d": "2026-12-29",
@@ -12,12 +12,12 @@
 "h": "f3a245efb7814c82"
 },
 "/akim-fonksiyonu-potansiyel-akis/": {
-"d": "2026-12-29",
-"h": "9008fcf80f6ff83d"
+"d": "2026-12-30",
+"h": "400a0f746e31e95b"
 },
 "/akiskanlar-mekanigi-konu-ozeti-sozel-test/": {
 "d": "2026-12-30",
-"h": "537006c0592848db"
+"h": "63d52f10fc547802"
 },
 "/aks-yuku-dagilimi-frenlemede-yuk-aktarimi/": {
 "d": "2026-12-29",
@@ -32,12 +32,12 @@
 "h": "497d576e46ce9e1a"
 },
 "/asenkron-motor-kayma-tork-akim/": {
-"d": "2026-12-29",
-"h": "b32e358b057d64e2"
+"d": "2026-12-30",
+"h": "514a2e3cca8c4bf6"
 },
 "/basincli-kap-cidar-gerilmesi/": {
-"d": "2026-12-29",
-"h": "d456bfffc1433c82"
+"d": "2026-12-30",
+"h": "c43855e681572c12"
 },
 "/basit-harmonik-hareket-yay-sarkac/": {
 "d": "2026-12-29",
@@ -48,8 +48,8 @@
 "h": "a312e40c03b0b218"
 },
 "/bilesik-yukleme-mil-kesiti/": {
-"d": "2026-12-29",
-"h": "ebb0f91e184d7ada"
+"d": "2026-12-30",
+"h": "612c57498f466be4"
 },
 "/binom-poisson-dagilimi-olasilik/": {
 "d": "2026-12-29",
@@ -64,12 +64,12 @@
 "h": "a00a3f3cf3b62656"
 },
 "/boru-akisi-basinc-kaybi/": {
-"d": "2026-12-29",
-"h": "a6a10adda9579d84"
+"d": "2026-12-30",
+"h": "721b780c59654ba2"
 },
 "/boru-demeti-capraz-akis-zukauskas/": {
-"d": "2026-12-29",
-"h": "3443b999152b2c39"
+"d": "2026-12-30",
+"h": "641fa7310f38e633"
 },
 "/boru-ici-zorlanmis-tasinim-cikis-sicakligi/": {
 "d": "2026-12-29",
@@ -92,8 +92,8 @@
 "h": "34b299600e5d719c"
 },
 "/burulma-mil-kayma-gerilmesi-burulma-acisi/": {
-"d": "2026-12-29",
-"h": "021678bd4b22808a"
+"d": "2026-12-30",
+"h": "f152ce7a435fb336"
 },
 "/burulma-titresimi-iki-diskli-mil-dogal-frekans/": {
 "d": "2026-12-29",
@@ -148,8 +148,8 @@
 "h": "0c3d8c7f1123dabe"
 },
 "/dirsek-momentum-kuvveti/": {
-"d": "2026-12-29",
-"h": "826ae3bd3c4c2fb1"
+"d": "2026-12-30",
+"h": "f7545b8fd9a53264"
 },
 "/dogal-tasinim-rayleigh-churchill-chu/": {
 "d": "2026-12-29",
@@ -160,16 +160,16 @@
 "h": "f3fb4d16a62e1b12"
 },
 "/donen-kutlelerin-balansi-iki-duzlem/": {
-"d": "2026-12-29",
-"h": "7390554e50cc845f"
+"d": "2026-12-30",
+"h": "6b7bdd6e8522f5f8"
 },
 "/duvarda-su-buhari-gocu-yogusma/": {
 "d": "2026-12-29",
 "h": "52955720c3098a61"
 },
 "/duz-disli-kuvvet-hesabi/": {
-"d": "2026-12-29",
-"h": "eef70475da99e475"
+"d": "2026-12-30",
+"h": "b311b65028a4fc2c"
 },
 "/egik-atis-hesaplama/": {
 "d": "2026-12-29",
@@ -192,8 +192,8 @@
 "h": "1c47c486350c68a1"
 },
 "/eksantrik-kaynak-baglantisi/": {
-"d": "2026-12-29",
-"h": "9c3d5511f5abc28e"
+"d": "2026-12-30",
+"h": "9b92b547a5df1621"
 },
 "/ekstruzyon-kuvveti-hesaplama/": {
 "d": "2026-12-29",
@@ -201,15 +201,15 @@
 },
 "/elektrik-elektronik-konu-ozeti-sozel-test/": {
 "d": "2026-12-30",
-"h": "52794d6e98f94920"
+"h": "a3d0868275187f06"
 },
 "/endustriyel-malzemeler-konu-ozeti-sozel-test/": {
 "d": "2026-12-30",
-"h": "a766de246d948635"
+"h": "378f605fa2c9aed9"
 },
 "/enerji-sistemlerinde-surdurulebilirlik-konu-ozeti-sozel-test/": {
 "d": "2026-12-30",
-"h": "7ac4faa0fc35aeb9"
+"h": "f4b24a712f642208"
 },
 "/euler-runge-kutta-diferansiyel-denklem-sayisal/": {
 "d": "2026-12-29",
@@ -260,32 +260,32 @@
 "h": "a0d112499f20e6ef"
 },
 "/haddeleme-kuvveti-hesaplama/": {
-"d": "2026-12-29",
-"h": "54dbdeb5cd863fdd"
+"d": "2026-12-30",
+"h": "c068428d62aad8f6"
 },
 "/hakkinda/": {
 "d": "2026-12-29",
 "h": "d3b9452d55b98281"
 },
 "/halat-kayis-surtunmesi-euler-capstan/": {
-"d": "2026-12-29",
-"h": "5161563dacfead43"
+"d": "2026-12-30",
+"h": "84e7b02f3fc29b58"
 },
 "/helisel-disli-kuvvetleri-capi-esdeger-dis-sayisi/": {
-"d": "2026-12-29",
-"h": "dd411874d9ea3065"
+"d": "2026-12-30",
+"h": "922451d9d17e35f0"
 },
 "/helisel-yay-hesabi/": {
-"d": "2026-12-29",
-"h": "015707cc168f4790"
+"d": "2026-12-30",
+"h": "f700d8b9665e187b"
 },
 "/hidrolik-silindir-hesaplama/": {
 "d": "2026-12-29",
 "h": "b6c384dadd2e2a6a"
 },
 "/hidrostatik-kapak-kuvveti/": {
-"d": "2026-12-29",
-"h": "63c4acd7a192d5f8"
+"d": "2026-12-30",
+"h": "f9e2120499219113"
 },
 "/hipotez-testi-t-testi-guven-araligi/": {
 "d": "2026-12-29",
@@ -300,8 +300,8 @@
 "h": "a8c56418b3564dc3"
 },
 "/ideal-gaz-politropik-hal-degisimi-is-isi/": {
-"d": "2026-12-29",
-"h": "5bb87ce715cffa64"
+"d": "2026-12-30",
+"h": "c9df0a5cf40bcb22"
 },
 "/iki-kademeli-sogutma-cevrimi-flas-odasi-r134a/": {
 "d": "2026-12-29",
@@ -349,19 +349,19 @@
 },
 "/isi-transferi-konu-ozeti-sozel-test/": {
 "d": "2026-12-30",
-"h": "ebb68304ef1f369c"
+"h": "65b5f59cd8caa5fe"
 },
 "/isi-uretimli-iletim/": {
 "d": "2026-12-29",
 "h": "bb5fca580a9da31a"
 },
 "/isil-direnc-yalitim-hesabi/": {
-"d": "2026-12-29",
-"h": "00413caaef14715c"
+"d": "2026-12-30",
+"h": "e7e6e4cf16eec841"
 },
 "/isil-gerilme-hesabi/": {
-"d": "2026-12-29",
-"h": "6eb8afa05601bef6"
+"d": "2026-12-30",
+"h": "5ae695a84448f06f"
 },
 "/iso-286-gecme-tolerans-hesabi/": {
 "d": "2026-12-29",
@@ -372,8 +372,8 @@
 "h": "e333294b0a846024"
 },
 "/kafes-sistem-cubuk-kuvvetleri/": {
-"d": "2026-12-29",
-"h": "db3d3902806fb71d"
+"d": "2026-12-30",
+"h": "63ba6d6f14be33a6"
 },
 "/kalici-durum-hatasi-sistem-tipi-hata-sabitleri/": {
 "d": "2026-12-29",
@@ -384,44 +384,44 @@
 "h": "cef17fa1cdc99764"
 },
 "/kanatcik-fin-verimi-hesabi/": {
-"d": "2026-12-29",
-"h": "beeb884638451fe8"
+"d": "2026-12-30",
+"h": "9bfb218f980d67c5"
 },
 "/kapali-sistem-piston-silindir-is-isi-entropi/": {
-"d": "2026-12-29",
-"h": "d192b2c4234ecaec"
+"d": "2026-12-30",
+"h": "bfa01519899dd7c2"
 },
 "/kayis-kasnak-hesabi-euler-eytelwein/": {
-"d": "2026-12-29",
-"h": "1e129a9daddbe43c"
+"d": "2026-12-30",
+"h": "30b93039f05be93c"
 },
 "/kaymali-yatak-petroff-sommerfeld-surtunme-kaybi/": {
-"d": "2026-12-29",
-"h": "fa7cf14e8e659f94"
+"d": "2026-12-30",
+"h": "fa00a96644430fe2"
 },
 "/kaynak-baglantisi-hesabi/": {
 "d": "2026-12-29",
 "h": "ed584d0000af51d2"
 },
 "/kesit-atalet-momenti-hesabi/": {
-"d": "2026-12-29",
-"h": "3086239b08f9aad2"
+"d": "2026-12-30",
+"h": "4b625750a502e9f4"
 },
 "/kesme-kuvveti-hesaplama-kienzle/": {
-"d": "2026-12-29",
-"h": "8275ebe4c000f13f"
+"d": "2026-12-30",
+"h": "77f9ecc68e48bc69"
 },
 "/kilavuz-matkap-capi-metrik-dis-olculeri/": {
-"d": "2026-12-29",
-"h": "1aafa554678444d1"
+"d": "2026-12-30",
+"h": "b51c65bd7f685ffb"
 },
 "/kiris-moment-sehim-hesabi/": {
-"d": "2026-12-29",
-"h": "21326f07e10b5637"
+"d": "2026-12-30",
+"h": "21dbb509d54ee57e"
 },
 "/kismi-turev-gradyent-yonlu-turev-teget-duzlem/": {
-"d": "2026-12-29",
-"h": "c685010eb2de1f77"
+"d": "2026-12-30",
+"h": "47f63cad87f1afcc"
 },
 "/kok-bulma-newton-raphson-ikiye-bolme/": {
 "d": "2026-12-29",
@@ -436,8 +436,8 @@
 "h": "ce7eb3bce416d731"
 },
 "/krank-biyel-mekanizmasi-piston-hizi-ivmesi/": {
-"d": "2026-12-29",
-"h": "8b61fc937c569538"
+"d": "2026-12-30",
+"h": "4d3bde718cd3d6f8"
 },
 "/kredi-taksit-hesaplama-odeme-plani/": {
 "d": "2026-12-29",
@@ -445,7 +445,7 @@
 },
 "/kutle-transferi-konu-ozeti-sozel-test/": {
 "d": "2026-12-30",
-"h": "31f7da58a8223022"
+"h": "bcb78569062bc04b"
 },
 "/kuvvet-bileskesi-moment-hesabi/": {
 "d": "2026-12-29",
@@ -473,15 +473,15 @@
 },
 "/makine-dinamigi-konu-ozeti-sozel-test/": {
 "d": "2026-12-30",
-"h": "3dec568dbfeb0c61"
+"h": "bb8f74a73dc1adb9"
 },
 "/makine-elemanlari-konu-ozeti-sozel-test/": {
 "d": "2026-12-30",
-"h": "99c8b2c690b36d2f"
+"h": "4044badb492b553d"
 },
 "/malzeme-bilimi-konu-ozeti-sozel-test/": {
 "d": "2026-12-30",
-"h": "dbc30541166aba74"
+"h": "2cccf130be752cc5"
 },
 "/manyetik-kuvvet-tork-dipol-moment/": {
 "d": "2026-12-29",
@@ -492,24 +492,24 @@
 "h": "dffcc4cd9df0f539"
 },
 "/mil-capi-civata-secimi/": {
-"d": "2026-12-29",
-"h": "91af859d5f501a0f"
+"d": "2026-12-30",
+"h": "0a486e4ee2daa064"
 },
 "/mil-yorulma-capi-hesabi/": {
-"d": "2026-12-29",
-"h": "3a61e69fd17731d5"
+"d": "2026-12-30",
+"h": "b25dcbf880dbc9f2"
 },
 "/mohr-cemberi-asal-gerilmeler/": {
-"d": "2026-12-29",
-"h": "848e2e157cd0ca42"
+"d": "2026-12-30",
+"h": "5949b9ce8ba7d6ae"
 },
 "/mol-kutlesi-gaz-yogunlugu-izotop/": {
 "d": "2026-12-29",
 "h": "2ed11a50cc87d077"
 },
 "/motor-performansi-ortalama-efektif-basinc-ozgul-yakit/": {
-"d": "2026-12-29",
-"h": "a6cbeb130f3f6f4a"
+"d": "2026-12-30",
+"h": "55b356b377b91515"
 },
 "/muhendislik-birim-donusturucu/": {
 "d": "2026-12-29",
@@ -517,15 +517,15 @@
 },
 "/muhendislik-ekonomisi-konu-ozeti-sozel-test/": {
 "d": "2026-12-30",
-"h": "20b03cda4d1fd42c"
+"h": "42f9719029a77973"
 },
 "/mukavemet-konu-ozeti-sozel-test/": {
 "d": "2026-12-30",
-"h": "3591732250c6fbc5"
+"h": "6eeb646641357ba7"
 },
 "/nakit-akisi-bugunku-deger-geri-odeme/": {
-"d": "2026-12-29",
-"h": "7f1016b8a3ac61ed"
+"d": "2026-12-30",
+"h": "69cec765236cf535"
 },
 "/noktasal-yukler-elektrik-alan-potansiyel/": {
 "d": "2026-12-29",
@@ -541,7 +541,7 @@
 },
 "/olcme-teknigi-konu-ozeti-sozel-test/": {
 "d": "2026-12-30",
-"h": "c5d8a83378fb1bf2"
+"h": "f74a8b30710e4a26"
 },
 "/olcum-serisi-ortalama-standart-sapma-belirsizlik/": {
 "d": "2026-12-29",
@@ -552,8 +552,8 @@
 "h": "f0ba8477e319f6d7"
 },
 "/ornekler/": {
-"d": "2026-12-29",
-"h": "c8f53fbce3f6725e"
+"d": "2026-12-30",
+"h": "4f93bd2b1d15c91d"
 },
 "/ornekler/0-25-karbonlu-celigin-oda-sicakligindaki-yapisi-fec/": {
 "d": "2026-12-29",
@@ -568,32 +568,32 @@
 "h": "5d12f7fa2fc6c5d1"
 },
 "/ornekler/acik-havuzdan-buharlasma-ve-isi-kaybi-chilton-colburn-kbuharlasma/": {
-"d": "2026-12-29",
-"h": "7212c3dac152d46b"
+"d": "2026-12-30",
+"h": "d2dd64212564f8c1"
 },
 "/ornekler/acik-isiticili-buhar-santrali-rejen/": {
-"d": "2026-12-29",
-"h": "41f4ed855d8d88d7"
+"d": "2026-12-30",
+"h": "9c85591ec45554d7"
 },
 "/ornekler/adyabatik-buhar-turbini-guc-izentropik-verim-ve-entropi-uretimi-buhar/": {
-"d": "2026-12-29",
-"h": "4e3e0dad6e791245"
+"d": "2026-12-30",
+"h": "5bce58f614c0160e"
 },
 "/ornekler/akim-fonksiyonundan-hiz-alani-ve-basinc-gradyani-akim/": {
-"d": "2026-12-29",
-"h": "c86f2d076a8e4839"
+"d": "2026-12-30",
+"h": "1b29c8a6ff78d09e"
 },
 "/ornekler/akkor-ampulun-cam-yuzey-sicakligi-dogal-tasinim-ve-isinim-ampul/": {
-"d": "2026-12-29",
-"h": "6817e63c5dade751"
+"d": "2026-12-30",
+"h": "e72f13ab155e9804"
 },
 "/ornekler/alin-kaynagi-ve-kose-kaynaginin-karsilastirilmasi-kaynak/": {
 "d": "2026-12-29",
 "h": "5e7b84d564a5d530"
 },
 "/ornekler/alti-silindirli-dizel-motorun-tam-yuk-deney-sonuclari-motorperf/": {
-"d": "2026-12-29",
-"h": "792b4c6b052a36f9"
+"d": "2026-12-30",
+"h": "0fbf37c58bfa314b"
 },
 "/ornekler/aluminyum-alasiminda-cekme-deneyi-cekme/": {
 "d": "2026-12-29",
@@ -604,48 +604,48 @@
 "h": "495c126aa52f23e8"
 },
 "/ornekler/aluminyum-cubugun-havada-sogumasi-toplu/": {
-"d": "2026-12-29",
-"h": "14e78dcf571313c5"
+"d": "2026-12-30",
+"h": "2e15789057e661b9"
 },
 "/ornekler/aluminyum-percin-basinin-soguk-yigilmasi-yigma/": {
-"d": "2026-12-29",
-"h": "80273449d3553a61"
+"d": "2026-12-30",
+"h": "da64dad71d422083"
 },
 "/ornekler/aluminyum-sogutucu-kanatcigi-kanatcik/": {
 "d": "2026-12-29",
 "h": "ceb0d52b2c043444"
 },
 "/ornekler/aluminyumda-kaba-tornalama-kesmekuvveti/": {
-"d": "2026-12-29",
-"h": "a2b95de37300f981"
+"d": "2026-12-30",
+"h": "8014cd4936ef0d06"
 },
 "/ornekler/ankastre-l-cubukta-noktasal-gerilmeler-bilesik/": {
-"d": "2026-12-29",
-"h": "38e11b9b65b1871d"
+"d": "2026-12-30",
+"h": "ddaa276d0abfb0b9"
 },
 "/ornekler/ara-isitmali-gercek-cevrim-rankine/": {
-"d": "2026-12-29",
-"h": "272e7d2d5b5ea761"
+"d": "2026-12-30",
+"h": "fdf8f6de3be00034"
 },
 "/ornekler/ara-isitmali-ideal-rankine-rankine/": {
-"d": "2026-12-29",
-"h": "da7828ca8d410258"
+"d": "2026-12-30",
+"h": "940cbd4be41b9db5"
 },
 "/ornekler/ara-isitmali-rankine-cevrimi-rankine/": {
-"d": "2026-12-29",
-"h": "28c06e6fca5a23c4"
+"d": "2026-12-30",
+"h": "f9d9de9cfb5f1734"
 },
 "/ornekler/ara-isitmali-ve-verimleri-verilen-buharli-guc-santrali-rankine/": {
-"d": "2026-12-29",
-"h": "33965f901be6c220"
+"d": "2026-12-30",
+"h": "e32312c68d4d627c"
 },
 "/ornekler/ara-sogutmali-ara-isitmali-ve-rejeneratorlu-gaz-turbini-cevrim/": {
-"d": "2026-12-29",
-"h": "01804231593e1909"
+"d": "2026-12-30",
+"h": "fbe2e3c2821149b3"
 },
 "/ornekler/arac-lastiginde-basinc-degisimi-idealgaz/": {
-"d": "2026-12-29",
-"h": "8bcf4da879aee08b"
+"d": "2026-12-30",
+"h": "8f4fcaac78ed3793"
 },
 "/ornekler/aritmetik-artan-bakim-giderlerinin-bugunku-degeri-ekfaktor/": {
 "d": "2026-12-29",
@@ -656,12 +656,12 @@
 "h": "cfc51bff8462cefa"
 },
 "/ornekler/ark-kaynaginda-elektrot-capi-akim-ve-isi-girdisi-arkkaynak/": {
-"d": "2026-12-29",
-"h": "97dcdeb751ebf2ec"
+"d": "2026-12-30",
+"h": "35759f348811c20b"
 },
 "/ornekler/asenkron-motorun-plaka-degerlerinin-yorumlanmasi-asenkron/": {
-"d": "2026-12-29",
-"h": "72a3e2370be92d36"
+"d": "2026-12-30",
+"h": "6ea0fbd34dd0b299"
 },
 "/ornekler/asetik-asit-cozeltisinin-ph-degeri-cozelti/": {
 "d": "2026-12-16",
@@ -684,16 +684,16 @@
 "h": "d46e8c65ae635ae2"
 },
 "/ornekler/atolyede-gunluk-gurultu-maruziyeti-gurultu/": {
-"d": "2026-12-29",
-"h": "a4dfe1324795a166"
+"d": "2026-12-30",
+"h": "cfe403f7e09de6d5"
 },
 "/ornekler/aylik-isleyen-faizde-yillik-efektif-ve-reel-oran-ekoran/": {
 "d": "2026-12-29",
 "h": "182551fb285ca99b"
 },
 "/ornekler/baca-gaziyla-sasirtmali-boru-demetinde-su-on-isitmasi-borudemeti/": {
-"d": "2026-12-29",
-"h": "f1baca0faa125fc1"
+"d": "2026-12-30",
+"h": "4fa3da75336d1714"
 },
 "/ornekler/bakir-telin-tek-pasoda-cekilmesi-telcekme/": {
 "d": "2026-12-29",
@@ -708,20 +708,20 @@
 "h": "410c9e8b37c433cc"
 },
 "/ornekler/basincli-hava-tanki-kap/": {
-"d": "2026-12-29",
-"h": "035b85ed0dcccfbd"
+"d": "2026-12-30",
+"h": "0a87630fe8dd05eb"
 },
 "/ornekler/basincli-kap-kapagi-civatalarinin-on-gerilmesi-civata/": {
-"d": "2026-12-29",
-"h": "d6da42acc980ce4a"
+"d": "2026-12-30",
+"h": "8485389fbd57ea40"
 },
 "/ornekler/basincli-su-reaktorlu-nukleer-santralin-yillik-uranyum-ihtiyaci-nukleer/": {
-"d": "2026-12-29",
-"h": "19426efbcde17071"
+"d": "2026-12-30",
+"h": "a8d11e6830721ac5"
 },
 "/ornekler/basit-ideal-rankine-cevrimi-rankine/": {
-"d": "2026-12-29",
-"h": "a72d217873994818"
+"d": "2026-12-30",
+"h": "da0a3e91542cc947"
 },
 "/ornekler/basit-kiriste-tekil-ve-yayili-yuk-kiris/": {
 "d": "2026-12-29",
@@ -736,8 +736,8 @@
 "h": "e7964cca0c6f8abd"
 },
 "/ornekler/batarya-sogutma-plakasindaki-dikdortgen-su-kanali-laminer-akis-sabit-isi-akisi-kanaltasinim/": {
-"d": "2026-12-29",
-"h": "b1c5282f5124f631"
+"d": "2026-12-30",
+"h": "64affc82b349c5e0"
 },
 "/ornekler/benzinli-motor-otto-cevrim/": {
 "d": "2026-12-29",
@@ -748,56 +748,56 @@
 "h": "628fe567e719c2aa"
 },
 "/ornekler/beton-kanalda-duzgun-akis-ve-hidrolik-sicrama-acikkanal/": {
-"d": "2026-12-29",
-"h": "b232c919f7b89af3"
+"d": "2026-12-30",
+"h": "c929dd84d5ab4d0a"
 },
 "/ornekler/bilyenin-yag-icinde-cokelme-hizi-surukleme/": {
-"d": "2026-12-29",
-"h": "010cb0a2fbf11511"
+"d": "2026-12-30",
+"h": "6edb64e5eff6f9a0"
 },
 "/ornekler/bina-ici-bakir-tesisat-boru/": {
 "d": "2026-12-29",
 "h": "4aceddf011414183"
 },
 "/ornekler/bireysel-emeklilik-birikimi-bilesik-oran-birikim-ve-reel-getiri-ekoran/": {
-"d": "2026-12-29",
-"h": "bf5398e57e5b6cf4"
+"d": "2026-12-30",
+"h": "91e046236f23e77c"
 },
 "/ornekler/birim-geri-beslemeli-sistemde-kalici-hata-kalicihata/": {
-"d": "2026-12-29",
-"h": "eac36fb26d89b77b"
+"d": "2026-12-30",
+"h": "1e96ff407da29007"
 },
 "/ornekler/birlesik-gaz-buhar-cevrimi-cevrim/": {
-"d": "2026-12-29",
-"h": "0a056ddb2cc8d598"
+"d": "2026-12-30",
+"h": "b63d6eada3ccf8bb"
 },
 "/ornekler/boru-hattinda-diferansiyel-manometre-ile-basinc-farki-manometre/": {
-"d": "2026-12-29",
-"h": "0f48836620d8484e"
+"d": "2026-12-30",
+"h": "d4d750c9628d7c10"
 },
 "/ornekler/boru-kesitli-basma-cubugunun-burkulma-kontrolu-burkulma/": {
-"d": "2026-12-29",
-"h": "4579086bc9828a37"
+"d": "2026-12-30",
+"h": "d8af3e313f4e38ed"
 },
 "/ornekler/boru-kesitli-kolon-euler-mi-johnson-mu-burkulma/": {
 "d": "2026-12-29",
 "h": "946401b27319c595"
 },
 "/ornekler/bosluklu-iki-ucu-tutulu-kademeli-cubuk-eksenel/": {
-"d": "2026-12-29",
-"h": "d226136fb9a0d79e"
+"d": "2026-12-30",
+"h": "a429b45f18d4c456"
 },
 "/ornekler/boyut-analizi-ve-benzerlik-ruzgar-tunelinde-model-deneyi-boru/": {
-"d": "2026-12-29",
-"h": "f5d9355dea643219"
+"d": "2026-12-30",
+"h": "8dd63f87c1296eaf"
 },
 "/ornekler/buhar-borusu-yalitimi-duvar/": {
 "d": "2026-12-29",
 "h": "47929e9a9e3a4175"
 },
 "/ornekler/buhar-isitmali-boruda-suyun-isitilmasi-borutasinim/": {
-"d": "2026-12-29",
-"h": "82b26197af3da25b"
+"d": "2026-12-30",
+"h": "adbc7d5b922eacc1"
 },
 "/ornekler/buharli-isitici-bataryasinda-hava-cikis-sicakligi-borudemeti/": {
 "d": "2026-12-29",
@@ -808,20 +808,20 @@
 "h": "790e81d3a25a5c27"
 },
 "/ornekler/buswell-esitligiyle-organik-maddenin-teorik-metan-verimi-biyogaz/": {
-"d": "2026-12-29",
-"h": "5a55c56d2774c44a"
+"d": "2026-12-30",
+"h": "0c5e5f394d3d07fe"
 },
 "/ornekler/buzdolabi-duvarinda-yogusmayi-onleyen-yalitim-kalinligi-duvar/": {
-"d": "2026-12-29",
-"h": "52be29bef60ae579"
+"d": "2026-12-30",
+"h": "834b3cdd4231fcdf"
 },
 "/ornekler/capraz-akistaki-sicak-borudan-isi-kaybi-tasinim/": {
-"d": "2026-12-29",
-"h": "bf028e837648d8d2"
+"d": "2026-12-30",
+"h": "4b615a1341d8f2d7"
 },
 "/ornekler/cark-tornalamasiyla-pompa-noktasinin-kaydirilmasi-pompayasa/": {
-"d": "2026-12-29",
-"h": "1af1295b62975a3e"
+"d": "2026-12-30",
+"h": "fcb6ef066d5cb9f5"
 },
 "/ornekler/cati-arasindaki-sicak-hava-kanalinin-isi-kaybi-kanaltasinim/": {
 "d": "2026-12-29",
@@ -832,24 +832,24 @@
 "h": "6c9868ed9f14d64b"
 },
 "/ornekler/cati-kafesinde-cubuk-kuvvetleri-ve-mesnet-tepkileri-kafes/": {
-"d": "2026-12-29",
-"h": "741de3ad07d2cf4e"
+"d": "2026-12-30",
+"h": "7d527eacf4cc1aaa"
 },
 "/ornekler/cati-makasinda-cubuk-kuvvetleri-kafes/": {
-"d": "2026-12-29",
-"h": "0379de7d4845865c"
+"d": "2026-12-30",
+"h": "3716d399f81b51de"
 },
 "/ornekler/cati-tipi-gunes-enerjisi-sistemi-pv/": {
-"d": "2026-12-29",
-"h": "14b3ba584d2956ef"
+"d": "2026-12-30",
+"h": "982fc0d46bb09abd"
 },
 "/ornekler/cati-tipi-gunes-enerjisi-sisteminin-uretimi-ve-geri-odemesi-pv/": {
 "d": "2026-12-29",
 "h": "6951d478f9c4a833"
 },
 "/ornekler/cekme-deneyi-sonuclarinin-degerlendirilmesi-cekme/": {
-"d": "2026-12-29",
-"h": "f36e7429bd1c2ae8"
+"d": "2026-12-30",
+"h": "02198834474d2f58"
 },
 "/ornekler/celik-bilyenin-havada-sogumasi-ode1/": {
 "d": "2026-12-29",
@@ -860,8 +860,8 @@
 "h": "5d8cecb915fa091d"
 },
 "/ornekler/chvorinov-kurali-kure-silindir-ve-kupun-katilasma-sureleri-dokum/": {
-"d": "2026-12-16",
-"h": "73af2bb1b9102443"
+"d": "2026-12-30",
+"h": "338b3fedb5166eba"
 },
 "/ornekler/cift-yuzeyli-kavramada-gereken-baski-kuvveti-kavrama/": {
 "d": "2026-12-29",
@@ -872,36 +872,36 @@
 "h": "fa64328c357ed584"
 },
 "/ornekler/cramer-kuraliyla-3-3-denklem-sistemi-linsis/": {
-"d": "2026-12-29",
-"h": "0a5e881e945aab19"
+"d": "2026-12-30",
+"h": "e2a0af152f1e0a29"
 },
 "/ornekler/daralan-45-dirsegi-sabitleyen-kuvvet-dirsek/": {
-"d": "2026-12-29",
-"h": "3f18afcdc397a0a8"
+"d": "2026-12-30",
+"h": "229145ac5f585a38"
 },
 "/ornekler/darbe-girisine-yanit-laplace/": {
 "d": "2026-12-29",
 "h": "84bf312274de5e72"
 },
 "/ornekler/darbeli-torklu-pompa-mili-milyor/": {
-"d": "2026-12-29",
-"h": "766ccc16f7b75759"
+"d": "2026-12-30",
+"h": "5c805f0ea5856293"
 },
 "/ornekler/degisken-burulmali-islah-celigi-mil-yorulma/": {
 "d": "2026-12-29",
 "h": "1a70a8e3ba906b71"
 },
 "/ornekler/degisken-gerilme-adlandirma-surekli-mukavemet-ve-guvenlik-yorulma/": {
-"d": "2026-12-29",
-"h": "ecddcf8aa5e670fa"
+"d": "2026-12-30",
+"h": "fa99ba86cbfbbfc3"
 },
 "/ornekler/dengesiz-kutleli-fanin-titresimi-ve-zemine-iletilen-kuvvet-zorlanmis/": {
 "d": "2026-12-29",
 "h": "a47347d44aff2082"
 },
 "/ornekler/dengesiz-kutleli-makinenin-titresim-izolasyonu-zorlanmis/": {
-"d": "2026-12-29",
-"h": "1822079bd0fd5a88"
+"d": "2026-12-30",
+"h": "eedd5d3b1172afe3"
 },
 "/ornekler/derin-kapta-kademe-caplari-derincekme/": {
 "d": "2026-12-29",
@@ -916,52 +916,52 @@
 "h": "5024e0068f79f577"
 },
 "/ornekler/dikdortgen-prizma-dokumde-katilasma-suresi-ve-besleyici-boyutlandirma-dokum/": {
-"d": "2026-12-29",
-"h": "aa07174dd4bd2976"
+"d": "2026-12-30",
+"h": "4ed744c942f9291c"
 },
 "/ornekler/direge-sarilan-halatla-yuk-tutma-halat/": {
-"d": "2026-12-29",
-"h": "4227ee732339ca0c"
+"d": "2026-12-30",
+"h": "3c0b1c2437f5cf2b"
 },
 "/ornekler/dis-cap-tornalamada-isleme-suresi-talasli/": {
-"d": "2026-12-29",
-"h": "131d95bea891157d"
+"d": "2026-12-30",
+"h": "d8e6f59b94af3ee8"
 },
 "/ornekler/dis-capi-koruyan-18-inc-lastik-lastik/": {
 "d": "2026-12-29",
 "h": "ad988385901b9611"
 },
 "/ornekler/dis-duvarda-su-buhari-gocu-ve-buhar-kesici-etkisi-kbuhar/": {
-"d": "2026-12-29",
-"h": "7000124d8e05822a"
+"d": "2026-12-30",
+"h": "cdd2ea18bff552e0"
 },
 "/ornekler/dis-tekerlek-acisi-olculen-aracin-donme-yaricapi-ackermann/": {
 "d": "2026-12-29",
 "h": "c46c314217a96eee"
 },
 "/ornekler/disli-burc-ve-kaplin-icin-ayni-anma-olcusunde-uc-farkli-gecme-tolerans/": {
-"d": "2026-12-29",
-"h": "ee4342cd898227bb"
+"d": "2026-12-30",
+"h": "a54f9c98c4619871"
 },
 "/ornekler/disli-kutusu-govdesi-icin-olcek-secimi-olcek/": {
 "d": "2026-12-29",
 "h": "862d5682e71d471e"
 },
 "/ornekler/disli-kuvvetleri-ve-modul-kontrolu-disli/": {
-"d": "2026-12-29",
-"h": "17bfb5e743c38bb5"
+"d": "2026-12-30",
+"h": "0fa5b0a52fb567c5"
 },
 "/ornekler/disli-mili-mil/": {
-"d": "2026-12-29",
-"h": "57e9d234a165b39c"
+"d": "2026-12-30",
+"h": "ade299f0310142a7"
 },
 "/ornekler/disli-mili-tepkiler-moment-diyagrami-yorulma-kontrolu-ve-kama-milyor/": {
-"d": "2026-12-29",
-"h": "508ba8df8f487d28"
+"d": "2026-12-30",
+"h": "114918040ed32fdb"
 },
 "/ornekler/disli-yuzeyinin-karburlenmesi-sementasyon-kgecici/": {
-"d": "2026-12-29",
-"h": "5859ca437fcf772d"
+"d": "2026-12-30",
+"h": "82dbcc2299ac217c"
 },
 "/ornekler/dizel-motor-cevrim/": {
 "d": "2026-12-29",
@@ -972,32 +972,32 @@
 "h": "23911d59c987fb99"
 },
 "/ornekler/dogrusal-bagimsizlik-baz-ve-boyut-vkume/": {
-"d": "2026-12-29",
-"h": "b8dc957ac758ad99"
+"d": "2026-12-30",
+"h": "c774eafef13a8771"
 },
 "/ornekler/dokme-demir-gobekte-gereken-kama-boyu-kama/": {
 "d": "2026-12-29",
 "h": "1ad091b972495b35"
 },
 "/ornekler/dokme-demir-govdeye-m12-dis-acma-kilavuz/": {
-"d": "2026-12-29",
-"h": "dbced506ecf6402b"
+"d": "2026-12-30",
+"h": "0e327e117dc8735c"
 },
 "/ornekler/dolayli-olcumde-belirsizlik-elektrik-direncinden-guc-belirsizlik/": {
-"d": "2026-12-29",
-"h": "50e200a7626da420"
+"d": "2026-12-30",
+"h": "4c1e0616796339ec"
 },
 "/ornekler/donen-mil-tam-degisken-egilme-yorulma/": {
 "d": "2026-12-29",
 "h": "0e6e7fb92a271116"
 },
 "/ornekler/doner-silindirli-viskozimetre-ve-cok-akiskanli-manometre-kapak/": {
-"d": "2026-12-29",
-"h": "d9aec9ef63c7affe"
+"d": "2026-12-30",
+"h": "a81414d8a733c9e4"
 },
 "/ornekler/donmus-gida-deposu-icin-iki-kademeli-flas-odali-r-134a-sistemi-ikikademe/": {
-"d": "2026-12-29",
-"h": "f9fb05b82a3239eb"
+"d": "2026-12-30",
+"h": "f4caf5bcb1a76622"
 },
 "/ornekler/donmus-urun-deposunda-dondurma-yuku-sogukoda/": {
 "d": "2026-12-29",
@@ -1008,8 +1008,8 @@
 "h": "8b797e6022b72123"
 },
 "/ornekler/dort-zamanli-motor-test-sonuclarinin-degerlendirilmesi-motorperf/": {
-"d": "2026-12-29",
-"h": "1ae507dca0a24115"
+"d": "2026-12-30",
+"h": "e8f34e084f4b454f"
 },
 "/ornekler/dovme-kol-titresimli-egilme-ve-yuzey-etkisi-yorulma/": {
 "d": "2026-12-29",
@@ -1020,92 +1020,92 @@
 "h": "241a86cb2dd5b871"
 },
 "/ornekler/duran-topa-egik-carpma-darbe2d/": {
-"d": "2026-12-29",
-"h": "47dffe217f7d820d"
+"d": "2026-12-30",
+"h": "a4e5778a7f9e2b8f"
 },
 "/ornekler/dusey-dirsegi-sabitleyen-kuvvet-dirsek/": {
-"d": "2026-12-29",
-"h": "2290b93b02c46cd5"
+"d": "2026-12-30",
+"h": "2229f709f3326750"
 },
 "/ornekler/duz-kayisli-tahrikte-kol-kuvvetleri-kayis/": {
 "d": "2026-12-29",
 "h": "929bde08058de6a7"
 },
 "/ornekler/duz-levhada-sinir-tabaka-ve-surtunme-direnci-boru/": {
-"d": "2026-12-29",
-"h": "e93965d14eba748b"
+"d": "2026-12-30",
+"h": "aa3276b2ff8a4bc6"
 },
 "/ornekler/duzgun-alandaki-kare-akim-ilmegi-manyetik/": {
-"d": "2026-12-29",
-"h": "0518df9156075a75"
+"d": "2026-12-30",
+"h": "54bba69ab0d3b809"
 },
 "/ornekler/duzlem-gerilme-asal-gerilmeler-ve-akma-mohr/": {
-"d": "2026-12-29",
-"h": "0664fb3caf9c4a28"
+"d": "2026-12-30",
+"h": "cd91e0fe8ba4c3bb"
 },
 "/ornekler/duzlem-gerilme-mohr-cemberi-ve-akma-kontrolu-mohr/": {
-"d": "2026-12-29",
-"h": "4cf348fa12497785"
+"d": "2026-12-30",
+"h": "69f7e6bed612e2e5"
 },
 "/ornekler/duzlem-gunes-kolektorunun-verimi-kolektor/": {
 "d": "2026-12-29",
 "h": "2a8f164294b25259"
 },
 "/ornekler/duzlemsel-gunes-kolektorunun-verimi-kolektor/": {
-"d": "2026-12-29",
-"h": "e50953188f1b557a"
+"d": "2026-12-30",
+"h": "cae6a59db37a0092"
 },
 "/ornekler/egik-duzlemde-kayan-blokun-yaya-carpmasi-isenerji/": {
-"d": "2026-12-29",
-"h": "cd2a2acb3324f18a"
+"d": "2026-12-30",
+"h": "6fa18ff621160e98"
 },
 "/ornekler/egik-duzlemde-sandigi-yukari-cekme-surtunme/": {
 "d": "2026-12-29",
 "h": "f6fe4dec3f85143d"
 },
 "/ornekler/egik-duzlemde-sandigin-dengesi-ve-itme-kuvveti-surtunme/": {
-"d": "2026-12-29",
-"h": "f5a5e619a9594b45"
+"d": "2026-12-30",
+"h": "c869de7ef4c0ef79"
 },
 "/ornekler/egik-duzlemde-yuvarlanan-dolu-kure-yuvarlanma/": {
 "d": "2026-12-29",
 "h": "29aa0ab51969b168"
 },
 "/ornekler/egik-duzlemde-yuvarlanan-silindir-ve-kure-yuvarlanma/": {
-"d": "2026-12-29",
-"h": "655b4b7ee1011373"
+"d": "2026-12-30",
+"h": "cd6bca40d39a6cff"
 },
 "/ornekler/egik-duzlemden-kayan-blok-yaya-carpiyor-isenerji/": {
 "d": "2026-12-29",
 "h": "55c6617b0e85862e"
 },
 "/ornekler/egik-kuvvet-tasiyan-konsol-kolun-kaynagi-kaynakek/": {
-"d": "2026-12-29",
-"h": "525c94714c7e926e"
+"d": "2026-12-30",
+"h": "2e94ce112a473a49"
 },
 "/ornekler/egilme-ve-burulma-etkisindeki-milin-capi-ve-flans-civatalari-mil/": {
-"d": "2026-12-29",
-"h": "3763f4a600eec9e3"
+"d": "2026-12-30",
+"h": "e40a5e66be0eed83"
 },
 "/ornekler/egriler-arasi-alan-ve-donel-cisim-hacmi-intuyg/": {
-"d": "2026-12-29",
-"h": "d724a021c07d2464"
+"d": "2026-12-30",
+"h": "c0614c030c780fd2"
 },
 "/ornekler/eksenel-kuvvet-egilme-ve-burulma-altindaki-mil-bilesik/": {
-"d": "2026-12-29",
-"h": "c4d8a31f103cea48"
+"d": "2026-12-30",
+"h": "6aab16ae02d94164"
 },
 "/ornekler/elektrik-akimi-tasiyan-telde-merkez-sicakligi-isiuretim/": {
 "d": "2026-12-29",
 "h": "8c2feb6f3cc1dbfb"
 },
 "/ornekler/elektrik-motoru-rulmani-rulman/": {
-"d": "2026-12-29",
-"h": "6e1a8fe8d76f275e"
+"d": "2026-12-30",
+"h": "e9130a0c4c997602"
 },
 "/ornekler/elektrik-motorundan-v-kayisla-guc-iletimi-kayis/": {
-"d": "2026-12-29",
-"h": "0a7645c82775169b"
+"d": "2026-12-30",
+"h": "a8ed1009da559016"
 },
 "/ornekler/elektrikli-isitilan-boruda-su-cikis-sicakligi-borutasinim/": {
 "d": "2026-12-29",
@@ -1120,28 +1120,28 @@
 "h": "8eb1920e4e00e062"
 },
 "/ornekler/et-urunleri-icin-dondurucu-odanin-sogutma-yuku-sogukoda/": {
-"d": "2026-12-29",
-"h": "e49f1762f3a36b73"
+"d": "2026-12-30",
+"h": "cc536c75f214b9b5"
 },
 "/ornekler/euler-heun-ve-rk4-karsilastirmasi-odesay/": {
 "d": "2026-12-29",
 "h": "0c2ec04e558259ed"
 },
 "/ornekler/euler-ve-rk4-ile-baslangic-deger-problemi-odesay/": {
-"d": "2026-12-29",
-"h": "5763cb84888ce9fe"
+"d": "2026-12-30",
+"h": "88333106143e3aa6"
 },
 "/ornekler/fabrika-yukunun-kompanzasyonu-ucfaz/": {
-"d": "2026-12-29",
-"h": "09db4f1b3f5fbe54"
+"d": "2026-12-30",
+"h": "e9164be4b2452f39"
 },
 "/ornekler/firin-sicakligi-birim/": {
 "d": "2026-12-29",
 "h": "8729d6e28cb15b13"
 },
 "/ornekler/firina-konan-kisa-silindirik-beton-numunenin-merkez-sicakligi-carpim-cozumu-tekterim/": {
-"d": "2026-12-29",
-"h": "95b9e675253e6f6a"
+"d": "2026-12-30",
+"h": "92cf9dbc644ce53b"
 },
 "/ornekler/firinda-isitilan-plastik-cubugun-merkez-sicakligi-tekterim/": {
 "d": "2026-12-29",
@@ -1152,28 +1152,28 @@
 "h": "73da3ccc0fff7935"
 },
 "/ornekler/flas-devresinde-kondansatorun-sarji-rcdevre/": {
-"d": "2026-12-29",
-"h": "ff2042a5fd987397"
+"d": "2026-12-30",
+"h": "885d97132116b830"
 },
 "/ornekler/flas-odali-iki-kademeli-r-134a-cevrimi-ikikademe/": {
 "d": "2026-12-29",
 "h": "7ec0954745d71df4"
 },
 "/ornekler/flas-odali-iki-kademeli-r-134a-sogutma-cevrimi-sogutma/": {
-"d": "2026-12-29",
-"h": "4c953dcacd9509b7"
+"d": "2026-12-30",
+"h": "793cbc5892d75e6b"
 },
 "/ornekler/frekans-konvertoru-kabul-edilebilir-en-yuksek-yatirim-tutari-ekfaktor/": {
-"d": "2026-12-29",
-"h": "a5d3ed43b2dfcd8a"
+"d": "2026-12-30",
+"h": "68552a5c60cabc85"
 },
 "/ornekler/frekans-konvertoruyle-pompa-devrinin-dusurulmesi-pompayasa/": {
-"d": "2026-12-29",
-"h": "8bce6aa927cd69aa"
+"d": "2026-12-30",
+"h": "69e25a7f51545756"
 },
 "/ornekler/fuel-oil-santralinin-dogal-gaz-kombine-cevrime-donusturulmesinin-emisyona-etkisi-yakitemisyon/": {
-"d": "2026-12-29",
-"h": "aee364b941b6ef16"
+"d": "2026-12-30",
+"h": "d34b4ddea39852a9"
 },
 "/ornekler/fuel-oil-yakan-kazanin-emisyonlari-yakitemisyon/": {
 "d": "2026-12-29",
@@ -1184,20 +1184,20 @@
 "h": "e4b3199951bb7d82"
 },
 "/ornekler/gauss-yok-etme-yontemiyle-denklem-sistemi-linsis/": {
-"d": "2026-12-29",
-"h": "f8b0fb13d78334f3"
+"d": "2026-12-30",
+"h": "0df3717feaf553ff"
 },
 "/ornekler/gaz-turbini-kompresoru-ve-turbini-izentropik-verim-akisli/": {
-"d": "2026-12-29",
-"h": "5b0660aefa5b83a9"
+"d": "2026-12-30",
+"h": "5458af754a4aad5e"
 },
 "/ornekler/gaz-turbininde-gercek-cikis-sicakligi-ve-guc-akisli/": {
-"d": "2026-12-29",
-"h": "0802f8339dab9183"
+"d": "2026-12-30",
+"h": "a9484e0f9acc95ce"
 },
 "/ornekler/gaz-yogunlugu-ve-izotop-bollugu-molkutle/": {
-"d": "2026-12-29",
-"h": "f9aee7a7abe12264"
+"d": "2026-12-30",
+"h": "ebacfd5e802bf88a"
 },
 "/ornekler/genel-degisken-egilme-uc-kriterin-karsilastirilmasi-yorulma/": {
 "d": "2026-12-29",
@@ -1208,112 +1208,112 @@
 "h": "0ee6ca5c708798ab"
 },
 "/ornekler/gercek-rankine-cevrimi-rankine/": {
-"d": "2026-12-29",
-"h": "65f25aff445c2de3"
+"d": "2026-12-30",
+"h": "985fdbc493dcab70"
 },
 "/ornekler/gercek-rejeneratif-cevrim-rejen/": {
-"d": "2026-12-29",
-"h": "3ee4918f526f8c64"
+"d": "2026-12-30",
+"h": "b3bb40402cba612a"
 },
 "/ornekler/gercek-sogutma-cevrimi-kizginlik-asiri-sogutma-ve-kompresor-verimi-sogutma/": {
-"d": "2026-12-29",
-"h": "c3ee8a59cfb0fc5a"
+"d": "2026-12-30",
+"h": "edd3576ab5fed426"
 },
 "/ornekler/gerilme-tansorunden-asal-gerilmeler-ozdeger-problemi-ozdeger/": {
-"d": "2026-12-29",
-"h": "7cc863baef5f5f9d"
+"d": "2026-12-30",
+"h": "d3f3179509e0a83e"
 },
 "/ornekler/gradyent-ve-yonlu-turev-cokdeg/": {
-"d": "2026-12-29",
-"h": "179558f6def1eff7"
+"d": "2026-12-30",
+"h": "db643626d3a4ca17"
 },
 "/ornekler/guc-ileten-ici-bos-milin-burulma-hesabi-burulma/": {
-"d": "2026-12-29",
-"h": "36a4fbf22654b17b"
+"d": "2026-12-30",
+"h": "988915fd3d5be173"
 },
 "/ornekler/gunes-paneli-yatiriminin-degerlendirilmesi-eknakit/": {
-"d": "2026-12-29",
-"h": "37fbcb6ea14b45f7"
+"d": "2026-12-30",
+"h": "7755b65e5fc47e8e"
 },
 "/ornekler/gunes-paneli-yuzeyinden-ruzgarla-isi-kaybi-tasinim/": {
 "d": "2026-12-29",
 "h": "4ee595615a33935c"
 },
 "/ornekler/hava-bosluklu-seramik-kilif-icindeki-yakit-cubugunun-yuzey-sicakligi-isiuretim/": {
-"d": "2026-12-12",
-"h": "9019ecff2203b451"
+"d": "2026-12-30",
+"h": "719981857fb7ad40"
 },
 "/ornekler/hava-cevrimiyle-ters-brayton-yolcu-kabininin-sogutulmasi-gazsogutma/": {
-"d": "2026-12-29",
-"h": "e6695707888d70de"
+"d": "2026-12-30",
+"h": "9ebe2a88371ccc70"
 },
 "/ornekler/havalandirma-kanali-boru/": {
 "d": "2026-12-29",
 "h": "a91117f6823de1be"
 },
 "/ornekler/havalandirma-kanalinda-egik-manometre-okumasi-manometre/": {
-"d": "2026-12-29",
-"h": "1121522a517ff7ff"
+"d": "2026-12-30",
+"h": "2621d2f0e13a8bd4"
 },
 "/ornekler/hayvancilik-isletmesinin-gubresinden-biyogaz-ve-elektrik-uretimi-biyogaz/": {
-"d": "2026-12-29",
-"h": "8b07befc9af06c46"
+"d": "2026-12-30",
+"h": "25d58ac480ed8b79"
 },
 "/ornekler/helisel-disli-reduktorde-dis-kuvvetleri-helisel/": {
-"d": "2026-12-29",
-"h": "db4432d41c3c41e7"
+"d": "2026-12-30",
+"h": "bc9c795ce23dcb28"
 },
 "/ornekler/hidroelektrik-santralde-pelton-turbini-pelton/": {
-"d": "2026-12-29",
-"h": "66832707d3690c51"
+"d": "2026-12-30",
+"h": "c7a63998cb29182e"
 },
 "/ornekler/hidrolik-silindir-ince-ve-kalin-cidar-karsilastirmasi-kap/": {
-"d": "2026-12-29",
-"h": "c4ac005c86a4abf2"
+"d": "2026-12-30",
+"h": "66da1bba49d519ad"
 },
 "/ornekler/hidrolik-silindir-milinde-istenen-puruzluluk-icin-ilerleme-secimi-puruz/": {
-"d": "2026-12-29",
-"h": "6a229dd6b32f6335"
+"d": "2026-12-30",
+"h": "c06250cf59afd79f"
 },
 "/ornekler/hidrolik-silindir-piston-kolu-burkulma/": {
 "d": "2026-12-29",
 "h": "a4c279383a02c463"
 },
 "/ornekler/hiz-alani-sureklilik-donumsuzluk-ve-hiz-potansiyeli-akim/": {
-"d": "2026-12-29",
-"h": "26f8c51bbd54a52a"
+"d": "2026-12-30",
+"h": "c3d439c4ae70d257"
 },
 "/ornekler/hizli-dizel-motor-seiliger-cevrimi-cevrim/": {
 "d": "2026-12-29",
 "h": "9910645537925ee5"
 },
 "/ornekler/ici-bos-milde-burulma-acisi-ve-boyutlandirma-burulma/": {
-"d": "2026-12-29",
-"h": "97abf9b08e5291aa"
+"d": "2026-12-30",
+"h": "89e872b6d26fbb8e"
 },
 "/ornekler/ideal-brayton-cevrimi-cevrim/": {
 "d": "2026-12-12",
 "h": "f24a5e5decff0f5b"
 },
 "/ornekler/ideal-sogutma-cevrimi-cop-ve-ekserji-analizi-sogutma/": {
-"d": "2026-12-29",
-"h": "aa204a99ee40cc03"
+"d": "2026-12-30",
+"h": "524a1bc128d8332f"
 },
 "/ornekler/iki-bilyenin-egik-merkezi-carpismasi-darbe2d/": {
-"d": "2026-12-29",
-"h": "e7ef5d5aedbc3ff8"
+"d": "2026-12-30",
+"h": "7cbaf48493260f62"
 },
 "/ornekler/iki-bolumlu-duz-catidan-ruzgarla-isi-kaybi-tasinim/": {
-"d": "2026-12-29",
-"h": "ab36802fcbd46696"
+"d": "2026-12-30",
+"h": "68d1e7b1c2fa3668"
 },
 "/ornekler/iki-cubuklu-duvar-konsolunun-duzlem-kafes-elemanlarla-cozumu-fem2d/": {
-"d": "2026-12-29",
-"h": "3bcbf8e9329648f3"
+"d": "2026-12-30",
+"h": "ddcaeae993906531"
 },
 "/ornekler/iki-diskli-kademeli-milin-burulma-titresimi-burultit/": {
-"d": "2026-12-29",
-"h": "dab1d108873c2696"
+"d": "2026-12-30",
+"h": "55e72a10cdebbe1c"
 },
 "/ornekler/iki-egri-arasindaki-alan-ve-donel-cisim-hacmi-intuyg/": {
 "d": "2026-12-29",
@@ -1324,56 +1324,56 @@
 "h": "8a6f276a9a0ba812"
 },
 "/ornekler/iki-hazne-arasinda-pompa-gucu-boru/": {
-"d": "2026-12-29",
-"h": "451bd052725cde45"
+"d": "2026-12-30",
+"h": "9d8f71d7d8d00614"
 },
 "/ornekler/iki-katli-yapi-modelinin-dogal-frekanslari-ikisd/": {
-"d": "2026-12-29",
-"h": "3cd11d0d81f8dde5"
+"d": "2026-12-30",
+"h": "4125fb75f4e257b4"
 },
 "/ornekler/iki-kutuplu-motorda-kayma-ve-moment-asenkron/": {
-"d": "2026-12-29",
-"h": "f675311d325ab88c"
+"d": "2026-12-30",
+"h": "cc8ab4684c79070a"
 },
 "/ornekler/iki-kuvvet-vektoru-arasindaki-aci-ve-paralelkenar-alani-vektor/": {
 "d": "2026-12-29",
 "h": "fe30ac210a9b2214"
 },
 "/ornekler/iki-malzemeli-cubukta-eksenel-yuk-ve-egik-kaynak-yuzeyi-eksenel/": {
-"d": "2026-12-29",
-"h": "31fa1a20e7737c47"
+"d": "2026-12-30",
+"h": "e9c29ee2d7fbe6ab"
 },
 "/ornekler/iki-noktasal-yukun-alani-ve-potansiyeli-coulomb/": {
-"d": "2026-12-29",
-"h": "19b5490f17799f5f"
+"d": "2026-12-30",
+"h": "21cbd11399a0bf88"
 },
 "/ornekler/iki-serbestlik-dereceli-sistemin-dogal-frekanslari-ikisd/": {
 "d": "2026-12-29",
 "h": "b84c951723e9c6ad"
 },
 "/ornekler/iki-siviyi-ayiran-menteseli-kapak-kapak/": {
-"d": "2026-12-29",
-"h": "468a7fdae465d625"
+"d": "2026-12-30",
+"h": "eb4524c4e790750c"
 },
 "/ornekler/iki-tedarikcinin-malzeme-dayaniminin-karsilastirilmasi-ikiorneklem/": {
-"d": "2026-12-29",
-"h": "29162a43cf6a6a9a"
+"d": "2026-12-30",
+"h": "856d161d452bfd20"
 },
 "/ornekler/iki-tezgahin-yuzey-puruzlulugu-ikiorneklem/": {
 "d": "2026-12-29",
 "h": "8a1702a718b0ab9b"
 },
 "/ornekler/iki-ucu-ankastre-celik-aluminyum-kademeli-cubuk-sonlu-elemanlar-fem1d/": {
-"d": "2026-12-29",
-"h": "2a090bfeef5f2b32"
+"d": "2026-12-30",
+"h": "df50a6ffa4354a04"
 },
 "/ornekler/iki-ucu-ankastre-kademeli-milde-burulma-hiperstatik-bilesik/": {
-"d": "2026-12-29",
-"h": "d1fd30ae854fb355"
+"d": "2026-12-30",
+"h": "ed0d2f106ce66d3e"
 },
 "/ornekler/iki-uretim-hattinin-kusurlu-orani-orantesti/": {
-"d": "2026-12-29",
-"h": "1f7c51de0e86edb6"
+"d": "2026-12-30",
+"h": "5a99a3c15ebccd78"
 },
 "/ornekler/iki-vagonun-carpismasi-carpisma/": {
 "d": "2026-12-29",
@@ -1384,8 +1384,8 @@
 "h": "62e73675cc7d632a"
 },
 "/ornekler/iki-zamanli-distan-takma-tekne-motorunun-performansi-motorperf/": {
-"d": "2026-12-29",
-"h": "f72fe0f4a6fc5a70"
+"d": "2026-12-30",
+"h": "46c8fdca4d65c7a8"
 },
 "/ornekler/ikinci-mertebe-sistemin-basamak-yaniti-ikinciderece/": {
 "d": "2026-12-29",
@@ -1396,24 +1396,24 @@
 "h": "2d9f6b39c18b9308"
 },
 "/ornekler/isi-uretimli-duzlem-duvar-isiuretim/": {
-"d": "2026-12-29",
-"h": "c619ba444e8511f6"
+"d": "2026-12-30",
+"h": "881566de0fa4b879"
 },
 "/ornekler/isil-islemde-celik-yuzeyinin-karbon-kaybi-dekarburizasyon-icin-izin-verilen-sure-kgecici/": {
-"d": "2026-12-29",
-"h": "4a5a47489b9d47f3"
+"d": "2026-12-30",
+"h": "cacaadf1a330411b"
 },
 "/ornekler/islah-celigi-milde-motor-gucu-yeter-mi-kesmekuvveti/": {
-"d": "2026-12-29",
-"h": "bef79e30201f2be2"
+"d": "2026-12-30",
+"h": "a5768fa6f2522c40"
 },
 "/ornekler/islak-buhar-karisiminin-ozellikleri-buhar/": {
 "d": "2026-12-29",
 "h": "fe935778d7428eef"
 },
 "/ornekler/izentropik-verimi-bilinen-kompresorlerle-iki-kademeli-r-134a-cevrimi-ikikademe/": {
-"d": "2026-12-29",
-"h": "c81439c2ac95e320"
+"d": "2026-12-30",
+"h": "07c1eba651de883a"
 },
 "/ornekler/jant-buyutunce-hiz-gostergesi-ne-kadar-sasar-lastik/": {
 "d": "2026-12-29",
@@ -1428,12 +1428,12 @@
 "h": "8391997637983c64"
 },
 "/ornekler/kademeli-cubukta-sonlu-elemanlar-cozumu-fem1d/": {
-"d": "2026-12-29",
-"h": "3d2a7fc2fa1c1299"
+"d": "2026-12-30",
+"h": "12b0a6dddf52fa0a"
 },
 "/ornekler/kademeli-mil-boyutlandirma-milyor/": {
-"d": "2026-12-29",
-"h": "fcd93f8317a5b279"
+"d": "2026-12-30",
+"h": "0df356629d6d7db6"
 },
 "/ornekler/kademeli-mil-izin-verilen-gerilme-genligi-yorulma/": {
 "d": "2026-12-29",
@@ -1456,56 +1456,56 @@
 "h": "a838ad0f866ba735"
 },
 "/ornekler/kapak-civatalari-mil/": {
-"d": "2026-12-29",
-"h": "604ba3443c7420c1"
+"d": "2026-12-30",
+"h": "07b3d90b1fe924f8"
 },
 "/ornekler/kapali-kaptaki-metan-miktari-molkutle/": {
 "d": "2026-12-29",
 "h": "d756eacf030c0533"
 },
 "/ornekler/kapali-yuzme-havuzu-salonunun-tavaninda-nem-gecisi-ve-buhar-kesici-kbuhar/": {
-"d": "2026-12-29",
-"h": "b1273616b3b00fea"
+"d": "2026-12-30",
+"h": "fe8fcbe0bbaf99e8"
 },
 "/ornekler/kapali-yuzme-havuzundan-buharlasma-kbuharlasma/": {
 "d": "2026-12-29",
 "h": "ae6e48ddf2b5bb96"
 },
 "/ornekler/karbondioksitin-politropik-sikistirilmasi-politropik/": {
-"d": "2026-12-29",
-"h": "df82d7fc98dfca6a"
+"d": "2026-12-30",
+"h": "f6dbd68d204bd91e"
 },
 "/ornekler/karsilikli-gelen-iki-diskin-carpismasi-darbe2d/": {
 "d": "2026-12-29",
 "h": "c7b5d49b747e5b09"
 },
 "/ornekler/kasnak-gobegi-ile-mil-arasindaki-gecme-tolerans/": {
-"d": "2026-12-29",
-"h": "14d2770a1fb3468b"
+"d": "2026-12-30",
+"h": "0bd6d96ef34733af"
 },
 "/ornekler/kasnak-gobeginde-kama-kontrolu-kama/": {
 "d": "2026-12-29",
 "h": "6a56ea8eb2090bd1"
 },
 "/ornekler/kasnak-kayis-surtunmesi-ve-iletilen-moment-kiris/": {
-"d": "2026-12-29",
-"h": "3bb7942082eed96c"
+"d": "2026-12-30",
+"h": "63ea70a8d6dfe684"
 },
 "/ornekler/kasnak-uzerinde-kaymak-uzere-olan-kayis-halat/": {
-"d": "2026-12-29",
-"h": "ea2124cae7749df3"
+"d": "2026-12-30",
+"h": "97232af9ef9fcd81"
 },
 "/ornekler/kayis-kasnagi-gobeginde-uygu-kamasi-kontrolu-kama/": {
-"d": "2026-12-29",
-"h": "e985be5e79be3312"
+"d": "2026-12-30",
+"h": "c2439ce7ff850416"
 },
 "/ornekler/kazan-basinci-birim/": {
 "d": "2026-12-29",
 "h": "92dcb0e33fd5a2dd"
 },
 "/ornekler/kazan-secimi-bugunku-deger-yillik-deger-ve-ek-yatirimin-geri-odeme-orani-eknakit/": {
-"d": "2026-12-29",
-"h": "0034dda714ef2c56"
+"d": "2026-12-30",
+"h": "868d5c88b680d90d"
 },
 "/ornekler/kazanci-verilen-konum-kontrolunde-asim-ikinciderece/": {
 "d": "2026-12-29",
@@ -1516,8 +1516,8 @@
 "h": "17f68cf054e90355"
 },
 "/ornekler/kendi-ekseni-etrafinda-donen-acik-silindirik-kap-rijit-cisim-donmesi-kapak/": {
-"d": "2026-12-16",
-"h": "e6b4a3adb5354312"
+"d": "2026-12-30",
+"h": "361cc29a9e4ca6f6"
 },
 "/ornekler/kent-ici-otomobilin-donus-cemberi-ackermann/": {
 "d": "2026-12-29",
@@ -1548,16 +1548,16 @@
 "h": "777952636ef0d4b0"
 },
 "/ornekler/kojenerasyon-proses-isisi-ve-yararlanma-faktoru-rejen/": {
-"d": "2026-12-29",
-"h": "c26ec68ef4ad5eb4"
+"d": "2026-12-30",
+"h": "61830f4a2968f6d8"
 },
 "/ornekler/kompresor-yenileme-ceyreklik-elektrik-zammi-ile-geri-odeme-suresi-eknakit/": {
-"d": "2026-12-29",
-"h": "a63771d4374fba85"
+"d": "2026-12-30",
+"h": "b1b7e66a8a494e3d"
 },
 "/ornekler/komurlu-termik-santralin-yakit-tuketimi-co-ve-so-emisyonu-yakitemisyon/": {
-"d": "2026-12-29",
-"h": "ceccb6b11ef1bce9"
+"d": "2026-12-30",
+"h": "19d25a42338d714a"
 },
 "/ornekler/kondansatorun-direnc-uzerinden-bosalmasi-rcdevre/": {
 "d": "2026-12-29",
@@ -1568,60 +1568,60 @@
 "h": "df7fdb1a4c350b98"
 },
 "/ornekler/kondenser-basincinin-etkisi-rankine/": {
-"d": "2026-12-29",
-"h": "d22d52a907081e5f"
+"d": "2026-12-30",
+"h": "0a585bd10bf5c0c4"
 },
 "/ornekler/konsol-kiris-kiris/": {
 "d": "2026-12-29",
 "h": "c03eab393d0357bd"
 },
 "/ornekler/konsol-kiriste-sehim-kontrolu-kiris/": {
-"d": "2026-12-29",
-"h": "fb3295cb433b4bc0"
+"d": "2026-12-30",
+"h": "4a228979e32c514b"
 },
 "/ornekler/konsol-kiriste-uc-sehimi-superpozisyon-ve-castigliano-kiris/": {
-"d": "2026-12-29",
-"h": "37eaaf6b7452a045"
+"d": "2026-12-30",
+"h": "b75e750126155091"
 },
 "/ornekler/konsol-kiriste-yarim-kopru-ile-gerinim-olcumu-kopru/": {
-"d": "2026-12-29",
-"h": "85fde25b7f778229"
+"d": "2026-12-30",
+"h": "34d136b6fa1e7fb0"
 },
 "/ornekler/konstruksiyon-malzemesinin-agirlik-hesabi-agirlik/": {
-"d": "2026-12-29",
-"h": "944ddf1fd93ed0fe"
+"d": "2026-12-30",
+"h": "5f38666a11627d34"
 },
 "/ornekler/konum-kontrol-sisteminde-kazanc-secimi-ikinciderece/": {
-"d": "2026-12-29",
-"h": "d556d37bc080344e"
+"d": "2026-12-30",
+"h": "b641383a8784c7ff"
 },
 "/ornekler/konum-vektorleri-ve-ucgen-alani-vektor/": {
-"d": "2026-12-29",
-"h": "ff377cfb39c81c37"
+"d": "2026-12-30",
+"h": "600aaae12b50ce51"
 },
 "/ornekler/konut-kredisi-taksiti-ve-yeniden-yapilandirma-ekkredi/": {
-"d": "2026-12-16",
-"h": "b99822d45330c14e"
+"d": "2026-12-30",
+"h": "7888f67b50362edd"
 },
 "/ornekler/konveyor-motorunun-torku-ve-reduktor-cikisi-torkguc/": {
-"d": "2026-12-29",
-"h": "973126dd8f57e4ca"
+"d": "2026-12-30",
+"h": "d8d06de71a0db79f"
 },
 "/ornekler/konveyor-tahrikinde-makarali-zincir-zincir/": {
-"d": "2026-12-29",
-"h": "86194a1ef3471680"
+"d": "2026-12-30",
+"h": "1e6a9a183817991f"
 },
 "/ornekler/konveyor-tahrikinde-zincir-secimi-kontrolu-zincir/": {
 "d": "2026-12-29",
 "h": "a54ad0848826e394"
 },
 "/ornekler/konveyor-tamburu-guvenilirlik-ve-rulman-secimi-rulman/": {
-"d": "2026-12-29",
-"h": "57f8f4f790d527f5"
+"d": "2026-12-30",
+"h": "a0112649747ae993"
 },
 "/ornekler/kose-akisinda-sureklilik-girdap-ve-ivme-akim/": {
-"d": "2026-12-29",
-"h": "026215fe73a08746"
+"d": "2026-12-30",
+"h": "2e17585ae700f841"
 },
 "/ornekler/kose-dikisli-baglanti-turk-usulu-v-v-krater-kaybi-kaynak/": {
 "d": "2026-12-29",
@@ -1632,36 +1632,36 @@
 "h": "5a71b1e44f42ddc0"
 },
 "/ornekler/kose-kaynakli-baglantinin-dayanim-kontrolu-kaynak/": {
-"d": "2026-12-29",
-"h": "1e3f1d3d9fcc4960"
+"d": "2026-12-30",
+"h": "71cad0ac450920e4"
 },
 "/ornekler/kosebent-icin-kesilecek-sac-boyu-sacbukum/": {
 "d": "2026-12-29",
 "h": "a941dea13b829166"
 },
 "/ornekler/krank-biyel-mekanizmasinda-piston-hizi-ivmesi-ve-atalet-kuvveti-krankbiyel/": {
-"d": "2026-12-29",
-"h": "b8dcfc071da82112"
+"d": "2026-12-30",
+"h": "e1f1652e518c7063"
 },
 "/ornekler/krom-silisyum-yayin-boyutlandirilmasi-yay/": {
 "d": "2026-12-29",
 "h": "7be4886ee1660116"
 },
 "/ornekler/kubik-fonksiyonun-ekstremum-noktalari-fonk/": {
-"d": "2026-12-29",
-"h": "abcb5de66e5c79b7"
+"d": "2026-12-30",
+"h": "577313fc31fa2225"
 },
 "/ornekler/kubik-fonksiyonun-teget-egimi-ve-mutlak-ekstremumlari-fonk/": {
 "d": "2026-12-29",
 "h": "9d7c948ee7c6c881"
 },
 "/ornekler/kuresel-kabin-yalitimi-ve-kritik-yaricap-duvar/": {
-"d": "2026-12-29",
-"h": "40d7ec53c27fa055"
+"d": "2026-12-30",
+"h": "940d19daea2612c0"
 },
 "/ornekler/kuresel-silika-tanktan-helyum-yayinimi-ve-basinc-dusumu-kfick/": {
-"d": "2026-12-29",
-"h": "04a4f284f3631edc"
+"d": "2026-12-30",
+"h": "c5175c6272985345"
 },
 "/ornekler/kuresel-su-deposunun-dolulugu-tankhacim/": {
 "d": "2026-12-29",
@@ -1672,40 +1672,40 @@
 "h": "e511c527fc4db97e"
 },
 "/ornekler/kurutma-firini-egzoz-havasindan-dikdortgen-kanalda-isi-geri-kazanimi-kanaltasinim/": {
-"d": "2026-12-29",
-"h": "af3b8b267947ddec"
+"d": "2026-12-30",
+"h": "04a749a49adff937"
 },
 "/ornekler/kurutma-tunelinde-islak-meyve-dilimlerinden-buharlasma-isi-kutle-benzesimi-kbuharlasma/": {
-"d": "2026-12-29",
-"h": "d3c2ab51496f9534"
+"d": "2026-12-30",
+"h": "760439644994da8b"
 },
 "/ornekler/kusurlu-parca-sayisi-binom-binom/": {
 "d": "2026-12-29",
 "h": "7eb4e29cb8c97119"
 },
 "/ornekler/kutle-yay-sistemine-pi-denetleyici-pid/": {
-"d": "2026-12-29",
-"h": "f613268f8c0813b4"
+"d": "2026-12-30",
+"h": "eb904eef03178a6e"
 },
 "/ornekler/kutle-yay-sonumleyici-sisteminin-baslangic-deger-problemi-ode2/": {
-"d": "2026-12-29",
-"h": "b76a227b5f4b48db"
+"d": "2026-12-30",
+"h": "0eb20a18bda2eac1"
 },
 "/ornekler/kutle-yay-sonumleyiciye-pid-kontrolu-pid/": {
 "d": "2026-12-29",
 "h": "107c7484e08d59a1"
 },
 "/ornekler/kutleli-makara-uzerinden-bagli-iki-blok-makara/": {
-"d": "2026-12-29",
-"h": "97a2bf91a5d99ac0"
+"d": "2026-12-30",
+"h": "d4b43b2612c1729f"
 },
 "/ornekler/kutu-itme-istasyonunda-silindir-secimi-pnomatik/": {
 "d": "2026-12-29",
 "h": "af9fb36a029db975"
 },
 "/ornekler/kutu-profil-ile-i-profilin-karsilastirilmasi-kesit/": {
-"d": "2026-12-29",
-"h": "947ff802cfd3f270"
+"d": "2026-12-30",
+"h": "19accfbc83f49a91"
 },
 "/ornekler/kutu-profil-kesit/": {
 "d": "2026-12-29",
@@ -1716,16 +1716,16 @@
 "h": "288a18125c58634d"
 },
 "/ornekler/kuvvet-sisteminin-bir-noktaya-indirgenmesi-bileske/": {
-"d": "2026-12-29",
-"h": "051f28e483fb2a1f"
+"d": "2026-12-30",
+"h": "a074f9a528e43c3a"
 },
 "/ornekler/kuvvet-sisteminin-bir-noktaya-indirgenmesi-kuvvet3b/": {
 "d": "2026-12-29",
 "h": "77d0a682593122c8"
 },
 "/ornekler/laminer-ruzgar-tunelinde-sinir-tabaka-ve-merkez-hizindaki-artis-boru/": {
-"d": "2026-12-29",
-"h": "39e02f6e41186197"
+"d": "2026-12-30",
+"h": "4565d6170b71e61d"
 },
 "/ornekler/laminer-yag-akisi-boru/": {
 "d": "2026-12-29",
@@ -1736,8 +1736,8 @@
 "h": "59d793d854eea6bb"
 },
 "/ornekler/laplace-donusumuyle-baslangic-deger-problemi-laplace/": {
-"d": "2026-12-29",
-"h": "1a5cbdfdd0a9391c"
+"d": "2026-12-30",
+"h": "1c7da40bcdc15cf1"
 },
 "/ornekler/lastik-basinci-birim/": {
 "d": "2026-12-29",
@@ -1756,20 +1756,20 @@
 "h": "80f12707fc7f01fb"
 },
 "/ornekler/logaritmik-azalma-ile-sonum-oraninin-deneysel-bulunmasi-serbest/": {
-"d": "2026-12-29",
-"h": "6124e950b8012ae9"
+"d": "2026-12-30",
+"h": "9189c14bc1ca35b3"
 },
 "/ornekler/m20-1-5-ince-disin-olculeri-kilavuz/": {
-"d": "2026-12-29",
-"h": "d8d4838d0d11c71a"
+"d": "2026-12-30",
+"h": "5bf96b332cff9141"
 },
 "/ornekler/maclaurin-polinomu-ile-yaklasik-hesap-taylor/": {
-"d": "2026-12-29",
-"h": "180d39a6a19a9ad9"
+"d": "2026-12-30",
+"h": "18f54615563df819"
 },
 "/ornekler/manivela-kolunun-eksantrik-yuklu-kose-kaynagi-kaynakek/": {
-"d": "2026-12-29",
-"h": "ea8e527f7f47cba7"
+"d": "2026-12-30",
+"h": "77b1c3b78151517b"
 },
 "/ornekler/manyetik-alanda-hareket-eden-yuke-etkiyen-kuvvet-manyetik/": {
 "d": "2026-12-29",
@@ -1784,8 +1784,8 @@
 "h": "7df5db8a9f6ca869"
 },
 "/ornekler/matkapla-delik-delme-suresi-talasli/": {
-"d": "2026-12-29",
-"h": "966cbea0a8ecacc5"
+"d": "2026-12-30",
+"h": "7e8d27a4c50d66cd"
 },
 "/ornekler/merkez-disi-tekil-yuk-kiris/": {
 "d": "2026-12-29",
@@ -1796,12 +1796,12 @@
 "h": "39d06deee7556fcd"
 },
 "/ornekler/meyve-sebze-soguk-odasi-yuk-hesabi-sogukoda/": {
-"d": "2026-12-29",
-"h": "d7ec79ae04fb52d7"
+"d": "2026-12-30",
+"h": "dfa208cee9d0e16a"
 },
 "/ornekler/mikrometre-ile-cap-olcumunun-degerlendirilmesi-olcumseri/": {
-"d": "2026-12-29",
-"h": "ee60334f73c97580"
+"d": "2026-12-30",
+"h": "c63a63d9c975b364"
 },
 "/ornekler/mikrometreyle-olculen-mil-capi-olcumseri/": {
 "d": "2026-12-29",
@@ -1812,72 +1812,72 @@
 "h": "0004c1eba70ffa11"
 },
 "/ornekler/mil-tornalamada-devir-secimi-isleme-suresi-ve-talas-kaldirma-hizi-talasli/": {
-"d": "2026-12-29",
-"h": "b8ce3728ec7ab3de"
+"d": "2026-12-30",
+"h": "1a9dce99ede68750"
 },
 "/ornekler/mil-uzerindeki-uc-kutlenin-iki-duzlemde-dengelenmesi-balans/": {
-"d": "2026-12-29",
-"h": "d0b52689a0063ef7"
+"d": "2026-12-30",
+"h": "4db912e3299ba47a"
 },
 "/ornekler/mil-yuzeyinde-asal-gerilmeler-mohr/": {
-"d": "2026-12-29",
-"h": "f1c422813753bf9b"
+"d": "2026-12-30",
+"h": "c55e0ca6928910e2"
 },
 "/ornekler/montaj-bosluklu-bakir-barada-isil-gerilme-isilgerilme/": {
-"d": "2026-12-29",
-"h": "20805c4a56ba6b1e"
+"d": "2026-12-30",
+"h": "aa4256aa0d37d573"
 },
 "/ornekler/montajda-civata-sikma-torkunun-belirlenmesi-sikma/": {
-"d": "2026-12-29",
-"h": "ad4a42be07380628"
+"d": "2026-12-30",
+"h": "efe8442914890bc1"
 },
 "/ornekler/motor-mili-gucten-tork-mil/": {
-"d": "2026-12-29",
-"h": "0bc5b467712d9175"
+"d": "2026-12-30",
+"h": "c06ee2da4414e831"
 },
 "/ornekler/motosiklet-motorunda-piston-hizi-ve-atalet-kuvveti-krankbiyel/": {
 "d": "2026-12-29",
 "h": "9fed98aa3ee987d8"
 },
 "/ornekler/nemli-hava-ozellikler-ve-yogusma-kontrolu-psiko/": {
-"d": "2026-12-29",
-"h": "96d169a17d70d890"
+"d": "2026-12-30",
+"h": "3b26fbc18fa4e7e8"
 },
 "/ornekler/newton-raphson-ile-kok-bulma-ve-ikiye-bolme-ile-karsilastirma-kok/": {
-"d": "2026-12-29",
-"h": "90b12fd2ed68660a"
+"d": "2026-12-30",
+"h": "bda65da02bd4eb38"
 },
 "/ornekler/newton-raphson-ile-x-e-2-kok/": {
 "d": "2026-12-29",
 "h": "f39a312b2787d1a1"
 },
 "/ornekler/newton-soguma-yasasi-dokumden-cikan-parcanin-sogumasi-ode1/": {
-"d": "2026-12-29",
-"h": "3466189f66fcff07"
+"d": "2026-12-30",
+"h": "0db350d8647cf57b"
 },
 "/ornekler/nukleer-santralde-yillik-u-235-tuketimi-nukleer/": {
 "d": "2026-12-29",
 "h": "98d8f2fc8d4b0218"
 },
 "/ornekler/numune-muayenesinde-kusurlu-parca-olasiligi-binom/": {
-"d": "2026-12-29",
-"h": "ca2a77cdb2e1deb9"
+"d": "2026-12-30",
+"h": "051cbfdf7de37c74"
 },
 "/ornekler/olcum-tablosundan-newton-interpolasyonu-interp/": {
-"d": "2026-12-29",
-"h": "514a2e7886524d67"
+"d": "2026-12-30",
+"h": "83f74f72ffa58306"
 },
 "/ornekler/orifis-levhasiyla-su-debisinin-olculmesi-venturi/": {
 "d": "2026-12-29",
 "h": "3e5c569cf3e34204"
 },
 "/ornekler/ortasi-isi-ureten-uc-katmanli-duvar-ve-sogutucu-kaybi-isiuretim/": {
-"d": "2026-12-29",
-"h": "7659ac40468064c0"
+"d": "2026-12-30",
+"h": "a557d5967ba7fc60"
 },
 "/ornekler/otektoid-alti-ve-ustu-celiklerde-mikroyapi-oranlari-fec/": {
-"d": "2026-12-29",
-"h": "1ab58bfee9704a8e"
+"d": "2026-12-30",
+"h": "016a36b25dbbac2d"
 },
 "/ornekler/otektoid-ustu-celikte-sementit-agi-fec/": {
 "d": "2026-12-29",
@@ -1896,8 +1896,8 @@
 "h": "6814ef5f6420be09"
 },
 "/ornekler/otto-cevrimi-verim-oeb-ve-tersinmezlik-cevrim/": {
-"d": "2026-12-29",
-"h": "c876c8129932e290"
+"d": "2026-12-30",
+"h": "51d29fbdca4fc923"
 },
 "/ornekler/parabol-yayinin-uzunlugu-integral/": {
 "d": "2026-12-29",
@@ -1916,8 +1916,8 @@
 "h": "91251db8149f85d4"
 },
 "/ornekler/paralel-calisan-iki-pompanin-calisma-noktasi-calisma/": {
-"d": "2026-12-29",
-"h": "aa615952c0a3706b"
+"d": "2026-12-30",
+"h": "c9fffaa1baee1330"
 },
 "/ornekler/paralel-levhalar-arasinda-isinim-kalkani-isinim/": {
 "d": "2026-12-29",
@@ -1928,32 +1928,32 @@
 "h": "6e7fe5a0cf34e535"
 },
 "/ornekler/parcanin-resim-kagidina-yerlestirilmesi-olcek/": {
-"d": "2026-12-29",
-"h": "aa19a109694d6bc7"
+"d": "2026-12-30",
+"h": "2f055ecc9ef003b6"
 },
 "/ornekler/paslanmaz-celik-igne-kanatcik-kanatcik/": {
-"d": "2026-12-29",
-"h": "9ea352da480ca64e"
+"d": "2026-12-30",
+"h": "6e22f8c1171f33c7"
 },
 "/ornekler/paslanmaz-celikte-delme-hss-ve-karbur-matkapla-devir-ve-isleme-suresi-talasli/": {
-"d": "2026-12-29",
-"h": "b30605a58dafabe3"
+"d": "2026-12-30",
+"h": "1b4311ecaa046d73"
 },
 "/ornekler/percin-basi-yigma-kuvveti-yigma/": {
 "d": "2026-12-29",
 "h": "9c278269b9da6135"
 },
 "/ornekler/pimli-baglanti-elemaninda-gerilmeler-pimbag/": {
-"d": "2026-12-29",
-"h": "c7ca4487d6b3a186"
+"d": "2026-12-30",
+"h": "7cd5541f4c59bac0"
 },
 "/ornekler/piston-silindirde-havanin-politropik-sikistirilmasi-politropik/": {
-"d": "2026-12-29",
-"h": "d1f98e2304195066"
+"d": "2026-12-30",
+"h": "965089d51acbc62d"
 },
 "/ornekler/pistonlu-silindirde-sabit-basincta-buharlasma-kapalisis/": {
-"d": "2026-12-29",
-"h": "79a650c6fd49fbc9"
+"d": "2026-12-30",
+"h": "85ce9ab539baf8fb"
 },
 "/ornekler/plastik-ambalaj-filminden-oksijen-gecisi-kfick/": {
 "d": "2026-12-29",
@@ -1968,8 +1968,8 @@
 "h": "93a3c8400af29524"
 },
 "/ornekler/polietilen-hidrojen-boru-hattindan-yayinimla-gaz-kaybi-kfick/": {
-"d": "2026-12-29",
-"h": "6f45f79c06f9db2e"
+"d": "2026-12-30",
+"h": "5074b6c3c30d0197"
 },
 "/ornekler/polimer-borudan-hidrojen-sizintisi-kfick/": {
 "d": "2026-12-29",
@@ -1988,24 +1988,24 @@
 "h": "c376de78e00537af"
 },
 "/ornekler/pompa-motorunun-kayiplari-asenkron/": {
-"d": "2026-12-29",
-"h": "ce06606d3567dc7b"
+"d": "2026-12-30",
+"h": "96815b536b7d8a68"
 },
 "/ornekler/pompali-su-hatti-boru/": {
 "d": "2026-12-29",
 "h": "10a2ededda0ad437"
 },
 "/ornekler/pratt-kafes-kirisi-kesim-yontemiyle-cubuk-kuvvetleri-kiris/": {
-"d": "2026-12-29",
-"h": "33cae75973a3ec6c"
+"d": "2026-12-30",
+"h": "0594ebf02b53e2a7"
 },
 "/ornekler/pres-silindirinde-tank-hatti-debisi-hidrolik/": {
 "d": "2026-12-29",
 "h": "1cb3ce55f6bdc30a"
 },
 "/ornekler/pres-tahrikinde-volan-boyutlandirma-volan/": {
-"d": "2026-12-29",
-"h": "01f59d55f8dcbc97"
+"d": "2026-12-30",
+"h": "832ddc5ba7dabba1"
 },
 "/ornekler/pres-tezgahinda-risk-degerlendirmesi-finekinney/": {
 "d": "2026-12-29",
@@ -2024,100 +2024,100 @@
 "h": "863fd89d05b18fbe"
 },
 "/ornekler/propan-yakitli-kazanda-yanma-hesabi-yanma/": {
-"d": "2026-12-29",
-"h": "4d33e3d98dbf6340"
+"d": "2026-12-30",
+"h": "095c381ab18042e8"
 },
 "/ornekler/propanin-hava-fazlaligiyla-yanmasi-yanma/": {
 "d": "2026-12-29",
 "h": "7b575f12eb20c594"
 },
 "/ornekler/r-134a-ile-birlesik-guc-ve-sogutma-cevrimi-sogutma/": {
-"d": "2026-12-29",
-"h": "73efe352c38f480f"
+"d": "2026-12-30",
+"h": "fa4b629283b520cf"
 },
 "/ornekler/r-134a-nin-politropik-genislemesi-ve-ikinci-yasa-kapalisis/": {
-"d": "2026-12-29",
-"h": "f0a59422eae4121d"
+"d": "2026-12-30",
+"h": "92909bdc71addcb1"
 },
 "/ornekler/radyal-kaymali-yatakta-surtunme-kaybi-kaymali/": {
-"d": "2026-12-29",
-"h": "b404fbc94fdf3149"
+"d": "2026-12-30",
+"h": "e2b818419bae3c98"
 },
 "/ornekler/rampadan-inen-boru-yuvarlanma/": {
 "d": "2026-12-29",
 "h": "c4d3048ab09f3645"
 },
 "/ornekler/ray-montajinda-dilatasyon-boslugu-isilgerilme/": {
-"d": "2026-12-29",
-"h": "4b73be26148d4c17"
+"d": "2026-12-30",
+"h": "ced096c20bb3b4e6"
 },
 "/ornekler/reduktor-ara-mili-sabit-moment-ve-sabit-tork-milyor/": {
-"d": "2026-12-29",
-"h": "484df11f5286d685"
+"d": "2026-12-30",
+"h": "d60607477a91b1dc"
 },
 "/ornekler/reduktor-giris-dislisi-disli/": {
-"d": "2026-12-29",
-"h": "7c46a2c7f8aa3a87"
+"d": "2026-12-30",
+"h": "364ce4e138d0bcd3"
 },
 "/ornekler/reduktor-helisel-dislisinde-dis-kuvvetleri-helisel/": {
-"d": "2026-12-29",
-"h": "26ae46bd8e65f660"
+"d": "2026-12-30",
+"h": "d0cbddf0a0a4db3f"
 },
 "/ornekler/reduktor-milinde-rulman-omru-rulman/": {
-"d": "2026-12-29",
-"h": "7250a6f70177fa07"
+"d": "2026-12-30",
+"h": "475237cfaa08f989"
 },
 "/ornekler/reduktor-pinyon-mili-disli-kuvvetleri-yataklar-ve-rulman-omru-disli/": {
-"d": "2026-12-29",
-"h": "5f48a1bc6281abb4"
+"d": "2026-12-30",
+"h": "94577ac450f65dac"
 },
 "/ornekler/rezonansa-yakin-calisan-makine-zorlanmis/": {
 "d": "2026-12-29",
 "h": "4326b650656f6bd2"
 },
 "/ornekler/rijit-cubugu-tasiyan-iki-mil-sicaklik-dusumu-ve-yuk-altinda-yer-degistirme-kiris/": {
-"d": "2026-12-29",
-"h": "d86386b58b630f83"
+"d": "2026-12-30",
+"h": "03e0f25e8b3103fb"
 },
 "/ornekler/routh-olcutuyle-kazancin-kararlilik-siniri-routh/": {
-"d": "2026-12-29",
-"h": "8f2aa9b7339cbf7c"
+"d": "2026-12-30",
+"h": "5fc0902ff092d91c"
 },
 "/ornekler/ruzgar-turbini-gucu-ve-yillik-uretim-ruzgar/": {
-"d": "2026-12-29",
-"h": "af2ce066319416b1"
+"d": "2026-12-30",
+"h": "a593db1995f4ca24"
 },
 "/ornekler/ruzgar-turbininde-gobek-yuksekligi-hizi-ve-guc-ruzgar/": {
 "d": "2026-12-29",
 "h": "ec89d344a8d898ce"
 },
 "/ornekler/ruzgara-maruz-bayrak-diregi-teli-surukleme/": {
-"d": "2026-12-29",
-"h": "aa2855978f2e61d7"
+"d": "2026-12-30",
+"h": "0ccf0c7817f21734"
 },
 "/ornekler/ruzgardaki-ilan-panosunda-surtunme-direnci-sinirtabaka/": {
-"d": "2026-12-29",
-"h": "b8a2a98966e45086"
+"d": "2026-12-30",
+"h": "8792eb9863a567a4"
 },
 "/ornekler/sabit-basincta-islak-buharin-kizdirilmasi-kapalisis/": {
-"d": "2026-12-29",
-"h": "b2e54857ac11710a"
+"d": "2026-12-30",
+"h": "fe19cf542d18b7d9"
 },
 "/ornekler/sac-kalinligina-gore-kaynak-akimi-arkkaynak/": {
 "d": "2026-12-29",
 "h": "bf4f1fe484bbbc5e"
 },
 "/ornekler/santrifuj-pompa-carki-hiz-ucgenleri-ve-basma-yuksekligi-pompaeuler/": {
-"d": "2026-12-29",
-"h": "5e335474d7105aed"
+"d": "2026-12-30",
+"h": "179ca29bf189f2ae"
 },
 "/ornekler/santrifuj-pompa-carkinin-basma-yuksekligi-pompaeuler/": {
 "d": "2026-12-29",
 "h": "a7a029156a98552b"
 },
 "/ornekler/sayisal-integral-yamuk-ve-simpson-kurallariyla-is-hesabi-integral/": {
-"d": "2026-12-29",
-"h": "ae0563ab680218b4"
+"d": "2026-12-30",
+"h": "c587b0c1fb22e682"
 },
 "/ornekler/sayisal-turev-ve-richardson-iyilestirmesi-sayturev/": {
 "d": "2026-12-29",
@@ -2144,60 +2144,60 @@
 "h": "11306167b1605cea"
 },
 "/ornekler/sera-armaturunun-kuresel-camindan-isi-kaybi-yuzey-sicakligi-olculmus-ampul/": {
-"d": "2026-12-29",
-"h": "afe8b3ad6f99451a"
+"d": "2026-12-30",
+"h": "4262756389b9a4a7"
 },
 "/ornekler/seri-bagli-iki-pompanin-calisma-noktasi-calisma/": {
 "d": "2026-12-29",
 "h": "bd7c9cbc5b7f8e11"
 },
 "/ornekler/seri-paralel-kondansator-devresi-kondansator/": {
-"d": "2026-12-29",
-"h": "c519f22d08a7f302"
+"d": "2026-12-30",
+"h": "ee8fcb5f1941829d"
 },
 "/ornekler/seri-rlc-devresi-akim-gucler-depolanan-enerji-ve-rezonans-rlc/": {
-"d": "2026-12-29",
-"h": "05e0107763777a95"
+"d": "2026-12-30",
+"h": "6f0e57eee0bfe05a"
 },
 "/ornekler/seri-rlc-devresinde-akim-ve-guc-rlc/": {
 "d": "2026-12-29",
 "h": "144a9c5ddfbfabdd"
 },
 "/ornekler/seri-uretimde-tolerans-disi-parca-orani-normal/": {
-"d": "2026-12-29",
-"h": "f3070da830811d9d"
+"d": "2026-12-30",
+"h": "6afa8ba9e0b7d28e"
 },
 "/ornekler/sert-frenlemede-on-aksin-yuku-aksyuku/": {
 "d": "2026-12-29",
 "h": "0ecc219002a738b8"
 },
 "/ornekler/ses-ustu-lulede-alan-oranindan-akis-hali-sikistirilabilir/": {
-"d": "2026-12-16",
-"h": "4ed42b97e0f08f7c"
+"d": "2026-12-30",
+"h": "4bcb7259d41b4ada"
 },
 "/ornekler/sicak-haddelemede-kalin-levha-haddeleme/": {
-"d": "2026-12-29",
-"h": "44bb91e57e6865ad"
+"d": "2026-12-30",
+"h": "67839de0abb501b5"
 },
 "/ornekler/sicak-su-basan-pompada-npsh-payi-ozgulhiz/": {
 "d": "2026-12-29",
 "h": "c66f47551d09fd9d"
 },
 "/ornekler/sicak-su-borusundan-dogal-tasinimla-isi-kaybi-dogaltasinim/": {
-"d": "2026-12-29",
-"h": "46354af201fa60d2"
+"d": "2026-12-30",
+"h": "fcc98685643d353b"
 },
 "/ornekler/sicak-su-pompasinda-kavitasyon-kontrolu-ozgulhiz/": {
-"d": "2026-12-29",
-"h": "bb781b0b53e95125"
+"d": "2026-12-30",
+"h": "d7101db07d682938"
 },
 "/ornekler/sicak-sulu-hava-isitici-isi/": {
 "d": "2026-12-29",
 "h": "740c50d06ec06bcf"
 },
 "/ornekler/sicak-yag-hattinda-flans-baglantisinin-civata-yuku-ve-sikma-torku-flans/": {
-"d": "2026-12-29",
-"h": "0e2ccd174e25d369"
+"d": "2026-12-30",
+"h": "bced740a8e2b4dc5"
 },
 "/ornekler/sicaklik-alaninda-yonlu-turev-cokdeg/": {
 "d": "2026-12-29",
@@ -2212,8 +2212,8 @@
 "h": "efe3e8317c07fca8"
 },
 "/ornekler/silindirik-hava-tankinin-et-kalinligi-kontrolu-kap/": {
-"d": "2026-12-29",
-"h": "eb456d4fcfdf581e"
+"d": "2026-12-30",
+"h": "f55f7989aa05933c"
 },
 "/ornekler/silindirin-yogunlugu-ve-belirsizligi-belirsizlik/": {
 "d": "2026-12-29",
@@ -2228,64 +2228,64 @@
 "h": "732abda824cd04c4"
 },
 "/ornekler/sirkulasyon-pompasinda-cark-tornalama-ve-devir-ayari-pompayasa/": {
-"d": "2026-12-29",
-"h": "e1a950c4a01acd82"
+"d": "2026-12-30",
+"h": "a7544ad5a69bd68c"
 },
 "/ornekler/siviya-daldirilan-kisa-pirinc-silindirin-sogumasi-toplu-kapasite-toplu/": {
-"d": "2026-12-29",
-"h": "13442be6f4156588"
+"d": "2026-12-30",
+"h": "2aa67854a155cf0b"
 },
 "/ornekler/soguk-gecede-kuresel-meyvenin-donma-kontrolu-tek-terim-yaklasimi-tekterim/": {
-"d": "2026-12-29",
-"h": "0877d163095241b2"
+"d": "2026-12-30",
+"h": "d3bdd0e3de6e7df3"
 },
 "/ornekler/soguk-haddelemede-kavrama-ve-kuvvet-haddeleme/": {
-"d": "2026-12-29",
-"h": "318edfe354fa6f87"
+"d": "2026-12-30",
+"h": "337a7ea27ebb1730"
 },
 "/ornekler/soguk-yigma-civata-basi-icin-cikinti-boyu-ve-kuvvet-yigma/": {
-"d": "2026-12-29",
-"h": "cec1e03116a179fd"
+"d": "2026-12-30",
+"h": "8636373c09ceffe4"
 },
 "/ornekler/soguma-verisine-ustel-model-regresyon/": {
 "d": "2026-12-29",
 "h": "cbd446353dfaa434"
 },
 "/ornekler/sogutma-suyu-hatti-icin-hiz-sinirina-gore-sch-40-boru-secimi-boruolcu/": {
-"d": "2026-12-29",
-"h": "08ddb7be7f8c9a13"
+"d": "2026-12-30",
+"h": "186228c7795f10ad"
 },
 "/ornekler/sonlu-farklarla-turev-ve-hata-sayturev/": {
-"d": "2026-12-29",
-"h": "9f9c3c6e784126e3"
+"d": "2026-12-30",
+"h": "ae1a662f78c30d1e"
 },
 "/ornekler/sonumlu-kutle-yay-sisteminin-serbest-titresimi-ode2/": {
 "d": "2026-12-29",
 "h": "45d4841db855cdee"
 },
 "/ornekler/statik-yuklu-mil-capi-ve-flans-civatasi-mil/": {
-"d": "2026-12-29",
-"h": "8de5381bed80775d"
+"d": "2026-12-30",
+"h": "07c1dfdbec4f2594"
 },
 "/ornekler/su-buhariyla-calisan-tersinir-carnot-isi-makinesi-buhar/": {
-"d": "2026-12-29",
-"h": "6b827266192a07cb"
+"d": "2026-12-30",
+"h": "b412a181182006b5"
 },
 "/ornekler/su-jetiyle-havada-tutulan-levha-momentum-denklemi-kapak/": {
-"d": "2026-12-29",
-"h": "329ed04e63859cf7"
+"d": "2026-12-30",
+"h": "19d712a1cbc1c46d"
 },
 "/ornekler/su-verme-oncesi-celik-bilyenin-sogumasi-toplu-kapasite-toplu/": {
-"d": "2026-12-29",
-"h": "628b9696be8deb8f"
+"d": "2026-12-30",
+"h": "969de23271148314"
 },
 "/ornekler/su-viskozitesi-tablosundan-ara-deger-interp/": {
 "d": "2026-12-29",
 "h": "8cc55ff48807ed9b"
 },
 "/ornekler/suda-cekilen-levhada-sinir-tabaka-ve-surtunme-sinirtabaka/": {
-"d": "2026-12-29",
-"h": "6414c05638d5306f"
+"d": "2026-12-30",
+"h": "41238798f632197d"
 },
 "/ornekler/sulfurik-asit-cozeltisinin-seyreltilmesi-cozelti/": {
 "d": "2026-12-29",
@@ -2296,8 +2296,8 @@
 "h": "48035ece90884ebc"
 },
 "/ornekler/supap-yayinin-boyutlandirma-kontrolu-yay/": {
-"d": "2026-12-29",
-"h": "05068df0930680db"
+"d": "2026-12-30",
+"h": "970c325df81541bd"
 },
 "/ornekler/t-kesit-kesit/": {
 "d": "2026-12-29",
@@ -2312,8 +2312,8 @@
 "h": "5832a9a1017027d2"
 },
 "/ornekler/tambur-milinden-istenen-motor-gucu-torkguc/": {
-"d": "2026-12-29",
-"h": "21d829043afb437a"
+"d": "2026-12-30",
+"h": "f8da58354da0b06e"
 },
 "/ornekler/tarla-sulama-hatti-boru/": {
 "d": "2026-12-29",
@@ -2332,44 +2332,44 @@
 "h": "2af7bda7d67b9b5d"
 },
 "/ornekler/tek-diskli-surtunmeli-kavrama-kavrama/": {
-"d": "2026-12-29",
-"h": "5c52624b4730c947"
+"d": "2026-12-30",
+"h": "fd8d145c445251c0"
 },
 "/ornekler/tek-tesirli-pimli-lama-baglantisinda-gerilmeler-pimbag/": {
 "d": "2026-12-29",
 "h": "c8796cc79a365414"
 },
 "/ornekler/tekil-ve-yayili-yuk-kiris/": {
-"d": "2026-12-29",
-"h": "b42f84a4116eb89b"
+"d": "2026-12-30",
+"h": "1dd72b22d5d45b9a"
 },
 "/ornekler/termal-gerilme-isinan-milin-pim-baglantisi-kesit/": {
-"d": "2026-12-29",
-"h": "0c3eacf96e621d67"
+"d": "2026-12-30",
+"h": "b5bc4d615d41dfff"
 },
 "/ornekler/termistor-kalibrasyonunda-egri-uydurma-regresyon/": {
-"d": "2026-12-29",
-"h": "029844e0dff0466c"
+"d": "2026-12-30",
+"h": "4fb07135591e7d1e"
 },
 "/ornekler/termos-sisesinde-isinim-kalkaninin-etkisi-isinim/": {
-"d": "2026-12-29",
-"h": "8124c2264687601d"
+"d": "2026-12-30",
+"h": "6a87c31c845032c1"
 },
 "/ornekler/ters-akisli-isi-degistiricide-bilinmeyen-soguk-su-debisi-ntu-isi/": {
-"d": "2026-12-29",
-"h": "3e29073f41fae4fe"
+"d": "2026-12-30",
+"h": "b0b0aa9c557a8cb1"
 },
 "/ornekler/ters-akisli-isi-degistiricide-yagin-sogutulmasi-isi/": {
-"d": "2026-12-29",
-"h": "58b7cd99567b69f7"
+"d": "2026-12-30",
+"h": "99f3e2d89d3e1ce3"
 },
 "/ornekler/ters-akisli-yag-sogutucusu-isi/": {
 "d": "2026-12-29",
 "h": "b189e7075362ac49"
 },
 "/ornekler/tesisat-borusunda-akis-hizi-kontrolu-boruolcu/": {
-"d": "2026-12-29",
-"h": "179c83f2dc0e1614"
+"d": "2026-12-30",
+"h": "f28c4501e55f78e0"
 },
 "/ornekler/tetmajer-ile-kisa-kolon-turk-kaynaklari-usulu-burkulma/": {
 "d": "2026-12-29",
@@ -2384,28 +2384,28 @@
 "h": "62aa9ac498c9a575"
 },
 "/ornekler/toplu-kutle-yontemi-su-verilen-celik-bilye-kanatcik/": {
-"d": "2026-12-29",
-"h": "157c5b4f1c390d2f"
+"d": "2026-12-30",
+"h": "fc85e6a0b7ded13d"
 },
 "/ornekler/toprak-kanalda-normal-derinlik-acikkanal/": {
 "d": "2026-12-29",
 "h": "66157c46b9163f6b"
 },
 "/ornekler/torna-tezgahinda-fine-kinney-risk-degerlendirmesi-finekinney/": {
-"d": "2026-12-29",
-"h": "823ea65ffc4d171f"
+"d": "2026-12-30",
+"h": "5cb262339a460f08"
 },
 "/ornekler/tornalanmis-yatak-yuzeyi-icin-ilerleme-secimi-puruz/": {
 "d": "2026-12-29",
 "h": "2065f383e031ddac"
 },
 "/ornekler/tornalanmis-yuzeyin-puruzlulugu-ve-ilerleme-secimi-puruz/": {
-"d": "2026-12-29",
-"h": "503b5965696b0ed5"
+"d": "2026-12-30",
+"h": "b1b08f78d9a99b09"
 },
 "/ornekler/tresca-ve-von-mises-farki-mil/": {
-"d": "2026-12-29",
-"h": "a712025e8d7aa232"
+"d": "2026-12-30",
+"h": "ed11656cba03168f"
 },
 "/ornekler/tupteki-azotun-basinci-idealgaz/": {
 "d": "2026-12-29",
@@ -2424,12 +2424,12 @@
 "h": "8879f71045151250"
 },
 "/ornekler/uc-cubuklu-duzlem-kafesin-sonlu-eleman-analizi-fem2d/": {
-"d": "2026-12-29",
-"h": "52a32658a582ffa9"
+"d": "2026-12-30",
+"h": "c130a4b77e071fe2"
 },
 "/ornekler/uc-kabloyla-asili-kasa-kablo3b/": {
-"d": "2026-12-29",
-"h": "5b57db459e0f4a6b"
+"d": "2026-12-30",
+"h": "8e999ce35d35ced6"
 },
 "/ornekler/uc-kabloyla-asili-lamba-kablo3b/": {
 "d": "2026-12-29",
@@ -2464,28 +2464,28 @@
 "h": "dea448e08da29031"
 },
 "/ornekler/ucundan-asili-cubugun-salinimi-bhh/": {
-"d": "2026-12-29",
-"h": "194c87b8b572f16d"
+"d": "2026-12-30",
+"h": "509628d2835ab8cd"
 },
 "/ornekler/ucurumdan-egik-atis-egikatis/": {
-"d": "2026-12-29",
-"h": "0d39b8f66223e640"
+"d": "2026-12-30",
+"h": "da7c46832811cafd"
 },
 "/ornekler/uzay-kuvvet-sisteminin-o-noktasina-indirgenmesi-kuvvet3b/": {
-"d": "2026-12-29",
-"h": "6e66d8496e9a28a2"
+"d": "2026-12-30",
+"h": "981558df95092aec"
 },
 "/ornekler/vagonlarin-carpismasi-ve-kenetlenmesi-carpisma/": {
-"d": "2026-12-29",
-"h": "9357a7d533c18d7c"
+"d": "2026-12-30",
+"h": "1efbd262e18cbb78"
 },
 "/ornekler/vektor-kumesinin-dogrusal-bagimsizligi-vkume/": {
 "d": "2026-12-29",
 "h": "9fa286949bff218a"
 },
 "/ornekler/venturimetre-ile-su-debisi-olcumu-venturi/": {
-"d": "2026-12-29",
-"h": "3c6f85d42c3d67ab"
+"d": "2026-12-30",
+"h": "2c4aa18acc7a446d"
 },
 "/ornekler/verilen-virajda-on-tekerlek-acilari-ackermann/": {
 "d": "2026-12-29",
@@ -2500,16 +2500,16 @@
 "h": "59415362c3204f71"
 },
 "/ornekler/yag-sogutucu-isi/": {
-"d": "2026-12-29",
-"h": "cc0c2fae44aec1c2"
+"d": "2026-12-30",
+"h": "32ac0170c64a2e72"
 },
 "/ornekler/yakinsak-iraksak-lulede-helyum-bogaz-kosullari-akim/": {
-"d": "2026-12-16",
-"h": "fe6b330a0ec08992"
+"d": "2026-12-30",
+"h": "6b7a6f2c215dd25c"
 },
 "/ornekler/yakinsak-iraksak-lulede-ses-ustu-akis-ve-normal-sok-sikistirilabilir/": {
-"d": "2026-12-16",
-"h": "c22e81fb92b9f81e"
+"d": "2026-12-30",
+"h": "800125bafa6a30b7"
 },
 "/ornekler/yalitimli-buhar-borusu-ve-kritik-yaricap-duvar/": {
 "d": "2026-12-29",
@@ -2552,8 +2552,8 @@
 "h": "ea66dbfc32695247"
 },
 "/ornekler/yeni-kesici-takimin-omrunun-hipotez-testi-ttest/": {
-"d": "2026-12-29",
-"h": "467130068aca7dae"
+"d": "2026-12-30",
+"h": "9b8d03755aefe377"
 },
 "/ornekler/yokus-cikan-yuklu-minibus-surusdirenci/": {
 "d": "2026-12-29",
@@ -2568,8 +2568,8 @@
 "h": "a589695286da6900"
 },
 "/ornekler/yuksek-dayanimli-civata-mil/": {
-"d": "2026-12-29",
-"h": "49e87f917a63912d"
+"d": "2026-12-30",
+"h": "439eb22259bb9373"
 },
 "/ornekler/yuksek-dusulu-pelton-turbini-pelton/": {
 "d": "2026-12-29",
@@ -2584,20 +2584,20 @@
 "h": "57fa1bb613d881f0"
 },
 "/ornekler/yuzen-blogun-dengesi-ve-kararliligi-kapak/": {
-"d": "2026-12-29",
-"h": "bcb66e484c790015"
+"d": "2026-12-30",
+"h": "027f14f1974559d6"
 },
 "/ornekler/yuzey-sicakligi-olculen-ampulun-isi-kaybi-ampul/": {
 "d": "2026-12-29",
 "h": "2448160a4f1c1770"
 },
 "/ornekler/zayif-asit-cozeltisinin-ph-i-cozelti/": {
-"d": "2026-12-29",
-"h": "be4606a49c7d3a7e"
+"d": "2026-12-30",
+"h": "ccb10682b65e2274"
 },
 "/ornekler/zit-yonde-hareket-eden-levhalar-arasinda-couette-akisi-navier-stokes-akim/": {
-"d": "2026-12-29",
-"h": "572bbd854e95c964"
+"d": "2026-12-30",
+"h": "bb700619678290e1"
 },
 "/ornekler/zorlanmis-titresimde-kalici-yanit-ode2/": {
 "d": "2026-12-29",
@@ -2616,8 +2616,8 @@
 "h": "c04eb846e6d5870f"
 },
 "/pelton-turbini-jet-hizi-guc-verim/": {
-"d": "2026-12-29",
-"h": "0980ace179729a4c"
+"d": "2026-12-30",
+"h": "dfc46c68a8a3a8e3"
 },
 "/pid-kontrol-kutle-yay-sonumleyici-basamak-cevabi/": {
 "d": "2026-12-29",
@@ -2632,12 +2632,12 @@
 "h": "eb65a617c24daf66"
 },
 "/pompa-fan-benzerlik-yasalari/": {
-"d": "2026-12-29",
-"h": "27f9f4c2bc347260"
+"d": "2026-12-30",
+"h": "c40345becd51976e"
 },
 "/pompa-ozgul-hiz-npsh-kavitasyon/": {
-"d": "2026-12-29",
-"h": "e45aa57ecdf64a31"
+"d": "2026-12-30",
+"h": "7a46b7a71dfac50d"
 },
 "/pompa-sistem-calisma-noktasi-seri-paralel/": {
 "d": "2026-12-29",
@@ -2648,16 +2648,16 @@
 "h": "78e97c0688f929b1"
 },
 "/rankine-cevrimi-hesabi/": {
-"d": "2026-12-29",
-"h": "58d15650c6a805a2"
+"d": "2026-12-30",
+"h": "cda65a09d8eb74b1"
 },
 "/rc-devresi-kondansator-sarj-desarj/": {
 "d": "2026-12-29",
 "h": "b0badfc9ab3d0e48"
 },
 "/rejeneratif-rankine-cevrimi/": {
-"d": "2026-12-29",
-"h": "719ba2b77ba9b331"
+"d": "2026-12-30",
+"h": "0428ce8607cb7326"
 },
 "/rlc-devresi-empedans-guc-faktoru/": {
 "d": "2026-12-29",
@@ -2669,7 +2669,7 @@
 },
 "/rulman-omru-l10-hesabi/": {
 "d": "2026-12-30",
-"h": "e3cff194dd23ea11"
+"h": "3bbb368b802c5b92"
 },
 "/ruzgar-turbini-guc-hesabi-betz/": {
 "d": "2026-12-29",
@@ -2684,8 +2684,8 @@
 "h": "bd5f1b8d959ef822"
 },
 "/santrifuj-pompa-hiz-ucgeni-euler-denklemi/": {
-"d": "2026-12-29",
-"h": "25a4ab55f71efe38"
+"d": "2026-12-30",
+"h": "9d576a21946afcc1"
 },
 "/sayisal-integral-simpson-yamuk/": {
 "d": "2026-12-29",
@@ -2696,16 +2696,16 @@
 "h": "ec851e11bfbad5f4"
 },
 "/sikistirilabilir-akis-izentropik-normal-sok/": {
-"d": "2026-12-29",
-"h": "88b288c895df70bb"
+"d": "2026-12-30",
+"h": "67226bbda760843a"
 },
 "/sinavlar/": {
-"d": "2026-12-29",
-"h": "0da0d7152fa695a2"
+"d": "2026-12-30",
+"h": "0c142eaa21608281"
 },
 "/sinir-tabaka-duz-levha-surtunme-direnci/": {
-"d": "2026-12-29",
-"h": "d53f9c39d420c68f"
+"d": "2026-12-30",
+"h": "12c5c2a03478b3ed"
 },
 "/soguk-oda-sogutma-yuku-hesabi/": {
 "d": "2026-12-29",
@@ -2716,12 +2716,12 @@
 "h": "308f1caaac9dc9b4"
 },
 "/sogutma-cevrimi-r134a/": {
-"d": "2026-12-29",
-"h": "275f17c5fa41f870"
+"d": "2026-12-30",
+"h": "7f4c31d90b42386e"
 },
 "/sogutma-teknigi-konu-ozeti-sozel-test/": {
 "d": "2026-12-30",
-"h": "a7ae3c19241b1c57"
+"h": "4b37d0133944821d"
 },
 "/sonlu-elemanlar-1b-cubuk-rijitlik-matrisi/": {
 "d": "2026-12-29",
@@ -2733,7 +2733,7 @@
 },
 "/sonlu-elemanlar-konu-ozeti-sozel-test/": {
 "d": "2026-12-30",
-"h": "649c0d4601e2685f"
+"h": "792d87b2c0bc8e03"
 },
 "/sonumlu-serbest-titresim-tek-serbestlik/": {
 "d": "2026-12-29",
@@ -2741,27 +2741,27 @@
 },
 "/statik-konu-ozeti-sozel-test/": {
 "d": "2026-12-30",
-"h": "bcf87dd5e2838803"
+"h": "b5c72d7f280d71db"
 },
 "/surtunmeli-disk-kavrama-moment-kapasitesi/": {
-"d": "2026-12-29",
-"h": "f8abafbef0930dc0"
+"d": "2026-12-30",
+"h": "a9ef9704e5c597e9"
 },
 "/suruklenme-kuvveti-limit-hiz/": {
-"d": "2026-12-29",
-"h": "6e7143065b3f3507"
+"d": "2026-12-30",
+"h": "e2d0a82e2f35a379"
 },
 "/surus-direncleri-ve-motor-gucu/": {
 "d": "2026-12-29",
 "h": "45342fc632d4eec3"
 },
 "/tablolar/": {
-"d": "2026-12-16",
-"h": "cfd27d2914129ded"
+"d": "2026-12-30",
+"h": "3567a3b1782424f8"
 },
 "/talasli-imalat-devir-isleme-suresi/": {
-"d": "2026-12-29",
-"h": "b00366b1b1e73514"
+"d": "2026-12-30",
+"h": "c9a3dfaf402a404e"
 },
 "/tank-hacmi-hesaplama/": {
 "d": "2026-12-29",
@@ -2769,11 +2769,11 @@
 },
 "/tasit-sistemleri-konu-ozeti-sozel-test/": {
 "d": "2026-12-30",
-"h": "8684a09e734f1476"
+"h": "3bb97497b1a7fbb9"
 },
 "/taylor-maclaurin-serisi-polinom-kalan-terim/": {
-"d": "2026-12-29",
-"h": "8cfb0c3b22655b85"
+"d": "2026-12-30",
+"h": "eca7de70d2ffc82c"
 },
 "/teknik-resim-olcek-kagit-boyutu/": {
 "d": "2026-12-29",
@@ -2785,31 +2785,31 @@
 },
 "/termodinamik-konu-ozeti-sozel-test/": {
 "d": "2026-12-30",
-"h": "e70bcbd841cb2f8f"
+"h": "c73ff788130ce406"
 },
 "/toplu-kapasite-yontemi-biot-sayisi/": {
-"d": "2026-12-29",
-"h": "3b5b1066ddd6ffea"
+"d": "2026-12-30",
+"h": "a4f3d881556c5742"
 },
 "/tork-guc-devir-hesaplama/": {
-"d": "2026-12-29",
-"h": "b17085247e8384a5"
+"d": "2026-12-30",
+"h": "08605ce3294f2253"
 },
 "/turbin-kompresor-lule-izentropik-verim/": {
-"d": "2026-12-29",
-"h": "afc4bfb9d050d07a"
+"d": "2026-12-30",
+"h": "d473b1aa91dbfe25"
 },
 "/turbo-makineler-konu-ozeti-sozel-test/": {
 "d": "2026-12-30",
 "h": "ee68a3991575e674"
 },
 "/turev-teget-ekstremum-fonksiyon-analizi/": {
-"d": "2026-12-29",
-"h": "3b8c229e78aec79c"
+"d": "2026-12-30",
+"h": "6950971a7abf3558"
 },
 "/u-borulu-manometre-basinc-farki/": {
-"d": "2026-12-29",
-"h": "ff459c51ecee0a44"
+"d": "2026-12-30",
+"h": "990c9af0b7950b5b"
 },
 "/uc-fazli-guc-kompanzasyon-kondansator/": {
 "d": "2026-12-29",
@@ -2832,8 +2832,8 @@
 "h": "1f7109d8bb8834ff"
 },
 "/volan-boyutlandirma-duzgunsuzluk-derecesi/": {
-"d": "2026-12-29",
-"h": "6990038b51e1498e"
+"d": "2026-12-30",
+"h": "8d55d2b777b32514"
 },
 "/wheatstone-koprusu-gerinim-olcer/": {
 "d": "2026-12-29",
@@ -2848,31 +2848,31 @@
 "h": "79669827affd0dce"
 },
 "/yorulma-guvenlik-katsayisi-hesabi/": {
-"d": "2026-12-29",
-"h": "b9a6c6b5c14781f3"
+"d": "2026-12-30",
+"h": "72cfca16b36f2cb6"
 },
 "/yuzey-puruzlulugu-ra-n-sinifi/": {
 "d": "2026-12-29",
 "h": "2aa604fb6cd7b5ac"
 },
 "/zaman-faktorleri-bugunku-deger-hesabi/": {
-"d": "2026-12-29",
-"h": "8e351317d0870493"
+"d": "2026-12-30",
+"h": "18fdaa3a1b6ffd8e"
 },
 "/zamana-bagli-kutle-yayinimi-sementasyon/": {
 "d": "2026-12-29",
 "h": "ce3269305c97901f"
 },
 "/zincir-disli-mekanizmasi-bakla-sayisi-zincir-kuvveti/": {
-"d": "2026-12-29",
-"h": "613dc737a13879bd"
+"d": "2026-12-30",
+"h": "95c37538438967a3"
 },
 "/zorlanmis-tasinim-nusselt-korelasyonlari/": {
 "d": "2026-12-29",
 "h": "e3d90792b9a0c8e1"
 },
 "/zorlanmis-titresim-buyutme-faktoru-iletkenlik/": {
-"d": "2026-12-29",
-"h": "436078738469ccef"
+"d": "2026-12-30",
+"h": "d413443ca031af4b"
 }
 }

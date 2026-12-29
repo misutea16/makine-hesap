@@ -85,7 +85,7 @@ def page(title, desc, body_main, *, site, base, start, canonical=None, theory=''
 {''.join(head)}{GC if site else ''}
 </head>
 <body>
-<header class="top"><div class="brandrow"><a class="brand" href="{nav_home}"><svg class="logo" viewBox="0 0 192 192" aria-hidden="true" focusable="false"><rect width="192" height="192" rx="40" fill="#fff" fill-opacity=".14"/><path d="M42 138V54h18l36 44 36-44h18v84h-20V88l-34 40-34-40v50z" fill="#fff"/><rect x="42" y="150" width="108" height="10" rx="5" fill="#ff6a2b"/></svg>Makine Hesap</a><span>Makine mühendisliği hesapları, adım adım çözümle</span>{'<button class="tema" id="tema" type="button" aria-label="Açık/koyu tema" title="Açık/koyu tema"><span class="tl" aria-hidden="true">☾</span><span class="td" aria-hidden="true">☀</span></button>' if site else ''}<button class="mnu" id="mnu" type="button" aria-expanded="false" aria-controls="tabs">☰ Menü</button></div><nav class="tabs" id="tabs" aria-label="Araçlar">{navhtml(site,base,active)}</nav></header>
+<header class="top"><div class="brandrow"><a class="brand" href="{nav_home}"><svg class="logo" viewBox="0 0 192 192" aria-hidden="true" focusable="false"><rect width="192" height="192" rx="40" fill="#fff" fill-opacity=".14"/><path d="M42 138V54h18l36 44 36-44h18v84h-20V88l-34 40-34-40v50z" fill="#fff"/><rect x="42" y="150" width="108" height="10" rx="5" fill="#ff6a2b"/></svg>Makine Hesap</a><span>Makine mühendisliği hesapları, adım adım çözümle</span>{f'<a class="araac" href="{base}?ara" data-ara aria-label="Sitede ara" title="Sitede ara (/)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.4 15.4L21 21" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></a><button class="tema" id="tema" type="button" aria-label="Açık/koyu tema" title="Açık/koyu tema"><span class="tl" aria-hidden="true">☾</span><span class="td" aria-hidden="true">☀</span></button>' if site else ''}<button class="mnu" id="mnu" type="button" aria-expanded="false" aria-controls="tabs" aria-label="Menü"><i aria-hidden="true">☰</i><b>Menü</b></button></div><nav class="tabs" id="tabs" aria-label="Araçlar">{navhtml(site,base,active)}</nav></header>
 {main}
 {th}
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span>{foot_links}</span></div></footer>
@@ -108,14 +108,20 @@ _ic='\n'.join(rd(f) for f in ICF)+'\n'
 _bg=dict(lib=libN,neden=neden,araclar=strip_theory('\n'.join(rd(f) for f in TOOLF if f!='tables.js')),tablolar=strip_theory(rd('tables.js')),ornekler=_ic,veri=dict(STEAM=steam.strip(),IF97=if97.strip(),R134=r134.strip()))
 _br=subprocess.run(['node',os.path.join(ROOT,'bol.js')],input=json.dumps(_bg),capture_output=True,text=True)
 if _br.returncode: raise SystemExit('bol.js: '+_br.stderr[-1500:])
-BOL=json.loads(_br.stdout); VERIJS={'STEAM':'buhar.js','R134':'sogutkan.js'}
+BOL=json.loads(_br.stdout)
+# Site içi arama dizini: yalnız arama açılınca inen arama.js
+_ar=subprocess.run(['node',os.path.join(ROOT,'arama_dizin.js')],input=json.dumps(dict(_bg,anahtar=rd('anahtar.js'))),capture_output=True,text=True)
+if _ar.returncode: raise SystemExit('arama_dizin.js: '+_ar.stderr[-1500:])
+ARAMA='window.MH_ARA='+_ar.stdout+';\n'
+VERIJS={'STEAM':'buhar.js','R134':'sogutkan.js'}
 _mhfb=f"window.MH_FB={json.dumps(CFG.get('feedback',''))};\n"; _oz=lambda c:hashlib.md5(c.encode()).hexdigest()[:10]
+_araver=f"ARAJS='arama.js?v={_oz(ARAMA)}'"
 PARTS={
- 'tablo.js':BOL['tablo'],
+ 'tablo.js':BOL['tablo'],'arama.js':ARAMA,
  'buhar.js':f'const STEAM={steam.strip()};\n','sogutkan.js':f'const R134={r134.strip()};\n',
- 'ortak.js':f"const IF97={if97.strip()},TBLJS='tablo.js?v={_oz(BOL['tablo'])}';\n{_mhfb}{BOL['ortak']}",
+ 'ortak.js':f"const IF97={if97.strip()},TBLJS='tablo.js?v={_oz(BOL['tablo'])}',{_araver};\n{_mhfb}{BOL['ortak']}",
  'ana.js':"/* Ana sayfa için hafif paket: hesap kodu ve içerik yok, yalnızca araç kartları ve sayılar */\n"
-   f"const STEAM={{}},IF97={{}},R134={{}},NEDEN={{}};\n{_mhfb}{libN}\n"
+   f"const STEAM={{}},IF97={{}},R134={{}},NEDEN={{}},{_araver};\n{_mhfb}{libN}\n{rd('anahtar.js')}\n"
    +'\n'.join(re.findall(r'^const (?:COURSES|YEARS|PYEAR)=.*$',open(os.path.join(ROOT,'tools.js')).read(),re.M))+'\n'
    f"const TOOLS={json.dumps(HOME['tools'],ensure_ascii=False)};\nconst SOZEL={json.dumps(HOME['sz'],ensure_ascii=False)};const szBy=id=>SOZEL.find(s=>s.id===id);function szHref(s,site,base){{return site?`${{base}}${{s.slug}}/`:'#sz-'+s.id}}\n"
    f"const exListHref=(site,base)=>site?`${{base}}ornekler/`:'#ornekler';const sinavHref=(site,base)=>site?`${{base}}sinavlar/`:'#sinavlar';const EX={{}};const exAll=()=>Array.from({{length:{HOME['nEx']}}},(_,i)=>({{e:{{lv:i<{HOME['nSv']}}}}}));const toolExLinks=()=>'';\n",
@@ -203,7 +209,7 @@ _YR=json.loads(re.search(r'const YEARS=(\[.*?\]);',open(os.path.join(ROOT,'tools
 def _topics(d):
     t=d.split(': ',1)[1] if ': ' in d else d
     t=t.split('. Çoktan')[0].rstrip('.')
-    return clip(t[0].upper()+t[1:],150)
+    return clip({'i':'İ','ı':'I'}.get(t[0],t[0].upper())+t[1:],150)
 _seen=set();_body=''
 for _yn,_cs in _YR:
     _g=[(ci,[z for z in EXD['sz'] if z['course']==ci]) for ci in _cs if ci not in _seen]

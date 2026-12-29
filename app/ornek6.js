@@ -1,9 +1,9 @@
 /* ---------- tools10.js araçlarının çözümlü örnekleri (cevaplar hesap motorundan üretilir) ----------
    ornek5.js'ten sonra yüklenir; şemaları sekil2.js içindeki SEKILA'dadır. */
 ex2Add('torkguc',[
-{t:'Konveyör motorunun torku ve redüktör çıkışı',q:'Bir bantlı konveyörü 4 kW gücünde ve 1430 dev/dk devirli bir motor, çevrim oranı 25 ve verimi %88 olan bir dişli redüktör üzerinden döndürüyor. Motor milindeki torku, redüktör çıkışındaki devri, torku ve gücü hesapla.',
+{t:'Konveyör motorunun torku ve redüktör çıkışı',q:'Bir bantlı konveyörü 4 kW gücünde ve 1430 d/dk devirli bir motor, çevrim oranı 25 ve verimi %88 olan bir dişli redüktör üzerinden döndürüyor. Motor milindeki torku, redüktör çıkışındaki devri, torku ve gücü hesapla.',
 v:{ar:'Tork',P:4,n:1430,i:25,et:88},a:['Çıkış devri, n₂','Çıkış torku, T₂','Çıkış gücü, P₂']},
-{t:'Tambur milinden istenen motor gücü',q:'Küçük bir vincin tamburu 45 dev/dk devirle dönerken milinde 320 N·m tork ölçülüyor. Redüktör ve kayıp hesaba katılmadan tambur milindeki gücü kW ve beygir olarak bul.',
+{t:'Tambur milinden istenen motor gücü',q:'Küçük bir vincin tamburu 45 d/dk devirle dönerken milinde 320 N·m tork ölçülüyor. Redüktör ve kayıp hesaba katılmadan tambur milindeki gücü kW ve beygir olarak bul.',
 v:{ar:'Güç',T:320,n:45,i:1,et:100},a:['Metrik beygir (BG, PS)','Mekanik beygir (hp)']}]);
 ex2Add('hidrolik',[
 {t:'Kaldırma platformunun hidrolik silindiri',q:'Bir kaldırma platformunda piston çapı 63 mm, mil çapı 36 mm ve stroku 400 mm olan çift etkili bir silindir kullanılıyor. Çalışma basıncı 180 bar, pompa debisi 25 L/dk, silindir verimi %90, pompanın toplam verimi %80. İtme ve çekme kuvvetini, iki yöndeki hızı ve pompayı süren motorun gücünü hesapla.',
@@ -36,9 +36,9 @@ v:{d:80,h:38,r:4,t:.8,kp:3,Rm:320,Re:180,m1:.55,m2:.78,Rd:5},a:['Toplam çekme o
 {t:'Derin kapta kademe çapları',q:'1,2 mm kalınlığındaki sacdan orta çapı 45 mm, yüksekliği 95 mm ve köşe yarıçapı 4 mm olan derin bir kap yapılacak. Kırpma payı 5 mm, ilk çekme katsayısı 0,53, sonraki çekmelerde 0,76. Taslak çapını ve gereken çekme sayısını belirle; ilk çekmenin kuvvetini hesapla (R_m = 340 MPa, R_e = 200 MPa, R_d = 8 mm).',
 v:{d:45,h:95,r:4,t:1.2,kp:5,Rm:340,Re:200,m1:.53,m2:.76,Rd:8},a:['Toplam çekme oranı, β = D₀/d','Kademe sayısı','İlk çekme çapı, d₁','Çekme kuvveti (1. kademe), F_z']}]);
 ex2Add('haddeleme',[
-{t:'Soğuk haddelemede kavrama ve kuvvet',q:'500 mm genişliğindeki az karbonlu çelik sac, çapı 400 mm olan merdanelerle 6 mm’den 4,8 mm’ye soğuk haddeleniyor. Merdane devri 60 dev/dk, sürtünme katsayısı 0,08; malzeme için K = 530 MPa ve n = 0,26. Merdanenin sacı kavrayıp kavramadığını kontrol et, hadde kuvvetini, torku ve gücü bul.',
+{t:'Soğuk haddelemede kavrama ve kuvvet',q:'500 mm genişliğindeki az karbonlu çelik sac, çapı 400 mm olan merdanelerle 6 mm’den 4,8 mm’ye soğuk haddeleniyor. Merdane devri 60 d/dk, sürtünme katsayısı 0,08; malzeme için K = 530 MPa ve n = 0,26. Merdanenin sacı kavrayıp kavramadığını kontrol et, hadde kuvvetini, torku ve gücü bul.',
 v:{t0:6,tf:4.8,w:500,D:400,N:60,mu:.08,ak:'Pekleşme eğrisi (soğuk)',K:530,n:.26},a:['En büyük ezme, d_max = μ²·R','Temas boyu, L','Bir merdanenin torku, T','İki merdane için güç, P']},
-{t:'Sıcak haddelemede kalın levha',q:'800 mm genişliğindeki çelik levha 60 mm’den 46 mm’ye sıcak haddeleniyor. Merdane çapı 900 mm, devri 30 dev/dk, sürtünme katsayısı 0,35 ve bu sıcaklıkta ortalama akma gerilmesi 110 MPa. Temas boyunu, hadde kuvvetini ve iki merdane için gereken gücü hesapla.',
+{t:'Sıcak haddelemede kalın levha',q:'800 mm genişliğindeki çelik levha 60 mm’den 46 mm’ye sıcak haddeleniyor. Merdane çapı 900 mm, devri 30 d/dk, sürtünme katsayısı 0,35 ve bu sıcaklıkta ortalama akma gerilmesi 110 MPa. Temas boyunu, hadde kuvvetini ve iki merdane için gereken gücü hesapla.',
 v:{t0:60,tf:46,w:800,D:900,N:30,mu:.35,ak:'Ortalama değer (sıcak)',Yo:110},a:['En büyük ezme, d_max = μ²·R','Temas boyu, L','Bir merdanenin torku, T','İki merdane için güç, P']}]);
 ex2Add('ekstruzyon',[
 {t:'Alüminyum çubuğun direkt ekstrüzyonu',q:'Çapı 100 mm ve boyu 150 mm olan alüminyum takoz, direkt ekstrüzyonla 30 mm çaplı çubuğa dönüştürülüyor. K = 180 MPa, n = 0,2; Johnson katsayıları a = 0,8 ve b = 1,5; zımba hızı 6 mm/s. Ekstrüzyon oranını, başlangıçtaki zımba basıncını, kuvveti ve gücü bul.',

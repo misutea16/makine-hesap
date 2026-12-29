@@ -117,12 +117,12 @@
 
 <!--@ rulman -->
 <h3>Yük ve devrin etkisi</h3>
-<ul><li>Yük iki katına çıkarsa bilyalı rulmanın ömrü <b>8’de 1’e</b> iner (2³).</li><li>Devir iki katına çıkarsa devir sayısı olarak ömür değişmez, saat olarak yarıya iner.</li><li>%99 güvenilirlik istenirse ömür dörtte bire iner; bu yüzden daha büyük rulman gerekir.</li></ul>
+<ul><li>Yük iki katına çıkarsa bilyeli rulmanın ömrü <b>sekizde birine</b> iner (2³ = 8).</li><li>Devir iki katına çıkarsa devir sayısı olarak ömür değişmez, saat olarak yarıya iner.</li><li>%99 güvenilirlik istenirse ömür dörtte bire iner; bu yüzden daha büyük rulman gerekir.</li></ul>
 <h3>Rulman numarasını okumak</h3>
 <p>6205: 62 seriyi, 05 delik çapını verir; 05·5 = <b>25 mm</b>. İlk dört kod kural dışıdır: 00 = 10, 01 = 12, 02 = 15, 03 = 17 mm.</p>
 <table><tr><th>Rulman</th><th>Delik [mm]</th><th>C [kN], yaklaşık</th></tr><tr><td>6204</td><td>20</td><td>13</td></tr><tr><td>6205</td><td>25</td><td>14–15</td></tr><tr><td>6206</td><td>30</td><td>19–20</td></tr><tr><td>6208</td><td>40</td><td>31–33</td></tr><tr><td>6210</td><td>50</td><td>35–37</td></tr></table>
 <h3>Erken arızanın olağan nedenleri</h3>
-<p>Rulmanların çoğu hesaplanan yorulma ömrüne ulaşmadan bozulur: kirli ya da yetersiz yağ, eğri montaj, yanlış geçme ve gevşek yatak. Montajda kuvvet, sıkı geçen bileziğe uygulanır; bilyaların üzerinden çakılmaz.</p>
+<p>Rulmanların çoğu hesaplanan yorulma ömrüne ulaşmadan bozulur: kirli ya da yetersiz yağ, eğri montaj, yanlış geçme ve gevşek yatak. Montajda kuvvet, sıkı geçen bileziğe uygulanır; bilyelerin üzerinden çakılmaz.</p>
 <h3>Sık yapılan hatalar</h3>
 <ul><li>Eksenel yük varken X = 1, Y = 0 bırakmak.</li><li>Yalnız dinamik yüke bakmak. Yavaş dönen ya da dururken yüklenen rulmanda <b>statik</b> yük sayısı C₀ belirleyicidir.</li></ul>
 
@@ -140,7 +140,7 @@
 <h3>Boyutların etkisi</h3>
 <ul><li>Tel çapını %10 kalınlaştırmak yayı <b>%46</b> sertleştirir (d⁴).</li><li>Sarım çapını %10 büyütmek yayı %25 yumuşatır (D⁻³).</li><li>Aktif sarımı iki katına çıkarmak yay katsayısını yarıya indirir; gerilme değişmez.</li></ul>
 <h3>Tasarımda son kontroller</h3>
-<ol><li>En büyük yükte bile sarımlar arasında boşluk kalsın: çökme, serbest boy − blok boyunun %85’ini geçmesin.</li><li>Serbest boy/ortalama çap oranı büyükse burkulmaya bak ya da yayı mil üzerinde kılavuzla.</li><li>Yayın kendi doğal frekansı, çalışma frekansının en az 15–20 katı olsun (sübap yayları).</li><li>Yay sürekli gidip geliyorsa <b>yorulma</b> hesabı yap; bu araçtaki güvenlik statik yük içindir.</li></ol>
+<ol><li>En büyük yükte bile sarımlar arasında boşluk kalsın: çökme, serbest boy − blok boyunun %85’ini geçmesin.</li><li>Serbest boy/ortalama çap oranı büyükse burkulmaya bak ya da yayı mil üzerinde kılavuzla.</li><li>Yayın kendi doğal frekansı, çalışma frekansının en az 15–20 katı olsun (supap yayları).</li><li>Yay sürekli gidip geliyorsa <b>yorulma</b> hesabı yap; bu araçtaki güvenlik statik yük içindir.</li></ol>
 <h3>Sık yapılan hatalar</h3>
 <ul><li>D yerine dış çapı kullanmak. Ortalama çap D = dış çap − d’dir.</li><li>Toplam sarımı aktif sarım sanmak. Kapalı uçlu yayda iki uç sarım çalışmaz.</li><li>Kayma modülü G yerine E yazmak.</li></ul>
 
@@ -366,7 +366,7 @@
 <!--@ eknakit -->
 <h3>İskonto oranı büyüdükçe NBD erir</h3>
 <table><tr><th>i</th><th>%10</th><th>%20</th><th>%30</th><th>%33,75</th><th>%35</th></tr><tr><td>NBD [TL]</td><td>2.462</td><td>1.140</td><td>257</td><td>0</td><td>−79</td></tr></table>
-<p>Varsayılan yatırımın iç kârlılığı %33,75’tir. Paranın maliyeti bunun altındaysa yatırım yapılır. Enterpolasyonla çözerken iki deneme oranını köke yakın seç: %30 ve %35 değerleri 30 + 5·257/(257 + 79) = %33,8 verir.</p>
+<p>Varsayılan yatırımın iç kârlılığı %33,75’tir. Paranın maliyeti bunun altındaysa yatırım yapılır. İnterpolasyonla çözerken iki deneme oranını köke yakın seç: %30 ve %35 değerleri 30 + 5·257/(257 + 79) = %33,8 verir.</p>
 <h3>İki proje arasında seçim: oran yanıltabilir</h3>
 <p>i = %20 iken A projesi 1.000 TL yatırıp 1 yıl sonra 1.500 TL, B projesi 5.000 TL yatırıp 6.500 TL getiriyor. A’nın kârlılığı %50, B’ninki %30’dur ama NBD’ler 250 ve <b>417 TL</b>’dir. Aradaki 4.000 TL’lik ek yatırım 5.000 TL getirir, yani %25 kazandırır; bu %20’den büyük olduğu için B seçilir. Seçimi NBD’yle ya da ek yatırımın oranıyla yap, oranları doğrudan yarıştırma.</p>
 <h3>Sık yapılan hatalar</h3>
@@ -1012,7 +1012,7 @@
 <h3>Zincir yöntemi</h3>
 <p>A noktasından başla. Aşağı inerken +ρgh, yukarı çıkarken −ρgh ekle, aynı sıvıda aynı yüksekliğe sıçrayabilirsin. B’ye varınca eşitlik tamamlanır. Kaç sıvı olursa olsun yöntem değişmez.</p>
 <h3>Hangi sıvı seçilir?</h3>
-<table><tr><th>Sıvı</th><th>Yoğunluk [kg/m³]</th><th>100 mm okuma</th><th>Uygun aralık</th></tr><tr><td>Alkol</td><td>≈ 800</td><td>≈ 0,78 kPa</td><td>Hava kanalı</td></tr><tr><td>Su</td><td>1.000</td><td>0,98 kPa</td><td>Fan, gaz hattı</td></tr><tr><td>Civa</td><td>13.600</td><td>13,3 kPa</td><td>Yüksek fark, vakum</td></tr></table>
+<table><tr><th>Sıvı</th><th>Yoğunluk [kg/m³]</th><th>100 mm okuma</th><th>Uygun aralık</th></tr><tr><td>Alkol</td><td>≈ 800</td><td>≈ 0,78 kPa</td><td>Hava kanalı</td></tr><tr><td>Su</td><td>1.000</td><td>0,98 kPa</td><td>Fan, gaz hattı</td></tr><tr><td>Cıva</td><td>13.600</td><td>13,3 kPa</td><td>Yüksek fark, vakum</td></tr></table>
 <h3>Eğik manometre neden daha duyarlı?</h3>
 <p>5 mm’lik su yüksekliği 10° eğimli tüpte 5/sin 10° ≈ <b>29 mm</b> boyunda görünür. Okuma hatası aynı kalırken okunan uzunluk büyür.</p>
 <h3>Sık yapılan hatalar</h3>
@@ -1238,7 +1238,7 @@
 <h3>Kritik noktanın türü</h3>
 <table><tr><th>D = fxx·fyy − fxy²</th><th>fxx</th><th>Nokta</th></tr><tr><td>D &gt; 0</td><td>&gt; 0</td><td>Yerel minimum</td></tr><tr><td>D &gt; 0</td><td>&lt; 0</td><td>Yerel maksimum</td></tr><tr><td>D &lt; 0</td><td>fark etmez</td><td>Eyer noktası</td></tr><tr><td>D = 0</td><td>fark etmez</td><td>Test karar veremez, fonksiyona yakından bak</td></tr></table>
 <h3>Mühendislikte nerede çıkar?</h3>
-<ul><li><b>Isı iletimi:</b> q = −k∇T. Isı, sıcaklığın en hızlı azaldığı yönde ve eş sıcaklık eğrilerine dik akar.</li><li><b>Ölçme belirsizliği:</b> kısmi türevler, her girdinin sonucu ne kadar etkilediğini söyleyen duyarlılık katsayılarıdır.</li><li><b>Potansiyel akış:</b> hız alanı, hız potansiyelinin gradyenidir.</li><li><b>En iyileme:</b> eğim iniş yöntemi, her adımda −∇f yönünde ilerler.</li></ul>
+<ul><li><b>Isı iletimi:</b> q = −k∇T. Isı, sıcaklığın en hızlı azaldığı yönde ve eş sıcaklık eğrilerine dik akar.</li><li><b>Ölçme belirsizliği:</b> kısmi türevler, her girdinin sonucu ne kadar etkilediğini söyleyen duyarlılık katsayılarıdır.</li><li><b>Potansiyel akış:</b> hız alanı, hız potansiyelinin gradyanıdır.</li><li><b>En iyileme:</b> eğim iniş yöntemi, her adımda −∇f yönünde ilerler.</li></ul>
 
 <!--@ kuvvet3b -->
 <h3>Örnek: momenti determinantla bulmak</h3>
@@ -1640,14 +1640,14 @@
 <!--@ torkguc -->
 <h3>Aynı güç, farklı devir</h3>
 <p>5,5 kW’lık bir asenkron motorun torku kutup sayısına göre değişir. Güç aynı kalırken devir yarıya inince tork iki katına çıkar:</p>
-<table><tr><th>Motor</th><th>Anma devri [dev/dk]</th><th>Tork [N·m]</th></tr><tr><td>2 kutuplu</td><td>2.900</td><td>18,1</td></tr><tr><td>4 kutuplu</td><td>1.450</td><td>36,2</td></tr><tr><td>6 kutuplu</td><td>960</td><td>54,7</td></tr><tr><td>8 kutuplu</td><td>720</td><td>72,9</td></tr></table>
+<table><tr><th>Motor</th><th>Anma devri [d/dk]</th><th>Tork [N·m]</th></tr><tr><td>2 kutuplu</td><td>2.900</td><td>18,1</td></tr><tr><td>4 kutuplu</td><td>1.450</td><td>36,2</td></tr><tr><td>6 kutuplu</td><td>960</td><td>54,7</td></tr><tr><td>8 kutuplu</td><td>720</td><td>72,9</td></tr></table>
 <p>Mil çapını ve kaplini belirleyen güç değil torktur; bu yüzden düşük devirli motorun gövdesi ve mili daha büyüktür.</p>
 <h3>Redüktörlü örnek</h3>
-<p>1.450 dev/dk’lık motora i = 20 oranlı ve %90 verimli dişli redüktör takılırsa çıkış 72,5 dev/dk ve 652 N·m olur. Aynı oranı %65 verimli bir sonsuz vidalı redüktörle kurarsan çıkış torku <b>471 N·m</b>’ye düşer; aradaki güç ısıya dönüşür.</p>
+<p>1.450 d/dk’lık motora i = 20 oranlı ve %90 verimli dişli redüktör takılırsa çıkış 72,5 d/dk ve 652 N·m olur. Aynı oranı %65 verimli bir sonsuz vidalı redüktörle kurarsan çıkış torku <b>471 N·m</b>’ye düşer; aradaki güç ısıya dönüşür.</p>
 <h3>Motorun etiketinde ne yazar?</h3>
 <p>Etiketteki kW, milden alınan güçtür. Şebekeden çekilen elektrik gücü bundan büyüktür ve motor verimine bölünerek bulunur. Beygir yazan kataloglarda birime dikkat et: metrik beygir (BG, PS) 0,7355 kW, İngiliz beygiri (hp) 0,7457 kW’tır.</p>
 <h3>Sık yapılan hatalar</h3>
-<ul><li>9550 bağıntısına gücü watt olarak yazmak. Bu sayı yalnız kW ve dev/dk ile doğrudur.</li><li>Redüktörün gücü artırdığını sanmak. Artan torktur; güç, verim kadar azalır.</li><li>Çıkış torkunda verimi unutmak. %65 verimli sonsuz vidada bu, sonucu yarı yarıya fazla gösterir.</li><li>Kalkış torkunu anma torkuyla karıştırmak. Asenkron motor kalkışta anma torkunun iki katına yakınını verebilir; mil ve kaplin buna göre kontrol edilir.</li></ul>
+<ul><li>9550 bağıntısına gücü watt olarak yazmak. Bu sayı yalnız kW ve d/dk ile doğrudur.</li><li>Redüktörün gücü artırdığını sanmak. Artan torktur; güç, verim kadar azalır.</li><li>Çıkış torkunda verimi unutmak. %65 verimli sonsuz vidada bu, sonucu yarı yarıya fazla gösterir.</li><li>Kalkış torkunu anma torkuyla karıştırmak. Asenkron motor kalkışta anma torkunun iki katına yakınını verebilir; mil ve kaplin buna göre kontrol edilir.</li></ul>
 
 <!--@ hidrolik -->
 <h3>160 barda hangi çap ne taşır?</h3>
@@ -1675,7 +1675,7 @@
 
 <!--@ kilavuz -->
 <h3>M8 için baştan sona örnek</h3>
-<p>M8’de adım 1,25 mm’dir. d − P = 6,75 mm; standart matkap 6,8 mm’dir. 20 mm diş derinliği için kör delik 26,25 mm delinir. 10 m/dk kesme hızında kılavuz 398 dev/dk döner ve her turda 1,25 mm ilerler; ilerleme adımdan farklı olursa kılavuz kırılır.</p>
+<p>M8’de adım 1,25 mm’dir. d − P = 6,75 mm; standart matkap 6,8 mm’dir. 20 mm diş derinliği için kör delik 26,25 mm delinir. 10 m/dk kesme hızında kılavuz 398 d/dk döner ve her turda 1,25 mm ilerler; ilerleme adımdan farklı olursa kılavuz kırılır.</p>
 <h3>Matkabı yanlış seçersen</h3>
 <p>M10 dişte Ø8,5 yerine Ø8,0 delersen kılavuz %33 daha derin talaş kaldırmaya çalışır ve sıkışır. Ø9,0 delersen dişin dolgunluğu %92’den %62’ye iner; cıvata sıkılırken diş sıyırabilir.</p>
 <h3>Malzemeye göre diş derinliği</h3>

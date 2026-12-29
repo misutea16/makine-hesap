@@ -62,7 +62,7 @@ Q2('idealgaz',{t:'Araç lastiğinde basınç değişimi',sure:15,figH:120,base:{
 dig:{cols:[['P1','Mutlak basınç [kPa]',[280,300,310,320,330,340,350,360,300,290]],['T2','Sıcak lastik sıcaklığı [°C]',[35,40,45,50,55,60,65,70,48,58]]]},
 qf:V=>`Hacmi ${V.V} L olan bir lastikteki havanın mutlak basıncı ${V.T1} °C’de ${V.P1} kPa’dır. Uzun yolculuk sonunda lastik sıcaklığı ${V.T2} °C’ye çıkıyor; hacim değişimi ihmal edilecektir.`,
 fig:(V,T)=>`<circle cx="300" cy="65" r="50" fill="none" stroke="var(--ink)" stroke-width="10"/>`,
-giv:V=>[['Hacim','V',V.V,'L'],['İlk hal','P₁; T₁',`${V.P1} kPa; ${V.T1} °C`,''],['Son sıcaklık','T₂',V.T2,'°C']],
+giv:V=>[['Hacim','V',V.V,'L'],['İlk hâl','P₁; T₁',`${V.P1} kPa; ${V.T1} °C`,''],['Son sıcaklık','T₂',V.T2,'°C']],
 parts:(()=>{const n=V=>TC('idealgaz',{bil:'Madde miktarı, n',P:V.P1,V:V.V,T:V.T1,M:28.97});return [
 {p:40,q:'Lastikteki havanın kütlesini bulunuz.',calc:V=>{const r=n(V);return {steps:r.steps,kpis:[KP(r,'Kütle','Hava kütlesi')]}},a:['Hava kütlesi']},
 {p:60,q:'Son basıncı ve basınç artışını bulunuz.',calc:V=>{const r=TC('idealgaz',{bil:'Basınç, P',V:V.V,T:V.T2,n:n(V).main[1],M:28.97});return {steps:[`V ve m sabit: P₂ = P₁·T₂/T₁ = ${V.P1}·${fmt(V.T2+273.15,2)}/${fmt(V.T1+273.15,2)}`].concat(r.steps.slice(-1)),kpis:[MP(r,'Son basınç'),['Basınç artışı',r.main[1]-V.P1,'kPa',2]]}},a:['Son basınç','Basınç artışı']}]})()});
@@ -141,9 +141,9 @@ parts:(()=>{const S=V=>TC('fem2d',{nd:'0 0; 1000 0; 1000 800',el:'1-2; 2-3; 1-3'
 /* --- Termo / Akışkanlar / Isı / Mukavemet --- */
 Q2('politropik',{t:'Piston-silindirde havanın politropik sıkıştırılması',sure:25,figH:140,base:{P1:100,T1:25,P2:900,n:1.3,m:0.05},
 dig:{cols:[['P2','Son basınç P₂ [kPa]',[400,500,600,700,800,900,1000,1200,1500,2000]],['n','Politropik üs n',[1.15,1.2,1.25,1.3,1.32,1.35,1.28,1.22,1.18,1.38]]]},
-qf:V=>`Bir piston-silindir düzeneğinde ${V.m} kg hava ${V.P1} kPa, ${V.T1} °C halinden P₂ = ${V.P2} kPa basınca Pvⁿ = sabit (n = ${num_(V.n)}) bağıntısına göre sıkıştırılmaktadır.`,
+qf:V=>`Bir piston-silindir düzeneğinde ${V.m} kg hava ${V.P1} kPa, ${V.T1} °C hâlinden P₂ = ${V.P2} kPa basınca Pvⁿ = sabit (n = ${num_(V.n)}) bağıntısına göre sıkıştırılmaktadır.`,
 fig:(V,T)=>ykB(T,220,20,160,110,'')+ykB(T,224,40,152,20,'piston'),
-giv:V=>[['Kütle','m',V.m,'kg'],['İlk hal','P₁; T₁',`${V.P1} kPa; ${V.T1} °C`,''],['Son basınç','P₂',V.P2,'kPa'],['Politropik üs','n',num_(V.n),'']],
+giv:V=>[['Kütle','m',V.m,'kg'],['İlk hâl','P₁; T₁',`${V.P1} kPa; ${V.T1} °C`,''],['Son basınç','P₂',V.P2,'kPa'],['Politropik üs','n',num_(V.n),'']],
 parts:(()=>{const S=V=>TC('politropik',{gz:'Hava',pr:'Politropik (n)',n:V.n,m:V.m,P1:V.P1,T1:V.T1,P2:V.P2});return [
 {p:40,q:'Son sıcaklığı ve sınır işini bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(1,4),kpis:[KP(r,'Son sıcaklık','Son sıcaklık'),MP(r,'Sınır işi')]}},a:['Son sıcaklık','Sınır işi']},
 {p:40,q:'Isı transferini bulunuz; ısı sistemden mi atılıyor?',calc:V=>{const r=S(V);return {steps:r.steps.slice(4,5),kpis:[KP(r,'Isı','Isı transferi'),KP(r,'İç enerji','İç enerji değişimi')]}},a:['Isı transferi','İç enerji değişimi']},
@@ -159,10 +159,10 @@ parts:(()=>{const S=V=>TC('sikistirilabilir',{md:'Alan oranı A/A* (ses üstü)'
 {p:50,q:'Çıkışta normal şok oluşursa şok sonrası Mach sayısını ve basıncı bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(4),kpis:[KP(r,'Şok sonrası','Şok sonrası Mach'),['Şok sonrası basınç',KP(r,'Statik basınç')[1]*KP(r,'P₂/P₁')[1],'kPa',2]]}},a:['Şok sonrası Mach','Şok sonrası basınç']}]})()});
 
 Q2('manometre',{t:'Boru hattında diferansiyel manometre ile basınç farkı',sure:15,figH:150,base:{h:150,dz:0.5},
-dig:{cols:[['h','Civa farkı h [mm]',[50,80,100,120,150,180,200,250,300,350]],['dz','Kot farkı z_B − z_A [m]',[0,0.2,0.3,0.4,0.5,0.6,0.8,1,-0.3,-0.5]]]},
-qf:V=>`Su taşıyan bir borudaki A ve B noktaları civalı U borulu diferansiyel manometreyle birleştirilmiştir. Manometrede ${V.h} mm civa seviye farkı okunmakta, B noktası A’dan ${num_(V.dz)} m yukarıdadır (ρ_su = 1000, ρ_civa = 13 600 kg/m³).`,
+dig:{cols:[['h','Cıva farkı h [mm]',[50,80,100,120,150,180,200,250,300,350]],['dz','Kot farkı z_B − z_A [m]',[0,0.2,0.3,0.4,0.5,0.6,0.8,1,-0.3,-0.5]]]},
+qf:V=>`Su taşıyan bir borudaki A ve B noktaları cıvalı U borulu diferansiyel manometreyle birleştirilmiştir. Manometrede ${V.h} mm cıva seviye farkı okunmakta, B noktası A’dan ${num_(V.dz)} m yukarıdadır (ρ_su = 1000, ρ_civa = 13 600 kg/m³).`,
 fig:(V,T)=>`<path d="M60 40h480M60 70h480" stroke="var(--co)" stroke-width="2"/><path d="M200 70v60a20 20 0 0040 0V70" fill="none" stroke="var(--hot)" stroke-width="3"/>`+T(160,30,'A','middle')+T(440,30,'B','middle'),
-giv:V=>[['Civa farkı','h',V.h,'mm'],['Kot farkı','z_B − z_A',num_(V.dz),'m']],
+giv:V=>[['Cıva farkı','h',V.h,'mm'],['Kot farkı','z_B − z_A',num_(V.dz),'m']],
 parts:(()=>{const S=V=>TC('manometre',{tp:'Diferansiyel U boru (iki boru arası)',rm:13600,rf:1000,h:V.h,dz:V.dz,pat:101.325});return [
 {p:100,q:'A ve B noktaları arasındaki basınç farkını kPa ve mmSS cinsinden bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps,kpis:[MP(r,'Basınç farkı'),KP(r,'Su sütunu','Su sütunu eşdeğeri')]}},a:['Basınç farkı','Su sütunu eşdeğeri']}]})()});
 

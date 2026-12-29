@@ -8,7 +8,7 @@ cases, refs = [], {}
 def add(tool, v, ref, tol):
     i = len(cases); cases.append({"id": i, "tool": tool, "v": v}); refs[i] = (ref, tol, tool, v)
 
-# ---- iki kademeli (flaş odalı), R-134a. Tablo enterpolasyonu nedeniyle %1 tolerans.
+# ---- iki kademeli (flaş odalı), R-134a. Tablo interpolasyonu nedeniyle %1 tolerans.
 R = 'R134a'
 def H(P, Q): return CP.PropsSI('H', 'P', P*1e3, 'Q', Q, R)/1e3
 def S(P, Q): return CP.PropsSI('S', 'P', P*1e3, 'Q', Q, R)/1e3

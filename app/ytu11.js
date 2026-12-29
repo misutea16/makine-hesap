@@ -3,13 +3,13 @@ const KZ=(r,s,lab)=>{const k=[r.main,...r.kpis].find(k=>k[0].startsWith(s));if(!
 
 ytu('kapalisis',{t:'R-134a’nın politropik genişlemesi ve ikinci yasa',sure:30,figH:120,base:{},
 dig:{cols:[['T1','Başlangıç sıcaklığı [°C]',[55,50,65,45,62,58,52,40,66,48]],['x1','Başlangıç kuruluğu',[0.4,0.6,0.45,0.55,0.35,0.42,0.65,0.6,0.3,0.45]],['T2','Son sıcaklık [°C]',[15,10,25,12,18,24,14,8,22,16]],['m','Kütle [kg]',[0.4,0.6,0.8,0.3,1,0.7,0.45,0.9,0.65,0.35]]]},
-qf:V=>`Bir piston-silindir düzeneğinde ${V.T1} °C’de ve kuruluk derecesi ${V.x1} olan ${V.m} kg R-134a bulunmaktadır. R-134a içten tersinir politropik bir hal değişimiyle ${V.T2} °C’ye kadar genişlemekte ve son halde doymuş buhar olmaktadır. Isı alışverişi ${V.T1} °C’deki sabit sıcaklıklı bir kaynakla yapılmaktadır.`,
+qf:V=>`Bir piston-silindir düzeneğinde ${V.T1} °C’de ve kuruluk derecesi ${V.x1} olan ${V.m} kg R-134a bulunmaktadır. R-134a içten tersinir politropik bir hâl değişimiyle ${V.T2} °C’ye kadar genişlemekte ve son hâlde doymuş buhar olmaktadır. Isı alışverişi ${V.T1} °C’deki sabit sıcaklıklı bir kaynakla yapılmaktadır.`,
 fig:(V,T)=>`<rect x="250" y="15" width="100" height="95" fill="none" stroke="var(--ink)" stroke-width="3"/><rect x="252" y="40" width="96" height="10" fill="var(--co)"/><line x1="300" y1="40" x2="300" y2="5" stroke="var(--co)" stroke-width="4"/>`+T(300,85,'R-134a'),
-giv:V=>[['Kütle','m',V.m,'kg'],['1. hal','T₁; x₁',`${V.T1} °C; ${V.x1}`,''],['2. hal','T₂; x₂',`${V.T2} °C; 1`,''],['Kaynak','T_k',V.T1,'°C']],
+giv:V=>[['Kütle','m',V.m,'kg'],['1. hâl','T₁; x₁',`${V.T1} °C; ${V.x1}`,''],['2. hâl','T₂; x₂',`${V.T2} °C; 1`,''],['Kaynak','T_k',V.T1,'°C']],
 parts:(()=>{const S=V=>TC('kapalisis',{fl:'R-134a',m:V.m,yol:'Politropik (n hallerden)',Tr:V.T1,k1:'T ve x',T1:V.T1,x1:V.x1,k2:'T ve x',T2:V.T2,x2:1});return [
-{p:35,q:'İki haldeki basınç ve özgül hacimleri tablodan bularak politropik üssü hesaplayınız.',calc:V=>{const r=S(V);return {steps:r.steps.slice(0,4),kpis:[KZ(r,'Politropik üs')]}},a:['Politropik üs, n']},
+{p:35,q:'İki hâldeki basınç ve özgül hacimleri tablodan bularak politropik üssü hesaplayınız.',calc:V=>{const r=S(V);return {steps:r.steps.slice(0,4),kpis:[KZ(r,'Politropik üs')]}},a:['Politropik üs, n']},
 {p:35,q:'Yapılan işi ve ısı transferini bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(3,5),kpis:[KZ(r,'Sınır işi'),MP(r,'Isı transferi')]}},a:['Sınır işi, W_b','Isı transferi']},
-{p:30,q:'Toplam entropi üretimini hesaplayarak hal değişiminin ikinci yasaya uygunluğunu gösteriniz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(5),kpis:[KZ(r,'Toplam entropi')]}},a:['Toplam entropi üretimi, S_üret']}]})()});
+{p:30,q:'Toplam entropi üretimini hesaplayarak hâl değişiminin ikinci yasaya uygunluğunu gösteriniz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(5),kpis:[KZ(r,'Toplam entropi')]}},a:['Toplam entropi üretimi, S_üret']}]})()});
 
 ytu('kapalisis',{t:'Pistonlu silindirde sabit basınçta buharlaşma',sure:25,figH:120,base:{},
 dig:{cols:[['P','Basınç [kPa]',[240,280,320,180,160,360,140,220,260,300]],['xs','Başlangıçta sıvı oranı',[0.8,0.7,0.6,0.85,0.65,0.9,0.72,0.82,0.6,0.68]],['m','Kütle [kg]',[0.3,0.25,0.4,0.5,0.15,0.35,0.45,0.28,0.32,0.22]]]},

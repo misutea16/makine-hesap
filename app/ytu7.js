@@ -40,10 +40,10 @@ parts:(()=>{const S=V=>TC('civata',{m:'M12',cls:'8.8',bt:'Sökülebilir (Fi = 0,
 
 ytu('rulman',{t:'Redüktör milinde rulman ömrü',sure:25,figH:130,base:{C:52,Fr:5,Fa:1.5,n:960},
 dig:{cols:[['Fr','Radyal yük F_r [kN]',[2,3,4,5,6,7,8,9,10,12]],['Fa','Eksenel yük F_a [kN]',[0,0.5,1,1.5,2,2.5,3,1.2,0.8,1.8]],['n','Devir n [d/dk]',[500,720,960,1200,1450,1800,2000,2400,2900,3000]]]},
-qf:V=>`Bir redüktör milini taşıyan sabit bilyalı rulmanın dinamik yük sayısı C = ${V.C} kN’dur. Rulmana ${V.Fr} kN radyal ve ${V.Fa} kN eksenel yük gelmekte, mil ${V.n} d/dk’da dönmektedir. Eşdeğer yük için X = 0,56, Y = 1,5 (F_a/F_r > e iken; aksi halde X = 1, Y = 0), işletme faktörü 1,2 alınacaktır.`,
+qf:V=>`Bir redüktör milini taşıyan sabit bilyeli rulmanın dinamik yük sayısı C = ${V.C} kN’dur. Rulmana ${V.Fr} kN radyal ve ${V.Fa} kN eksenel yük gelmekte, mil ${V.n} d/dk’da dönmektedir. Eşdeğer yük için X = 0,56, Y = 1,5 (F_a/F_r > e iken; aksi hâlde X = 1, Y = 0), işletme faktörü 1,2 alınacaktır.`,
 fig:(V,T)=>`<circle cx="300" cy="70" r="55" fill="none" stroke="var(--co)" stroke-width="3"/><circle cx="300" cy="70" r="30" fill="none" stroke="var(--co)" stroke-width="3"/>`+[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${300+42*Math.cos(i*Math.PI/4)}" cy="${70+42*Math.sin(i*Math.PI/4)}" r="8" fill="var(--hot)"/>`).join(''),
 giv:V=>[['Dinamik yük sayısı','C',V.C,'kN'],['Yükler','F_r; F_a',`${V.Fr}; ${V.Fa}`,'kN'],['Devir','n',V.n,'d/dk']],
-parts:(()=>{const S=V=>{const big=V.Fa/V.Fr>0.27;return TC('rulman',{tip:'Bilyalı (p = 3)',C:V.C,Fr:V.Fr,Fa:V.Fa,X:big?0.56:1,Y:big?1.5:0,fd:1.2,n:V.n,gv:'%90',Lh:20000})};return [
+parts:(()=>{const S=V=>{const big=V.Fa/V.Fr>0.27;return TC('rulman',{tip:'Bilyeli (p = 3)',C:V.C,Fr:V.Fr,Fa:V.Fa,X:big?0.56:1,Y:big?1.5:0,fd:1.2,n:V.n,gv:'%90',Lh:20000})};return [
 {p:40,q:'Eşdeğer dinamik yükü bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(0,2),kpis:[KP(r,'Eşdeğer','Eşdeğer dinamik yük')]}},a:['Eşdeğer dinamik yük']},
 {p:60,q:'Rulmanın %90 güvenilirlikle ömrünü milyon devir ve saat olarak bulunuz.',calc:V=>{const r=S(V);return {steps:r.steps.slice(2),kpis:[KP(r,'Nominal ömür, L10h','Ömür (saat)'),KP(r,'Nominal ömür, L10','Ömür (milyon devir)')]}},a:['Ömür (saat)','Ömür (milyon devir)']}]})()});
 

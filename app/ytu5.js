@@ -32,7 +32,7 @@ parts:(()=>{const S=(V,P)=>TC('surtunme',{m:V.m,th:V.th,ms:V.ms,mk:V.mk,P,al:V.a
 ytu('yuvarlanma',{t:'Eğik düzlemde yuvarlanan silindir ve küre',sure:30,figH:210,
 base:{m:12,r:0.2,th:25,L:4,mu:0.3},
 dig:{cols:[['m','Kütle m [kg]',[5,6,8,10,12,14,15,18,20,25]],['th','Eğim θ [°]',[15,18,20,22,25,28,30,32,35,24]],['L','Yol L [m]',[2,2.5,3,3.5,4,4.5,5,5.5,6,3.2]]]},
-qf:V=>`Kütlesi ${V.m} kg ve yarıçapı ${num_(V.r)} m olan homojen bir dolu silindir, θ = ${V.th}° eğimli düzlem üzerinde durgun halden serbest bırakılıyor ve L = ${num_(V.L)} m yol alıyor. Silindir ile düzlem arasındaki statik sürtünme katsayısı μ_s = ${num_(V.mu)}’tür.`,
+qf:V=>`Kütlesi ${V.m} kg ve yarıçapı ${num_(V.r)} m olan homojen bir dolu silindir, θ = ${V.th}° eğimli düzlem üzerinde durgun hâlden serbest bırakılıyor ve L = ${num_(V.L)} m yol alıyor. Silindir ile düzlem arasındaki statik sürtünme katsayısı μ_s = ${num_(V.mu)}’tür.`,
 fig:(V,T)=>`<path d="M40 200h520L40 60z" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="130" cy="64" r="24" fill="none" stroke="var(--co)" stroke-width="3"/>`+yAr(150,90,240,113,'var(--hot)')+T(250,118,'a','start')+T(500,192,'θ','middle'),
 giv:V=>[['Kütle; yarıçap','m; r',`${V.m} kg; ${num_(V.r)} m`,''],['Eğim','θ',V.th+'°',''],['Yol','L',num_(V.L),'m'],['Statik sürtünme','μ_s',num_(V.mu),'']],
 parts:(()=>{const S=(V,sk)=>TC('yuvarlanma',{sk,m:V.m,r:V.r,th:V.th,L:V.L,mu:V.mu});return [
@@ -286,8 +286,8 @@ parts:(()=>{const S=V=>TC('sogukoda',{L:V.L,W:V.W,H:V.H,ti:2,to:35,dk:100,kk:0.0
 /* ===== AKIŞKANLAR / ISI / TERMO / MUKAVEMET / MAKEL ek soruları ===== */
 ytu('venturi',{t:'Venturimetre ile su debisi ölçümü',sure:25,figH:170,
 base:{D:150,d:75,h:180},
-dig:{cols:[['D','Boru çapı D [mm]',[80,100,120,150,180,200,250,300,125,160]],['d','Boğaz çapı d [mm]',[40,50,60,75,90,100,125,150,62,80]],['h','Civa farkı h [mm]',[60,80,100,120,150,180,200,250,300,350]]]},
-qf:V=>`Çapı ${V.D} mm olan yatay bir su borusuna boğaz çapı ${V.d} mm olan bir venturimetre (C_d = 0,98) yerleştirilmiştir. Giriş ve boğaz arasına bağlanan civalı diferansiyel manometrede ${V.h} mm seviye farkı okunmaktadır (ρ_su = 998, ρ_civa = 13 600 kg/m³).`,
+dig:{cols:[['D','Boru çapı D [mm]',[80,100,120,150,180,200,250,300,125,160]],['d','Boğaz çapı d [mm]',[40,50,60,75,90,100,125,150,62,80]],['h','Cıva farkı h [mm]',[60,80,100,120,150,180,200,250,300,350]]]},
+qf:V=>`Çapı ${V.D} mm olan yatay bir su borusuna boğaz çapı ${V.d} mm olan bir venturimetre (C_d = 0,98) yerleştirilmiştir. Giriş ve boğaz arasına bağlanan cıvalı diferansiyel manometrede ${V.h} mm seviye farkı okunmaktadır (ρ_su = 998, ρ_civa = 13 600 kg/m³).`,
 fig:(V,T)=>`<path d="M40 50h140l60 30 60-30h200M40 130h140l60-30 60 30h200" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M120 130v40h120v-70" fill="none" stroke="var(--hot)" stroke-width="2"/>`+T(180,190,`h = ${V.h} mm`,'middle'),
 giv:V=>[['Çaplar','D; d',`${V.D}; ${V.d}`,'mm'],['Manometre','h',V.h,'mm Hg'],['Boşalma katsayısı','C_d','0,98','']],
 parts:(()=>{const S=V=>TC('venturi',{tp:'Venturi (C_d ≈ 0,98)',D:V.D,d:V.d,gs:'Manometre okuması',h:V.h,rm:13600,rho:998});return [

@@ -16,6 +16,7 @@ for(const s of SOZEL){
  s.open.forEach((q,i)=>{n++;if(!q[0]||!q[1])H(s.id+' açık '+i)});
  for(const [site,base] of [[true,'../'],[false,'']]){const h=szHTML(s.id,site,base);n++;
   if(/\\{\\{arac:/.test(h))H(s.id+' çözülmemiş araç bağlantısı');
+  if(/<(?![a-zA-Z\\/!])/.test(h))H(s.id+' kaçışsız <: '+h.match(/.{0,30}<(?![a-zA-Z\\/!]).{0,20}/)[0]);
   const txt=h.replace(/<[^>]+>/g,' ');
   if(/YTÜ|Yıldız Teknik/i.test(txt))H(s.id+' okul adı geçiyor');
   /* sayfa herkese hitap etmeli: tek bir dersin sunularına gönderme yapılmaz */

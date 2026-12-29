@@ -54,7 +54,7 @@ v:{sk:'Dolu küre',m:2,r:.1,th:20,L:4,mu:.3,mk:.25},a:['Düzlem sonunda hız','S
 {t:'Rampadan inen boru',q:'Kütlesi 8 kg, yarıçapı 0,2 m olan ince cidarlı bir boru, 15° eğimli 5 m uzunluğundaki bir rampadan durgun hâlden kaymadan yuvarlanıyor (μ = 0,2). Sürtünme kuvvetini, rampa sonundaki hızı ve toplam kinetik enerjinin ne kadarının dönme enerjisi olduğunu bul.',
 v:{sk:'İnce cidarlı halka / boru',m:8,r:.2,th:15,L:5,mu:.2,mk:.15},a:['Düzlem sonunda hız','Sürtünme kuvveti','Dönme enerjisi payı']}]);
 ex2Add('darbe2d',[
-{t:'Duran topa eğik çarpma',q:'Kütlesi 0,17 kg olan bir top 3 m/s hızla, aynı kütlede duran ikinci bir topa çarpıyor. Çarpma anında birinci topun hızı, merkezleri birleştiren doğruyla (n ekseni) 40° açı yapıyor. Toklama katsayısı e = 0,95. Sürtünmesiz kabul ederek çarpışma sonrası hızları ve enerji kaybını bul.',
+{t:'Duran topa eğik çarpma',q:'Kütlesi 0,17 kg olan bir top 3 m/s hızla, aynı kütlede duran ikinci bir topa çarpıyor. Çarpma anında birinci topun hızı, merkezleri birleştiren doğruyla (n ekseni) 40° açı yapıyor. Sekme katsayısı e = 0,95. Sürtünmesiz kabul ederek çarpışma sonrası hızları ve enerji kaybını bul.',
 v:{m1:.17,v1:3,a1:40,m2:.17,v2:0,a2:0,e:.95},a:['v₁′ yönü (n’den)','v₂′ yönü (n’den)','Enerji kaybı','Kayıp oranı']},
 {t:'Karşılıklı gelen iki diskin çarpışması',q:'Hava masasında 0,5 kg’lık bir disk 4 m/s ile n eksenine 25° açıyla, 0,8 kg’lık başka bir disk 2 m/s ile 200° açıyla gelip çarpışıyor. e = 0,7 ise çarpışma sonrası hızları ve kinetik enerji kaybını bul.',
 v:{m1:.5,v1:4,a1:25,m2:.8,v2:2,a2:200,e:.7},a:['v₁′ yönü (n’den)','v₂′ yönü (n’den)','Enerji kaybı']}]);
@@ -94,9 +94,9 @@ ex2Add('dokum',[
 {t:'Prizma biçimli dökümün katılaşma süresi',q:'Boyutları 20 cm × 10 cm × 4 cm olan dikdörtgen prizma biçimli bir parça kum kalıba dökülüyor. Kalıp sabiti C = 2,8 dk/cm², üs n = 2. Chvorinov kuralıyla katılaşma süresini bul. Besleyici parçadan %25 daha geç katılaşmalı ve H/D = 1,5 olmalı; besleyici boyutlarını hesapla.',
 v:{sh:'Dikdörtgen prizma',a:20,b:10,c:4,C:2.8,n:2,kr:1.25,rLD:1.5},a:['Döküm modülü, V/A','Besleyici çapı, D_b','Besleyici yüksekliği, H_b']}]);
 ex2Add('talasli',[
-{t:'Dış çap tornalamada işleme süresi',q:'Çapı 60 mm olan bir mil 120 mm boyunca iki pasoda tornalanacak. Kesme hızı 150 m/dk, ilerleme 0,25 mm/dev, talaş derinliği 2 mm. Giriş ve çıkış payları 2’şer mm. Tezgâhın devirleri 250, 400, 630, 800, 1000, 1250 dev/dk. Devri seç ve esas işleme süresini bul.',
+{t:'Dış çap tornalamada işleme süresi',q:'Çapı 60 mm olan bir mil 120 mm boyunca iki pasoda tornalanacak. Kesme hızı 150 m/dk, ilerleme 0,25 mm/dev, talaş derinliği 2 mm. Giriş ve çıkış payları 2’şer mm. Tezgâhın devirleri 250, 400, 630, 800, 1000, 1250 d/dk. Devri seç ve esas işleme süresini bul.',
 v:{op:'Tornalama (dış çap)',D:60,Vc:150,f:.25,ap:2,L:120,lg:2,lc:2,i:2,rpm:'250, 400, 630, 800, 1000, 1250'},a:['Hesaplanan devir, n','Seçilen standart devir','Gerçek kesme hızı','Talaş kaldırma hızı']},
-{t:'Matkapla delik delme süresi',q:'30 mm kalınlığındaki bir parçaya 12 mm çaplı HSS matkapla delik delinecek. Kesme hızı 25 m/dk, ilerleme 0,15 mm/dev, giriş ve çıkış payları 3’er mm. Tezgâh devirleri 355, 500, 710, 1000 dev/dk. Uygun devri seç ve delme süresini bul.',
+{t:'Matkapla delik delme süresi',q:'30 mm kalınlığındaki bir parçaya 12 mm çaplı HSS matkapla delik delinecek. Kesme hızı 25 m/dk, ilerleme 0,15 mm/dev, giriş ve çıkış payları 3’er mm. Tezgâh devirleri 355, 500, 710, 1000 d/dk. Uygun devri seç ve delme süresini bul.',
 v:{op:'Delme',D:12,Vc:25,f:.15,ap:1.5,L:30,lg:3,lc:3,i:1,rpm:'355, 500, 710, 1000'},a:['Hesaplanan devir, n','Seçilen standart devir','Gerçek kesme hızı']}]);
 ex2Add('arkkaynak',[
 {t:'Sac kalınlığına göre kaynak akımı',q:'8 mm kalınlığındaki çelik saclar örtülü elektrotla kaynak edilecek. Kaynak katsayısını K = 40 A/mm al. Önerilen akımı ve elektrot çapı aralığını bul. Ark gerilimi 26 V, ark verimi 0,8 ve kaynak hızı 200 mm/dk ise birim boydaki ısı girdisini hesapla.',
@@ -134,9 +134,9 @@ ex2Add('ucfaz',[
 {t:'Atölyede güç faktörü düzeltme',q:'400 V, 50 Hz üç fazlı şebekeden beslenen bir atölye 45 kW aktif güç çekiyor ve güç faktörü 0,78. Güç faktörünü 0,96’ya çıkarmak için gereken kondansatör gücünü, hat akımındaki azalmayı ve üçgen bağlantıda faz başına kapasiteyi bul.',
 v:{P:45,pf1:.78,pf2:.96,V:400,f:50},a:['Mevcut hat akımı','Kompanzasyon sonrası akım','Faz başına C (üçgen)','Hat kayıplarındaki azalma']}]);
 ex2Add('asenkron',[
-{t:'İki kutuplu motorda kayma ve moment',q:'7,5 kW gücünde, 2 kutuplu bir asenkron motor 400 V, 50 Hz şebekede anma yükünde 2900 dev/dk ile dönüyor. Verimi %88, güç faktörü 0,85. Kaymayı, mil momentini ve hat akımını bul.',
+{t:'İki kutuplu motorda kayma ve moment',q:'7,5 kW gücünde, 2 kutuplu bir asenkron motor 400 V, 50 Hz şebekede anma yükünde 2900 d/dk ile dönüyor. Verimi %88, güç faktörü 0,85. Kaymayı, mil momentini ve hat akımını bul.',
 v:{P:7.5,n:2900,eta:88,pf:.85,V:400,f:50,p:2},a:['Senkron devir, n_s','Kayma, s','Hat akımı']},
-{t:'Pompa motorunun kayıpları',q:'30 kW, 4 kutuplu bir pompa motoru 400 V, 50 Hz şebekede 1475 dev/dk ile çalışıyor. Verimi %93, güç faktörü 0,87. Şebekeden çekilen gücü, toplam kaybı ve yaklaşık rotor bakır kaybını bul.',
+{t:'Pompa motorunun kayıpları',q:'30 kW, 4 kutuplu bir pompa motoru 400 V, 50 Hz şebekede 1475 d/dk ile çalışıyor. Verimi %93, güç faktörü 0,87. Şebekeden çekilen gücü, toplam kaybı ve yaklaşık rotor bakır kaybını bul.',
 v:{P:30,n:1475,eta:93,pf:.87,V:400,f:50,p:4},a:['Şebekeden çekilen güç','Toplam kayıp','Rotor bakır kaybı (yaklaşık)']}]);
 
 /* Isı Transferi: dikdörtgen kanal ve ampul */

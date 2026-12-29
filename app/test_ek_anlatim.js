@@ -19,7 +19,9 @@ for(const t of TOOLS){const s=EK[t.id];chk(s,'ek anlatım yok:',t.id);if(!s)cont
  for(const m of x.matchAll(/(?<![\\d.,\\/])\\d{5,}(?![\\d.]*\\d)/g))chk(m[0]==='60000'||/(EN|ISO|DIN|TS) $/.test(x.slice(0,m.index)),t.id,'binlik nokta yok',x.slice(m.index-15,m.index+20));
  chk(!/YTÜ|Yıldız Teknik/i.test(x),t.id,'okul adı');chk(!/(sınız|siniz|sunuz|sünüz|unuz|ünüz|ınız|iniz)(?![a-zçğıöşü])/.test(x),t.id,'siz dili',(x.match(/\\S*(?:sınız|siniz|sunuz|sünüz|unuz|ünüz|ınız|iniz)(?![a-zçğıöşü])/)||[])[0]);
  chk(x.split(/\\s+/).length>=80,t.id,'çok kısa');
- const ham=t.theory.split(/(<[^>]*>)/).filter(p=>p[0]!=='<'&&/_/.test(p));chk(!ham.length,t.id,'ham alt indis',(ham[0]||'').slice(0,60));chk(!/undefined|NaN/.test(t.theory),t.id,'NaN')}
+ const ham=t.theory.split(/(<[^>]*>)/).filter(p=>p[0]!=='<'&&/_/.test(p));chk(!ham.length,t.id,'ham alt indis',(ham[0]||'').slice(0,60));chk(!/undefined|NaN/.test(t.theory),t.id,'NaN');
+ /* kaçışsız < işareti: tarayıcı gösterir ama biçimleyici onu etiket sanıp ardındaki alt indisleri atlar */
+ chk(!/<(?![a-zA-Z\\/!])/.test(t.theory),t.id,'kaçışsız <',(t.theory.match(/.{0,30}<(?![a-zA-Z\\/!]).{0,20}/)||[''])[0])}
 console.log('ek anlatım: '+n+' kontrol, hata '+h);if(h)process.exitCode=1;
 if(process.env.DOK){const u={};for(const t of TOOLS)for(const m of t.theory.slice(-9e9).matchAll(/(\\S{0,4})<sub>([^<]*)<\\/sub>(\\S{0,4})/g))(u[m[2]]=u[m[2]]||new Set()).add(t.id+':'+m[1]+'['+m[2]+']'+m[3]);for(const k in u)console.log(k,'|',[...u[k]].slice(0,3).join('  '))}
 `);

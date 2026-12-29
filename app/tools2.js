@@ -140,7 +140,7 @@ const fm=Math.max(...loads.map(l=>Math.hypot(l[1],l[2])))||1;loads.forEach(([i,f
 TOOLS.push({id:'kafes',slug:'kafes-sistem-cubuk-kuvvetleri',name:'Kafes sistem çözümü',course:13,
 title:'Düzlem Kafes Sistem: Çubuk Kuvvetleri ve Mesnet Tepkileri',
 desc:'Düğüm koordinatları, çubuklar, mesnetler ve yüklerden tüm çubuk kuvvetleri (çekme/basma) ve mesnet tepkileri; izostatik kontrol ve çizim.',
-intro:'Düğümleri “x y” çiftleri halinde, çubukları “1-2”, mesnetleri “1:xy” (sabit mafsal) veya “4:y” (kayıcı), yükleri “düğüm: Fx Fy” şeklinde yaz. Birimler tutarlı olmalıdır (örneğin m ve kN).',
+intro:'Düğümleri “x y” çiftleri hâlinde, çubukları “1-2”, mesnetleri “1:xy” (sabit mafsal) veya “4:y” (kayıcı), yükleri “düğüm: Fx Fy” şeklinde yaz. Birimler tutarlı olmalıdır (örneğin m ve kN).',
 icon:'<path d="M6 40h40L26 12z M16 40l10-28 10 28" fill="none" stroke="var(--co)" stroke-width="3"/>',
 groups:[['Geometri',[F('nd','Düğümler (x y)','','0 0; 3 0; 6 0; 1,5 2,5; 4,5 2,5',null),F('el','Çubuklar','','1-2; 2-3; 1-4; 2-4; 2-5; 3-5; 4-5',null)]],['Mesnet ve yük',[F('ms','Mesnetler','','1:xy; 3:y',null),F('yk','Yükler (düğüm: Fx Fy)','','4: 0 -10; 5: 0 -10',null)]]],txt:['nd','el','ms','yk'],
 calc(v){const p=trussParse(v);if(p.err)return p;const r=trussSolve(p.nodes,p.mem,p.sup,p.loads);if(r.err)return r;const {N,R}=r,dof=r.dof;

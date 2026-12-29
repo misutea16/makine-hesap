@@ -380,3 +380,28 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 .exfig svg.s2{margin:0 auto}
 @media(max-width:600px){.exfig{overflow-x:auto;scrollbar-width:thin}.exfig svg:not(.s2){width:540px;max-width:none}.exfig figcaption{position:sticky;left:0}}
 .fnav{margin-bottom:6px}
+/* sitede ara: başlıktaki düğme ve pencere */
+.araac{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin-left:auto;color:#fff;border:1px solid rgba(255,255,255,.45);border-radius:10px;align-self:center}
+.araac:hover{background:rgba(255,255,255,.12)}
+.araac+.tema{margin-left:0}
+.arad{width:min(680px,96vw);margin:7vh auto auto;max-height:84vh}
+.arab{position:sticky;top:0;z-index:2;display:flex;gap:8px;padding:12px;background:var(--zone);border-bottom:1px solid var(--line)}
+.arab input{flex:1 1 0;min-width:0;height:46px;padding:0 12px;font:inherit;font-size:17px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.arab input:focus{outline:2px solid var(--co);outline-offset:0;border-color:var(--co)}
+.arar{padding:2px 12px 14px}
+.home .arar{padding:0;max-width:760px}
+.arar h3{margin:16px 8px 4px;font:600 13px Inter,sans-serif;color:var(--mut)}
+.arar h3 span{font-weight:400}
+.arar ul{list-style:none;margin:0;padding:0}
+.arar li a{display:block;padding:8px;border-radius:8px;text-decoration:none;color:var(--ink);line-height:1.35}
+.arar li a:hover{background:var(--zone)}
+.arar li a:focus-visible{outline:2px solid var(--co);background:var(--zone)}
+.arar li b{display:block;font-weight:600}
+.arar li span{font-size:13px;color:var(--mut)}
+.arar p{margin:8px;font-size:14px}
+.arar p button{margin:4px 4px 0 0;padding:6px 12px;font:inherit;color:var(--co);background:var(--bg);border:1px solid var(--line);border-radius:999px;cursor:pointer;min-height:36px}
+.mnu i{font-style:normal;margin-right:7px}
+.mnu b{font-weight:600}
+@media (max-width:760px){.brandrow{gap:8px}.araac+.tema+.mnu{margin-left:0}}
+@media (max-width:480px){.mnu{padding:8px 0;width:42px}.mnu i{margin:0}.mnu b{display:none}}
+@media (max-width:345px){.tema{display:none}}

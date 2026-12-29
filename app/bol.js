@@ -24,7 +24,7 @@ const metin=s=>JSON.stringify(s);
 
 /* 0) kaynaklar bir kez çalıştırılır: örnek sırası, tablo adları ve bağlantı bilgisi buradan okunur */
 const R=JSON.parse(require('vm').runInNewContext(Object.keys(G.veri).map(a=>`const ${a}=${G.veri[a]};`).join('')+'\n'+[G.lib,G.neden,G.araclar,G.tablolar,G.ornekler].join('\n')+`
-;JSON.stringify({liste:exAll().map(x=>({id:x.id,tid:x.t.id,i:x.i,ytu:!!x.e.ytu,t:x.e.t,v:x.e.v,a:x.e.a})),hafif:Object.fromEntries(TOOLS.map(t=>[t.id,{id:t.id,slug:t.slug,name:t.name,course:t.course}])),exvb:EXVB,refs:REFS,
+;JSON.stringify({liste:exAll().map(x=>({id:x.id,tid:x.t.id,hid:x.h,yer:x.e.yer,i:x.i,ytu:!!x.e.ytu,t:x.e.t,v:x.e.v,a:x.e.a})),hafif:Object.fromEntries(TOOLS.map(t=>[t.id,{id:t.id,slug:t.slug,name:t.name,course:t.course}])),exvb:EXVB,refs:REFS,
 tablo:TABLES.map(t=>({id:t.id,k:t.k,no:t.no,t:t.t})),sozel:SOZEL.map(s=>({id:s.id,slug:s.slug,name:s.name,title:s.title,course:s.course}))})`,{console,document:{},localStorage:{getItem(){return null},setItem(){}},window:{}}));
 Object.assign(G,R);
 
@@ -69,18 +69,18 @@ const nd=I=>I.filter(t=>N[t.id]).map(t=>`NEDEN.${t.id}=${N[t.id]};`);
 const arac={},ornek={};
 for(const t of T)arac[t.id]=sayfa([t.id],[],I=>[`TOOLS.push(${t.kod});`,...nd(I)]);
 /* G.liste: çalışma anındaki örnek dizisi */
-const sayac={};
 G.liste.forEach((x,k)=>{const kom=[G.liste[k-1],G.liste[k+1]].filter(Boolean);
-  const hafif=I=>{const var_=new Set(I.map(t=>t.id));return [...new Set([...I.map(t=>t.id),x.tid,...kom.map(z=>z.tid)])].sort((a,b)=>TI.get(a)-TI.get(b)).map(id=>var_.has(id)?`TOOLS.push(${T[TI.get(id)].kod});`:`TOOLS.push(${JSON.stringify(Object.assign({groups:[]},G.hafif[id]))});`)};
-  const dizi=()=>{const o={};for(const z of [...kom,x])(o[z.tid]=o[z.tid]||[]).push(z);return Object.keys(o).map(h=>`EX.${h}=[];`+o[h].filter(z=>z!==x).map(z=>`EX.${h}[${z.i}]={t:${metin(z.t)}};`).join('')).join('\n')};
-  if(!x.ytu){ornek[x.id]=sayfa([x.tid],[],I=>[...I.map(t=>`TOOLS.push(${t.kod});`),...nd(I),`EX.${x.tid}=[];EX.${x.tid}[${x.i}]=${JSON.stringify({t:x.t,v:x.v})};`]);return}
-  const kac=sayac[x.tid]=(sayac[x.tid]||0)+1,y=Y.filter(z=>z.host===x.tid)[kac-1];if(!y)throw new Error('kaynak bulunamadı: '+x.id);
+  const hafif=I=>{const var_=new Set(I.map(t=>t.id));return [...new Set([...I.map(t=>t.id),...[x,...kom].flatMap(z=>[z.tid,z.hid])])].sort((a,b)=>TI.get(a)-TI.get(b)).map(id=>var_.has(id)?`TOOLS.push(${T[TI.get(id)].kod});`:`TOOLS.push(${JSON.stringify(Object.assign({groups:[]},G.hafif[id]))});`)};
+  const dizi=()=>{const o={};for(const z of [...kom,x])(o[z.hid]=o[z.hid]||[]).push(z);return Object.keys(o).map(h=>`EX.${h}=[];`+o[h].filter(z=>z!==x).map(z=>`EX.${h}[${z.i}]={t:${metin(z.t)}${z.yer?`,yer:'${z.yer}'`:''}};`).join('')).join('\n')};
+  if(!x.ytu){ornek[x.id]=sayfa([x.tid],[],I=>[...I.map(t=>`TOOLS.push(${t.kod});`),...nd(I),`EX.${x.hid}=[];EX.${x.hid}[${x.i}]=${JSON.stringify({t:x.t,v:x.v})};`]);return}
+  /* aynı araca yazılmış sınav soruları içindeki sırası (liste gösterilen araca göre sıralıdır) */
+  const kac=G.liste.filter(z=>z.ytu&&z.hid===x.hid&&z.i<=x.i).length,y=Y.filter(z=>z.host===x.hid)[kac-1];if(!y)throw new Error('kaynak bulunamadı: '+x.id);
   const s=S2[x.id];
   /* sorunun kullandığı araçlar: araç kimliğine eşit her metin sabiti; yardımcı işlevlerin içindekiler de taranır */
   const K0=kapanis([...y.o,...(s?s.ek:[])],tumB);const ids=new Set([x.tid]);for(const b of [y,...K0])b.m.forEach(z=>{if(TI.has(z))ids.add(z)});
   ornek[x.id]=sayfa([...ids],[...y.o,...(s?[...s.o,...s.ek]:[])],I=>[...hafif(I),...nd(I),dizi(),
     /* ytu() diziye ekler; doğru sıraya koymak için önce geçici diziye yazılır */
-    `{const _d=EX.${x.tid};EX.${x.tid}=[];${y.kod};const _e=EX.${x.tid}[0];EX.${x.tid}=_d;_d[${x.i}]=_e}`,
+    `{const _d=EX.${x.hid};EX.${x.hid}=[];${y.kod};const _e=EX.${x.hid}[0];EX.${x.hid}=_d;_d[${x.i}]=_e}`,
     G.exvb[x.id]?`EXVB[${metin(x.id)}]=${metin(G.exvb[x.id])};`:'',s?s.kod:''])});
 
 /* 4) tablolar: pencere açılınca indirilir */
