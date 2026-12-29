@@ -5,8 +5,7 @@
 const fs = require('fs'), path = require('path');
 const { JSDOM, VirtualConsole } = require('jsdom');
 const S = process.argv[2];
-const rd = f => fs.readFileSync(path.join(S, f), 'utf8');
-const bundle = n => { const m = n.match(/^([a-z]+\.js)/); return rd(m[1]); };
+const _rd = {}, rd = f => _rd[f] || (_rd[f] = fs.readFileSync(path.join(S, f), 'utf8'));
 
 const STUBS = `
 window.ResizeObserver=class{observe(){}unobserve(){}disconnect(){}};
@@ -69,25 +68,18 @@ function writeBack(file, html, app, tabs) {
   dom.window.close();
 }
 
-// 2) araç sayfaları: tek pencerede tüm araçlar
-{
-  const slugs = JSON.parse(process.argv[3] || '[]'); // [[id, slug], ...]
-  if (slugs.length) {
-    const first = path.join(S, slugs[0][1], 'index.html'), html0 = fs.readFileSync(first, 'utf8');
-    const { dom, errs } = makeDom(html0, 'https://makinehesap.com/' + slugs[0][1] + '/');
-    run(dom, [STUBS, ...scriptsOf(html0), 'window.__pr=id=>{show(id);return [document.querySelector("#app").innerHTML,document.querySelector("#tabs").innerHTML]}']);
-    const w = dom.window;
-    for (const [id, slug] of slugs) {
-      const f = path.join(S, slug, 'index.html'), html = fs.readFileSync(f, 'utf8');
-      const n0 = errs.length;
-      let app, tabs;
-      try { [app, tabs] = w.__pr(id); } catch (e) { stats.errors.push([slug, [String(e)]]); continue; }
-      if (errs.length > n0) stats.errors.push([slug, errs.slice(n0, n0 + 3)]);
-      if (!/id="frm"/.test(app) || !/id="res"/.test(app)) { stats.errors.push([slug, ['form/sonuç üretilemedi']]); continue; }
-      writeBack(f, html, app, tabs);
-    }
-    w.close();
-  }
+// 2) araç sayfaları: her sayfa kendi betikleriyle, ziyaretçinin tarayıcısındaki gibi çalıştırılır
+for (const [, slug] of JSON.parse(process.argv[3] || '[]')) { // [[id, slug], ...]
+  const f = path.join(S, slug, 'index.html'), html = fs.readFileSync(f, 'utf8');
+  const { dom, errs } = makeDom(html, 'https://makinehesap.com/' + slug + '/');
+  try {
+    run(dom, [STUBS, ...scriptsOf(html)]);
+    const d = dom.window.document, app = d.querySelector('#app').innerHTML;
+    if (errs.length) stats.errors.push([slug, errs.slice(0, 3)]);
+    if (!/id="frm"/.test(app) || !/id="res"/.test(app)) stats.errors.push([slug, ['form/sonuç üretilemedi']]);
+    else writeBack(f, html, app, d.querySelector('#tabs').innerHTML);
+  } catch (e) { stats.errors.push([slug, [String(e)]]); }
+  dom.window.close();
 }
 console.log(JSON.stringify(stats));
 if (stats.errors.length) process.exitCode = 1;

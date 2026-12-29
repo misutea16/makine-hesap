@@ -9,7 +9,7 @@ CFG=json.load(open(os.path.join(ROOT,'site.json')))
 GC=(f'<script data-goatcounter="https://{CFG["goatcounter"]}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if CFG.get('goatcounter') else '')
 DOMAIN=CFG['domain'].rstrip('/')
 css=open(os.path.join(ROOT,'core.css')).read()
-lib=open(os.path.join(ROOT,'lib.js')).read()+'\n'+open(os.path.join(ROOT,'neden.js')).read(); tools=open(os.path.join(ROOT,'tools.js')).read()+'\n'+open(os.path.join(ROOT,'tools2.js')).read()+'\n'+(open(os.path.join(ROOT,'tools3.js')).read() if os.path.exists(os.path.join(ROOT,'tools3.js')) else '')+'\n'+open(os.path.join(ROOT,'tools4.js')).read()+'\n'+open(os.path.join(ROOT,'tools5.js')).read()+'\n'+open(os.path.join(ROOT,'tools6.js')).read()+'\n'+open(os.path.join(ROOT,'tools7.js')).read()+'\n'+open(os.path.join(ROOT,'tools8.js')).read()+'\n'+open(os.path.join(ROOT,'tools9.js')).read()+'\n'+open(os.path.join(ROOT,'tools10.js')).read()+'\n'+open(os.path.join(ROOT,'examples.js')).read()+'\n'+open(os.path.join(ROOT,'tables.js')).read()+'\n'+open(os.path.join(ROOT,'ytu.js')).read()+'\n'+open(os.path.join(ROOT,'ytu2.js')).read()+'\n'+open(os.path.join(ROOT,'ytu3.js')).read()+'\n'+open(os.path.join(ROOT,'ytu4.js')).read()+'\n'+open(os.path.join(ROOT,'ytu5.js')).read()+'\n'+open(os.path.join(ROOT,'ytu6.js')).read()+'\n'+open(os.path.join(ROOT,'ytu7.js')).read()+'\n'+open(os.path.join(ROOT,'ytu8.js')).read()+'\n'+open(os.path.join(ROOT,'ytu9.js')).read()+'\n'+open(os.path.join(ROOT,'ytu10.js')).read()+'\n'+open(os.path.join(ROOT,'ytu11.js')).read()+'\n'+open(os.path.join(ROOT,'ytu12.js')).read()+'\n'+open(os.path.join(ROOT,'ytu13.js')).read()+'\n'+open(os.path.join(ROOT,'ytu14.js')).read()+'\n'+open(os.path.join(ROOT,'ytu15.js')).read()+'\n'+open(os.path.join(ROOT,'sekil2.js')).read()+'\n'+open(os.path.join(ROOT,'ornek2.js')).read()+'\n'+open(os.path.join(ROOT,'ornek3.js')).read()+'\n'+open(os.path.join(ROOT,'ornek4.js')).read()+'\n'+open(os.path.join(ROOT,'ornek5.js')).read()+'\n'+open(os.path.join(ROOT,'ornek6.js')).read()+'\n'+open(os.path.join(ROOT,'sozel.js')).read()+'\n'+open(os.path.join(ROOT,'szfig.js')).read()+'\n'+open(os.path.join(ROOT,'theory.js')).read(); core=open(os.path.join(ROOT,'core.js')).read()
+libN=open(os.path.join(ROOT,'lib.js')).read(); neden=open(os.path.join(ROOT,'neden.js')).read(); lib=libN+'\n'+neden; tools=open(os.path.join(ROOT,'tools.js')).read()+'\n'+open(os.path.join(ROOT,'tools2.js')).read()+'\n'+(open(os.path.join(ROOT,'tools3.js')).read() if os.path.exists(os.path.join(ROOT,'tools3.js')) else '')+'\n'+open(os.path.join(ROOT,'tools4.js')).read()+'\n'+open(os.path.join(ROOT,'tools5.js')).read()+'\n'+open(os.path.join(ROOT,'tools6.js')).read()+'\n'+open(os.path.join(ROOT,'tools7.js')).read()+'\n'+open(os.path.join(ROOT,'tools8.js')).read()+'\n'+open(os.path.join(ROOT,'tools9.js')).read()+'\n'+open(os.path.join(ROOT,'tools10.js')).read()+'\n'+open(os.path.join(ROOT,'examples.js')).read()+'\n'+open(os.path.join(ROOT,'tables.js')).read()+'\n'+open(os.path.join(ROOT,'ytu.js')).read()+'\n'+open(os.path.join(ROOT,'ytu2.js')).read()+'\n'+open(os.path.join(ROOT,'ytu3.js')).read()+'\n'+open(os.path.join(ROOT,'ytu4.js')).read()+'\n'+open(os.path.join(ROOT,'ytu5.js')).read()+'\n'+open(os.path.join(ROOT,'ytu6.js')).read()+'\n'+open(os.path.join(ROOT,'ytu7.js')).read()+'\n'+open(os.path.join(ROOT,'ytu8.js')).read()+'\n'+open(os.path.join(ROOT,'ytu9.js')).read()+'\n'+open(os.path.join(ROOT,'ytu10.js')).read()+'\n'+open(os.path.join(ROOT,'ytu11.js')).read()+'\n'+open(os.path.join(ROOT,'ytu12.js')).read()+'\n'+open(os.path.join(ROOT,'ytu13.js')).read()+'\n'+open(os.path.join(ROOT,'ytu14.js')).read()+'\n'+open(os.path.join(ROOT,'ytu15.js')).read()+'\n'+open(os.path.join(ROOT,'sekil2.js')).read()+'\n'+open(os.path.join(ROOT,'ornek2.js')).read()+'\n'+open(os.path.join(ROOT,'ornek3.js')).read()+'\n'+open(os.path.join(ROOT,'ornek4.js')).read()+'\n'+open(os.path.join(ROOT,'ornek5.js')).read()+'\n'+open(os.path.join(ROOT,'ornek6.js')).read()+'\n'+open(os.path.join(ROOT,'sozel.js')).read()+'\n'+open(os.path.join(ROOT,'szfig.js')).read()+'\n'+open(os.path.join(ROOT,'theory.js')).read(); core=open(os.path.join(ROOT,'core.js')).read()
 steam=open(os.path.join(ROOT,'steam.json')).read(); if97=open(os.path.join(ROOT,'if97.json')).read(); r134=open(os.path.join(ROOT,'r134a.json')).read()
 
 # araç meta verilerini node ile çıkar (başlık, açıklama, teori html)
@@ -52,9 +52,12 @@ def icindekiler(th):
     if len(liste)<4:return th,''
     return th,'<nav class="btoc" aria-label="Bu sayfadaki başlıklar"><b>Bu sayfada</b><ul>'+''.join(f'<li class="t{n}"><a href="#b-{k}">{ad}</a></li>' for n,k,ad in liste)+'</ul></nav>'
 
-def page(title, desc, body_main, *, site, base, start, canonical=None, theory='', search_meta=False, extra_head='', js_on=False, content=True, light=False, active='', ads=True):
+def page(title, desc, body_main, *, site, base, start, canonical=None, theory='', search_meta=False, extra_head='', js_on=False, kod=None, light=False, active='', ads=True):
     cfg=f"const SITE={'true' if site else 'false'},BASE={json.dumps(base)},START={json.dumps(start)},ADSLOT='';"
-    if site and (body_main is None or js_on): js_tag=f'<script>{cfg}</script>'+''.join(f'<script defer src="{base}{n}?v={JSV[n]}"></script>' for n in (['ana.js','cekirdek.js'] if light else ['temel.js','icerik.js','cekirdek.js'] if content else ['temel.js','kisa.js','cekirdek.js']))
+    if site and (body_main is None or js_on):
+        # kod: bol.js'in bu sayfa için ayırdığı hesap kodu; yoksa ana sayfanın hafif paketi
+        ic='\nfunction MHS(){\n'+kod['js'].replace('</script','<\\/script').replace('<!--','<\\!--')+'\n}' if kod else ''
+        js_tag=f'<script>{cfg}{ic}</script>'+''.join(f'<script defer src="{base}{n}?v={JSV[n]}"></script>' for n in ([VERIJS[v] for v in kod['veri']]+['ortak.js','cekirdek.js'] if kod else ['ana.js','cekirdek.js']))
     elif body_main is None or js_on: js_tag='<script>'+f"{{\n{cfg}\nconst STEAM={steam},IF97={if97},R134={r134};\n{lib}\n{tools}\n{core}\n}}"+'</script>'
     else: js_tag=''
     head=[f'<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title>']
@@ -92,36 +95,38 @@ def page(title, desc, body_main, *, site, base, start, canonical=None, theory=''
 '''
 
 import hashlib
-APPJS=f"const STEAM={steam},IF97={if97},R134={r134};\nwindow.MH_FB={json.dumps(CFG.get('feedback',''))};\n{lib}\n{tools}\n{core}\n"
-APPV=hashlib.md5(APPJS.encode()).hexdigest()[:10]
-# Site için parçalı paketler: araç sayfaları sınav/örnek/sözel içeriğini indirmez.
+# Site paketleri: ortak.js + cekirdek.js her araç ve örnek sayfasında aynıdır; sayfanın kendi hesabı HTML'nin içinde gelir (bol.js).
+# Buhar ve soğutkan tabloları yalnız kullanan sayfalarda, tablo pencerelerinin içeriği (tablo.js) yalnız tıklanınca iner.
 rd=lambda f: open(os.path.join(ROOT,f)).read()
 def strip_theory(js):
-    # Araçların konu anlatımı sayfada statik HTML olarak var; temel pakette boşaltılır (acorn gerekir: npm i acorn).
+    # Araçların konu anlatımı sayfada statik HTML olarak var; indirilen kodda boşaltılır (acorn gerekir: npm i acorn).
     try: return subprocess.run(['node',os.path.join(ROOT,'strip_theory.js')],input=js,capture_output=True,text=True,check=True).stdout
     except Exception as e: print('UYARI: theory boşaltılamadı, tam paket kullanılıyor:',e); return js
 TOOLF=['tools.js','tools2.js','tools3.js','tools4.js','tools5.js','tools6.js','tools7.js','tools8.js','tools9.js','tools10.js','tables.js']
 ICF=['examples.js']+[f'ytu{n}.js' for n in ['',2,3,4,5,6,7,8,9,10,11,12,13,14,15]]+['sekil2.js','ornek2.js','ornek3.js','ornek4.js','ornek5.js','ornek6.js','sozel.js']
-_szi=json.dumps([{k:s[k] for k in ('id','slug','name','course')} for s in EXD['sz']],ensure_ascii=False)
+_ic='\n'.join(rd(f) for f in ICF)+'\n'
+_bg=dict(lib=libN,neden=neden,araclar=strip_theory('\n'.join(rd(f) for f in TOOLF if f!='tables.js')),tablolar=strip_theory(rd('tables.js')),ornekler=_ic,veri=dict(STEAM=steam.strip(),IF97=if97.strip(),R134=r134.strip()))
+_br=subprocess.run(['node',os.path.join(ROOT,'bol.js')],input=json.dumps(_bg),capture_output=True,text=True)
+if _br.returncode: raise SystemExit('bol.js: '+_br.stderr[-1500:])
+BOL=json.loads(_br.stdout); VERIJS={'STEAM':'buhar.js','R134':'sogutkan.js'}
+_mhfb=f"window.MH_FB={json.dumps(CFG.get('feedback',''))};\n"; _oz=lambda c:hashlib.md5(c.encode()).hexdigest()[:10]
 PARTS={
- 'temel.js':f"const STEAM={steam},IF97={if97},R134={r134};\nwindow.MH_FB={json.dumps(CFG.get('feedback',''))};\n{lib}\n"+strip_theory('\n'.join(rd(f) for f in TOOLF))+'\n',
- 'icerik.js':'\n'.join(rd(f) for f in ICF)+'\n',
- 'kisa.js':"/* Araç sayfaları için hafif içerik dizini (menü bağlantıları) */\n"
-   f"const SOZEL={_szi};const szBy=id=>SOZEL.find(s=>s.id===id);function szHref(s,site,base){{return site?`${{base}}${{s.slug}}/`:'#sz-'+s.id}}\n"
-   "const exListHref=(site,base)=>site?`${base}ornekler/`:'#ornekler';const sinavHref=(site,base)=>site?`${base}sinavlar/`:'#sinavlar';const EX={};const exAll=()=>[];const toolExLinks=()=>'';\n",
+ 'tablo.js':BOL['tablo'],
+ 'buhar.js':f'const STEAM={steam.strip()};\n','sogutkan.js':f'const R134={r134.strip()};\n',
+ 'ortak.js':f"const IF97={if97.strip()},TBLJS='tablo.js?v={_oz(BOL['tablo'])}';\n{_mhfb}{BOL['ortak']}",
  'ana.js':"/* Ana sayfa için hafif paket: hesap kodu ve içerik yok, yalnızca araç kartları ve sayılar */\n"
-   f"const STEAM={{}},IF97={{}},R134={{}};\nwindow.MH_FB={json.dumps(CFG.get('feedback',''))};\n{lib}\n"
+   f"const STEAM={{}},IF97={{}},R134={{}},NEDEN={{}};\n{_mhfb}{libN}\n"
    +'\n'.join(re.findall(r'^const (?:COURSES|YEARS|PYEAR)=.*$',open(os.path.join(ROOT,'tools.js')).read(),re.M))+'\n'
    f"const TOOLS={json.dumps(HOME['tools'],ensure_ascii=False)};\nconst SOZEL={json.dumps(HOME['sz'],ensure_ascii=False)};const szBy=id=>SOZEL.find(s=>s.id===id);function szHref(s,site,base){{return site?`${{base}}${{s.slug}}/`:'#sz-'+s.id}}\n"
    f"const exListHref=(site,base)=>site?`${{base}}ornekler/`:'#ornekler';const sinavHref=(site,base)=>site?`${{base}}sinavlar/`:'#sinavlar';const EX={{}};const exAll=()=>Array.from({{length:{HOME['nEx']}}},(_,i)=>({{e:{{lv:i<{HOME['nSv']}}}}}));const toolExLinks=()=>'';\n",
  'cekirdek.js':core+'\n'}
-JSV={n:hashlib.md5(c.encode()).hexdigest()[:10] for n,c in PARTS.items()}
+JSV={n:_oz(c) for n,c in PARTS.items()}
 out=os.path.join(ROOT,'dist'); shutil.rmtree(out,ignore_errors=True); os.makedirs(out)
 # 1) tek dosya (artifact)
 open(os.path.join(out,'artifact.html'),'w').write(page('Makine Hesap','Makine mühendisliği hesap araçları',None,site=False,base='',start=None,search_meta=True))
 # 2) statik site
 S=os.path.join(out,'site'); os.makedirs(S)
-open(os.path.join(S,'app.js'),'w').write(APPJS)  # eski önbellekteki sayfalar için bir süre daha duruyor
+open(os.path.join(out,'tam.js'),'w').write(f"const STEAM={steam},IF97={if97},R134={r134};\n{_mhfb}{lib}\n{_bg['araclar']}\n{_bg['tablolar']}\n{_ic}")  # yalnız testler için: bölünmemiş kaynak (sayfa kodu bununla karşılaştırılır)
 for n,c in PARTS.items(): open(os.path.join(S,n),'w').write(c)
 def w(path,content):
     p=os.path.join(S,path); os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w').write(content)
@@ -165,7 +170,7 @@ def crumbs(*items):
 w('index.html',page('Makine Hesap: Makine Mühendisliği Hesap Araçları','Boru akışı, ısı değiştirici, buhar tablosu, kiriş, kesit, mil ve cıvata hesapları. Türkçe, adım adım çözümlü ve ücretsiz.','<main id="app"><section class="home"><h1>Makine mühendisliği hesapları, adım adım</h1><p class="lead">Ders kitabındaki formüllerle çalışan, sonucu ve çözüm adımlarını Türkçe gösteren ücretsiz hesap araçları.</p><ul>'+''.join(f'<li><a href="./{t["slug"]}/">{html.escape(t["title"])}</a></li>' for t in META)+'</ul></section></main>',site=True,base='./',start=None,canonical=DOMAIN+'/',js_on=True,light=True,extra_head=ld({"@context":"https://schema.org","@type":"WebSite","name":"Makine Hesap","alternateName":["makinehesap.com","Makinehesap"],"url":DOMAIN+'/',"inLanguage":"tr"})))
 for t in META:
     url=f"{DOMAIN}/{t['slug']}/"
-    w(f"{t['slug']}/index.html",page(seo_title(t['title'],t['id']),tool_desc(t),f'<main id="app"><div class="ttl"><h1>{html.escape(t["title"])}</h1><p>{html.escape(t["intro"])}</p></div></main>',site=True,base='../',start=t['id'],canonical=url,theory=t['theory']+related(t),js_on=True,content=False,
+    w(f"{t['slug']}/index.html",page(seo_title(t['title'],t['id']),tool_desc(t),f'<main id="app"><div class="ttl"><h1>{html.escape(t["title"])}</h1><p>{html.escape(t["intro"])}</p></div></main>',site=True,base='../',start=t['id'],canonical=url,theory=t['theory']+related(t),js_on=True,kod=BOL['arac'][t['id']],
       extra_head=ld({"@context":"https://schema.org","@type":"WebApplication","name":t['title'],"url":url,"applicationCategory":"EducationalApplication","operatingSystem":"Web","inLanguage":"tr","isAccessibleForFree":True,"offers":{"@type":"Offer","price":"0","priceCurrency":"TRY"},"description":t['intro']})+ld({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Makine Hesap","item":DOMAIN+'/'},{"@type":"ListItem","position":2,"name":t['name'],"item":url}]})))
 about=f'''<main><article class="page"><h1>Hakkında</h1><p>Makine Hesap, makine mühendisliği derslerindeki hesapları yapan ve çözümü sayılarıyla satır satır gösteren ücretsiz bir sitedir. Bir araç sayfasında formülün nereden geldiğini, değerlerin yerine nasıl konduğunu ve çıkan sonucun ne anlama geldiğini birlikte görürsün.</p>
 <h2>Sitede neler var?</h2><ul><li><a href="../">{len(META)} hesap aracı</a>: akışkanlar mekaniği, ısı ve kütle transferi, termodinamik, soğutma, statik, mukavemet, makine elemanları, titreşim, kontrol, matematik, malzeme ve atölye hesapları. Her aracın altında konu anlatımı, sayılarla çözülmüş örnekler ve sık yapılan hatalar bölümü vardır.</li><li><a href="../ornekler/">{HOME['nEx']} çözümlü örnek soru</a>: önce soruyu görürsün, çözümü istediğinde açarsın.</li><li><a href="../sinavlar/">{HOME['nSv']} sınav sorusu</a>: vize ve final tarzında yazılmıştır. Çoğunda öğrenci numaranın son hanesi sorunun sayılarını belirler; haneyi değiştirip aynı soruyu başka değerlerle yeniden çözebilirsin.</li><li><a href="../konu-ozetleri/">{len(EXD['sz'])} dersin konu özeti</a>: kısa anlatım, çoktan seçmeli test ve örnek cevaplı açık uçlu sorular.</li><li><a href="../tablolar/">Tablolar ve diyagramlar</a>: doymuş ve kızgın buhar, R-134a, Moody ve Mollier diyagramları, malzeme, profil ve bağlantı elemanı ölçüleri.</li></ul>
@@ -187,7 +192,7 @@ w('tablolar/index.html',page('Tablolar ve Diyagramlar: Buhar Tablosu, Moody, IPE
 _tc={}
 for x in EXD['ex']: _tc[x['title']]=_tc.get(x['title'],0)+1
 for x in EXD['ex']:
-    w(f"ornekler/{x['slug']}/index.html",page(ornek_title(x['title']+(f", {x['tn']}" if _tc[x['title']]>1 else '')),clip(x['q']),'<main id="app">'+x['html']+'</main>',site=True,base='../../',start='ornek-'+x['id'],canonical=f"{DOMAIN}/ornekler/{x['slug']}/",js_on=True,
+    w(f"ornekler/{x['slug']}/index.html",page(ornek_title(x['title']+(f", {x['tn']}" if _tc[x['title']]>1 else '')),clip(x['q']),'<main id="app">'+x['html']+'</main>',site=True,base='../../',start='ornek-'+x['id'],canonical=f"{DOMAIN}/ornekler/{x['slug']}/",js_on=True,kod=BOL['ornek'][x['id']],
       extra_head=crumbs(('Makine Hesap',DOMAIN+'/'),('Örnek sorular',DOMAIN+'/ornekler/'),(x['title'],f"{DOMAIN}/ornekler/{x['slug']}/"))))
 for s in EXD['sz']:
     w(f"{s['slug']}/index.html",page(s['title']+(MARKA if len(s['title'])+len(MARKA)<=65 else ''),clip(s['desc']),'<main id="app">'+s['html']+'</main>',site=True,base='../',start='sz-'+s['id'],canonical=f"{DOMAIN}/{s['slug']}/",js_on=True,light=True,
@@ -237,5 +242,5 @@ os.makedirs(os.path.join(S,'fonts'),exist_ok=True)
 for n in os.listdir(os.path.join(ROOT,'fonts')):
     if n.endswith('.woff2'): shutil.copy(os.path.join(ROOT,'fonts',n),os.path.join(S,'fonts',n))
 SWV=hashlib.md5(''.join(JSV.values()).encode()).hexdigest()[:8]
-w('sw.js',open(os.path.join(ROOT,'sw.js')).read().replace('__SURUM__',SWV).replace('__ONBELLEK__',json.dumps(['/','/ana.js?v='+JSV['ana.js'],'/cekirdek.js?v='+JSV['cekirdek.js'],'/manifest.webmanifest','/ikon-192.png'])))
+w('sw.js',open(os.path.join(ROOT,'sw.js')).read().replace('__SURUM__',SWV).replace('__ONBELLEK__',json.dumps(['/','/ana.js?v='+JSV['ana.js'],'/ortak.js?v='+JSV['ortak.js'],'/cekirdek.js?v='+JSV['cekirdek.js'],'/manifest.webmanifest','/ikon-192.png'])))
 print('ok', len(META),'araç;', sum(len(f) for _,_,f in os.walk(S)),'dosya')
