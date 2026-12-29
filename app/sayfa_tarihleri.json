@@ -16,8 +16,8 @@
 "h": "9008fcf80f6ff83d"
 },
 "/akiskanlar-mekanigi-konu-ozeti-sozel-test/": {
-"d": "2026-12-24",
-"h": "ffc717ef8ef83233"
+"d": "2026-12-30",
+"h": "537006c0592848db"
 },
 "/aks-yuku-dagilimi-frenlemede-yuk-aktarimi/": {
 "d": "2026-12-29",
@@ -60,8 +60,8 @@
 "h": "6b37ddd5ac67aff8"
 },
 "/biyogaz-uretimi-hesabi-buswell-esitligi/": {
-"d": "2026-12-29",
-"h": "388986429e0cc1ad"
+"d": "2026-12-30",
+"h": "a00a3f3cf3b62656"
 },
 "/boru-akisi-basinc-kaybi/": {
 "d": "2026-12-29",
@@ -144,8 +144,8 @@
 "h": "11d89235fbc7b608"
 },
 "/dinamik-konu-ozeti-sozel-test/": {
-"d": "2026-12-29",
-"h": "c0e5a3b5778d06a1"
+"d": "2026-12-30",
+"h": "0c3d8c7f1123dabe"
 },
 "/dirsek-momentum-kuvveti/": {
 "d": "2026-12-29",
@@ -200,16 +200,16 @@
 "h": "63ab5a17830e1566"
 },
 "/elektrik-elektronik-konu-ozeti-sozel-test/": {
-"d": "2026-12-24",
-"h": "eee9435cadc312c3"
+"d": "2026-12-30",
+"h": "52794d6e98f94920"
 },
 "/endustriyel-malzemeler-konu-ozeti-sozel-test/": {
-"d": "2026-12-22",
-"h": "75d73d635fbc25f4"
+"d": "2026-12-30",
+"h": "a766de246d948635"
 },
 "/enerji-sistemlerinde-surdurulebilirlik-konu-ozeti-sozel-test/": {
-"d": "2026-12-24",
-"h": "fa119ef178eb32d9"
+"d": "2026-12-30",
+"h": "7ac4faa0fc35aeb9"
 },
 "/euler-runge-kutta-diferansiyel-denklem-sayisal/": {
 "d": "2026-12-29",
@@ -232,8 +232,8 @@
 "h": "a31b873b3c7d2dec"
 },
 "/fosil-yakit-co2-so2-emisyonu-santral-yakit-tuketimi/": {
-"d": "2026-12-29",
-"h": "d7eff412701be340"
+"d": "2026-12-30",
+"h": "22fb9594cf52afae"
 },
 "/gazli-sogutma-cevrimi-ters-brayton/": {
 "d": "2026-12-29",
@@ -292,8 +292,8 @@
 "h": "a93718d81edbf783"
 },
 "/icten-yanmali-motorlar-konu-ozeti-sozel-test/": {
-"d": "2026-12-24",
-"h": "2fc5a927298d9534"
+"d": "2026-12-30",
+"h": "889a83f086174baf"
 },
 "/ideal-gaz-denklemi-hesaplama/": {
 "d": "2026-12-29",
@@ -328,8 +328,8 @@
 "h": "0044b752c0e85d53"
 },
 "/imalat-yontemleri-konu-ozeti-sozel-test/": {
-"d": "2026-12-29",
-"h": "c0b5762969a670f7"
+"d": "2026-12-30",
+"h": "8454d306a9f01056"
 },
 "/integral-uygulamalari-alan-donel-hacim-yay-uzunlugu/": {
 "d": "2026-12-29",
@@ -340,16 +340,16 @@
 "h": "0ceec994c6476f03"
 },
 "/is-sagligi-ve-guvenligi-konu-ozeti-sozel-test/": {
-"d": "2026-12-24",
-"h": "5e30e8172eea5676"
+"d": "2026-12-30",
+"h": "51ea415bf49f318a"
 },
 "/isi-degistirici-ntu-lmtd/": {
 "d": "2026-12-29",
 "h": "8f6488c08767bd5a"
 },
 "/isi-transferi-konu-ozeti-sozel-test/": {
-"d": "2026-12-25",
-"h": "51040f5b18b42700"
+"d": "2026-12-30",
+"h": "ebb68304ef1f369c"
 },
 "/isi-uretimli-iletim/": {
 "d": "2026-12-29",
@@ -444,8 +444,8 @@
 "h": "f4c1a122a949afee"
 },
 "/kutle-transferi-konu-ozeti-sozel-test/": {
-"d": "2026-12-25",
-"h": "8cd34f6dfc128208"
+"d": "2026-12-30",
+"h": "31f7da58a8223022"
 },
 "/kuvvet-bileskesi-moment-hesabi/": {
 "d": "2026-12-29",
@@ -472,24 +472,24 @@
 "h": "e7b29b8a0c62ba83"
 },
 "/makine-dinamigi-konu-ozeti-sozel-test/": {
-"d": "2026-12-24",
-"h": "3fc8c24e27d14370"
+"d": "2026-12-30",
+"h": "3dec568dbfeb0c61"
 },
 "/makine-elemanlari-konu-ozeti-sozel-test/": {
-"d": "2026-12-25",
-"h": "46e56a74905ea57a"
+"d": "2026-12-30",
+"h": "99c8b2c690b36d2f"
 },
 "/malzeme-bilimi-konu-ozeti-sozel-test/": {
-"d": "2026-12-24",
-"h": "1faf5bbfc9d93c57"
+"d": "2026-12-30",
+"h": "dbc30541166aba74"
 },
 "/manyetik-kuvvet-tork-dipol-moment/": {
 "d": "2026-12-29",
 "h": "e7eca14a8e1972b8"
 },
 "/mekanik-titresimler-konu-ozeti-sozel-test/": {
-"d": "2026-12-24",
-"h": "511ab549684aec77"
+"d": "2026-12-30",
+"h": "dffcc4cd9df0f539"
 },
 "/mil-capi-civata-secimi/": {
 "d": "2026-12-29",
@@ -516,12 +516,12 @@
 "h": "bea702542e302bbd"
 },
 "/muhendislik-ekonomisi-konu-ozeti-sozel-test/": {
-"d": "2026-12-24",
-"h": "342ac031796c3afa"
+"d": "2026-12-30",
+"h": "20b03cda4d1fd42c"
 },
 "/mukavemet-konu-ozeti-sozel-test/": {
-"d": "2026-12-29",
-"h": "f07dcf8c3d512dcf"
+"d": "2026-12-30",
+"h": "3591732250c6fbc5"
 },
 "/nakit-akisi-bugunku-deger-geri-odeme/": {
 "d": "2026-12-29",
@@ -536,12 +536,12 @@
 "h": "b2e495d71bd95dd3"
 },
 "/nukleer-santral-uranyum-235-yakit-ihtiyaci/": {
-"d": "2026-12-29",
-"h": "7c1c206d0af3d632"
+"d": "2026-12-30",
+"h": "2b6b6d5852891ad9"
 },
 "/olcme-teknigi-konu-ozeti-sozel-test/": {
-"d": "2026-12-24",
-"h": "acf74bc7e21b2923"
+"d": "2026-12-30",
+"h": "c5d8a83378fb1bf2"
 },
 "/olcum-serisi-ortalama-standart-sapma-belirsizlik/": {
 "d": "2026-12-29",
@@ -2604,8 +2604,8 @@
 "h": "373a26c29f44c83f"
 },
 "/otomatik-kontrol-konu-ozeti-sozel-test/": {
-"d": "2026-12-24",
-"h": "38e0925cc5679d61"
+"d": "2026-12-30",
+"h": "5aa2df697ae985a2"
 },
 "/otto-diesel-brayton-cevrimi/": {
 "d": "2026-12-29",
@@ -2668,8 +2668,8 @@
 "h": "8b7b61c506d1c611"
 },
 "/rulman-omru-l10-hesabi/": {
-"d": "2026-12-29",
-"h": "df32bc9ead64aa02"
+"d": "2026-12-30",
+"h": "e3cff194dd23ea11"
 },
 "/ruzgar-turbini-guc-hesabi-betz/": {
 "d": "2026-12-29",
@@ -2720,8 +2720,8 @@
 "h": "275f17c5fa41f870"
 },
 "/sogutma-teknigi-konu-ozeti-sozel-test/": {
-"d": "2026-12-24",
-"h": "1396ca25cb3cd5e4"
+"d": "2026-12-30",
+"h": "a7ae3c19241b1c57"
 },
 "/sonlu-elemanlar-1b-cubuk-rijitlik-matrisi/": {
 "d": "2026-12-29",
@@ -2732,16 +2732,16 @@
 "h": "df3f84fcb4403492"
 },
 "/sonlu-elemanlar-konu-ozeti-sozel-test/": {
-"d": "2026-12-24",
-"h": "640ebf392f435a42"
+"d": "2026-12-30",
+"h": "649c0d4601e2685f"
 },
 "/sonumlu-serbest-titresim-tek-serbestlik/": {
 "d": "2026-12-29",
 "h": "b0b85a830e585444"
 },
 "/statik-konu-ozeti-sozel-test/": {
-"d": "2026-12-24",
-"h": "a5c43bcc2889e679"
+"d": "2026-12-30",
+"h": "bcf87dd5e2838803"
 },
 "/surtunmeli-disk-kavrama-moment-kapasitesi/": {
 "d": "2026-12-29",
@@ -2768,8 +2768,8 @@
 "h": "ff726d35ba775c97"
 },
 "/tasit-sistemleri-konu-ozeti-sozel-test/": {
-"d": "2026-12-24",
-"h": "c763ba34e763afcd"
+"d": "2026-12-30",
+"h": "8684a09e734f1476"
 },
 "/taylor-maclaurin-serisi-polinom-kalan-terim/": {
 "d": "2026-12-29",
@@ -2784,8 +2784,8 @@
 "h": "83013ad11978fd33"
 },
 "/termodinamik-konu-ozeti-sozel-test/": {
-"d": "2026-12-24",
-"h": "4dc70a9484d4c12f"
+"d": "2026-12-30",
+"h": "e70bcbd841cb2f8f"
 },
 "/toplu-kapasite-yontemi-biot-sayisi/": {
 "d": "2026-12-29",
@@ -2800,8 +2800,8 @@
 "h": "afc4bfb9d050d07a"
 },
 "/turbo-makineler-konu-ozeti-sozel-test/": {
-"d": "2026-12-24",
-"h": "0807a60e24f73bcf"
+"d": "2026-12-30",
+"h": "ee68a3991575e674"
 },
 "/turev-teget-ekstremum-fonksiyon-analizi/": {
 "d": "2026-12-29",
@@ -2844,8 +2844,8 @@
 "h": "d574ab779a998efb"
 },
 "/yenilenebilir-enerji-konu-ozeti-sozel-test/": {
-"d": "2026-12-24",
-"h": "479fd996b83f5de8"
+"d": "2026-12-30",
+"h": "79669827affd0dce"
 },
 "/yorulma-guvenlik-katsayisi-hesabi/": {
 "d": "2026-12-29",

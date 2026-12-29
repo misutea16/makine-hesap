@@ -8,12 +8,18 @@ for(const s of SOZEL){
  n++;if(ids.has(s.id))H('tekrar id '+s.id);ids.add(s.id);if(slugs.has(s.slug))H('tekrar slug');slugs.add(s.slug);
  if(!(s.course>=0&&s.course<COURSES.length))H(s.id+' ders yok');
  for(const k of ['title','desc','intro','name'])if(!s[k])H(s.id+' boş '+k);
- s.quiz.forEach((q,i)=>{n++;if(q[1].length!==4)H(s.id+' soru '+i+' şık sayısı');if(new Set(q[1]).size!==q[1].length)H(s.id+' soru '+i+' tekrar şık');if(!(q[2]>=0&&q[2]<q[1].length))H(s.id+' soru '+i+' cevap');if(!q[3])H(s.id+' soru '+i+' açıklama yok')});
+ s.quiz.forEach((q,i)=>{n++;if(q[1].length!==4)H(s.id+' soru '+i+' şık sayısı');if(new Set(q[1]).size!==q[1].length)H(s.id+' soru '+i+' tekrar şık');if(!(q[2]>=0&&q[2]<q[1].length))H(s.id+' soru '+i+' cevap');if(!q[3]||q[3].length<20)H(s.id+' soru '+i+' açıklama yok ya da çok kısa');
+  /* doğru şık uzunluğundan belli olmamalı: en uzun yanlıştan hem %25 hem 5 karakter uzun olamaz */
+  const L=q[1].map(x=>x.length),dg=L[q[2]],yn=Math.max(...L.filter((_,k)=>k!==q[2]));if(dg>=1.25*yn&&dg-yn>=5)H(s.id+' soru '+i+' doğru şık belirgin uzun ('+dg+' / '+yn+')');
+  if([q[0],...q[1],q[3]].some(x=>/[\\p{L}\\d]'[a-zçğıöşü]/u.test(x)))H(s.id+' soru '+i+' düz kesme işareti');
+  if([q[0],...q[1],q[3]].some(x=>/\\d\\.\\d/.test(x.replace(/\\d{1,3}(\\.\\d{3})+(?!\\d)|(?<![\\d.])(4\\.6|5\\.6|8\\.8|10\\.9|12\\.9)(?![\\d.])/g,''))))H(s.id+' soru '+i+' ondalık nokta')});
  s.open.forEach((q,i)=>{n++;if(!q[0]||!q[1])H(s.id+' açık '+i)});
  for(const [site,base] of [[true,'../'],[false,'']]){const h=szHTML(s.id,site,base);n++;
   if(/\\{\\{arac:/.test(h))H(s.id+' çözülmemiş araç bağlantısı');
   const txt=h.replace(/<[^>]+>/g,' ');
   if(/YTÜ|Yıldız Teknik/i.test(txt))H(s.id+' okul adı geçiyor');
+  /* sayfa herkese hitap etmeli: tek bir dersin sunularına gönderme yapılmaz */
+  if(/ders sunu|[Ss]unuda |[Ss]unudaki|[Ss]unularda|elindeki sunu|[Hh]ocanın/.test(txt))H(s.id+' ders sunusuna gönderme: '+txt.match(/.{0,40}(?:ders sunu|[Ss]unuda |[Ss]unudaki|[Ss]unularda|elindeki sunu|[Hh]ocanın).{0,30}/)[0]);
   const nd=txt.replace(/(^|[^\\d.])(8\\.8|10\\.9)(?![\\d.])/g,'$1sınıf').match(/[^\\w.]\\d+\\.\\d{1,2}(?![\\d.])/g);if(nd)H(s.id+' noktalı ondalık: '+nd.slice(0,3).join(' '));
   if(h.split('<li data-a').length-1!==s.quiz.length)H(s.id+' soru sayısı html');
  }

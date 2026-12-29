@@ -1,6 +1,6 @@
 /* Soğutma Tekniği (29) ve Enerji Sistemlerinde Sürdürülebilirlik (32) araçları.
    Enerji araçlarındaki sayısal kabuller (ısıl değerler, fisyon enerjisi, biyogaz verimleri,
-   elektrik eşdeğeri) ders sunularındaki değerlerdir. */
+   elektrik eşdeğeri) derslerde yaygın kullanılan değerlerdir. */
 
 /* ---------- İki kademeli sıkıştırmalı soğutma (flaş odalı), R-134a ---------- */
 TOOLS.push({id:'ikikademe',slug:'iki-kademeli-sogutma-cevrimi-flas-odasi-r134a',name:'İki kademeli soğutma',course:29,
@@ -63,14 +63,14 @@ calc(v){if(v.rp<=1)return {err:'Basınç oranı 1’den büyük olmalı.'};if(v.
 theory:`<h2>Gazlı soğutma çevrimi</h2><p>Ters Brayton çevriminde akışkan hiç faz değiştirmez. Hava kompresörde sıkıştırılıp ısınır (1→2), sabit basınçta çevreye ısı atar (2→3), türbinde genişleyerek çok soğur (3→4) ve soğutulan ortamdan ısı alarak ısınır (4→1). Türbinden alınan iş kompresörü kısmen çalıştırır.</p><div class="eq">T₂s = T₁·r^((k−1)/k) &nbsp;&nbsp; T₄s = T₃ / r^((k−1)/k) &nbsp;&nbsp; q_L = c_p(T₁ − T₄)</div><div class="eq">w_net = c_p(T₂ − T₁) − c_p(T₃ − T₄) &nbsp;&nbsp; COP = q_L / w_net</div><p>Isı alışverişi değişken sıcaklıkta olduğu için COP buhar sıkıştırmalı çevrimlere göre düşüktür. Buna karşın düzenek hafif ve basittir; uçak kabin klimalarında motorun kompresöründen alınan hava kullanılır. Çevrime rejeneratör eklenerek çok düşük sıcaklıklara (gazların sıvılaştırılması) inilebilir. Kompresör ve türbin verimlerinin düşmesi net işi hızla büyüttüğü için bu çevrimde verimler çok önemlidir.</p>`});
 
 /* ---------- Fosil yakıt: yakıt tüketimi ve emisyonlar ---------- */
-const FUELS=[ // [ad, C, H, S (kütle kesri), HHV kJ/kg] : ders sunusundaki değerler
+const FUELS=[ // [ad, C, H, S (kütle kesri), HHV kJ/kg] : tipik değerler
  ['Karbon (saf)',1,0,0,32800],['Benzin (≈ C₈H₁₅)',96/111,15/111,0,47300],['Dizel (≈ C₁₂H₂₂)',144/166,22/166,0,46100],
  ['Damıtılmış yağ (%87,2 C · %12,5 H · %0,3 S)',.872,.125,.003,45200],['Kalıntı yağ / fuel-oil (%85,6 C · %9,7 H · %2,3 S)',.856,.097,.023,42500],
  ['Metan (CH₄)',12/16,4/16,0,55530],['Özel bileşim',null,null,null,null]];
 TOOLS.push({id:'yakitemisyon',slug:'fosil-yakit-co2-so2-emisyonu-santral-yakit-tuketimi',name:'Yakıt tüketimi ve CO₂ emisyonu',course:32,
 title:'Fosil Yakıt Yanması: Santral Yakıt Tüketimi, CO₂ ve SO₂ Emisyonu, kg CO₂/kWh',
 desc:'Kütlesel bileşimi (C, H, S) ve üst ısıl değeri bilinen yakıtın santralde ya da belirli bir miktarda yakılmasıyla açığa çıkan ısı, üretilen elektrik, yakıt tüketimi, CO₂, SO₂ ve su buharı miktarı, birim elektrik başına CO₂ ve teorik hava ihtiyacı.',
-intro:'Yakıtı seç (ders sunusundaki bileşim ve ısıl değerler) ya da kendi bileşimini gir. Santral gücü ve verimiyle yıllık yakıt ve emisyonu, ya da yakılan yakıt miktarıyla enerji ve emisyonu hesapla. Yakıttaki karbonun tamamının CO₂’ye, kükürdün SO₂’ye, hidrojenin H₂O’ya dönüştüğü (tam yanma) kabul edilir.',
+intro:'Yakıtı seç (tipik bileşim ve ısıl değerler hazırdır) ya da kendi bileşimini gir. Santral gücü ve verimiyle yıllık yakıt ve emisyonu, ya da yakılan yakıt miktarıyla enerji ve emisyonu hesapla. Yakıttaki karbonun tamamının CO₂’ye, kükürdün SO₂’ye, hidrojenin H₂O’ya dönüştüğü (tam yanma) kabul edilir.',
 icon:'<path d="M26 6c8 10 14 16 14 26a14 14 0 0 1-28 0c0-6 4-10 6-14 2 6 4 8 8 8-2-8 0-14 0-20z" fill="var(--l2)" stroke="var(--hot)" stroke-width="2.5" stroke-linejoin="round"/>',
 groups:[['Yakıt',[F('fu','Yakıt','',FUELS[1][0],FUELS.map(f=>f[0])),F('C','Karbon, C','%',80),F('H','Hidrojen, H','%',5),F('S','Kükürt, S','%',1),F('HV','Üst ısıl değer, HHV','kJ/kg',30000)]],['Hesap',[F('md','Hesap türü','','Santral (güç → yakıt)',['Santral (güç → yakıt)','Yakıt miktarı → enerji']),F('P','Net elektrik gücü','MW',500),F('eta','Santral (ısıl) verimi','%',38),F('h','Yıllık çalışma süresi','h',7000),F('m','Yakılan yakıt','kg',1000)]]],
 show(v,k){if(['C','H','S','HV'].includes(k))return v.fu==='Özel bileşim';if(k==='P'||k==='h')return v.md==='Santral (güç → yakıt)';if(k==='m')return v.md!=='Santral (güç → yakıt)';return true},
@@ -84,7 +84,7 @@ calc(v){const f=FUELS.find(x=>x[0]===v.fu)||FUELS[0],oz=f[1]==null,C=oz?v.C/100:
  return {main:['Birim elektrik başına CO₂',ci,'kg/kWh',3],tag:`CO₂ = ${fmt(t(CO2)[0],san?0:2)} ${t(CO2)[1]}`,
  kpis:[...(san?[['Yakıt debisi',mf,'kg/s',3],['Isıl güç (yakıt girişi)',v.P/eta,'MW',1],['Yıllık yakıt tüketimi',mF/1000,'ton/yıl',0],['Yıllık elektrik üretimi',Eel/1e6,'GWh/yıl',1]]:[['Açığa çıkan ısı',Qth/1000,'MJ',1],['Açığa çıkan ısı',Qth/3600,'kWh',1],['Üretilebilecek elektrik',Eel,'kWh',1]]),
   ['CO₂ emisyonu',...t(CO2),san?0:2],['SO₂ emisyonu',...t(SO2),san?1:3],['Su buharı (H₂O)',...t(H2O),san?0:2],['Yakıt başına CO₂',C*44/12,'kg CO₂/kg yakıt',3],['Isı başına CO₂',C*44/12/HV*1e6,'g CO₂/MJ',1],['Teorik (stokiyometrik) hava',air,'kg hava/kg yakıt',2]],
- warn:oz?'':`Yakıt: %${fmt(C*100,2)} C, %${fmt(H*100,2)} H, %${fmt(S*100,2)} S ; HHV = ${fmt(HV,0)} kJ/kg (ders sunusu).`,
+ warn:oz?'':`Yakıt: %${fmt(C*100,2)} C, %${fmt(H*100,2)} H, %${fmt(S*100,2)} S ; HHV = ${fmt(HV,0)} kJ/kg (tipik değer). Elinde yakıt analizi varsa kendi bileşimini gir.`,
  steps:[`Yakıt bileşimi (kütlece): C = ${fmt(C,4)} ; H = ${fmt(H,4)} ; S = ${fmt(S,4)} ; HHV = ${fmt(HV,0)} kJ/kg`,
  san?`Isıl güç: Q̇ = Ẇ_e/η = ${sig(v.P)} MW/${fmt(eta,3)} = ${fmt(v.P/eta,2)} MW → ṁ_yakıt = Q̇/HHV = ${fmt(v.P*1000/eta,0)}/${fmt(HV,0)} = ${fmt(mf,3)} kg/s`:`Isı: Q = m·HHV = ${sig(v.m)}·${fmt(HV,0)} = ${fmt(Qth,0)} kJ = ${fmt(Qth/3600,1)} kWh ; elektrik = η·Q = ${fmt(Eel,1)} kWh`,
  san?`Yıllık yakıt: ${fmt(mf,3)} kg/s · ${sig(v.h)} h · 3600 s/h = ${fmt(mF/1000,0)} ton ; elektrik = ${sig(v.P)} MW · ${sig(v.h)} h = ${fmt(Eel/1e6,1)} GWh`:'',
@@ -99,7 +99,7 @@ theory:`<h2>Fosil yakıtların yanması ve emisyonlar</h2><p>Yakıttaki her elem
 TOOLS.push({id:'nukleer',slug:'nukleer-santral-uranyum-235-yakit-ihtiyaci',name:'Nükleer yakıt ihtiyacı',course:32,
 title:'Nükleer Santral: Fisyona Uğrayan U-235 Miktarı, Zenginleştirilmiş Yakıt ve Eşdeğer Kömür',
 desc:'Elektrik gücü, verim ve kapasite faktöründen yıllık ısıl enerji, fisyona uğrayan U-235 kütlesi, gereken zenginleştirilmiş uranyum, aynı ısı için yakılması gereken karbon (kömür) ve önlenen CO₂.',
-intro:'Santralin net elektrik gücünü, ısıl verimini ve kapasite faktörünü gir. 1 kg U-235’in tamamen fisyonu 6,73 × 10¹⁰ kJ ısı verir (ders sunusu). Zenginleştirme oranı, yakıttaki U-235 payıdır.',
+intro:'Santralin net elektrik gücünü, ısıl verimini ve kapasite faktörünü gir. 1 kg U-235’in tamamen fisyonu için ders kitaplarında yaygın olan 6,73 × 10¹⁰ kJ değeri kullanılır. Zenginleştirme oranı, yakıttaki U-235 payıdır.',
 icon:'<circle cx="26" cy="26" r="5" fill="var(--hot)"/><ellipse cx="26" cy="26" rx="20" ry="8" fill="none" stroke="var(--co)" stroke-width="2.5"/><ellipse cx="26" cy="26" rx="20" ry="8" fill="none" stroke="var(--co)" stroke-width="2.5" transform="rotate(60 26 26)"/><ellipse cx="26" cy="26" rx="20" ry="8" fill="none" stroke="var(--co)" stroke-width="2.5" transform="rotate(120 26 26)"/>',
 groups:[['Santral',[F('P','Net elektrik gücü','MW',4800),F('eta','Isıl verim','%',33),F('kf','Kapasite faktörü','%',83)]],['Yakıt',[F('zen','Zenginleştirme (U-235 oranı)','%',4),F('ef','U-235 fisyon enerjisi','kJ/kg',6.73e10),F('HVk','Karşılaştırma: kömür/karbon ısıl değeri','kJ/kg',32800),F('Ck','Kömürün karbon oranı','%',100)]]],
 calc(v){if(v.eta<=0||v.eta>100||v.kf<=0||v.kf>100||v.zen<=0||v.zen>100)return {err:'Verim, kapasite faktörü ve zenginleştirme 0–100 % arasında olmalı.'};
@@ -111,12 +111,12 @@ calc(v){if(v.eta<=0||v.eta>100||v.kf<=0||v.kf>100||v.zen<=0||v.zen>100)return {e
 theory:`<h2>Fisyon enerjisi</h2><p>U-235 çekirdeği bir nötron yakaladığında daha küçük çekirdeklere bölünür ve yeni nötronlar açığa çıkar. Ürünlerin toplam kütlesi başlangıçtakinden biraz azdır; bu kütle kusuru E = mc² bağıntısına göre enerjiye karşılık gelir. Enerji, ürünlerin kinetik enerjisi ve gama ışınımı olarak ortaya çıkar ve reaktörde ısıya dönüşür.</p><div class="eq">1 kg U-235’in tam fisyonu ≈ 6,73 × 10¹⁰ kJ &nbsp;&nbsp; m_U-235 = E_elektrik / (η · 6,73 × 10¹⁰)</div><p>Bu, saf karbondan (32.800 kJ/kg) yaklaşık 2.050 ton, ısıl değeri 22 MJ/kg olan bir kömürden ise yaklaşık 3.000 ton yakıldığında çıkan ısıdır; nükleer tepkime aynı kütle için kimyasal tepkimeden milyonlarca kat daha fazla enerji verir. Doğal uranyumun yalnızca yaklaşık %0,7’si fisyon yapabilen U-235’tir; birçok reaktör tasarımı için en az %2 gerekir, bu yüzden yakıt zenginleştirilir.</p><h3>Santral bileşenleri</h3><p>Nükleer santral, reaktör kısmı dışında Rankine çevrimiyle çalışan bir buhar santraline benzer. Reaktörü oluşturan başlıca elemanlar yakıt çubukları, moderatör (yavaşlatıcı), kontrol çubukları (kadmiyum, hafniyum veya bor gibi nötron soğurucular), soğutucu (çoğunlukla hafif su), basınç kabı ve koruma kabıdır. Örnek: Akkuyu santrali 4 × 1200 MW VVER-1200 basınçlı su reaktöründen oluşur ve tam kapasitede yılda yaklaşık 35 TWh üretmesi hedeflenir.</p>`});
 
 /* ---------- Biyogaz ---------- */
-const BGK=[ // [kaynak, biyogaz verimi aralığı L/kg organik kuru madde, metan %] (TÜBA 2022, ders sunusu)
+const BGK=[ // [kaynak, biyogaz verimi aralığı L/kg organik kuru madde, metan %] (TÜBA 2022)
  ['Sığır gübresi',90,310,65],['Kanatlı gübresi',310,620,60],['Domuz gübresi',340,550,67.5],['Buğday samanı',200,300,55],['Çavdar samanı',200,300,59],['Arpa samanı',290,310,59],['Mısır sapları ve artıkları',380,460,59],['Keten, kenevir',360,360,59],['Çimen',280,550,70],['Ziraat atıkları',310,430,65],['Dökülmüş ağaç yaprakları',210,290,58],['Algler',420,500,63],['Atık su çamuru',310,800,72.5]];
 TOOLS.push({id:'biyogaz',slug:'biyogaz-uretimi-hesabi-buswell-esitligi',name:'Biyogaz üretimi',course:32,
 title:'Biyogaz Üretimi: Hammadde ve Hayvan Gübresinden Biyogaz, Metan, Elektrik Eşdeğeri ve Buswell Eşitliği',
 desc:'Hammadde miktarı ve verimden günlük biyogaz ve elektrik; hayvan sayısı ve canlı ağırlıktan yaş gübre ve biyogaz; elementel bileşimden Buswell eşitliğiyle teorik metan verimi ve biyogazdaki metan oranı.',
-intro:'Hesap türünü seç. Biyogaz verimleri ve metan oranları ders sunusundaki tablodan (TÜBA 2022) gelir; tablodaki aralığın ortası varsayılan alınır, kendi değerini yazabilirsin. 1 m³ biyogaz ≈ 4,70 kWh elektrik kabulü sunudaki örnekten alınmıştır.',
+intro:'Hesap türünü seç. Biyogaz verimleri ve metan oranları TÜBA (2022) tablosundan gelir; tablodaki aralığın ortası varsayılan alınır, kendi değerini yazabilirsin. 1 m³ biyogaz ≈ 4,70 kWh elektrik, karşılaştırma için kullanılan yaygın bir eşdeğerliktir; gerçekte alınan elektrik daha azdır (aşağıda anlatılıyor).',
 icon:'<path d="M10 22h32v20a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z" fill="var(--l3)" stroke="var(--co)" stroke-width="2.5"/><path d="M16 22c0-8 20-8 20 0" fill="none" stroke="var(--co)" stroke-width="2.5"/><path d="M26 14V4M22 8l4-4 4 4" fill="none" stroke="var(--hot)" stroke-width="2.5"/>',
 groups:[['Hesap',[F('md','Hesap türü','','Hammadde ve verim',['Hammadde ve verim','Hayvan gübresi','Buswell eşitliği'])]],
  ['Hammadde',[F('Q','Hammadde miktarı','ton/gün',5),F('Y','Biyogaz verimi','m³/ton',185)]],
