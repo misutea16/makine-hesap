@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,40 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../muhendislik-ekonomisi-konu-ozeti-sozel-test/">Mühendislik Ekonomisi Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/kazan-secimi-bugunku-deger-yillik-deger-ve-ek-yatirimin-geri-odeme-orani-eknakit/">← Kazan seçimi: bugünkü değer, yıllık değer ve ek yatırımın geri ödeme oranı</a><a class="btn" href="../../ornekler/konut-kredisi-taksiti-ve-yeniden-yapilandirma-ekkredi/">Konut kredisi taksiti ve yeniden yapılandırma →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-eknakit-3",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-eknakit-3",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const ekFP=(i,n)=>(1+i)**n;
+const ekPA=(i,n)=>Math.abs(i)<1e-12?n:((1+i)**n-1)/(i*(1+i)**n);
+const ekAP=(i,n)=>1/ekPA(i,n);
+const pct=x=>fmt(x*100,4).replace(/0+$/,'').replace(/,$/,'');
+function ekNPV(cf,i){return cf.reduce((s,c,t)=>s+c*(1+i)**-t,0)}
+function ekIRR(cf){const f=r=>ekNPV(cf,r);let lo=-.99,hi=10;if(f(lo)*f(hi)>0){hi=100;if(f(lo)*f(hi)>0)return NaN}for(let k=0;k<300;k++){const m=(lo+hi)/2;if(f(lo)*f(m)<=0)hi=m;else lo=m}return (lo+hi)/2}
+function ekPayback(cf,i){let cum=0,prev=0;for(let t=0;t<cf.length;t++){const c=i==null?cf[t]:cf[t]*(1+i)**-t;prev=cum;cum+=c;if(t>0&&prev<0&&cum>=0)return t-1+(-prev)/c}return NaN}
+function ekParse(s){return String(s).replace(/\s+/g,'').split(/[;|]/).filter(z=>z!=='').map(z=>{const m=z.match(/^(-?[\d.]+)\*(\d+)$/);return m?Array(+m[2]).fill(+m[1]):[+z.replace(',','.')]}).flat()}
+const EKTL=x=>fmt(x,2);
+TOOLS.push({id:'eknakit',slug:'nakit-akisi-bugunku-deger-geri-odeme',name:'Nakit akışı analizi',course:7,
+title:'Nakit Akışı Analizi: Bugünkü Değer, Geri Ödeme Süresi ve Geri Ödeme Oranı (İKO)',
+desc:'Yıllık net nakit akışlarından bugünkü değer (BDY), gelecek ve yıllık değer, basit ve dinamik geri ödeme süresi ile geri ödeme oranı (iç kârlılık oranı).',
+intro:'Net nakit akışlarını 0. yıldan başlayarak noktalı virgülle yaz (yatırım eksi işaretli). Tekrar eden değerler için 1500*4 yazabilirsin. Tüm değerlendirme yöntemleri ve nakit akış diyagramı birlikte hesaplanır.',
+icon:'<path d="M6 26h40" stroke="var(--ink)" stroke-width="2"/><path d="M8 26v14M18 26V12M28 26V14M38 26V10" stroke="var(--co)" stroke-width="3"/><path d="M8 40l-3-4h6z" fill="var(--hot)"/>',
+groups:[['Nakit akışı',[F('nk','Net nakit akışları (yıl 0’dan başlayarak sırayla)','','-3500; 1800; 1680; 560; 1450; 1340; 1230',null)]],['Oran',[F('i','İskonto (sermaye maliyeti) oranı, i','%',20)]]],
+txt:['nk'],
+calc(v){const cf=ekParse(v.nk),i=v.i/100,n=cf.length-1;if(cf.length<2||cf.some(isNaN))return {err:'Nakit akışlarını sayı olarak ve noktalı virgülle ayırarak yaz, örnek: -1000; 400; 400; 400'};
+const npv=ekNPV(cf,i),fw=npv*ekFP(i,n),aw=npv*ekAP(i,n),irr=ekIRR(cf),pbs=ekPayback(cf,null),pbd=ekPayback(cf,i);let cum=0,cumd=0;
+const rows=cf.map((c,t)=>{cum+=c;const d=c*(1+i)**-t;cumd+=d;return [t,EKTL(c),fmt((1+i)**-t,5),EKTL(d),EKTL(cum),EKTL(cumd)]});
+let interp='';if(isFinite(irr)){const r1=Math.floor(irr*100)/100,r2=r1+.01,n1=ekNPV(cf,r1),n2=ekNPV(cf,r2);interp=`Enterpolasyon: r₁ = %${pct(r1)} → BD = ${EKTL(n1)} ; r₂ = %${pct(r2)} → BD = ${EKTL(n2)} ; r ≈ r₁ + (r₂ − r₁)·BD₁/(BD₁ − BD₂) = %${pct(r1+(r2-r1)*n1/(n1-n2))}`}
+return {main:['Net bugünkü değer, NBD',npv,'TL',2],tag:npv>=0?'Yatırım ekonomik olarak uygun (NBD ≥ 0)':'Yatırım uygun değil (NBD < 0)',
+kpis:[['Geri ödeme oranı (iç kârlılık), r',irr*100,'%',2],['Basit geri ödeme süresi',pbs,'yıl',2],['Dinamik geri ödeme süresi',pbd,'yıl',2],['Gelecek değer, NGD',fw,'TL',2],['Eşdeğer yıllık değer, NYD',aw,'TL',2]],
+warn:isNaN(pbd)?'Ekonomik ömür içinde dinamik geri ödeme gerçekleşmiyor.':'',
+steps:[`Verilen: ${n+1} nakit akışı (0 … ${n}. yıl), i = %${sig(v.i)}`,`Net bugünkü değer: NBD = Σ N_t·(1 + i)⁻ᵗ = ${EKTL(npv)} TL`,`Gelecek değer: NGD = NBD·(1 + i)ⁿ = ${EKTL(fw)} TL ; Eşdeğer yıllık: NYD = NBD·(A/P, i, n) = ${EKTL(aw)} TL`,`Basit geri ödeme: kümülatif nakit akışının sıfırı geçtiği an → ${isNaN(pbs)?'ömür içinde yok':fmt(pbs,2)+' yıl'}`,`Dinamik geri ödeme: indirgenmiş kümülatif akışın sıfırı geçtiği an → ${isNaN(pbd)?'ömür içinde yok':fmt(pbd,2)+' yıl'}`,`Geri ödeme oranı: Σ N_t·(1 + r)⁻ᵗ = 0 → r = %${isFinite(irr)?fmt(irr*100,3):'—'} (${isFinite(irr)&&irr>=i?'r ≥ i, yatırım uygun':'r < i, yatırım uygun değil'})`].concat(interp?[interp]:[]),
+table:{head:['Yıl','Net akış [TL]','(P/F, i, t)','Bugünkü değer [TL]','Kümülatif [TL]','İndirgenmiş kümülatif [TL]'],rows},
+cap:'Nakit akış diyagramı: yukarı oklar gelir (net pozitif), aşağı oklar gider (net negatif).',
+draw(W,H){const m={l:30,r:20,t:24,b:30},x0=m.l,x1=W-m.r,ym=H/2,mx=Math.max(...cf.map(Math.abs))||1,sc=(H/2-m.t-6)/mx,X=t=>x0+(x1-x0)*t/Math.max(1,n);let o=`<line x1="${x0}" x2="${x1}" y1="${ym}" y2="${ym}" stroke="var(--ink)" stroke-width="2"/>`;
+cf.forEach((c,t)=>{const x=X(t),y=ym-c*sc,col=c>=0?'var(--co)':'var(--hot)';if(Math.abs(c)>0){o+=`<line x1="${x}" x2="${x}" y1="${ym}" y2="${y}" stroke="${col}" stroke-width="3"/><path d="M${x} ${y} l-5 ${c>=0?8:-8} h10z" fill="${col}"/>`;o+=lbl(x,c>=0?y-6:y+16,sig(c,4),'middle')}o+=lbl(x,ym+(c>=0?16:-6),String(t),'middle','var(--mut)')});return o}}},
+theory:''});
+NEDEN.eknakit=[['Verilen','İlk değer 0. yıldaki yatırımdır ve eksi yazılır; sonrakiler yıl sonu net akışlarıdır.'],['Net bugünkü değer','Her yılın akışı bugüne indirgenir. Sonuç artıysa yatırım, istenen getiriden fazlasını kazandırır.'],['Gelecek değer','Aynı kararı ömür sonundaki tutarla ya da yıllık eşit tutarla da verebilirsin; işaret değişmez.'],['Basit geri ödeme','Paranın zaman değeri hesaba katılmaz; hızlı ama kaba bir ölçüttür.'],['Dinamik geri ödeme','Akışlar önce indirgenir; bu yüzden basit süreden her zaman uzundur.'],['Geri ödeme oranı','NBD’yi sıfır yapan orandır; sermaye maliyetinden büyükse yatırım uygundur.'],['Enterpolasyon','Kök elle bulunurken NBD’nin işaret değiştirdiği iki oran seçilir ve arası doğru kabul edilir.']];
+EX.eknakit=[];EX.eknakit[2]={"t":"Güneş paneli yatırımının değerlendirilmesi","v":{"nk":"-250000; 70000; 80000; 90000; 100000; 110000","i":18}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

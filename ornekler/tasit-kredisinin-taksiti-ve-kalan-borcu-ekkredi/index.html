@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,25 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../muhendislik-ekonomisi-konu-ozeti-sozel-test/">Mühendislik Ekonomisi Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/konut-kredisi-taksiti-ve-yeniden-yapilandirma-ekkredi/">← Konut kredisi taksiti ve yeniden yapılandırma</a><a class="btn" href="../../ornekler/chvorinov-kurali-kure-silindir-ve-kupun-katilasma-sureleri-dokum/">Chvorinov kuralı: küre, silindir ve küpün katılaşma süreleri →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-ekkredi-2",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-ekkredi-2",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const ekPA=(i,n)=>Math.abs(i)<1e-12?n:((1+i)**n-1)/(i*(1+i)**n);
+const ekAP=(i,n)=>1/ekPA(i,n);
+const EKTL=x=>fmt(x,2);
+TOOLS.push({id:'ekkredi',slug:'kredi-taksit-hesaplama-odeme-plani',name:'Kredi ve taksit',course:7,
+title:'Kredi Taksit Hesabı ve Ödeme Planı (Eşit Taksitli)',
+desc:'Kredi tutarı, dönem faizi ve taksit sayısından eşit taksit, toplam faiz ve dönem dönem ödeme planı; ara dönemde kalan borç.',
+intro:'Kredi tutarını, taksit dönemine ait faiz oranını ve taksit sayısını gir. Taksit tutarı A = P·(A/P, i, n) ile bulunur; ödeme planında her taksitin faiz ve anapara payı ile kalan borç görünür.',
+icon:'<rect x="6" y="12" width="36" height="24" rx="4" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M6 20h36" stroke="var(--co)" stroke-width="3"/>',
+groups:[['Kredi',[F('P','Kredi tutarı, P','TL',500000),F('i','Taksit dönemi faiz oranı, i','%',4.95),F('n','Taksit sayısı, n','',40),F('k','Kalan borcu görmek istediğin taksit no, k','',24)]]],
+calc(v){const i=v.i/100,n=Math.round(v.n),k=Math.max(0,Math.min(n,Math.round(v.k)));if(!(n>=1&&v.P>0))return {err:'Kredi tutarı ve taksit sayısı pozitif olmalı.'};const A=v.P*ekAP(i,n),rem=A*ekPA(i,n-k);let B=v.P;const rows=[];for(let t=1;t<=n;t++){const fz=B*i,ap=A-fz;B-=ap;if(t<=24||t>n-3||t===k){if(rows.length&&t-rows[rows.length-1][0]>1)rows.push(['…','','','',''] );rows.push([t,EKTL(A),EKTL(fz),EKTL(ap),EKTL(Math.max(0,B))])}}
+return {main:['Taksit tutarı, A',A,'TL',2],kpis:[['Toplam geri ödeme',A*n,'TL',2],['Toplam faiz',A*n-v.P,'TL',2],[`${k}. taksitten sonra kalan borç`,rem,'TL',2],['(A/P, i, n)',ekAP(i,n),'',6]],
+steps:[`Taksit: A = P·[i(1 + i)ⁿ]/[(1 + i)ⁿ − 1] = ${EKTL(v.P)}·${fmt(ekAP(i,n),6)} = ${EKTL(A)} TL`,`Toplam faiz: A·n − P = ${EKTL(A*n)} − ${EKTL(v.P)} = ${EKTL(A*n-v.P)} TL`,`Kalan borç (kalan taksitlerin bugünkü değeri): B_k = A·(P/A, i, n − k) = ${EKTL(A)}·${fmt(ekPA(i,n-k),5)} = ${EKTL(rem)} TL`],
+table:{head:['Taksit','Ödeme [TL]','Faiz [TL]','Anapara [TL]','Kalan borç [TL]'],rows}}},
+theory:''});
+NEDEN.ekkredi=[['Taksit','Kredinin bugünkü değeri, eşit taksitlerin bugünkü değerine eşitlenir.'],['Toplam faiz','Ödenen toplam tutar ile alınan kredinin farkıdır.'],['Kalan borç','Henüz ödenmemiş taksitlerin bugünkü değeridir; bu tutar ödenirse kredi kapanır.']];
+EX.ekkredi=[];EX.ekkredi[1]={"t":"Taşıt kredisinin taksiti ve kalan borcu","v":{"P":1200000,"i":3.29,"n":36,"k":12}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

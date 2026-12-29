@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,34 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <nav class="pn"><a class="btn" href="../../ornekler/konveyor-motorunun-torku-ve-reduktor-cikisi-torkguc/">← Konveyör motorunun torku ve redüktör çıkışı</a><a class="btn" href="../../ornekler/kaldirma-platformunun-hidrolik-silindiri-hidrolik/">Kaldırma platformunun hidrolik silindiri →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-torkguc-2",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-torkguc-2",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const nn=x=>Number(Number(x).toPrecision(6)).toLocaleString('tr-TR');
+const izg=(X,Y,xs,ys,x0,x1,y0,y1,fx=nn,fy=nn)=>xs.map(v=>`<line x1="${X(v)}" y1="${y0}" x2="${X(v)}" y2="${y1}" stroke="var(--line)"/>`+lbl(X(v),y0+18,fx(v),'middle')).join('')+ys.map(v=>`<line x1="${x0}" y1="${Y(v)}" x2="${x1}" y2="${Y(v)}" stroke="var(--line)"/>`+lbl(x0-7,Y(v)+4,fy(v),'end')).join('');
+const logT=(lo,hi,ad=[1,2,5])=>{const o=[];for(let e=Math.floor(Math.log10(lo));e<=Math.log10(hi);e++)for(const m of ad){const z=+(m*10**e).toPrecision(1);if(z>=lo&&z<=hi)o.push(z)}return o};
+TOOLS.push({id:'torkguc',slug:'tork-guc-devir-hesaplama',name:'Tork, güç ve devir',course:6,
+title:'Tork, Güç ve Devir Hesaplama: kW, Beygir, N·m ve Redüktör Çıkışı',
+desc:'Güç, tork ve devirden ikisi bilinince üçüncüsü (T = 9550·P/n), kW–beygir dönüşümü; redüktör ya da kayış-kasnak varsa çevrim oranı ve verimle çıkış milinin devri, torku ve gücü.',
+intro:'Hangi büyüklüğü aradığını seç, bilinen ikisini gir. Redüktör ya da kayış-kasnak varsa çevrim oranını ve verimini yaz; yoksa oranı 1, verimi 100 yap.',
+icon:'<circle cx="26" cy="26" r="16" fill="var(--l1)" stroke="var(--co)" stroke-width="2.5"/><circle cx="26" cy="26" r="4" fill="var(--co)"/><path d="M40 12a20 20 0 0 1 5 20" fill="none" stroke="var(--hot)" stroke-width="3"/><path d="M45 38l-6-6 9-2z" fill="var(--hot)"/>',
+groups:[['Motor',[F('ar','Aranan büyüklük','','Tork',['Tork','Güç','Devir']),F('P','Güç, P','kW',5.5),F('T','Tork, T','N·m',36),F('n','Devir, n','dev/dk',1450)]],['Redüktör ya da kayış-kasnak',[F('i','Çevrim oranı, i = n₁/n₂','',20),F('et','Aktarma verimi, η','%',90)]]],
+show(v,k){return !((k==='T'&&v.ar==='Tork')||(k==='P'&&v.ar==='Güç')||(k==='n'&&v.ar==='Devir'))},
+pos:['P','T','n','i','et'],
+calc(v){if(v.et>100)return {err:'Verim %100’den büyük olamaz.'};let {P,T,n}=v;const st=[];
+if(v.ar==='Tork'){const w=2*Math.PI*n/60;T=1000*P/w;st.push(`Açısal hız: ω = 2π·n/60 = 2π·${nn(n)}/60 = ${fmt(w,2)} rad/s`,`Tork: T = P/ω = 1000·${nn(P)}/${fmt(w,2)} = ${fmt(T,2)} N·m`,`Kısa yol: T = 9550·P/n = 9550·${nn(P)}/${nn(n)} = ${fmt(9550*P/n,2)} N·m (P kW, n dev/dk)`)}
+else if(v.ar==='Güç'){const w=2*Math.PI*n/60;P=T*w/1000;st.push(`Açısal hız: ω = 2π·n/60 = 2π·${nn(n)}/60 = ${fmt(w,2)} rad/s`,`Güç: P = T·ω = ${nn(T)}·${fmt(w,2)} = ${fmt(T*w,1)} W = ${fmt(P,3)} kW`,`Kısa yol: P = T·n/9550 = ${nn(T)}·${nn(n)}/9550 = ${fmt(T*n/9550,3)} kW`)}
+else{const w=1000*P/T;n=60*w/(2*Math.PI);st.push(`Açısal hız: ω = P/T = 1000·${nn(P)}/${nn(T)} = ${fmt(w,2)} rad/s`,`Devir: n = 60·ω/(2π) = ${fmt(n,1)} dev/dk`,`Kısa yol: n = 9550·P/T = 9550·${nn(P)}/${nn(T)} = ${fmt(9550*P/T,1)} dev/dk`)}
+const et=v.et/100,n2=n/v.i,T2=T*v.i*et,P2=P*et,bg=P/.73549875,hp=P/.745699872;
+st.push(`Beygir gücü: P = ${fmt(P,3)}/0,7355 = ${fmt(bg,2)} BG (metrik beygir) ; P = ${fmt(P,3)}/0,7457 = ${fmt(hp,2)} hp`,`Çıkış devri: n₂ = n/i = ${fmt(n,1)}/${nn(v.i)} = ${fmt(n2,2)} dev/dk`,`Çıkış torku: T₂ = T·i·η = ${fmt(T,2)}·${nn(v.i)}·${nn(et)} = ${fmt(T2,1)} N·m`,`Çıkış gücü: P₂ = P·η = ${fmt(P,3)}·${nn(et)} = ${fmt(P2,3)} kW ; P₂ = T₂·n₂/9550 = ${fmt(T2*n2/9549.2966,3)} kW`);
+const M={Tork:['Tork, T',T,'N·m',2],'Güç':['Güç, P',P,'kW',3],Devir:['Devir, n',n,'dev/dk',1]}[v.ar];
+return {main:M,tag:`${fmt(bg,2)} BG`,kpis:[['Tork, T',T,'N·m',2],['Güç, P',P,'kW',3],['Devir, n',n,'dev/dk',1],['Metrik beygir (BG, PS)',bg,'BG',2],['Mekanik beygir (hp)',hp,'hp',2],['Çıkış devri, n₂',n2,'dev/dk',2],['Çıkış torku, T₂',T2,'N·m',1],['Çıkış gücü, P₂',P2,'kW',3]].filter(k=>k[0]!==M[0]),steps:st,
+cap:'Sabit güç doğrusu üzerinde motor mili ve çıkış mili. Devir düşerken tork aynı oranda artar; kayıp, çıkış noktasını doğrunun biraz altına indirir.',
+draw(W,H){const x0=70,x1=W-24,y0=H-40,y1=26,ns=[n,n2],Ts=[T,T2],nl=Math.min(...ns)/2.5,nh=Math.max(...ns)*2.5,tl=Math.min(...Ts)/2.5,th=Math.max(...Ts)*2.5,X=z=>ax(z,nl,nh,x0,x1,1),Y=z=>ax(z,tl,th,y0,y1,1),c=1000*P*30/Math.PI;let a=Math.max(nl,c/th),b=Math.min(nh,c/tl);
+return izg(X,Y,logT(nl,nh,W<480?[1,5]:[1,2,5]),logT(tl,th),x0,x1,y0,y1)+`<line x1="${X(a)}" y1="${Y(c/a)}" x2="${X(b)}" y2="${Y(c/b)}" stroke="var(--co)" stroke-width="3"/>`+dot(X(n),Y(T))+lbl(X(n)-12,Y(T)+20,'motor mili','end')+(v.i!==1||et!==1?dot(X(n2),Y(T2))+lbl(X(n2)+13,Y(T2)-6,'çıkış mili','start'):'')+lbl(x1,H-6,'devir [dev/dk], logaritmik','end')+lbl(x0+6,y1-8,'tork [N·m]')}}},
+theory:''});
+NEDEN.torkguc=[['Açısal hız','Güç bağıntısı radyan bölü saniye ister; dakikadaki devir 2π/60 ile çevrilir.'],['Tork','Güç, torkla açısal hızın çarpımıdır; tork için güç açısal hıza bölünür.'],['Güç','Dönen milde birim zamanda yapılan iş, torkla açısal hızın çarpımıdır.'],['Devir','Açısal hız bulunduktan sonra dakikadaki devire geri çevrilir.'],['Kısa yol','60·1000/(2π) = 9549,3 sayısı 9550’ye yuvarlanır; birimler kW, dev/dk ve N·m olmalıdır.'],['Beygir gücü','Eski kataloglarda güç beygirle verilir. Metrik ve İngiliz beygiri birbirinden %1,4 farklıdır.'],['Çıkış devri','Çevrim oranı giriş devrinin çıkış devrine oranıdır.'],['Çıkış torku','Devir i kat düşerken tork i kat artar; sürtünme kaybı verimle düşülür.'],['Çıkış gücü','Redüktör güç üretmez; çıkış gücü giriş gücünün verim kadarıdır.']];
+EX.torkguc=[];EX.torkguc[1]={"t":"Tambur milinden istenen motor gücü","v":{"ar":"Güç","T":320,"n":45,"i":1,"et":100}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

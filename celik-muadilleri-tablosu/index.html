@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -402,6 +402,49 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <h3 id="b-sik-yapilan-hatalar">Sık yapılan hatalar</h3>
 <ul><li>St 52'deki 52 ile S355'teki 355'i aynı özellik sanmak. İlki çekme dayanımıdır (52 kgf/mm² ≈ 510 MPa), ikincisi akma dayanımı.</li><li>Parça çok esniyor diye daha dayanıklı çelik seçmek. Elastiklik modülü bütün çeliklerde yaklaşık 210 GPa'dır; esnemeyi kesit azaltır.</li><li>Islah değerini büyük çapta da geçerli saymak. Çap büyüdükçe su verme derine işlemez, dayanım düşer.</li></ul><h2 id="b-ilgili-hesap-araclari">İlgili hesap araçları</h2><ul class="exlinks"><li><a href="../cekme-deneyi-akma-cekme-dayanimi-uzama/">Çekme Deneyi Değerlendirmesi: Akma ve Çekme Dayanımı, Kopma Uzaması, Kesit Daralması</a></li><li><a href="../mil-capi-civata-secimi/">Mil Çapı Hesabı ve Cıvata Seçimi</a></li><li><a href="../kaynak-baglantisi-hesabi/">Kaynak Bağlantısı Hesabı: Alın ve Köşe Kaynağı (DIN / Türk usulü)</a></li><li><a href="../boru-olculeri-dn-inch-schedule/">Boru Ölçüleri Tablosu: DN, İnç, Schedule ve İç Çap</a></li><li><a href="../pompa-fan-benzerlik-yasalari/">Pompa ve Fan Benzerlik Yasaları: Devir ve Çark Çapı Değişimi</a></li><li><a href="../civata-sikma-torku-tablosu/">Cıvata Sıkma Torku Tablosu (8.8, 10.9, 12.9): VDI 2230</a></li><li><a href="../tork-guc-devir-hesaplama/">Tork, Güç ve Devir Hesaplama: kW, Beygir, N·m ve Redüktör Çıkışı</a></li><li><a href="../hidrolik-silindir-hesaplama/">Hidrolik Silindir Hesaplama: Kuvvet, Hız, Debi ve Pompa Motor Gücü</a></li><li><a href="../pnomatik-silindir-hesaplama-hava-tuketimi/">Pnömatik Silindir Hesaplama: Kuvvet, Yük Oranı ve Hava Tüketimi</a></li><li><a href="../kilavuz-matkap-capi-metrik-dis-olculeri/">Kılavuz Matkap Çapı Hesaplama ve Metrik Diş Ölçüleri Tablosu</a></li></ul></article><nav class="btoc" aria-label="Bu sayfadaki başlıklar"><b>Bu sayfada</b><ul><li class="t2"><a href="#b-celik-isimleri-neden-bu-kadar-karisik">Çelik isimleri neden bu kadar karışık?</a></li><li class="t3"><a href="#b-hangi-ise-hangi-celik">Hangi işe hangi çelik?</a></li><li class="t3"><a href="#b-kaynak-edilebilir-mi">Kaynak edilebilir mi?</a></li><li class="t3"><a href="#b-sertlikten-dayanim-tahmini">Sertlikten dayanım tahmini</a></li><li class="t3"><a href="#b-sik-yapilan-hatalar">Sık yapılan hatalar</a></li><li class="t2"><a href="#b-ilgili-hesap-araclari">İlgili hesap araçları</a></li></ul></nav></section>
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../">Hesap araçları</a> · <a href="../konu-ozetleri/">Konu özetleri</a> · <a href="../ornekler/">Örnek sorular</a> · <a href="../sinavlar/">Sınavlar</a> · <a href="../tablolar/">Tablolar</a></nav><a href="../hakkinda/">Hakkında</a> · <a href="../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../",START="celik",ADSLOT='';</script><script defer src="../temel.js?v=fb112c2acc"></script><script defer src="../kisa.js?v=47185ab442"></script><script defer src="../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../",START="celik",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const STEELS=[
+['S235JR','1.0038','St 37-2','A36 (yakın)','Genel yapı çeliği',360,235,'EN 10025-2, t ≤ 16 mm'],
+['S275JR','1.0044','St 44-2','—','Genel yapı çeliği',410,275,'EN 10025-2, t ≤ 16 mm'],
+['S355J2','1.0577','St 52-3','A572 Gr.50 (yakın)','Genel yapı çeliği',470,355,'EN 10025-2, t ≤ 16 mm'],
+['E295','1.0050','St 50-2','—','Makine yapım çeliği',470,295,'EN 10025-2, t ≤ 16 mm'],
+['E335','1.0060','St 60-2','—','Makine yapım çeliği',570,335,'EN 10025-2, t ≤ 16 mm'],
+['E360','1.0070','St 70-2','—','Makine yapım çeliği',670,360,'EN 10025-2, t ≤ 16 mm'],
+['C22E','1.1151','Ck 22','1020','Islah çeliği',410,240,'normalize (+N), d ≤ 16 mm'],
+['C35E','1.1181','Ck 35','1035','Islah çeliği',520,270,'normalize (+N), d ≤ 16 mm'],
+['C45E','1.1191','Ck 45','1045','Islah çeliği',620,340,'normalize (+N), d ≤ 16 mm'],
+['C60E','1.1221','Ck 60','1060','Islah çeliği',710,380,'normalize (+N), d ≤ 16 mm'],
+['41Cr4','1.7035','41 Cr 4','5140','Alaşımlı ıslah çeliği',900,660,'ıslah (+QT), 16 < d ≤ 40 mm'],
+['42CrMo4','1.7225','42 CrMo 4','4140','Alaşımlı ıslah çeliği',1000,750,'ıslah (+QT), 16 < d ≤ 40 mm'],
+['34CrNiMo6','1.6582','34 CrNiMo 6','4340','Alaşımlı ıslah çeliği',1100,900,'ıslah (+QT), 16 < d ≤ 40 mm'],
+['51CrV4','1.8159','50 CrV 4','6150','Yay / ıslah çeliği',1000,800,'ıslah (+QT), 16 < d ≤ 40 mm'],
+['C15E','1.1141','Ck 15','1015','Sementasyon çeliği',null,null,'yüzey sertleştirme; çekirdek değeri işleme bağlı'],
+['16MnCr5','1.7131','16 MnCr 5','5115','Sementasyon çeliği',null,null,'dişli, mil; sementasyon sonrası yüzey ~60 HRC'],
+['20MnCr5','1.7147','20 MnCr 5','5120','Sementasyon çeliği',null,null,'dişli; sementasyon'],
+['100Cr6','1.3505','100 Cr 6','52100','Rulman çeliği',null,null,'sertleştirilmiş ~60–64 HRC'],
+['11SMnPb30','1.0718','9 SMnPb 28','12L14','Otomat çeliği',null,null,'talaşlı işlemeye uygun'],
+['X5CrNi18-10','1.4301','X 5 CrNi 18 9 (V2A)','304','Paslanmaz (östenitik)',520,210,'EN 10088, tavlı'],
+['X5CrNiMo17-12-2','1.4401','X 5 CrNiMo 17 12 2 (V4A)','316','Paslanmaz (östenitik)',520,220,'EN 10088, tavlı'],
+['X2CrNiMo17-12-2','1.4404','X 2 CrNiMo 17 13 2','316L','Paslanmaz (östenitik)',520,220,'EN 10088, tavlı'],
+['X20Cr13','1.4021','X 20 Cr 13','420','Paslanmaz (martensitik)',700,500,'ıslah (+QT700)'],
+['EN-GJL-250','0.6025','GG-25','ASTM A48 Class 40','Lamel grafitli dökme demir',250,null,'kırılgan; akma sınırı yok'],
+['EN-GJS-400-15','0.7040','GGG-40','ASTM A536 60-40-18','Küresel grafitli dökme demir',400,250,'sünek dökme demir']];
+const stLab=s=>`${s[0]} (${s[2]} · ${s[3]})`;
+TOOLS.push({id:'celik',slug:'celik-muadilleri-tablosu',name:'Çelik muadilleri',course:6,
+title:'Çelik Muadilleri Tablosu: EN, DIN (St37, Ck45), AISI ve Malzeme No',
+desc:'S235–St37, C45E–Ck45–1045, 42CrMo4–4140 gibi karşılıklar, malzeme numarası ve dayanım değerleri.',
+intro:'Listeden çeliği seç; yeni EN adı, malzeme numarası, eski DIN adı, AISI/SAE karşılığı ve tipik en küçük dayanım değerleri görünür. Tüm liste aşağıdaki tabloda.',
+icon:'<path d="M8 36V12h10l6 10 6-10h10v24" fill="none" stroke="var(--co)" stroke-width="3"/>',
+groups:[['Malzeme',[F('st','Çelik','',stLab(STEELS[8]),STEELS.map(stLab))]]],
+calc(v){const s=STEELS.find(z=>stLab(z)===v.st)||STEELS[8];const kp=[['Akma dayanımı, Re (min.)',s[6]==null?NaN:s[6],'MPa',0],['Emniyetli statik gerilme (n = 2, Re/2)',s[6]==null?NaN:s[6]/2,'MPa',0]].filter(k=>!isNaN(k[1]));
+return {main:[s[5]==null?`${s[0]}: dayanım ısıl işleme bağlı`:`${s[0]} çekme dayanımı (min.)`,s[5]==null?'—':s[5],s[5]==null?'':'MPa',0],kpis:kp,
+steps:[`EN adı: ${s[0]} (malzeme no ${s[1]})`,`Eski DIN adı: ${s[2]}`,`AISI/SAE karşılığı: ${s[3]}`,`Grup: ${s[4]}`,`Değerlerin geçerli olduğu durum: ${s[7]}`],
+warn:'Muadiller yakın karşılıklardır; kimyasal bileşim ve garanti edilen değerler standartlar arasında birebir aynı değildir. Kritik parçada ilgili standarda ve malzeme sertifikasına bak.',
+table:{head:['EN adı','Malz. no','Eski DIN','AISI/SAE','Grup','Rm min [MPa]','Re min [MPa]'],rows:STEELS.map(z=>[z[0],z[1],z[2],z[3],z[4],z[5]==null?'—':z[5],z[6]==null?'—':z[6]])}}},
+theory:''});
+NEDEN.celik=[['EN adı','Yürürlükteki Avrupa adı; malzeme numarası aynı çeliği sayıyla gösterir.'],['Eski DIN','Atölyede ve eski kitaplarda hâlâ kullanılan ad.'],['AISI/SAE','Amerikan karşılığı; bileşim yakındır ama birebir aynı değildir.'],['Grup','Çeliğin hangi ısıl işleme uygun olduğunu söyler.'],['Değerlerin geçerli','Dayanım, ısıl işlem durumuna ve kalınlığa göre değişir; değeri bu koşulla birlikte kullan.']];
+}</script><script defer src="../ortak.js?v=c35c28a2fb"></script><script defer src="../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

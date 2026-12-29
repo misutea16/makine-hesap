@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,49 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../isi-transferi-konu-ozeti-sozel-test/">Isı Transferi Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/uc-katmanli-dis-duvar-ve-yalitim-duvar/">← Üç katmanlı dış duvar ve yalıtım</a><a class="btn" href="../../ornekler/kuresel-kabin-yalitimi-ve-kritik-yaricap-duvar/">Küresel kabın yalıtımı ve kritik yarıçap →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-duvar-6",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-duvar-6",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const sT=(x,y,s,a='middle',b)=>`<text x="${x}" y="${y}" text-anchor="${a}"${b?' font-weight="600"':''}>${String(s).replace(/_([\p{L}\d]+)/gu,'<tspan dy="4" font-size="10">$1</tspan><tspan dy="-4">\u200b</tspan>')}</text>`;
+const sP=(d,c='var(--co)',w=2.5,f='none',da)=>`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"${da?` stroke-dasharray="${da}"`:''}/>`;
+const sL=(x1,y1,x2,y2,c='var(--ink)',w=2,da)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}"${da?` stroke-dasharray="${da}"`:''}/>`;
+const sR=(x,y,w,h,f='var(--l1)',c='var(--co)',rx=0,sw=2)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${f}" stroke="${c}" stroke-width="${sw}"/>`;
+const sAr=(x1,y1,x2,y2,c='var(--hot)',w=2.5)=>{const a=Math.atan2(y2-y1,x2-x1),h=8;return sL(x1,y1,x2,y2,c,w)+`<path d="M${x2},${y2}L${(x2-h*Math.cos(a-.45)).toFixed(1)},${(y2-h*Math.sin(a-.45)).toFixed(1)}L${(x2-h*Math.cos(a+.45)).toFixed(1)},${(y2-h*Math.sin(a+.45)).toFixed(1)}Z" fill="${c}"/>`};
+const cyl=(x,lab,py,iv,ev,spark,arrow)=>`<g transform="translate(${x},20)">${sR(10,30,90,120,'var(--l1)','var(--ink)',4)}${sR(18,py,74,26,'var(--l2)','var(--co)',3)}${sL(55,py+26,55,py+70,'var(--co)',4)}${sP(`M25 30L${iv?32:25} ${iv?42:30}`,'var(--co)',3)}${sP(`M85 30L${ev?78:85} ${ev?42:30}`,'var(--hot)',3)}${sR(20,22,14,8,'var(--co)','var(--co)')}${sR(76,22,14,8,'var(--hot)','var(--hot)')}${spark?`<path d="M55 30l-5 10h8l-5 10" stroke="var(--hot)" stroke-width="2" fill="none"/>`:''}${arrow?sAr(110,arrow[0],110,arrow[1],'var(--ink)',2):''}${sT(55,195,lab,'middle',1)}</g>`;
+TOOLS.push({id:'duvar',slug:'isil-direnc-yalitim-hesabi',name:'Isıl direnç',course:1,
+title:'Isıl Direnç ve Yalıtım Hesabı',
+desc:'Çok katmanlı düzlem duvar ve boru yalıtımında ısı kaybı ve ara yüzey sıcaklıkları.',
+intro:'Katmanları ve iki taraftaki akışkan koşullarını gir; ısıl direnç ağıyla ısı kaybı, her katmandaki sıcaklık ve borular için kritik yalıtım yarıçapı hesaplanır.',
+icon:'<rect x="8" y="8" width="10" height="36" fill="var(--l1)"/><rect x="18" y="8" width="14" height="36" fill="var(--l2)"/><rect x="32" y="8" width="10" height="36" fill="var(--l3)"/><path d="M4 12 18 20 32 34 46 40" fill="none" stroke="var(--hot)" stroke-width="2.5"/>',
+groups:[['Geometri',[F('geo','Geometri','','Düzlem duvar',['Düzlem duvar','Silindir (boru)','Küre']),F('Aw','Duvar alanı, A','m²',10),F('r1','İç yarıçap, r₁','mm',25),F('Lc','Boru uzunluğu','m',1),F('nl','Katman sayısı','','2',['1','2','3'])]],['Katmanlar (içten dışa)',[F('t1','1. katman kalınlığı','mm',200),F('k1','1. katman k','W/mK',.72),F('t2','2. katman kalınlığı','mm',50),F('k2','2. katman k','W/mK',.04),F('t3','3. katman kalınlığı','mm',20),F('k3','3. katman k','W/mK',.17)]],['Akışkanlar',[F('Ti','İç ortam sıcaklığı','°C',22),F('hi','İç taşınım katsayısı, hᵢ','W/m²K',10),F('To','Dış ortam sıcaklığı','°C',-5),F('ho','Dış taşınım katsayısı, hₒ','W/m²K',25)]]],
+show(v,k){const cyl=v.geo!=='Düzlem duvar',n=+v.nl;if(k==='Aw')return !cyl;if(k==='r1')return cyl;if(k==='Lc')return v.geo==='Silindir (boru)';if(k==='t2'||k==='k2')return n>=2;if(k==='t3'||k==='k3')return n>=3;return true},
+pos:['Aw','r1','Lc','t1','k1','t2','k2','t3','k3','hi','ho'],
+calc(v){const cyl=v.geo!=='Düzlem duvar',n=+v.nl,L=[[v.t1,v.k1],[v.t2,v.k2],[v.t3,v.k3]].slice(0,n);let Rs=[],names=[],r=v.r1/1000,rs=[r];
+const sph=v.geo==='Küre';if(sph){Rs.push(1/(v.hi*4*Math.PI*r*r));names.push('İç taşınım');L.forEach(([t,k],i)=>{const r2=r+t/1000;Rs.push((r2-r)/(4*Math.PI*k*r*r2));names.push(`${i+1}. katman`);r=r2;rs.push(r)});Rs.push(1/(v.ho*4*Math.PI*r*r));names.push('Dış taşınım')}
+else if(cyl){Rs.push(1/(v.hi*2*Math.PI*r*v.Lc));names.push('İç taşınım');L.forEach(([t,k],i)=>{const r2=r+t/1000;Rs.push(Math.log(r2/r)/(2*Math.PI*k*v.Lc));names.push(`${i+1}. katman`);r=r2;rs.push(r)});Rs.push(1/(v.ho*2*Math.PI*r*v.Lc));names.push('Dış taşınım')}
+else{Rs.push(1/(v.hi*v.Aw));names.push('İç taşınım');L.forEach(([t,k],i)=>{Rs.push(t/1000/(k*v.Aw));names.push(`${i+1}. katman`)});Rs.push(1/(v.ho*v.Aw));names.push('Dış taşınım')}
+const Rt=Rs.reduce((a,b)=>a+b,0),q=(v.Ti-v.To)/Rt,T=[v.Ti];Rs.forEach(R=>T.push(T[T.length-1]-q*R));
+const kl=L[n-1][1],rcr=(sph?2:1)*kl/v.ho*1000,Uval=cyl?NaN:1/(Rt*v.Aw);
+const kp=[['Toplam ısıl direnç',Rt,'K/W',5],['İç yüzey sıcaklığı',T[1],'°C',2],['Dış yüzey sıcaklığı',T[T.length-2],'°C',2]];
+if(!cyl)kp.push(['U değeri (toplam)',Uval,'W/m²K',3],['Isı akısı, q/A',q/v.Aw,'W/m²',2]);else kp.push(...(sph?[]:[['Birim boydaki kayıp',q/v.Lc,'W/m',2]]),['Kritik yalıtım yarıçapı',rcr,'mm',1,`dış yarıçap ${fmt(r*1000,1)} mm`]);
+for(let i=1;i<n;i++)kp.push([`${i}-${i+1}. katman ara yüzeyi`,T[i+1],'°C',2]);
+return {main:[cyl?'Isı kaybı':'Isı akışı',q,'W',2],kpis:kp,
+warn:cyl&&r*1000<rcr?`Dış yarıçap (${fmt(r*1000,1)} mm) kritik yarıçaptan (${fmt(rcr,1)} mm) küçük: bu durumda yalıtımı kalınlaştırmak ısı kaybını ARTIRIR.`:'',
+steps:[...Rs.map((R,i)=>`${names[i]}: R = ${i===0||i===Rs.length-1?(sph?'1/(h·4πr²)':cyl?'1/(h·2πrL)':'1/(h·A)'):(sph?'(r₂ − r₁)/(4πk·r₁r₂)':cyl?'ln(r₂/r₁)/(2πkL)':'L/(k·A)')} = ${sig(R,4)} K/W`),`Toplam direnç: R_toplam = ${sig(Rt,5)} K/W`,`Isı kaybı: q = (Tᵢ − Tₒ)/R_toplam = (${sig(v.Ti)} − (${sig(v.To)}))/${sig(Rt,5)} = ${fmt(q,2)} W`,`Ara yüzey sıcaklıkları: T(n+1) = T(n) − q·R(n) → ${T.slice(1,-1).map(t=>fmt(t,2)+' °C').join(' ; ')}`,...(cyl?[`Kritik yalıtım yarıçapı: r_kr = ${sph?'2k/hₒ':'k/hₒ'} = ${sph?'2·':''}${sig(kl)}/${sig(v.ho)} = ${fmt(rcr,1)} mm`]:[])],
+cap:cyl?'Boru et kalınlığı boyunca sıcaklık profili (katmanlarda logaritmik). Kesikli çizgiler akışkan sıcaklıkları.':'Duvar boyunca sıcaklık profili. Kesikli çizgiler iç ve dış ortam sıcaklıkları.',
+draw(W,H){const m={l:46,r:16,t:30,b:40},x0=m.l,x1=W-m.r,y0=H-m.b,y1=m.t,gap=Math.min(70,(x1-x0)*.14);let tot,pos=[0],xs;
+if(cyl){pos=rs.map(rr=>rr-rs[0])}else{L.forEach(([t])=>pos.push(pos[pos.length-1]+t/1000))}tot=pos[pos.length-1];const X=p=>x0+gap+p/tot*(x1-x0-2*gap);
+const lo=Math.min(v.Ti,v.To),hi=Math.max(v.Ti,v.To),pd=(hi-lo)*.1||1,Y=t=>ax(t,lo-pd,hi+pd,y0,y1);let s='';const fills=['var(--l1)','var(--l2)','var(--l3)'];
+L.forEach((l,i)=>{s+=`<rect x="${X(pos[i])}" y="${y1}" width="${X(pos[i+1])-X(pos[i])}" height="${y0-y1}" fill="${fills[i]}"/>`;const cx=(X(pos[i])+X(pos[i+1]))/2;if(X(pos[i+1])-X(pos[i])>50)s+=lbl(cx,y0+16,`k = ${sig(l[1],3)}`,'middle')});
+for(const t of nice(lo-pd,hi+pd,5))s+=`<line x1="${x0}" x2="${x1}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)" stroke-opacity=".7"/>`+lbl(x0-6,Y(t)+4,String(t),'end');
+s+=`<line x1="${x0}" x2="${X(0)}" y1="${Y(v.Ti)}" y2="${Y(v.Ti)}" stroke="var(--hot)" stroke-dasharray="5 4" stroke-width="2"/><line x1="${X(tot)}" x2="${x1}" y1="${Y(v.To)}" y2="${Y(v.To)}" stroke="var(--hot)" stroke-dasharray="5 4" stroke-width="2"/>`;
+const pts=[[X(0),Y(T[1])]];L.forEach((l,i)=>{const N=cyl?24:1;for(let j=1;j<=N;j++){const f=j/N;let p,t;if(cyl){const ra=rs[i],rb=rs[i+1],rr=ra+(rb-ra)*f;p=rr-rs[0];t=T[i+1]+(T[i+2]-T[i+1])*Math.log(rr/ra)/Math.log(rb/ra)}else{p=pos[i]+(pos[i+1]-pos[i])*f;t=T[i+1]+(T[i+2]-T[i+1])*f}pts.push([X(p),Y(t)])}});
+s+=`<path d="M${X(0)},${Y(v.Ti)}L${pathOf(pts).slice(1)}L${x1},${Y(v.To)}" fill="none" stroke="var(--hot)" stroke-width="3"/>`;
+for(let i=1;i<T.length-1;i++){const xx=X(pos[i-1]);s+=`<circle cx="${xx}" cy="${Y(T[i])}" r="4.5" fill="var(--hot)" stroke="var(--bg)" stroke-width="2"/>`}
+s+=lbl(x0+2,Y(v.Ti)-8,`${fmt(v.Ti,1)} °C`,'start','var(--ink)')+lbl(x1-2,Y(v.To)-8,`${fmt(v.To,1)} °C`,'end','var(--ink)');
+return s+lbl(x0+gap,H-4,cyl?'iç yüzey':'iç')+lbl(x1-gap,H-4,cyl?'dış yüzey':'dış','end')+lbl(x0-6,y1-14,'°C','end')}};},
+theory:''});
+EX.duvar=[];EX.duvar[5]={"t":"Yalıtımlı buhar borusu ve kritik yarıçap","v":{"geo":"Silindir (boru)","r1":26,"Lc":2,"nl":"2","t1":4,"k1":45,"t2":40,"k2":0.04,"Ti":180,"hi":120,"To":20,"ho":10}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

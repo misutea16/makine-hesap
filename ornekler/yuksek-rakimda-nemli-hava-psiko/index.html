@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,33 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../termodinamik-konu-ozeti-sozel-test/">Termodinamik Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/siniftaki-havanin-ozellikleri-psiko/">← Sınıftaki havanın özellikleri</a><a class="btn" href="../../ornekler/nemli-hava-ozellikler-ve-yogusma-kontrolu-psiko/">Nemli hava: özellikler ve yoğuşma kontrolü →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-psiko-2",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-psiko-2",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const axisSvg=(W,H,xl,xh,yl,yh,xt,yt,opt={})=>{const noX=opt.noX;const m={l:58,r:20,t:24,b:40},x0=m.l,x1=W-m.r,y0=H-m.b,y1=m.t,lx=opt.lx,ly=opt.ly,X=z=>ax(z,xl,xh,x0,x1,lx),Y=z=>ax(z,yl,yh,y0,y1,ly);let o='';
+if(lx){for(const e of decades(xl,xh))o+=`<line x1="${X(10**e)}" x2="${X(10**e)}" y1="${y1}" y2="${y0}" stroke="var(--line)"/>`+lbl(X(10**e),y0+18,'10'+sup(e),'middle')}else for(const t of nice(xl,xh,6))o+=`<line x1="${X(t)}" x2="${X(t)}" y1="${y1}" y2="${y0}" stroke="var(--line)"/>`+(noX?'':lbl(X(t),y0+18,fmt(t,t%1?1:0),'middle'));
+if(ly){for(const e of decades(yl,yh))o+=`<line x1="${x0}" x2="${x1}" y1="${Y(10**e)}" y2="${Y(10**e)}" stroke="var(--line)"/>`+lbl(x0-6,Y(10**e)+4,'10'+sup(e),'end')}else for(const t of nice(yl,yh,5))o+=`<line x1="${x0}" x2="${x1}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/>`+lbl(x0-6,Y(t)+4,fmt(t,t%1?1:0),'end');
+o+=lbl((x0+x1)/2,H-4,xt,'middle')+lbl(x0+6,y1-8,yt,'start');return {o,X,Y,x0,x1,y0,y1}};
+function psyW(T,P,phi){const Pv=phi*psat(T+273.15)*1000;return {Pv,w:.622*Pv/(P-Pv)}}
+function psyWb(T,P,w){let lo=-30,hi=T;for(let i=0;i<80;i++){const Tw=(lo+hi)/2,ws=.622*psat(Tw+273.15)*1000/(P-psat(Tw+273.15)*1000),wc=((2501-2.326*Tw)*ws-1.006*(T-Tw))/(2501+1.86*T-4.186*Tw);if(wc>w)hi=Tw;else lo=Tw}return (lo+hi)/2}
+const yt=(T,x,y,s,a='middle')=>T(x,y,s,a);
+TOOLS.push({id:'psiko',slug:'psikrometri-nemli-hava-hesabi',name:'Psikrometri',course:2,
+title:'Psikrometri: Nemli Hava Özellikleri',
+desc:'Kuru termometre sıcaklığı ve bağıl nemden özgül nem, buhar kısmi basıncı, çiy noktası, yaş termometre sıcaklığı, entalpi ve özgül hacim; psikrometrik diyagram.',
+intro:'Hava sıcaklığını, bağıl nemi ve basıncı gir. Nemli havanın bütün özellikleri hesaplanır ve durum noktası psikrometrik diyagramda gösterilir.',
+icon:'<path d="M26 6C18 18 14 26 14 32a12 12 0 0 0 24 0c0-6-4-14-12-26z" fill="var(--l1)" stroke="var(--co)" stroke-width="2.5"/>',
+groups:[['Hava',[F('T','Kuru termometre sıcaklığı, T','°C',25),F('phi','Bağıl nem, φ','%',60),F('P','Toplam basınç, P','kPa',101.325)]]],
+pos:['P'],
+calc(v){if(v.phi<0||v.phi>100)return {err:'Bağıl nem 0–100 % arasında olmalı.'};if(v.T<0.01||v.T>95)return {err:'Sıcaklık 0,01–95 °C aralığında olmalı.'};const phi=v.phi/100,Ps=psat(v.T+273.15)*1000,{Pv,w}=psyW(v.T,v.P,phi);if(Pv>=v.P)return {err:'Buhar basıncı toplam basıncı aşıyor.'};const h=1.005*v.T+w*(2501+1.82*v.T),vv=.287*(v.T+273.15)/(v.P-Pv),Tdp=Pv>.6117?tsat(Pv/1000)-273.15:NaN,Twb=psyWb(v.T,v.P,w);
+return {main:['Özgül nem, ω',w*1000,'g/kg kuru hava',2],tag:`Çiy noktası ${fmt(Tdp,1)} °C · yaş termometre ${fmt(Twb,1)} °C`,
+kpis:[['Buhar kısmi basıncı, P_v',Pv,'kPa',4],['Doyma basıncı, P_d',Ps,'kPa',4],['Çiy noktası sıcaklığı, T_çn',Tdp,'°C',2],['Yaş termometre sıcaklığı, T_yt',Twb,'°C',2],['Entalpi, h',h,'kJ/kg kuru hava',2],['Özgül hacim, v',vv,'m³/kg kuru hava',4],['Kuru hava yoğunluğu',1/vv,'kg/m³',4]],warn:'',
+steps:[`Doyma basıncı (T = ${sig(v.T)} °C): P_d = ${fmt(Ps,4)} kPa`,`Buhar kısmi basıncı: P_v = φ·P_d = ${fmt(phi,3)}·${fmt(Ps,4)} = ${fmt(Pv,4)} kPa`,`Özgül nem: ω = 0,622·P_v/(P − P_v) = 0,622·${fmt(Pv,4)}/(${sig(v.P)} − ${fmt(Pv,4)}) = ${fmt(w,5)} kg/kg`,`Entalpi: h = 1,005·T + ω·(2501 + 1,82·T) = ${fmt(h,2)} kJ/kg kuru hava`,`Özgül hacim: v = R_a·T/(P − P_v) = 0,287·${fmt(v.T+273.15,2)}/(${sig(v.P)} − ${fmt(Pv,4)}) = ${fmt(vv,4)} m³/kg`,`Çiy noktası: P_v basıncındaki doyma sıcaklığı → T_çn = ${fmt(Tdp,2)} °C`,`Yaş termometre: ω = [(2501 − 2,326T_yt)·ω_d,yt − 1,006(T − T_yt)]/(2501 + 1,86T − 4,186T_yt) denklemi iterasyonla → T_yt = ${fmt(Twb,2)} °C`],
+cap:'Psikrometrik diyagram: yatay eksen kuru termometre sıcaklığı, düşey eksen özgül nem; eğriler sabit bağıl nem (en üstteki doyma eğrisi φ = %100). Turuncu nokta hava durumu, kesikli çizgi çiy noktasına soğutma.',
+draw(W,H){const Tmax=Math.max(45,v.T+5),wmax=Math.max(30,w*1000*1.25),g=axisSvg(W,H,0,Tmax,0,wmax,'kuru termometre sıcaklığı T [°C]','ω [g/kg]'),{X,Y}=g;let o=g.o;for(const f of [.1,.2,.3,.4,.5,.6,.7,.8,.9,1]){const lab=[.2,.4,.6,.8,1].some(z=>Math.abs(z-f)<1e-9);const p=[];for(let T=.5;T<=Tmax;T+=.5){const ww=psyW(T,v.P,f).w*1000;if(ww>wmax*1.02)break;p.push([X(T),Y(ww)])}o+=`<path d="${pathOf(p)}" fill="none" stroke="${f===1?'var(--co)':'var(--mut)'}" stroke-width="${f===1?2.5:1}"/>`;const e=p[p.length-1];if(e&&lab)o+=lbl(e[0]-2,e[1]-4,`%${Math.round(f*100)}`,'end',f===1?'var(--co)':undefined)}
+if(isFinite(Tdp))o+=`<line x1="${X(v.T)}" y1="${Y(w*1000)}" x2="${X(Math.max(0,Tdp))}" y2="${Y(w*1000)}" stroke="var(--hot)" stroke-dasharray="5 4" stroke-width="1.6"/>`+lbl(X(Math.max(0,Tdp))-4,Y(w*1000)-6,`çiy ${fmt(Tdp,1)} °C`,'end','var(--hot)');return o+dot(X(v.T),Y(w*1000))+lbl(X(v.T)+12,Y(w*1000)+16,`${fmt(v.T,1)} °C, %${fmt(v.phi,0)}, ω = ${fmt(w*1000,1)} g/kg`,'start','var(--ink)')}}},
+theory:''});
+NEDEN.psiko=[['Entalpi','Nemli havanın entalpisi, kuru havanın ve içindeki su buharının entalpilerinin toplamıdır; 1 kg kuru hava başına yazılır.'],['Özgül hacim','Kuru hava kendi kısmi basıncı (P − P_v) altında ideal gaz kabul edilir.']];
+EX.psiko=[];EX.psiko[1]={"t":"Yüksek rakımda nemli hava","v":{"T":32,"phi":40,"P":85}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

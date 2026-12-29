@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,24 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../imalat-yontemleri-konu-ozeti-sozel-test/">İmalat Yöntemleri Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/dis-cap-tornalamada-isleme-suresi-talasli/">← Dış çap tornalamada işleme süresi</a><a class="btn" href="../../ornekler/ark-kaynaginda-elektrot-capi-akim-ve-isi-girdisi-arkkaynak/">Ark kaynağında elektrot çapı, akım ve ısı girdisi →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-talasli-4",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-talasli-4",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const STDRPM=s=>String(s).split(/[;,\s]+/).map(Number).filter(x=>x>0).sort((a,b)=>a-b);
+TOOLS.push({id:'talasli',slug:'talasli-imalat-devir-isleme-suresi',name:'Devir ve işleme süresi',course:8,
+title:'Talaşlı İmalat: Devir Sayısı, Standart Devir Seçimi ve İşleme Süresi',
+desc:'Tornalama ve delmede kesme hızından devir sayısı, tezgâhtaki standart devir seçimi, esas işleme süresi ve talaş kaldırma hızı.',
+intro:'Kesme hızını, çapı, ilerlemeyi ve işlenecek boyu gir. Devir sayısı n = 1000·V/(π·D) ile bulunur, tezgâhın standart devirlerinden uygun olan seçilir ve işleme süresi T = L·i/(f·n) hesaplanır.',
+icon:'<rect x="6" y="20" width="26" height="12" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M34 26h12M40 20l6 6-6 6" stroke="var(--hot)" stroke-width="3" fill="none"/>',
+groups:[['İşlem',[F('op','İşlem','','Delme',['Delme','Tornalama (dış çap)']),F('D','Çap, D (matkap ya da iş parçası)','mm',10),F('Vc','Kesme hızı, V','m/dk',20),F('f','İlerleme, f','mm/dev',0.1),F('ap','Talaş derinliği, a_p','mm',1.5)]],['Boy ve tezgâh',[F('L','İşlenecek boy (parça kalınlığı)','mm',15),F('lg','Giriş payı','mm',3),F('lc','Çıkış payı','mm',3),F('i','Paso sayısı, i','',1),F('rpm','Tezgâhın standart devirleri','dev/dk','500, 1200, 2000, 3000',null)]]],
+txt:['rpm'],show(v,k){if(k==='ap')return v.op!=='Delme';return true},
+calc(v){const n=1000*v.Vc/(Math.PI*v.D),L=v.L+v.lg+v.lc,S=STDRPM(v.rpm);if(!(n>0&&v.f>0))return {err:'Çap, hız ve ilerleme pozitif olmalı.'};let ns=S.filter(x=>x<=n).pop();const alt=!ns;if(alt)ns=S[0]||n;if(!S.length)ns=n;const Vr=Math.PI*v.D*ns/1000,T=L*v.i/(v.f*ns),mrr=v.op==='Delme'?Math.PI*v.D**2/4*v.f*ns/1000:Vr*v.f*v.ap;
+return {main:['Esas işleme süresi, T_h',T,'dk',3],kpis:[['Hesaplanan devir, n',n,'dev/dk',1],['Seçilen standart devir',ns,'dev/dk',0],['Gerçek kesme hızı',Vr,'m/dk',2],['Toplam kesme boyu, L',L,'mm',1],['Talaş kaldırma hızı',mrr,'cm³/dk',3]],
+warn:alt?'Hesaplanan devir, listedeki en küçük devirden de küçük. En küçük devir seçildi; kesme hızı önerilenden yüksek olur.':'',
+steps:[`Devir: n = 1000·V/(π·D) = 1000·${sig(v.Vc)}/(π·${sig(v.D)}) = ${fmt(n,1)} dev/dk`,`Standart devir: hesaplanan değeri aşmayan en yakın devir seçilir → ${ns} dev/dk. Daha yüksek devir kesme hızını önerilenin üstüne çıkarır, takım ömrü hızla düşer.`,`Gerçek kesme hızı: V = π·D·n/1000 = ${fmt(Vr,2)} m/dk`,`Kesme boyu: L = ${sig(v.L)} + ${sig(v.lg)} + ${sig(v.lc)} = ${fmt(L,1)} mm`,`İşleme süresi: T_h = L·i/(f·n) = ${fmt(L,1)}·${sig(v.i)}/(${sig(v.f)}·${ns}) = ${fmt(T,3)} dk (${fmt(T*60,1)} s)`]}},
+theory:''});
+NEDEN.talasli=[['Devir','Kesme hızı çevre hızıdır; çap küçüldükçe aynı hız için devir artar.'],['Standart devir','Tezgâhta her devir yoktur; takımı korumak için hesaplananın altındaki en büyük devir seçilir.'],['Gerçek kesme hızı','Seçilen devirle hız yeniden hesaplanır; takım ömrü bu değere göre değerlendirilir.'],['Kesme boyu','Takımın parçaya girmesi ve çıkması için boşta gittiği yol da eklenir.'],['İşleme süresi','Yol, ilerleme hızına (f·n) bölünür.']];
+EX.talasli=[];EX.talasli[3]={"t":"Matkapla delik delme süresi","v":{"op":"Delme","D":12,"Vc":25,"f":0.15,"ap":1.5,"L":30,"lg":3,"lc":3,"i":1,"rpm":"355, 500, 710, 1000"}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,34 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <nav class="pn"><a class="btn" href="../../ornekler/cramer-kuraliyla-3-3-denklem-sistemi-linsis/">← Cramer kuralıyla 3×3 denklem sistemi</a><a class="btn" href="../../ornekler/gerilme-tansorunden-asal-gerilmeler-ozdeger-problemi-ozdeger/">Gerilme tansöründen asal gerilmeler (özdeğer problemi) →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-linsis-3",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-linsis-3",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const nP=s=>+String(s).trim().replace(',','.');
+const parseList=s=>String(s).trim().split(/[;\s]+/).filter(Boolean).map(nP);
+const parseMat=s=>String(s).trim().split(/[;\n]+/).map(r=>r.trim()).filter(Boolean).map(r=>r.split(/\s+/).map(nP));
+const nz=(x,d=6)=>{if(!isFinite(x))return '—';if(Math.abs(x)<1e-12)return '0';const s=sig(x,d);return /[e×]/.test(s)||!s.includes(',')?s:s.replace(/0+$/,'').replace(/,$/,'')};
+const fmtV=(a,d=4)=>'['+a.map(x=>nz(x,d)).join(' ; ')+']';
+const gauss=(A0,b0)=>{const n=A0.length,A=A0.map((r,i)=>[...r,b0[i]]);let det=1;for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;if(Math.abs(A[p][c])<1e-12)return {det:0};if(p!==c){[A[p],A[c]]=[A[c],A[p]];det=-det}det*=A[c][c];for(let r=c+1;r<n;r++){const f=A[r][c]/A[c][c];for(let k=c;k<=n;k++)A[r][k]-=f*A[c][k]}}const x=Array(n).fill(0);for(let r=n-1;r>=0;r--){let s=A[r][n];for(let k=r+1;k<n;k++)s-=A[r][k]*x[k];x[r]=s/A[r][r]}return {x,det}};
+const detM=A=>{const n=A.length;if(!n)return 1;const r=gauss(A,Array(n).fill(0));return r.det};
+const invM=A=>{const n=A.length;const cols=[];for(let j=0;j<n;j++){const e=Array(n).fill(0);e[j]=1;const r=gauss(A,e);if(!r.x)return null;cols.push(r.x)}return A.map((_,i)=>cols.map(c=>c[i]))};
+const rankM=A0=>{const A=A0.map(r=>[...r]),n=A.length,m=A[0].length;let rk=0;for(let c=0;c<m&&rk<n;c++){let p=rk;for(let r=rk+1;r<n;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;if(Math.abs(A[p][c])<1e-10)continue;[A[p],A[rk]]=[A[rk],A[p]];for(let r=0;r<n;r++)if(r!==rk){const f=A[r][c]/A[rk][c];for(let k=c;k<m;k++)A[r][k]-=f*A[rk][k]}rk++}return rk};
+const matTab=(M,d=4)=>({head:['']. concat(M[0].map((_,j)=>`${j+1}. sütun`)),rows:M.map((r,i)=>[`${i+1}. satır`].concat(r.map(x=>sig(x,d))))});
+TOOLS.push({id:'linsis',slug:'lineer-denklem-sistemi-determinant-ters-matris',name:'Lineer denklem sistemi',course:10,
+title:'Lineer Denklem Sistemi, Determinant ve Ters Matris (Gauss Yok Etme)',
+desc:'Ax = b sisteminin Gauss yok etme yöntemiyle çözümü; determinant, rank, ters matris ve 3×3’e kadar Cramer kuralı.',
+intro:'Katsayı matrisini satırları noktalı virgülle, elemanları boşlukla ayırarak yaz. Sağ taraf vektörünü de noktalı virgülle gir. Örnek: 2 1 -1; -3 -1 2; -2 1 2',
+icon:'<text x="4" y="32" font-size="22" font-weight="700" fill="var(--co)">[A]</text><text x="30" y="32" font-size="18" fill="var(--hot)">x</text>',
+groups:[['Sistem',[F('A','Katsayı matrisi A','','2 1 -1; -3 -1 2; -2 1 2',null),F('b','Sağ taraf b','','8; -11; -3',null)]]],txt:['A','b'],
+calc(v){const A=parseMat(v.A),b=parseList(v.b),n=A.length;if(!n||A.some(r=>r.length!==n)||A.flat().some(isNaN))return {err:'A kare matris olmalı: her satırda satır sayısı kadar eleman yaz.'};if(b.length!==n||b.some(isNaN))return {err:`b vektöründe ${n} eleman olmalı.`};if(n>8)return {err:'En fazla 8×8 matris gir.'};
+const det=detM(A),rk=rankM(A),rkAb=rankM(A.map((r,i)=>[...r,b[i]]));const st=[`Boyut: ${n}×${n}; rank(A) = ${rk}, rank([A|b]) = ${rkAb}`,`Determinant (kısmi pivotlamalı Gauss): det(A) = ${sig(det,6)}`];
+if(Math.abs(det)<1e-12){st.push(rk===rkAb?`det(A) = 0 ve rank(A) = rank([A|b]) < ${n} → sonsuz çözüm vardır`:'det(A) = 0 ve rank(A) ≠ rank([A|b]) → sistemin çözümü yoktur (tutarsız)');return {main:['Determinant, det(A)',det,'',6],tag:rk===rkAb?'Sonsuz çözüm':'Çözüm yok',kpis:[['rank(A)',rk,'',0],['rank([A|b])',rkAb,'',0]],steps:st}}
+const {x}=gauss(A,b),Ai=invM(A);if(n<=3){x.forEach((xi,j)=>{const Aj=A.map((r,i)=>r.map((a,k)=>k===j?b[i]:a));st.push(`Cramer: x${j+1} = det(A${j+1})/det(A) = ${sig(detM(Aj),6)}/${sig(det,6)} = ${sig(xi,6)}`)})}else st.push(`Geri yerine koyma ile çözüm: x = ${fmtV(x,6)}`);
+const res=Math.max(...A.map((r,i)=>Math.abs(r.reduce((s,a,k)=>s+a*x[k],0)-b[i])));st.push(`Kontrol: max |Ax − b| = ${sig(res,3)}`);
+return {main:['Çözüm vektörü, x',fmtV(x,6),''],kpis:[['Determinant',det,'',-1],['rank(A)',rk,'',0]].concat(x.map((xi,j)=>[`x${j+1}`,xi,'',-1])),steps:st,table:Object.assign(matTab(Ai,5),{cap:'Ters matris A⁻¹'})}},
+theory:''});
+NEDEN.linsis=[['Boyut','Rank karşılaştırması çözümün tek mi, sonsuz mu, yoksa yok mu olduğunu söyler.'],['Determinant','Sıfırdan farklıysa çözüm tektir. Satır değiştirerek en büyük eleman üste alınır; yuvarlama hatası azalır.'],['Cramer','Her bilinmeyen için A’nın ilgili sütunu b ile değiştirilir ve determinantlar oranlanır.'],['Kontrol','Çözüm denklemlerde yerine konur; fark sıfıra yakınsa doğrudur.']];
+EX.linsis=[];EX.linsis[2]={"t":"Üç malzemeli karışım probleminde doğrusal sistem","v":{"A":"1 2 1; 2 -1 3; 3 1 -1","b":"9; 8; 3"}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

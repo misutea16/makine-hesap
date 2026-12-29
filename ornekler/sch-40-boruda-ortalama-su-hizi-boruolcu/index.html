@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,33 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <nav class="pn"><a class="btn" href="../../ornekler/sogutma-suyu-hatti-icin-hiz-sinirina-gore-sch-40-boru-secimi-boruolcu/">← Soğutma suyu hattı için hız sınırına göre Sch 40 boru seçimi</a><a class="btn" href="../../ornekler/frekans-konvertoruyle-pompa-devrinin-dusurulmesi-pompayasa/">Frekans konvertörüyle pompa devrinin düşürülmesi →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-boruolcu-3",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-boruolcu-3",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const PIPE_DN=[15,20,25,32,40,50,65,80,100,125,150,200,250,300];
+const PIPE_IN=['1/2"','3/4"','1"','1 1/4"','1 1/2"','2"','2 1/2"','3"','4"','5"','6"','8"','10"','12"'];
+const PIPE_OD=[21.3,26.7,33.4,42.2,48.3,60.3,73.0,88.9,114.3,141.3,168.3,219.1,273.0,323.8];
+const PIPE_T={'Sch 10S':[2.11,2.11,2.77,2.77,2.77,2.77,3.05,3.05,3.05,3.40,3.40,3.76,4.19,4.57],'Sch 40':[2.77,2.87,3.38,3.56,3.68,3.91,5.16,5.49,6.02,6.55,7.11,8.18,9.27,10.31],'Sch 80':[3.73,3.91,4.55,4.85,5.08,5.54,7.01,7.62,8.56,9.53,10.97,12.70,15.09,17.48]};
+const PIPE_EN={OD:[21.3,26.9,33.7,42.4,48.3,60.3,76.1,88.9,114.3,139.7,165.1],t:[2.6,2.6,3.2,3.2,3.2,3.6,3.6,4.0,4.5,5.0,5.0]};
+const PIPE_STD=['TS EN 10255 orta seri (siyah / galvaniz)','ASME B36.10/19 Sch 10S','ASME B36.10 Sch 40','ASME B36.10 Sch 80'];
+const pipeLab=i=>`DN ${PIPE_DN[i]} (${PIPE_IN[i]})`;
+function pipeDims(std,i){if(std.startsWith('TS')){if(i>=PIPE_EN.OD.length)return null;return {OD:PIPE_EN.OD[i],t:PIPE_EN.t[i]}}const k=std.replace(/^ASME B36\.\S+ /,'');return {OD:PIPE_OD[i],t:PIPE_T[k][i]}}
+TOOLS.push({id:'boruolcu',slug:'boru-olculeri-dn-inch-schedule',name:'Boru ölçüleri',course:6,
+title:'Boru Ölçüleri Tablosu: DN, İnç, Schedule ve İç Çap',
+desc:'DN ve inç karşılığı, dış çap, et kalınlığı, iç çap, metre ağırlığı ve verilen debide akış hızı.',
+intro:'Boru standardını ve anma çapını seç. Dış çap, et kalınlığı, iç çap, akış kesiti ve metre ağırlığı görünür; debiyi girersen borudaki ortalama hız da hesaplanır.',
+icon:'<circle cx="24" cy="24" r="16" fill="none" stroke="var(--co)" stroke-width="5"/><circle cx="24" cy="24" r="10" fill="var(--l1)"/>',
+groups:[['Boru',[F('std','Standart','',PIPE_STD[0],PIPE_STD),F('dn','Anma çapı','',pipeLab(5),PIPE_DN.map((_,i)=>pipeLab(i)))]],['Akış (isteğe bağlı)',[F('Q','Debi, Q','m³/h',10)]]],
+calc(v){const i=PIPE_DN.findIndex((_,k)=>pipeLab(k)===v.dn),dm=pipeDims(v.std,Math.max(0,i));if(!dm)return {err:'TS EN 10255 orta seri DN 150’ye kadar tanımlıdır; daha büyük çaplar için ASME schedule seç.'};
+const di=dm.OD-2*dm.t,Af=Math.PI*di*di/4,Am=Math.PI/4*(dm.OD**2-di**2),q=Am*1e-6*7850,Vw=Af*1e-6*1000,V=v.Q/3600/(Af*1e-6);
+const rows=PIPE_DN.map((_,k)=>{const d=pipeDims(v.std,k);if(!d)return null;const ii=d.OD-2*d.t;return [pipeLab(k),fmt(d.OD,1),fmt(d.t,2),fmt(ii,1),fmt(Math.PI/4*(d.OD**2-ii**2)*1e-6*7850,2)]}).filter(Boolean);
+return {main:['İç çap, d_i',di,'mm',1],tag:`${v.dn} · ${v.std}`,kpis:[['Dış çap, D',dm.OD,'mm',1],['Et kalınlığı, t',dm.t,'mm',2],['Akış kesiti, A',Af,'mm²',0],['Metre ağırlığı (çelik)',q,'kg/m',2],['Su hacmi',Vw,'L/m',3],['Ortalama hız (Q için)',V,'m/s',2]],
+warn:V>3?'Su hatlarında hız genellikle 1–2,5 m/s tutulur; 3 m/s üstü gürültü ve aşınmaya yol açar.':'',
+steps:[`Ölçüler: D = ${fmt(dm.OD,1)} mm, t = ${fmt(dm.t,2)} mm`,`İç çap: d_i = D − 2t = ${fmt(dm.OD,1)} − 2·${fmt(dm.t,2)} = ${fmt(di,1)} mm`,`Akış kesiti: A = π·d_i²/4 = ${fmt(Af,0)} mm²`,`Metre ağırlığı: q = π(D² − d_i²)/4·ρ = ${fmt(q,2)} kg/m (ρ = 7850 kg/m³)`,`Ortalama hız: V = Q/A = (${sig(v.Q)}/3600)/${fmt(Af*1e-6,6)} = ${fmt(V,2)} m/s`],
+table:{head:['Anma çapı','Dış çap [mm]','Et [mm]','İç çap [mm]','Ağırlık [kg/m]'],rows}}},
+theory:''});
+NEDEN.boruolcu=[['Ölçüler','Dış çap DN’ye göre sabittir, et kalınlığı seriye göre değişir.'],['İç çap','Et kalınlığı iki yandan çıkarılır; akış hesabında kullanılacak çap budur.'],['Akış kesiti','Hız ve basınç kaybı bu alandan bulunur.'],['Metre ağırlığı','Halka kesitin alanı çelik yoğunluğuyla çarpılır; askı ve taşıyıcı hesabında gerekir.']];
+EX.boruolcu=[];EX.boruolcu[2]={"t":"Sch 40 boruda ortalama su hızı","v":{"std":"ASME B36.10 Sch 40","dn":"DN 80 (3\")","Q":40}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

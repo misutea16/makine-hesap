@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,21 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../elektrik-elektronik-konu-ozeti-sozel-test/">Elektrik-Elektronik Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/seri-rlc-devresi-akim-gucler-depolanan-enerji-ve-rezonans-rlc/">← Seri RLC devresi: akım, güçler, depolanan enerji ve rezonans</a><a class="btn" href="../../ornekler/paralel-rlc-devresinde-sebeke-akimi-rlc/">Paralel RLC devresinde şebeke akımı →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-rlc-2",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-rlc-2",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+TOOLS.push({id:'rlc',slug:'rlc-devresi-empedans-guc-faktoru',name:'AC RLC devresi',course:23,
+title:'Alternatif Akım RLC Devresi: Empedans, Akım, Güç Faktörü, Aktif-Reaktif Güç ve Rezonans',
+desc:'Seri veya paralel RLC devresinde empedans, faz açısı, akım, aktif, reaktif ve görünür güç, güç faktörü, rezonans frekansı ve kalite faktörü.',
+intro:'Devre bağlantısını, gerilimin etkin değerini, frekansı ve eleman değerlerini gir. Olmayan eleman için L = 0 veya C = 0 yaz.',
+icon:'<path d="M4 26h8l3-6 4 12 4-12 3 6h4c0-6 8-6 8 0s8 6 8 0M44 18v16M48 18v16" fill="none" stroke="var(--co)" stroke-width="2.5"/>',
+groups:[['Devre',[F('bg','Bağlantı','','Seri',['Seri','Paralel']),F('V','Gerilim (etkin), V','V',230),F('f','Frekans, f','Hz',50)]],['Elemanlar',[F('R','Direnç, R','Ω',40),F('L','Endüktans, L','mH',150),F('C','Kapasite, C','µF',80)]]],
+calc(v){const w=2*Math.PI*v.f,L=v.L/1000,C=v.C*1e-6,XL=w*L,XC=C>0?1/(w*C):(v.bg==='Seri'?0:Infinity);let Zr,Zi;if(v.bg==='Seri'){Zr=v.R;Zi=XL-XC}else{const g=v.R>0?1/v.R:0,b=(C>0?w*C:0)-(L>0?1/(w*L):0),d=g*g+b*b;if(!d)return {err:'Admitans sıfır.'};Zr=g/d;Zi=-b/d}const Z=Math.hypot(Zr,Zi),ph=Math.atan2(Zi,Zr),I=v.V/Z,S=v.V*I,P=S*Math.cos(ph),Q=S*Math.sin(ph),f0=L>0&&C>0?1/(2*Math.PI*Math.sqrt(L*C)):NaN,Qf=v.bg==='Seri'?Math.sqrt(L/C)/v.R:v.R*Math.sqrt(C/L);
+return {main:['Akım, I',I,'A',4],tag:Zi>0?'Endüktif devre (akım gerilimden geride)':Zi<0?'Kapasitif devre (akım gerilimden ileride)':'Rezonansta (saf dirençsel)',kpis:[['Empedans, |Z|',Z,'Ω',3],['Faz açısı, φ',ph*180/Math.PI,'°',2],['Güç faktörü, cos φ',Math.cos(ph),'',4],['Aktif güç, P',P,'W',1],['Reaktif güç, Q',Q,'VAr',1],['Görünür güç, S',S,'VA',1],['Rezonans frekansı',f0,'Hz',3],['Kalite faktörü',Qf,'',3]],
+steps:[`ω = 2πf = ${fmt(w,3)} rad/s ; X_L = ωL = ${fmt(XL,3)} Ω ; X_C = 1/(ωC) = ${fmt(XC,3)} Ω`,v.bg==='Seri'?`Seri: Z = R + j(X_L − X_C) = ${fmt(Zr,3)} ${Zi<0?'−':'+'} j${fmt(Math.abs(Zi),3)} Ω`:`Paralel: Y = 1/R + j(ωC − 1/(ωL)) → Z = 1/Y = ${fmt(Zr,3)} ${Zi<0?'−':'+'} j${fmt(Math.abs(Zi),3)} Ω`,`|Z| = ${fmt(Z,3)} Ω, φ = atan(X/R) = ${fmt(ph*180/Math.PI,2)}°`,`I = V/|Z| = ${sig(v.V)}/${fmt(Z,3)} = ${fmt(I,4)} A`,`P = V·I·cos φ = ${fmt(P,1)} W ; Q = V·I·sin φ = ${fmt(Q,1)} VAr ; S = V·I = ${fmt(S,1)} VA`,`Rezonans: f₀ = 1/(2π√(LC)) = ${fmt(f0,3)} Hz`]}},
+theory:''});
+NEDEN.rlc=[['Seri','Bobin ve kondansatörün gerilimleri ters fazda olduğundan reaktansları birbirinden çıkarılır.'],['Paralel','Paralel devrede akımlar toplanır; bu yüzden admitanslarla çalışmak kolaydır.'],['Rezonans','Bobin ve kondansatör birbirini tam götürür; seri devrede akım en büyük olur.']];
+EX.rlc=[];EX.rlc[1]={"t":"Seri RLC devresinde akım ve güç","v":{"bg":"Seri","V":230,"f":50,"R":30,"L":100,"C":60}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

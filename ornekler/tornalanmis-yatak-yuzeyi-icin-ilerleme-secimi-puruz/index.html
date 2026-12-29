@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,25 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <nav class="pn"><a class="btn" href="../../ornekler/hidrolik-silindir-milinde-istenen-puruzluluk-icin-ilerleme-secimi-puruz/">← Hidrolik silindir milinde istenen pürüzlülük için ilerleme seçimi</a><a class="btn" href="../../ornekler/torna-tezgahinda-fine-kinney-risk-degerlendirmesi-finekinney/">Torna tezgâhında Fine-Kinney risk değerlendirmesi →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-puruz-3",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-puruz-3",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const nz=(x,d=6)=>{if(!isFinite(x))return '—';if(Math.abs(x)<1e-12)return '0';const s=sig(x,d);return /[e×]/.test(s)||!s.includes(',')?s:s.replace(/0+$/,'').replace(/,$/,'')};
+const RA_N=[[50,'N12'],[25,'N11'],[12.5,'N10'],[6.3,'N9'],[3.2,'N8'],[1.6,'N7'],[0.8,'N6'],[0.4,'N5'],[0.2,'N4'],[0.1,'N3'],[0.05,'N2'],[0.025,'N1']];
+const RA_PROC=[['Kum döküm, oksijenle kesme',12.5,50],['Dövme',3.2,12.5],['Kaba tornalama, frezeleme',3.2,12.5],['Delme',1.6,6.3],['İnce tornalama, frezeleme',0.8,3.2],['Raybalama',0.4,1.6],['Taşlama',0.1,1.6],['Honlama, lepleme',0.025,0.4],['Polisaj',0.025,0.2]];
+TOOLS.push({id:'puruz',slug:'yuzey-puruzlulugu-ra-n-sinifi',name:'Yüzey pürüzlülüğü',course:14,
+title:'Yüzey Pürüzlülüğü: Ra, Rz ve N Sınıfı Dönüşümü, İmalat Yöntemi Seçimi',
+desc:'Ra değerinin ISO 1302 N sınıfı karşılığı, yaklaşık Rz, tornalamada ilerleme ve uç yarıçapından teorik pürüzlülük ve bu kaliteyi veren imalat yöntemleri.',
+intro:'İstenen Ra değerini gir. Tornalama için ilerleme ve kesici uç yarıçapı verilirse teorik pürüzlülük de hesaplanır.',
+icon:'<path d="M4 30l4-6 4 8 4-10 4 8 4-6 4 10 4-8 4 6 4-4 4 6" fill="none" stroke="var(--co)" stroke-width="2.5"/>',
+groups:[['Pürüzlülük',[F('Ra','Ortalama pürüzlülük, Ra','µm',1.6)]],['Tornalama (isteğe bağlı)',[F('f','İlerleme, f','mm/dev',0.15),F('r','Uç yarıçapı, r','mm',0.8)]]],
+calc(v){const c=RA_N.reduce((a,b)=>Math.abs(Math.log(b[0]/v.Ra))<Math.abs(Math.log(a[0]/v.Ra))?b:a),Rt=v.f>0&&v.r>0?v.f**2/(8*v.r)*1000:NaN,Rat=v.f>0&&v.r>0?v.f**2/(32*v.r)*1000:NaN,pr=RA_PROC.filter(p=>v.Ra>=p[1]&&v.Ra<=p[2]).map(p=>p[0]);
+return {main:['N sınıfı',`${c[1]} (Ra ${nz(c[0])} µm)`,''],kpis:[['Yaklaşık Rz (≈ 4–7·Ra)',`${fmt(4*v.Ra,1)} – ${fmt(7*v.Ra,1)}`,'µm'],['Tornalamada teorik Ra',Rat,'µm',3],['Tornalamada teorik R_max',Rt,'µm',3],['Bu Ra için önerilen f (r sabit)',Math.sqrt(32*v.r*v.Ra/1000),'mm/dev',3]],tag:pr.length?'Uygun yöntemler: '+pr.join(', '):'',
+steps:[`ISO 1302: Ra = ${sig(v.Ra)} µm en yakın sınıf ${c[1]} (${sig(c[0])} µm); her sınıf bir öncekinin yaklaşık iki katıdır`,`Tornalama teorik pürüzlülüğü: R_max ≈ f²/(8r) = ${sig(v.f)}²/(8·${sig(v.r)}) = ${fmt(Rt,3)} µm ; Ra ≈ f²/(32r) = ${fmt(Rat,3)} µm`,`İstenen Ra için ilerleme: f = √(32·r·Ra) = ${fmt(Math.sqrt(32*v.r*v.Ra/1000),3)} mm/dev`],
+table:{head:['Sınıf','Ra [µm]'],rows:RA_N.map(r=>[r[1],sig(r[0])])}}},
+theory:''});
+NEDEN.puruz=[['ISO 1302','Yüzey sınıfları Ra değerlerini ikişer kat arayla sıralar.'],['Tornalama','Takım ucu her devirde f kadar ilerler ve arkasında küçük tepecikler bırakır.'],['İstenen Ra','Bağıntı ilerleme için çözülür; daha küçük ilerleme daha düzgün yüzey verir.']];
+EX.puruz=[];EX.puruz[2]={"t":"Tornalanmış yatak yüzeyi için ilerleme seçimi","v":{"Ra":0.8,"f":0.12,"r":1.2}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

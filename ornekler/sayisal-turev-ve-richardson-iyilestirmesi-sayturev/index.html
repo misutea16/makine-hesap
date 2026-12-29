@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,37 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <nav class="pn"><a class="btn" href="../../ornekler/sonlu-farklarla-turev-ve-hata-sayturev/">← Sonlu farklarla türev ve hata</a><a class="btn" href="../../ornekler/hidroelektrik-santralde-pelton-turbini-pelton/">Hidroelektrik santralde Pelton türbini →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-sayturev-2",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-sayturev-2",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const nz=(x,d=6)=>{if(!isFinite(x))return '—';if(Math.abs(x)<1e-12)return '0';const s=sig(x,d);return /[e×]/.test(s)||!s.includes(',')?s:s.replace(/0+$/,'').replace(/,$/,'')};
+function xpr(src){const s=String(src).replace(/\s+/g,'').replace(/,/g,'.').replace(/\*\*/g,'^').replace(/[−–]/g,'-').replace(/·|×/g,'*');let i=0;const vars=new Set();
+const FN={sin:Math.sin,cos:Math.cos,tan:Math.tan,asin:Math.asin,acos:Math.acos,atan:Math.atan,sinh:Math.sinh,cosh:Math.cosh,tanh:Math.tanh,exp:Math.exp,ln:Math.log,log:Math.log10,sqrt:Math.sqrt,abs:Math.abs};const CN={pi:Math.PI,e:Math.E};
+const err=m=>{throw new Error(m)};
+const E=()=>{let v=T();while(s[i]==='+'||s[i]==='-'){const o=s[i++];v=[o,v,T()]}return v};
+const T=()=>{let v=U();for(;;){if(s[i]==='*'||s[i]==='/'){const o=s[i++];v=[o,v,U()]}else if(s[i]&&/[a-zA-Z(]/.test(s[i])){v=['*',v,U()]}else break}return v};
+const U=()=>{if(s[i]==='-'){i++;return ['n',U()]}if(s[i]==='+'){i++;return U()}return P()};
+const P=()=>{const b=A();if(s[i]==='^'){i++;return ['^',b,U()]}return b};
+const A=()=>{let m=s.slice(i).match(/^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i);if(m){i+=m[0].length;return ['c',+m[0]]}m=s.slice(i).match(/^[a-zA-Z_][a-zA-Z_0-9]*/);if(m){i+=m[0].length;const id=m[0];if(s[i]==='('&&FN[id.toLowerCase()]){i++;const a=E();if(s[i++]!==')')err('Kapanmayan parantez');return ['f',FN[id.toLowerCase()],a]}if(CN[id]!=null&&!vars.has(id))return ['k',id];vars.add(id);return ['v',id]}if(s[i]==='('){i++;const a=E();if(s[i++]!==')')err('Kapanmayan parantez');return a}err(s[i]?`Beklenmeyen karakter: “${s[i]}”`:'İfade eksik')};
+const ast=E();if(i<s.length)err(`Beklenmeyen karakter: “${s[i]}”`);
+const ev=(n,V)=>{switch(n[0]){case 'c':return n[1];case 'k':return V&&V[n[1]]!=null?V[n[1]]:CN[n[1]];case 'v':if(!V||V[n[1]]==null)err(`Tanımsız değişken: ${n[1]}`);return V[n[1]];case 'n':return -ev(n[1],V);case 'f':return n[1](ev(n[2],V));case '^':return ev(n[1],V)**ev(n[2],V);case '+':return ev(n[1],V)+ev(n[2],V);case '-':return ev(n[1],V)-ev(n[2],V);case '*':return ev(n[1],V)*ev(n[2],V);case '/':return ev(n[1],V)/ev(n[2],V)}};
+const f=V=>ev(ast,V);f.vars=[...vars];return f}
+const tryX=(src)=>{try{return xpr(src)}catch(e){return {bad:e.message}}};
+TOOLS.push({id:'sayturev',slug:'sayisal-turev-ileri-geri-merkezi-fark',name:'Sayısal türev',course:17,
+title:'Sayısal Türev: İleri, Geri ve Merkezi Sonlu Farklar, Hata Mertebesi ve Richardson',
+desc:'f(x) fonksiyonunun birinci ve ikinci türevini ileri, geri ve merkezi farklarla O(h) ve O(h²) mertebesinde hesaplar; gerçek değere (analitik türeve yakın sayısal) göre bağıl hata ve Richardson ekstrapolasyonu.',
+intro:'Fonksiyonu x ile yaz, türevin istendiği noktayı ve adım uzunluğu h’yi gir. Tablodaki gerçek değer çok küçük adımla merkezi farkla elde edilmiştir.',
+icon:'<path d="M4 42C18 40 30 28 48 6" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M14 40L40 14" stroke="var(--hot)" stroke-width="2" stroke-dasharray="4 3"/>',
+groups:[['Fonksiyon',[F('fx','f(x)','','exp(x)*sin(x)',null),F('x0','Nokta, x₀','',1),F('h','Adım, h','',0.1)]]],txt:['fx'],
+calc(v){const f0=tryX(v.fx);if(f0.bad)return {err:f0.bad};const f=x=>f0({x});const x=v.x0,h=v.h;if(!(h>0))return {err:'h pozitif olmalı.'};try{f(x)}catch(e){return {err:e.message}}const H=1e-4*Math.max(1,Math.abs(x)),tr1=(-f(x+2*H)+8*f(x+H)-8*f(x-H)+f(x-2*H))/(12*H),tr2=(-f(x+2*H)+16*f(x+H)-30*f(x)+16*f(x-H)-f(x-2*H))/(12*H*H);
+const R=[['İleri fark O(h)','[f(x+h) − f(x)]/h',(f(x+h)-f(x))/h,1],['Geri fark O(h)','[f(x) − f(x−h)]/h',(f(x)-f(x-h))/h,1],['İleri fark O(h²)','[−f(x+2h) + 4f(x+h) − 3f(x)]/(2h)',(-f(x+2*h)+4*f(x+h)-3*f(x))/(2*h),1],['Merkezi fark O(h²)','[f(x+h) − f(x−h)]/(2h)',(f(x+h)-f(x-h))/(2*h),1],['Merkezi fark O(h⁴)','[−f(x+2h) + 8f(x+h) − 8f(x−h) + f(x−2h)]/(12h)',(-f(x+2*h)+8*f(x+h)-8*f(x-h)+f(x-2*h))/(12*h),1],['2. türev, merkezi O(h²)','[f(x+h) − 2f(x) + f(x−h)]/h²',(f(x+h)-2*f(x)+f(x-h))/(h*h),2]];
+const c1=(f(x+h)-f(x-h))/(2*h),c2=(f(x+h/2)-f(x-h/2))/h,rich=(4*c2-c1)/3,rows=R.map(r=>{const t=r[3]===1?tr1:tr2;return [r[0],r[1],nz(r[2],8),nz(Math.abs((r[2]-t)/t)*100,4)]});rows.push(['Richardson (h ve h/2 merkezi)','[4D(h/2) − D(h)]/3',nz(rich,8),nz(Math.abs((rich-tr1)/tr1)*100,4)]);
+return {main:['Merkezi fark f′(x₀) (O(h²))',c1,'',-1],kpis:[['Gerçek f′(x₀) (referans)',tr1,'',-1],['Gerçek f″(x₀) (referans)',tr2,'',-1],['Merkezi farkın bağıl hatası',Math.abs((c1-tr1)/tr1)*100,'%',-1],['Richardson sonucu',rich,'',-1]],
+steps:[`f(x₀ − h) = ${nz(f(x-h),8)} ; f(x₀) = ${nz(f(x),8)} ; f(x₀ + h) = ${nz(f(x+h),8)}`,`İleri fark: (f(x₀+h) − f(x₀))/h = ${nz((f(x+h)-f(x))/h,8)} — hata h ile orantılı`,`Merkezi fark: (f(x₀+h) − f(x₀−h))/(2h) = ${nz(c1,8)} — hata h² ile orantılı`,`Richardson: D = [4D(h/2) − D(h)]/3 = ${nz(rich,8)} (O(h⁴))`,`h küçüldükçe kesme hatası azalır, fakat çok küçük h’de yuvarlama hatası büyür; optimum h genellikle 10⁻³–10⁻⁵ civarındadır.`],
+table:{head:['Yöntem','Formül','Sonuç','Bağıl hata [%]'],rows}}},
+theory:''});
+NEDEN.sayturev=[['İleri fark','Türevin tanımındaki limit yerine küçük bir h kullanılır.'],['Merkezi fark','İki yandaki noktalar birinci derece hatayı götürür.'],['Richardson','İki farklı adımın sonucu birleştirilerek en büyük hata terimi yok edilir.']];
+EX.sayturev=[];EX.sayturev[1]={"t":"Sayısal türev ve Richardson iyileştirmesi","v":{"fx":"x^3*exp(-x)","x0":1,"h":0.1}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

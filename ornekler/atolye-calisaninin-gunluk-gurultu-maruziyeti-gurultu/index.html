@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,23 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../is-sagligi-ve-guvenligi-konu-ozeti-sozel-test/">İş Sağlığı ve Güvenliği Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/atolyede-gunluk-gurultu-maruziyeti-gurultu/">← Atölyede günlük gürültü maruziyeti</a><a class="btn" href="../../ornekler/kutle-yay-sonumleyici-sisteminin-baslangic-deger-problemi-ode2/">Kütle-yay-sönümleyici sisteminin başlangıç değer problemi →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-gurultu-2",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-gurultu-2",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const nP=s=>+String(s).trim().replace(',','.');
+const parseList=s=>String(s).trim().split(/[;\s]+/).filter(Boolean).map(nP);
+TOOLS.push({id:'gurultu',slug:'gurultu-maruziyeti-db-toplama',name:'Gürültü maruziyeti',course:15,
+title:'Gürültü: Desibel Toplama ve Günlük Maruziyet Düzeyi Hesabı',
+desc:'Birden fazla kaynağın toplam ses basınç düzeyi ve farklı sürelerde maruz kalınan düzeylerden 8 saatlik günlük maruziyet; Gürültü Yönetmeliği eylem değerleriyle karşılaştırma.',
+intro:'Gün içinde maruz kalınan düzeyleri “dB(A) süre(saat)” çiftleri olarak, noktalı virgülle ayırarak gir. Aynı anda çalışan kaynakları toplamak için kaynak düzeylerini ayrıca gir.',
+icon:'<path d="M6 20h8l10-10v32L14 32H6z" fill="var(--co)"/><path d="M32 16c4 4 4 16 0 20M38 10c8 8 8 24 0 32" fill="none" stroke="var(--hot)" stroke-width="3"/>',
+groups:[['Günlük maruziyet',[F('ex','Düzey ve süre (dB(A) saat)','','92 2; 85 4; 70 2',null)]],['Aynı anda çalışan kaynaklar',[F('ks','Kaynak düzeyleri (dB)','','85; 88; 82',null)]]],txt:['ex','ks'],
+calc(v){const E=String(v.ex).split(/[;\n]+/).map(s=>s.trim()).filter(Boolean).map(s=>s.split(/\s+/).map(nP)),K=parseList(v.ks);if(E.some(e=>e.length!==2||e.some(isNaN)))return {err:'Maruziyetleri “dB süre” çiftleri olarak yaz, örnek: 92 2; 85 4'};const Ts=E.reduce((s,e)=>s+e[1],0),Lex=10*Math.log10(E.reduce((s,[L,t])=>s+t*10**(L/10),0)/8),Lt=K.length?10*Math.log10(K.reduce((s,L)=>s+10**(L/10),0)):NaN;const cl=Lex>=87?'Maruziyet sınır değeri (87 dB(A)) aşılıyor: KKD ile bile bu değer aşılmamalı':Lex>=85?'Üst eylem değeri (85 dB(A)) aşılıyor: KKD kullanımı zorunlu, gürültü azaltma programı gerekli':Lex>=80?'Alt eylem değeri (80 dB(A)) aşılıyor: KKD sağlanmalı, eğitim ve odyometrik test önerilir':'Eylem değerlerinin altında';
+return {main:['Günlük maruziyet, L_EX,8h',Lex,'dB(A)',1],tag:cl,kpis:[['Toplam maruziyet süresi',Ts,'saat',2],['Kaynakların toplam düzeyi',Lt,'dB',1],['İzin verilen süre (85 dB(A) için, 3 dB kuralı)',8/2**((Lex-85)/3),'saat',2]],
+steps:[`Günlük maruziyet: L_EX,8h = 10·log[(1/8)·Σ t_i·10^(L_i/10)]`].concat(E.map(([L,t])=>`${sig(L)} dB(A), ${sig(t)} saat → t·10^(L/10) = ${sig(t*10**(L/10),4)}`)).concat([`L_EX,8h = ${fmt(Lex,2)} dB(A)`,K.length?`Kaynak toplamı: L = 10·log(Σ10^(L_i/10)) = ${fmt(Lt,2)} dB (desibeller aritmetik toplanmaz; iki eşit kaynak +3 dB verir)`:'']).filter(Boolean)}},
+theory:''});
+NEDEN.gurultu=[['Günlük maruziyet','Farklı sürelerdeki düzeyler enerji olarak toplanır ve 8 saate yayılır.'],['Kaynak toplamı','Desibel logaritmiktir; önce ses enerjileri toplanır, sonra yeniden desibele çevrilir.']];
+EX.gurultu=[];EX.gurultu[1]={"t":"Atölye çalışanının günlük gürültü maruziyeti","v":{"ex":"95 1.5; 88 3; 80 3.5","ks":"90; 86; 84; 79"}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,35 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../statik-konu-ozeti-sozel-test/">Statik Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/uzay-kuvvet-sisteminin-o-noktasina-indirgenmesi-kuvvet3b/">← Uzay kuvvet sisteminin O noktasına indirgenmesi</a><a class="btn" href="../../ornekler/kasnak-uzerinde-kaymak-uzere-olan-kayis-halat/">Kasnak üzerinde kaymak üzere olan kayış →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-kuvvet3b-2",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-kuvvet3b-2",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const sub=n=>String(n).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
+const nP=s=>+String(s).trim().replace(',','.');
+const parseList=s=>String(s).trim().split(/[;\s]+/).filter(Boolean).map(nP);
+const nz=(x,d=6)=>{if(!isFinite(x))return '—';if(Math.abs(x)<1e-12)return '0';const s=sig(x,d);return /[e×]/.test(s)||!s.includes(',')?s:s.replace(/0+$/,'').replace(/,$/,'')};
+const V3=s=>{const a=parseList(s);return a.length===2?[a[0],a[1],0]:a.length===3?a:null};
+const vadd=(a,b)=>a.map((x,i)=>x+b[i]);
+const vsub=(a,b)=>a.map((x,i)=>x-b[i]);
+const vdot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+const vcr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const vlen=a=>Math.hypot(...a);
+const vstr=(a,u='',d=4)=>{const c=['î','ĵ','k̂'];let s='';a.forEach((x,i)=>{if(Math.abs(x)<1e-12)return;const t=nz(Math.abs(x),d);s+=(s?(x<0?' − ':' + '):(x<0?'−':''))+(t==='1'?'':t)+c[i]});return (s||'0')+(u?' '+u:'')};
+TOOLS.push({id:'kuvvet3b',slug:'uzay-kuvvet-sistemi-indirgeme-kuvvet-cifti',name:'Uzay kuvvet sistemi',course:13,
+title:'Uzay Kuvvet Sistemini Bir Noktaya İndirgeme: Bileşke Kuvvet ve Kuvvet Çifti',
+desc:'Uzaydaki kuvvetler ve kuvvet çiftlerinden oluşan sistemi seçilen bir noktada tek bir kuvvet ve kuvvet çiftine (moment) indirger; R ile M arasındaki açı ve burgu (wrench) bileşenleri.',
+intro:'Her kuvveti “Fx Fy Fz x y z” (N ve m) olarak yaz: ilk üç sayı kuvvet bileşenleri, son üçü uygulama noktası. Kuvvet çiftlerini “Mx My Mz” (N·m) olarak gir. İndirgeme noktasını belirt.',
+icon:'<path d="M8 40L26 28L46 40M26 28V6" fill="none" stroke="var(--ink)" stroke-width="2"/><path d="M26 28L44 14" stroke="var(--co)" stroke-width="3"/><path d="M14 18a12 6 0 1 0 6-6" fill="none" stroke="var(--hot)" stroke-width="2.5"/>',
+groups:[['Sistem',[F('Fs','Kuvvetler (Fx Fy Fz x y z; …)','','0 -320 0 0,3 0 0; 400 0 0 0 0,2 0,15; 0 0 400 0,3 0,2 0',null),F('Ms','Kuvvet çiftleri (Mx My Mz; …)','','0 0 -250',null),F('O','İndirgeme noktası (x y z)','','0 0 0',null)]]],txt:['Fs','Ms','O'],
+calc(v){const Fs=String(v.Fs).split(';').map(parseList).filter(a=>a.length),Ms=String(v.Ms).split(';').map(parseList).filter(a=>a.length),O=V3(v.O);if(!O)return {err:'İndirgeme noktası için 3 koordinat gir.'};if(!Fs.length||Fs.some(a=>a.length!==6||a.some(x=>!isFinite(x))))return {err:'Her kuvvet için 6 sayı gir: Fx Fy Fz x y z.'};if(Ms.some(a=>a.length!==3))return {err:'Her kuvvet çifti için 3 sayı gir.'};
+let R=[0,0,0],M=[0,0,0];const rows=[];Fs.forEach((a,i)=>{const F_=a.slice(0,3),r=vsub(a.slice(3),O),m=vcr(r,F_);R=vadd(R,F_);M=vadd(M,m);rows.push([`F${sub(i+1)}`,vstr(F_),vstr(r),vstr(m)])});Ms.forEach((c,i)=>{M=vadd(M,c);rows.push([`C${sub(i+1)}`,'—','—',vstr(c)])});
+const r_=vlen(R),m_=vlen(M),th=r_>0&&m_>0?Math.acos(Math.max(-1,Math.min(1,vdot(R,M)/(r_*m_))))*180/Math.PI:NaN,Mp=r_>0?vdot(R,M)/r_:0;
+return {main:['Bileşke kuvvet, |R|',r_,'N',-1],kpis:[['Bileşke moment, |M_O|',m_,'N·m',-1],['R ile M_O arasındaki açı, θ',th,'°',2],['M’nin R doğrultusundaki bileşeni (burgu momenti)',Mp,'N·m',-1],['R’ye dik moment bileşeni',Math.sqrt(Math.max(0,m_*m_-Mp*Mp)),'N·m',-1]],
+steps:[`Bileşke kuvvet: R = ΣFᵢ = ${vstr(R,'N')} ; |R| = ${nz(r_,5)} N`,`Her kuvvetin momenti: M = r × F, r = (uygulama noktası − O)`,`Bileşke moment: M_O = Σ(rᵢ × Fᵢ) + ΣCⱼ = ${vstr(M,'N·m')} ; |M_O| = ${nz(m_,5)} N·m`,`Açı: cos θ = R·M_O/(|R||M_O|) = ${isFinite(th)?nz(Math.cos(th*Math.PI/180),5):'—'} → θ = ${isFinite(th)?fmt(th,2)+'°':'tanımsız'}`,Math.abs(th-90)<1e-6?'R ⊥ M_O olduğundan sistem tek bir kuvvete indirgenebilir.':`Burgu: M_∥ = R·M_O/|R| = ${nz(Mp,5)} N·m (R doğrultusundaki moment); dik bileşen R’nin uygun bir noktaya taşınmasıyla yok edilebilir.`],
+table:{head:['','Kuvvet / çift','r (O’ya göre)','Moment r × F'],rows}}},
+theory:''});
+NEDEN.kuvvet3b=[['Bileşke kuvvet','Bileşenler ayrı ayrı toplanır; büyüklük üç bileşenin karekök toplamıdır.'],['Her kuvvetin','Moment vektörel çarpımdır; sırası r × F’dir, tersi işareti değiştirir.'],['Bileşke moment','Kuvvet çiftleri noktadan bağımsızdır, doğrudan eklenir.'],['Açı','Bileşke kuvvet ile moment dikse sistem tek bir kuvvete indirgenebilir.'],['Burgu','Kuvvetle aynı doğrultudaki moment yok edilemez; geriye bir vida hareketi kalır.']];
+EX.kuvvet3b=[];EX.kuvvet3b[1]={"t":"Kuvvet sisteminin bir noktaya indirgenmesi","v":{"Fs":"0 0 -500 0,2 0 0; 300 0 0 0 0,3 0; 0 -200 0 0,2 0,3 0,1","Ms":"","O":"0 0 0"}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,42 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../enerji-sistemlerinde-surdurulebilirlik-konu-ozeti-sozel-test/">Enerji Sistemlerinde Sürdürülebilirlik Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/fuel-oil-santralinin-dogal-gaz-kombine-cevrime-donusturulmesinin-emisyona-etkisi-yakitemisyon/">← Fuel-oil santralinin doğal gaz kombine çevrime dönüştürülmesinin emisyona etkisi</a><a class="btn" href="../../ornekler/fuel-oil-yakan-kazanin-emisyonlari-yakitemisyon/">Fuel-oil yakan kazanın emisyonları →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-yakitemisyon-3",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-yakitemisyon-3",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const FUELS=[ // [ad, C, H, S (kütle kesri), HHV kJ/kg] : ders sunusundaki değerler
+ ['Karbon (saf)',1,0,0,32800],['Benzin (≈ C₈H₁₅)',96/111,15/111,0,47300],['Dizel (≈ C₁₂H₂₂)',144/166,22/166,0,46100],
+ ['Damıtılmış yağ (%87,2 C · %12,5 H · %0,3 S)',.872,.125,.003,45200],['Kalıntı yağ / fuel-oil (%85,6 C · %9,7 H · %2,3 S)',.856,.097,.023,42500],
+ ['Metan (CH₄)',12/16,4/16,0,55530],['Özel bileşim',null,null,null,null]];
+TOOLS.push({id:'yakitemisyon',slug:'fosil-yakit-co2-so2-emisyonu-santral-yakit-tuketimi',name:'Yakıt tüketimi ve CO₂ emisyonu',course:32,
+title:'Fosil Yakıt Yanması: Santral Yakıt Tüketimi, CO₂ ve SO₂ Emisyonu, kg CO₂/kWh',
+desc:'Kütlesel bileşimi (C, H, S) ve üst ısıl değeri bilinen yakıtın santralde ya da belirli bir miktarda yakılmasıyla açığa çıkan ısı, üretilen elektrik, yakıt tüketimi, CO₂, SO₂ ve su buharı miktarı, birim elektrik başına CO₂ ve teorik hava ihtiyacı.',
+intro:'Yakıtı seç (ders sunusundaki bileşim ve ısıl değerler) ya da kendi bileşimini gir. Santral gücü ve verimiyle yıllık yakıt ve emisyonu, ya da yakılan yakıt miktarıyla enerji ve emisyonu hesapla. Yakıttaki karbonun tamamının CO₂’ye, kükürdün SO₂’ye, hidrojenin H₂O’ya dönüştüğü (tam yanma) kabul edilir.',
+icon:'<path d="M26 6c8 10 14 16 14 26a14 14 0 0 1-28 0c0-6 4-10 6-14 2 6 4 8 8 8-2-8 0-14 0-20z" fill="var(--l2)" stroke="var(--hot)" stroke-width="2.5" stroke-linejoin="round"/>',
+groups:[['Yakıt',[F('fu','Yakıt','',FUELS[1][0],FUELS.map(f=>f[0])),F('C','Karbon, C','%',80),F('H','Hidrojen, H','%',5),F('S','Kükürt, S','%',1),F('HV','Üst ısıl değer, HHV','kJ/kg',30000)]],['Hesap',[F('md','Hesap türü','','Santral (güç → yakıt)',['Santral (güç → yakıt)','Yakıt miktarı → enerji']),F('P','Net elektrik gücü','MW',500),F('eta','Santral (ısıl) verimi','%',38),F('h','Yıllık çalışma süresi','h',7000),F('m','Yakılan yakıt','kg',1000)]]],
+show(v,k){if(['C','H','S','HV'].includes(k))return v.fu==='Özel bileşim';if(k==='P'||k==='h')return v.md==='Santral (güç → yakıt)';if(k==='m')return v.md!=='Santral (güç → yakıt)';return true},
+pos:['C','H','S','HV','P','eta','h','m'],
+calc(v){const f=FUELS.find(x=>x[0]===v.fu)||FUELS[0],oz=f[1]==null,C=oz?v.C/100:f[1],H=oz?v.H/100:f[2],S=oz?v.S/100:f[3],HV=oz?v.HV:f[4];
+ if(C+H+S>1.0001)return {err:'C + H + S kütle oranları toplamı %100’ü geçemez.'};if(v.eta<=0||v.eta>100)return {err:'Verim 0–100 % arasında olmalı.'};
+ const eta=v.eta/100,air=(C*32/12+H*8+S)/0.232,san=v.md==='Santral (güç → yakıt)';
+ let mf,Qth,Eel,unit;if(san){const Pth=v.P*1000/eta;mf=Pth/HV;const sec=v.h*3600;Qth=Pth*sec;Eel=v.P*1000*v.h;unit='yıllık'}else{mf=v.m;Qth=v.m*HV;Eel=Qth*eta/3600;unit=''}
+ const mF=san?mf*v.h*3600:mf,CO2=mF*C*44/12,SO2=mF*S*64/32,H2O=mF*H*18/2,ci=CO2/Eel;
+ const t=x=>san?[x/1000,'ton/yıl']:[x,'kg'];
+ return {main:['Birim elektrik başına CO₂',ci,'kg/kWh',3],tag:`CO₂ = ${fmt(t(CO2)[0],san?0:2)} ${t(CO2)[1]}`,
+ kpis:[...(san?[['Yakıt debisi',mf,'kg/s',3],['Isıl güç (yakıt girişi)',v.P/eta,'MW',1],['Yıllık yakıt tüketimi',mF/1000,'ton/yıl',0],['Yıllık elektrik üretimi',Eel/1e6,'GWh/yıl',1]]:[['Açığa çıkan ısı',Qth/1000,'MJ',1],['Açığa çıkan ısı',Qth/3600,'kWh',1],['Üretilebilecek elektrik',Eel,'kWh',1]]),
+  ['CO₂ emisyonu',...t(CO2),san?0:2],['SO₂ emisyonu',...t(SO2),san?1:3],['Su buharı (H₂O)',...t(H2O),san?0:2],['Yakıt başına CO₂',C*44/12,'kg CO₂/kg yakıt',3],['Isı başına CO₂',C*44/12/HV*1e6,'g CO₂/MJ',1],['Teorik (stokiyometrik) hava',air,'kg hava/kg yakıt',2]],
+ warn:oz?'':`Yakıt: %${fmt(C*100,2)} C, %${fmt(H*100,2)} H, %${fmt(S*100,2)} S ; HHV = ${fmt(HV,0)} kJ/kg (ders sunusu).`,
+ steps:[`Yakıt bileşimi (kütlece): C = ${fmt(C,4)} ; H = ${fmt(H,4)} ; S = ${fmt(S,4)} ; HHV = ${fmt(HV,0)} kJ/kg`,
+ san?`Isıl güç: Q̇ = Ẇ_e/η = ${sig(v.P)} MW/${fmt(eta,3)} = ${fmt(v.P/eta,2)} MW → ṁ_yakıt = Q̇/HHV = ${fmt(v.P*1000/eta,0)}/${fmt(HV,0)} = ${fmt(mf,3)} kg/s`:`Isı: Q = m·HHV = ${sig(v.m)}·${fmt(HV,0)} = ${fmt(Qth,0)} kJ = ${fmt(Qth/3600,1)} kWh ; elektrik = η·Q = ${fmt(Eel,1)} kWh`,
+ san?`Yıllık yakıt: ${fmt(mf,3)} kg/s · ${sig(v.h)} h · 3600 s/h = ${fmt(mF/1000,0)} ton ; elektrik = ${sig(v.P)} MW · ${sig(v.h)} h = ${fmt(Eel/1e6,1)} GWh`:'',
+ `C + O₂ → CO₂: 12 kg C → 44 kg CO₂ → m_CO₂ = m_yakıt·C·44/12 = ${fmt(CO2/(san?1000:1),san?0:2)} ${san?'ton':'kg'}`,
+ `S + O₂ → SO₂: 32 kg S → 64 kg SO₂ → m_SO₂ = m_yakıt·S·2 = ${fmt(SO2/(san?1000:1),san?1:3)} ${san?'ton':'kg'}`,
+ `H₂ + ½O₂ → H₂O: 2 kg H → 18 kg H₂O → m_H₂O = m_yakıt·H·9 = ${fmt(H2O/(san?1000:1),san?0:2)} ${san?'ton':'kg'}`,
+ `Birim elektrik başına: ${fmt(CO2,0)} kg / ${fmt(Eel,0)} kWh = ${fmt(ci,3)} kg CO₂/kWh`,
+ `Teorik hava: (C·32/12 + H·8 + S)/0,232 = ${fmt(air,2)} kg hava/kg yakıt (havada kütlece %23,2 O₂; yakıtta oksijen yok kabul)`].filter(Boolean)}},
+theory:''});
+NEDEN.yakitemisyon=[['Yakıt bileşimi','Emisyonu yakıtın kütlece karbon ve kükürt oranı belirler.'],['Isıl güç','Elektrik gücü verime bölünür; yakıt debisi ısıl değerden gelir.'],['Yıllık yakıt','Debi yıllık çalışma süresiyle çarpılır.'],['C + O₂','Her 12 kg karbon 32 kg oksijenle birleşir; CO₂ bu yüzden yakıttan ağırdır.'],['S + O₂','Kükürt iki katı kütlede SO₂ verir.'],['H₂','Hidrojen kendi kütlesinin 9 katı su üretir.'],['Birim elektrik','Santralleri karşılaştırmak için kullanılan ölçü.'],['Teorik hava','Tam yanma için gereken oksijen, havadaki oksijen oranına bölünür.'],['Isı','Yakılan kütle ısıl değerle çarpılır; elektrik bunun verim kadarıdır.']];
+EX.yakitemisyon=[];EX.yakitemisyon[2]={"t":"Dizel santralinin yıllık CO₂ emisyonu","v":{"fu":"Dizel (≈ C₁₂H₂₂)","md":"Santral (güç → yakıt)","P":120,"eta":36,"h":6500}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

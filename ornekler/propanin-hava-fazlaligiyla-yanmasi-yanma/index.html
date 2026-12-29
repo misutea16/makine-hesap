@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,24 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <nav class="pn"><a class="btn" href="../../ornekler/propan-yakitli-kazanda-yanma-hesabi-yanma/">← Propan yakıtlı kazanda yanma hesabı</a><a class="btn" href="../../ornekler/cati-kafesinde-cubuk-kuvvetleri-ve-mesnet-tepkileri-kafes/">Çatı kafesinde çubuk kuvvetleri ve mesnet tepkileri →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-yanma-2",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-yanma-2",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const sub=n=>String(n).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
+TOOLS.push({id:'yanma',slug:'yanma-stokiyometri-hava-yakit-orani',name:'Yanma ve hava-yakıt oranı',course:12,
+title:'Yanma Stokiyometrisi: Teorik Hava, Hava-Yakıt Oranı, Ürünler ve Çiğ Noktası',
+desc:'CₓHᵧOz yakıtının hava fazlalık katsayısıyla yanması: denkleştirilmiş denklem, kütlesel hava-yakıt oranı, ürünlerin mol kesirleri ve egzozun çiğ noktası.',
+intro:'Yakıtın formülündeki C, H ve O atom sayılarını ve hava fazlalığını (yüzde) gir. Kuru hava %21 O₂ ve %79 N₂ (3,76 mol N₂/mol O₂) alınır; tam yanma kabul edilir.',
+icon:'<path d="M26 44c-10 0-14-8-10-16 2 4 4 4 5 2-2-8 4-14 8-18 0 6 6 8 8 16 1 8-3 16-11 16z" fill="var(--hot)"/>',
+groups:[['Yakıt',[F('yk','Hazır yakıt','','Oktan (C₈H₁₈)',['Metan (CH₄)','Propan (C₃H₈)','Bütan (C₄H₁₀)','Oktan (C₈H₁₈)','Dodekan (C₁₂H₂₆, dizel)','Metanol (CH₃OH)','Etanol (C₂H₅OH)','Elle gir']),F('x','C atomu, x','',8),F('y','H atomu, y','',18),F('z','O atomu, z','',0)]],['Yanma',[F('ex','Hava fazlalığı','%',20),F('P','Toplam basınç','kPa',101.325)]]],
+show(v,k){return 'xyz'.includes(k)?v.yk==='Elle gir':true},
+calc(v){const PR={'Metan':[1,4,0],'Propan':[3,8,0],'Bütan':[4,10,0],'Oktan':[8,18,0],'Dodekan':[12,26,0],'Metanol':[1,4,1],'Etanol':[2,6,1]};const k=v.yk.split(' ')[0];const [x,y,z]=PR[k]||[v.x,v.y,v.z];const at=x+y/4-z/2;if(!(at>0))return {err:'Teorik oksijen pozitif olmalı.'};const lam=1+v.ex/100,a=lam*at,N2=3.76*a,O2=(lam-1)*at,H2O=y/2,tot=x+H2O+O2+N2,Mf=12.011*x+1.008*y+15.999*z,AF=a*4.76*28.97/Mf,AFs=at*4.76*28.97/Mf,Pv=H2O/tot*v.P,Td=tsat(Pv/1000)-273.15;
+return {main:['Hava-yakıt oranı (kütlesel)',AF,'kg hava/kg yakıt',3],kpis:[['Stokiyometrik hava-yakıt oranı',AFs,'kg/kg',3],['Hava fazlalık katsayısı, λ',lam,'',3],['Egzozda CO₂ (kuru bazda)',x/(tot-H2O)*100,'%',2],['Egzozda O₂ (kuru bazda)',O2/(tot-H2O)*100,'%',2],['Su buharı kısmi basıncı',Pv,'kPa',3],['Çiğ noktası sıcaklığı',Td,'°C',1]],
+steps:[`Yakıt: C${sub(x)}H${sub(y)}${z?'O'+sub(z):''}, M = ${fmt(Mf,3)} kg/kmol`,`Teorik oksijen: a_t = x + y/4 − z/2 = ${sig(at,4)} kmol O₂/kmol yakıt`,`Denklem: C${sub(x)}H${sub(y)}${z?'O'+sub(z):''} + ${sig(a,4)}(O₂ + 3,76N₂) → ${sig(x)}CO₂ + ${sig(H2O)}H₂O${O2>0?` + ${sig(O2,4)}O₂`:''} + ${sig(N2,4)}N₂`,`Hava-yakıt oranı: AF = (4,76·a·28,97)/M_yakıt = (4,76·${sig(a,4)}·28,97)/${fmt(Mf,3)} = ${fmt(AF,3)}`,`Ürünler toplam ${sig(tot,4)} kmol; su buharı mol kesri ${sig(H2O/tot,4)} → P_v = ${fmt(Pv,3)} kPa`,`Çiğ noktası: T_çiğ = T_doyma(P_v) = ${fmt(Td,1)} °C (egzoz bu sıcaklığın altına soğursa su yoğuşur)`],
+table:{head:['Ürün','kmol/kmol yakıt','Mol kesri (yaş)','Mol kesri (kuru)'],rows:[['CO₂',x,x/tot,x/(tot-H2O)],['H₂O',H2O,H2O/tot,'—'],['O₂',O2,O2/tot,O2/(tot-H2O)],['N₂',N2,N2/tot,N2/(tot-H2O)]].map(r=>[r[0],sig(r[1],4),sig(r[2],4),typeof r[3]==='string'?r[3]:sig(r[3],4)])}}},
+theory:''});
+NEDEN.yanma=[['Yakıt','Atom sayıları, denklemi denkleştirmek için gereken tek bilgidir.'],['Teorik oksijen','Bütün karbonun CO₂’ye, hidrojenin H₂O’ya dönüşmesi için gereken en az oksijen.'],['Denklem','Havada her mol oksijenle birlikte 3,76 mol azot gelir; azot tepkimeye girmez ama ısı taşır.'],['Hava-yakıt','Kütlece oran; motor ve brülör ayarında kullanılır.'],['Çiğ noktası','Baca bu sıcaklığın altına inerse su yoğuşur ve korozyon başlar; yoğuşmalı kazan bu ısıdan yararlanır.']];
+EX.yanma=[];EX.yanma[1]={"t":"Propanın hava fazlalığıyla yanması","v":{"yk":"Propan (C₃H₈)","x":3,"y":8,"z":0,"ex":15,"P":101.325}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

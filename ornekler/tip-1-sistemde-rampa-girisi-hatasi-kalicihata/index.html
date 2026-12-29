@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,32 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../otomatik-kontrol-konu-ozeti-sozel-test/">Otomatik Kontrol Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/birim-geri-beslemeli-sistemde-kalici-hata-kalicihata/">← Birim geri beslemeli sistemde kalıcı hata</a><a class="btn" href="../../ornekler/kutle-yay-sistemine-pi-denetleyici-pid/">Kütle-yay sistemine PI denetleyici →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-kalicihata-2",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-kalicihata-2",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const nn=x=>Number(Number(x).toPrecision(6)).toLocaleString('tr-TR');
+const nP=s=>+String(s).trim().replace(',','.');
+const parseList=s=>String(s).trim().split(/[;\s]+/).filter(Boolean).map(nP);
+const nz=(x,d=6)=>{if(!isFinite(x))return '—';if(Math.abs(x)<1e-12)return '0';const s=sig(x,d);return /[e×]/.test(s)||!s.includes(',')?s:s.replace(/0+$/,'').replace(/,$/,'')};
+function polyRoots(co){/* co: x^n + co1 x^{n-1} + ... ; Durand–Kerner */const n=co.length-1;let z=Array.from({length:n},(_,k)=>[Math.cos(2*Math.PI*k/n+.4)*(1+Math.abs(co[n])**(1/n)),Math.sin(2*Math.PI*k/n+.4)*(1+Math.abs(co[n])**(1/n))]);const mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],dv=(a,b)=>{const d=b[0]**2+b[1]**2;return [(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},pv=x=>co.reduce((s,c)=>[mul(s,x)[0]+c,mul(s,x)[1]],[0,0]);for(let it=0;it<500;it++){let mx=0;z=z.map((zi,i)=>{let den=[1,0];z.forEach((zj,j)=>{if(i!==j)den=mul(den,[zi[0]-zj[0],zi[1]-zj[1]])});const d=dv(pv(zi),den);mx=Math.max(mx,Math.hypot(...d));return [zi[0]-d[0],zi[1]-d[1]]});if(mx<1e-14)break}return z.map(r=>Math.abs(r[1])<1e-8*Math.max(1,Math.abs(r[0]))?[r[0],0]:r).sort((a,b)=>b[0]-a[0]||b[1]-a[1])}
+const padd=(a,b)=>{const n=Math.max(a.length,b.length),A=Array(n-a.length).fill(0).concat(a),B=Array(n-b.length).fill(0).concat(b);return A.map((x,i)=>x+B[i])};
+const pstr=(p,v='s')=>{const n=p.length-1;let s='';p.forEach((c,i)=>{if(Math.abs(c)<1e-12)return;const e=n-i,cs=nz(Math.abs(c),5),t=(cs==='1'&&e>0?'':cs)+(e>1?v+'^'+e:e===1?v:'');s+=(s?(c<0?' − ':' + '):(c<0?'−':''))+t});return s||'0'};
+const proots=p=>{let q=p.slice();while(q.length&&Math.abs(q[0])<1e-14)q.shift();if(q.length<2)return [];return polyRoots(q.map(x=>x/q[0]))};
+TOOLS.push({id:'kalicihata',slug:'kalici-durum-hatasi-sistem-tipi-hata-sabitleri',name:'Kalıcı durum hatası',course:28,
+title:'Kalıcı Durum Hatası: Sistem Tipi, Konum, Hız ve İvme Hata Sabitleri',
+desc:'Birim geri beslemeli kapalı çevrimde açık çevrim transfer fonksiyonu G(s) = K·N(s)/D(s) için sistem tipi, Kp, Kv, Ka ve basamak, rampa, parabol girişlerine kalıcı durum hataları; kapalı çevrim kararlılık kontrolü.',
+intro:'Pay ve payda polinom katsayılarını en yüksek dereceden başlayarak boşlukla gir (örnek: payda s(s + 2)(s + 5) için “1 7 10 0”). K kazancı ayrıca girilir. Girişlerin genliği A ile ölçeklenir.',
+icon:'<path d="M4 26h10M38 26h10" stroke="var(--ink)" stroke-width="2"/><rect x="14" y="16" width="24" height="20" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M44 26v16H8V30" fill="none" stroke="var(--hot)" stroke-width="2"/>',
+groups:[['Açık çevrim G(s)',[F('K','Kazanç, K','',20),F('N','Pay N(s) katsayıları','','1 3',null),F('D','Payda D(s) katsayıları','','1 7 10 0',null),F('A','Giriş genliği, A','',1)]]],txt:['N','D'],
+calc(v){const N=parseList(v.N),D=parseList(v.D);if(!N.length||!D.length||[...N,...D].some(x=>!isFinite(x)))return {err:'Katsayıları sayı olarak gir.'};let typ=0;const d=D.slice();while(d.length>1&&Math.abs(d[d.length-1])<1e-12){d.pop();typ++}let nn=N.slice();while(nn.length>1&&Math.abs(nn[nn.length-1])<1e-12){nn.pop();typ--}
+const G0=v.K*nn[nn.length-1]/d[d.length-1],Kp=typ>0?Infinity:typ===0?G0:0,Kv=typ>1?Infinity:typ===1?G0:0,Ka=typ>2?Infinity:typ===2?G0:0,ch=padd(D,N.map(x=>x*v.K)),rt=proots(ch),stab=rt.every(p=>p[0]<-1e-9);
+const e=(Kx,form)=>Kx===Infinity?0:Kx===0?Infinity:v.A/(form==='p'?1+Kx:Kx),eS=e(Kp,'p'),eR=e(Kv,'v'),eP=e(Ka,'a'),f=x=>x===Infinity?'∞':nz(x,5);
+return {main:['Sistem tipi',Math.max(0,typ),'',0],tag:stab?'Kapalı çevrim kararlı':'Kapalı çevrim KARARSIZ — kalıcı hata anlamsız',kpis:[['K_p (konum)',f(Kp),''],['K_v (hız)',f(Kv),''],['K_a (ivme)',f(Ka),''],['Basamak girişi hatası',f(eS),''],['Rampa girişi hatası',f(eR),''],['Parabol girişi hatası',f(eP),'']],warn:stab?'':'Karakteristik denklemin sağ yarı düzlemde kökü var; önce kararlılık sağlanmalı.',
+steps:[`G(s) = ${nz(v.K)}·(${pstr(N)})/(${pstr(D)})`,`Paydadaki s = 0 kutup sayısı → sistem tipi ${Math.max(0,typ)}`,`K_p = lim G(s) = ${f(Kp)} ; K_v = lim s·G(s) = ${f(Kv)} ; K_a = lim s²·G(s) = ${f(Ka)} (s → 0)`,`Kalıcı hatalar: basamak e = A/(1 + K_p) = ${f(eS)} ; rampa e = A/K_v = ${f(eR)} ; parabol e = A/K_a = ${f(eP)}`,`Karakteristik denklem 1 + G(s) = 0 → ${pstr(ch)} = 0 ; kökler: ${rt.map(p=>Math.abs(p[1])<1e-9?nz(p[0],4):`${nz(p[0],4)}±${nz(Math.abs(p[1]),4)}i`).filter((x,i,a)=>a.indexOf(x)===i).join(' ; ')}`],
+table:{head:['Giriş','Tip 0','Tip 1','Tip 2'],rows:[['Basamak A·u(t)','A/(1 + K_p)','0','0'],['Rampa A·t','∞','A/K_v','0'],['Parabol A·t²/2','∞','∞','A/K_a']]}}},
+theory:''});
+NEDEN.kalicihata=[['Kalıcı hatalar','Sistemin tipi (açık çevrimdeki integratör sayısı) hangi girdinin hatasız izleneceğini belirler.']];
+EX.kalicihata=[];EX.kalicihata[1]={"t":"Tip 1 sistemde rampa girişi hatası","v":{"K":15,"N":"1 2","D":"1 9 20 0","A":2}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

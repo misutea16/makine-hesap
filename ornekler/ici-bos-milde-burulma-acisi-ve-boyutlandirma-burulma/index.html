@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,23 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../mukavemet-konu-ozeti-sozel-test/">Mukavemet Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/guc-ileten-ici-bos-milin-burulma-hesabi-burulma/">← Güç ileten içi boş milin burulma hesabı</a><a class="btn" href="../../ornekler/ray-montajinda-dilatasyon-boslugu-isilgerilme/">Ray montajında dilatasyon boşluğu →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-burulma-2",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-burulma-2",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const nz=(x,d=6)=>{if(!isFinite(x))return '—';if(Math.abs(x)<1e-12)return '0';const s=sig(x,d);return /[e×]/.test(s)||!s.includes(',')?s:s.replace(/0+$/,'').replace(/,$/,'')};
+TOOLS.push({id:'burulma',slug:'burulma-mil-kayma-gerilmesi-burulma-acisi',name:'Burulma',course:3,
+title:'Dairesel Millerde Burulma: Kayma Gerilmesi, Burulma Açısı ve Güç İletimi',
+desc:'Dolu veya içi boş milde burulma momenti (veya güç ve devir) altında en büyük kayma gerilmesi, birim ve toplam burulma açısı ile verilen emniyet gerilmesi için gerekli çap.',
+intro:'Mil kesitini ve yükü gir. Moment doğrudan verilebilir ya da iletilen güç ve devirden hesaplanır.',
+icon:'<rect x="6" y="18" width="40" height="16" rx="8" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M10 12c-4 4-4 8 0 12M42 40c4-4 4-8 0-12" fill="none" stroke="var(--hot)" stroke-width="2.5"/>',
+groups:[['Mil',[F('D','Dış çap, D','mm',50),F('d','İç çap, d (dolu mil için 0)','mm',0),F('L','Boy, L','mm',1200),F('G','Kayma modülü, G','GPa',80)]],['Yük',[F('gs','Yük girişi','','Güç ve devir',['Burulma momenti','Güç ve devir']),F('T','Burulma momenti, T','N·m',1500),F('P','Güç, P','kW',40),F('n','Devir, n','d/dk',300),F('ta','Emniyet kayma gerilmesi, τ_em','MPa',60)]]],
+show(v,k){if(k==='T')return v.gs.startsWith('Bur');if(k==='P'||k==='n')return v.gs.startsWith('Güç');return true},
+calc(v){const T=v.gs.startsWith('Bur')?v.T:v.P*1000/(2*Math.PI*v.n/60),D=v.D,d=v.d;if(!(d<D))return {err:'İç çap dış çaptan küçük olmalı.'};const J=Math.PI*(D**4-d**4)/32,tau=T*1000*D/2/J,th=T*1000*v.L/(v.G*1000*J),c=d/D,Dreq=Math.cbrt(16*T*1000/(Math.PI*v.ta*(1-c**4)));
+return {main:['En büyük kayma gerilmesi, τ_max',tau,'MPa',2],tag:tau<=v.ta?'τ_max ≤ τ_em: mil yeterli':'τ_max > τ_em: mil yetersiz',kpis:[['Burulma momenti, T',T,'N·m',1],['Polar atalet momenti, J',J,'mm⁴',0],['Toplam burulma açısı',th*180/Math.PI,'°',3],['Birim burulma açısı',th*180/Math.PI/(v.L/1000),'°/m',3],['İç yüzeyde kayma gerilmesi',tau*d/D,'MPa',2],['Gerekli dış çap (aynı d/D oranıyla)',Dreq,'mm',2]],
+steps:(v.gs.startsWith('Güç')?[`T = P/ω = ${sig(v.P*1000)}/(2π·${sig(v.n)}/60) = ${fmt(T,1)} N·m`]:[]).concat([`J = π(D⁴ − d⁴)/32 = ${fmt(J,0)} mm⁴`,`τ_max = T·(D/2)/J = ${sig(T*1000)}·${sig(D/2)}/${fmt(J,0)} = ${fmt(tau,2)} MPa`,`φ = T·L/(G·J) = ${sig(T*1000)}·${sig(v.L)}/(${sig(v.G*1000)}·${fmt(J,0)}) = ${nz(th,5)} rad = ${fmt(th*180/Math.PI,3)}°`,`Boyutlandırma: D = [16T/(π·τ_em·(1 − (d/D)⁴))]^(1/3) = ${fmt(Dreq,2)} mm`])}},
+theory:''});
+NEDEN.burulma=[['Boyutlandırma','Gerilme bağıntısında τ yerine emniyet gerilmesi yazılıp çap çekilir.']];
+EX.burulma=[];EX.burulma[1]={"t":"İçi boş milde burulma açısı ve boyutlandırma","v":{"D":60,"d":45,"L":1500,"G":80,"gs":"Burulma momenti","T":2200,"ta":70}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

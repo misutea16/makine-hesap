@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,23 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <nav class="pn"><a class="btn" href="../../ornekler/arac-lastiginde-basinc-degisimi-idealgaz/">← Araç lastiğinde basınç değişimi</a><a class="btn" href="../../ornekler/balondaki-helyumun-hacmi-idealgaz/">Balondaki helyumun hacmi →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-idealgaz-2",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-idealgaz-2",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+TOOLS.push({id:'idealgaz',slug:'ideal-gaz-denklemi-hesaplama',name:'İdeal gaz denklemi',course:12,
+title:'İdeal Gaz Denklemi: PV = nRT ile Basınç, Hacim, Sıcaklık veya Mol Hesabı',
+desc:'Bilinmeyeni seç; diğer üç değerden basınç, hacim, sıcaklık veya madde miktarını, kütle ve yoğunlukla birlikte hesapla.',
+intro:'Hangi büyüklüğü hesaplamak istediğini seç ve diğerlerini gir. Gazın mol kütlesi verilirse kütle ve yoğunluk da hesaplanır.',
+icon:'<rect x="10" y="8" width="30" height="36" rx="6" fill="none" stroke="var(--co)" stroke-width="3"/><circle cx="20" cy="22" r="2.5" fill="var(--hot)"/><circle cx="30" cy="30" r="2.5" fill="var(--hot)"/><circle cx="22" cy="35" r="2.5" fill="var(--hot)"/>',
+groups:[['Bilinmeyen',[F('bil','Hesaplanacak','','Hacim, V',['Basınç, P','Hacim, V','Sıcaklık, T','Madde miktarı, n'])]],['Değerler',[F('P','Basınç, P','kPa',101.325),F('V','Hacim, V','L',10),F('T','Sıcaklık','°C',25),F('n','Madde miktarı, n','mol',0.5),F('M','Mol kütlesi, M (bilinmiyorsa 0)','g/mol',28.97)]]],
+show(v,k){return !v.bil.startsWith({P:'Basınç',V:'Hacim',T:'Sıcaklık',n:'Madde'}[k]||'#')},
+calc(v){const R=8.314;let P=v.P,V=v.V/1000,T=v.T+273.15,n=v.n;const b=v.bil;if(b.startsWith('Bas'))P=n*R*T/V/1000;else if(b.startsWith('Hac'))V=n*R*T/(P*1000);else if(b.startsWith('Sıc'))T=P*1000*V/(n*R);else n=P*1000*V/(R*T);if(!(P>0&&V>0&&T>0&&n>0))return {err:'Değerler pozitif olmalı (sıcaklık −273,15 °C’nin üstünde).'};const m=n*v.M,rho=m/1000/V;
+const val={B:[P,'kPa'],H:[V*1000,'L'],S:[T-273.15,'°C'],M:[n,'mol']}[b[0]==='B'?'B':b[0]==='H'?'H':b[0]==='S'?'S':'M'];
+return {main:[b,val[0],val[1],4],kpis:[['Basınç',P,'kPa',3],['Hacim',V*1000,'L',4],['Mutlak sıcaklık',T,'K',2],['Madde miktarı',n,'mol',5]].concat(v.M>0?[['Kütle',m,'g',4],['Yoğunluk',rho,'kg/m³',4],['Özgül gaz sabiti, R/M',R/v.M*1000,'J/kg·K',2]]:[]),
+steps:[`Birimler SI’ya çevrilir: P = ${fmt(P*1000,1)} Pa, V = ${sig(V,5)} m³, T = ${fmt(T,2)} K`,`PV = nRT, R = 8,314 J/mol·K`,`${b} = ${sig(val[0],6)} ${val[1]}`].concat(v.M>0?[`Kütle: m = n·M = ${sig(n,5)}·${sig(v.M)} = ${sig(m,5)} g ; yoğunluk ρ = m/V = ${sig(rho,5)} kg/m³`]:[])}},
+theory:''});
+NEDEN.idealgaz=[['Birimler','R’nin birimiyle uyuşması için basınç Pa, hacim m³, sıcaklık K olmalıdır.'],['Kütle','Mol sayısı mol kütlesiyle çarpılır; hacme bölünürse yoğunluk çıkar.']];
+EX.idealgaz=[];EX.idealgaz[1]={"t":"Tüpteki azotun basıncı","v":{"bil":"Basınç, P","V":40,"T":20,"n":42.84184219921456,"M":28.01}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

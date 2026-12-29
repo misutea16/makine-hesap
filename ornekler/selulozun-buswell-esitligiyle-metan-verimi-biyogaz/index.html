@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,45 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../enerji-sistemlerinde-surdurulebilirlik-konu-ozeti-sozel-test/">Enerji Sistemlerinde Sürdürülebilirlik Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/tavuk-ciftliginde-biyogaz-ve-elektrik-biyogaz/">← Tavuk çiftliğinde biyogaz ve elektrik</a><a class="btn" href="../../ornekler/soguk-gecede-kuresel-meyvenin-donma-kontrolu-tek-terim-yaklasimi-tekterim/">Soğuk gecede küresel meyvenin donma kontrolü (tek terim yaklaşımı) →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-biyogaz-4",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-biyogaz-4",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const BGK=[ // [kaynak, biyogaz verimi aralığı L/kg organik kuru madde, metan %] (TÜBA 2022, ders sunusu)
+ ['Sığır gübresi',90,310,65],['Kanatlı gübresi',310,620,60],['Domuz gübresi',340,550,67.5],['Buğday samanı',200,300,55],['Çavdar samanı',200,300,59],['Arpa samanı',290,310,59],['Mısır sapları ve artıkları',380,460,59],['Keten, kenevir',360,360,59],['Çimen',280,550,70],['Ziraat atıkları',310,430,65],['Dökülmüş ağaç yaprakları',210,290,58],['Algler',420,500,63],['Atık su çamuru',310,800,72.5]];
+TOOLS.push({id:'biyogaz',slug:'biyogaz-uretimi-hesabi-buswell-esitligi',name:'Biyogaz üretimi',course:32,
+title:'Biyogaz Üretimi: Hammadde ve Hayvan Gübresinden Biyogaz, Metan, Elektrik Eşdeğeri ve Buswell Eşitliği',
+desc:'Hammadde miktarı ve verimden günlük biyogaz ve elektrik; hayvan sayısı ve canlı ağırlıktan yaş gübre ve biyogaz; elementel bileşimden Buswell eşitliğiyle teorik metan verimi ve biyogazdaki metan oranı.',
+intro:'Hesap türünü seç. Biyogaz verimleri ve metan oranları ders sunusundaki tablodan (TÜBA 2022) gelir; tablodaki aralığın ortası varsayılan alınır, kendi değerini yazabilirsin. 1 m³ biyogaz ≈ 4,70 kWh elektrik kabulü sunudaki örnekten alınmıştır.',
+icon:'<path d="M10 22h32v20a4 4 0 0 1-4 4H14a4 4 0 0 1-4-4z" fill="var(--l3)" stroke="var(--co)" stroke-width="2.5"/><path d="M16 22c0-8 20-8 20 0" fill="none" stroke="var(--co)" stroke-width="2.5"/><path d="M26 14V4M22 8l4-4 4 4" fill="none" stroke="var(--hot)" stroke-width="2.5"/>',
+groups:[['Hesap',[F('md','Hesap türü','','Hammadde ve verim',['Hammadde ve verim','Hayvan gübresi','Buswell eşitliği'])]],
+ ['Hammadde',[F('Q','Hammadde miktarı','ton/gün',5),F('Y','Biyogaz verimi','m³/ton',185)]],
+ ['Hayvan gübresi',[F('tur','Hayvan türü','','Büyükbaş',['Büyükbaş','Koyun-keçi','Tavuk']),F('N','Hayvan sayısı','',200),F('W','Ortalama canlı ağırlık','kg',500),F('go','Günlük yaş gübre (canlı ağırlığın)','%',''),F('okm','Yaş gübrede organik kuru madde oranı','%',8),F('Yg','Biyogaz verimi (L/kg organik kuru madde)','L/kg','')]],
+ ['Buswell (CcHhOoNnSs)',[F('c','c (karbon)','',6),F('hh','h (hidrojen)','',10),F('o','o (oksijen)','',5),F('n','n (azot)','',0),F('s','s (kükürt)','',0)]],
+ ['Enerji',[F('mo','Biyogazdaki metan oranı (Buswell dışında)','%',60),F('ke','Elektrik eşdeğeri','kWh/m³',4.7)]]],
+show(v,k){const a=v.md==='Hammadde ve verim',b=v.md==='Hayvan gübresi',c=v.md==='Buswell eşitliği';if(k==='Q'||k==='Y')return a;if(['tur','N','W','go','okm','Yg'].includes(k))return b;if(['c','hh','o','n','s'].includes(k))return c;if(k==='mo'||k==='ke')return !c;return true},
+pos:['Q','Y','N','W','okm','c','mo','ke'],blank:['go','Yg'],
+calc(v){
+ if(v.md==='Buswell eşitliği'){const {c,hh:h,o,n,s}=v;if(c<=0)return {err:'c sıfırdan büyük olmalı.'};
+  const x=(4*c+h-2*o-3*n-2*s)/8,y=(4*c-h-2*o+3*n+2*s)/4,co2=c-x,M=12.011*c+1.008*h+15.999*o+14.007*n+32.06*s,L=x*22.414/M*1000,fr=x/(x+co2);
+  if(x<=0)return {err:'Bu bileşim metan vermiyor (x ≤ 0).'};if(co2<0)return {err:'Bu bileşimde CO₂ katsayısı negatif çıkıyor; bileşimi kontrol et.'};
+  return {main:['Teorik metan verimi',L,'L CH₄/kg (0 °C, 1 atm)',1],tag:`Biyogazda CH₄ = %${fmt(fr*100,1)}`,
+  kpis:[['CH₄ katsayısı, x',x,'mol',4],['CO₂ katsayısı, c − x',co2,'mol',4],['Gereken su, y',y,'mol',4],['NH₃',n,'mol',2],['H₂S',s,'mol',2],['Mol kütlesi, M',M,'g/mol',2],['Biyogazda metan oranı',fr*100,'%',1],['Toplam biyogaz verimi',(x+co2)*22.414/M*1000,'L/kg',1],['Metan kütle verimi',x*16.043/M,'kg CH₄/kg',4]],
+  warn:'Sunudaki x ifadesinde S teriminin işareti +2S yazılmış; H ve O atom dengesi kurulduğunda x = (4c + h − 2o − 3n − 2s)/8 çıkar. Kükürt yoksa (s = 0) iki ifade aynıdır.',
+  steps:[`C${sig(c)}H${sig(h)}O${sig(o)}N${sig(n)}S${sig(s)} + y H₂O → x CH₄ + (c − x) CO₂ + n NH₃ + s H₂S`,`x = (4c + h − 2o − 3n − 2s)/8 = (${fmt(4*c,3)} + ${sig(h)} − ${fmt(2*o,3)} − ${fmt(3*n,3)} − ${fmt(2*s,3)})/8 = ${fmt(x,4)}`,`y = (4c − h − 2o + 3n + 2s)/4 = ${fmt(y,4)} ; CO₂ = c − x = ${fmt(co2,4)}`,`Kontrol (H dengesi): h + 2y = ${fmt(h+2*y,4)} = 4x + 3n + 2s = ${fmt(4*x+3*n+2*s,4)}`,`M = 12,011c + 1,008h + 15,999o + 14,007n + 32,06s = ${fmt(M,2)} g/mol`,`Metan hacmi (0 °C, 1 atm’de 1 mol = 22,414 L): ${fmt(x,4)}·22,414/${fmt(M,2)} = ${fmt(L/1000,4)} L/g = ${fmt(L,1)} L/kg`,`Metan oranı: x/(x + c − x) = x/c = ${fmt(fr*100,1)} %`]}}
+ let Vb,steps=[],kp=[],mo=v.mo;
+ if(v.md==='Hammadde ve verim'){Vb=v.Q*v.Y;steps.push(`Günlük biyogaz: ${sig(v.Q)} ton/gün · ${sig(v.Y)} m³/ton = ${fmt(Vb,1)} m³/gün`)}
+ else{const gd={Büyükbaş:5.5,'Koyun-keçi':4.5,Tavuk:3.5}[v.tur],gm={Büyükbaş:'%5–6','Koyun-keçi':'%4–5',Tavuk:'%3–4'}[v.tur],src={Büyükbaş:'Sığır gübresi','Koyun-keçi':'Sığır gübresi',Tavuk:'Kanatlı gübresi'}[v.tur],row=BGK.find(r=>r[0]===src);
+  const go=v.go===''||!isFinite(v.go)?gd:v.go,Yg=v.Yg===''||!isFinite(v.Yg)?(row[1]+row[2])/2:v.Yg,wet=v.N*v.W*go/100,dry=wet*v.okm/100;Vb=dry*Yg/1000;
+  kp.push(['Günlük yaş gübre',wet/1000,'ton/gün',2],['Organik kuru madde',dry,'kg/gün',0]);
+  steps.push(`Yaş gübre: ${sig(v.N)} hayvan · ${sig(v.W)} kg · ${fmt(go,2)} % = ${fmt(wet,0)} kg/gün (sunu: ${v.tur.toLowerCase()} canlı ağırlığın ${gm}’i)`,`Organik kuru madde: ${fmt(wet,0)} · ${sig(v.okm)} % = ${fmt(dry,0)} kg/gün`,`Biyogaz: ${fmt(dry,0)} kg · ${fmt(Yg,0)} L/kg = ${fmt(Vb,1)} m³/gün${v.Yg===''?` (${src.toLowerCase()}: ${row[1]}–${row[2]} L/kg aralığının ortası)`:''}`)}
+ const VCH4=Vb*mo/100,E=Vb*v.ke,P=E/24;
+ steps.push(`Metan: ${fmt(Vb,1)} · ${sig(mo)} % = ${fmt(VCH4,1)} m³ CH₄/gün`,`Elektrik eşdeğeri: ${fmt(Vb,1)} m³ · ${sig(v.ke)} kWh/m³ = ${fmt(E,1)} kWh/gün → ortalama güç ${fmt(P,1)} kW ; yıllık ${fmt(E*365/1000,1)} MWh`);
+ return {main:['Günlük biyogaz üretimi',Vb,'m³/gün',1],tag:`${fmt(E,0)} kWh/gün elektrik eşdeğeri`,
+  kpis:[...kp,['Günlük metan',VCH4,'m³/gün',1],['Günlük elektrik eşdeğeri',E,'kWh/gün',1],['Ortalama elektrik gücü',P,'kW',2],['Yıllık elektrik',E*365/1000,'MWh/yıl',1],['Yıllık biyogaz',Vb*365,'m³/yıl',0]],steps,
+  table:v.md==='Hayvan gübresi'?{head:['Kaynak','Biyogaz verimi [L/kg OKM]','Metan [%]'],rows:BGK.map(r=>[r[0],r[1]===r[2]?r[1]:`${r[1]}–${r[2]}`,r[3]])}:null}},
+theory:''});
+NEDEN.biyogaz=[['Günlük biyogaz','Hammaddenin ton başına verimi günlük miktarla çarpılır.'],['Metan','Enerjiyi taşıyan metandır; geri kalanı çoğunlukla karbondioksittir.'],['Elektrik eşdeğeri','Enerji karşılaştırması içindir; motorla gerçekte alınan elektrik bunun yaklaşık yarısıdır.'],['Yaş gübre','Hayvanın günlük gübresi canlı ağırlığının yüzdesiyle tahmin edilir.'],['Organik kuru','Gaz veren kısım budur; su ve mineraller biyogaz üretmez.'],['Biyogaz','Organik kuru madde miktarı litre/kg verimle çarpılır.'],['Kontrol','Tepkimenin iki yanında hidrojen atomları eşit olmalıdır.'],['Metan oranı','Karbonun ne kadarının metana dönüştüğünü gösterir.']];
+EX.biyogaz=[];EX.biyogaz[3]={"t":"Selülozun Buswell eşitliğiyle metan verimi","v":{"md":"Buswell eşitliği","c":6,"hh":10,"o":5,"n":0,"s":0}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

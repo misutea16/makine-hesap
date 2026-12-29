@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,21 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../statik-konu-ozeti-sozel-test/">Statik Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/kasnak-uzerinde-kaymak-uzere-olan-kayis-halat/">← Kasnak üzerinde kaymak üzere olan kayış</a><a class="btn" href="../../ornekler/beton-kanalda-duzgun-akis-ve-hidrolik-sicrama-acikkanal/">Beton kanalda düzgün akış ve hidrolik sıçrama →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-halat-2",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-halat-2",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+TOOLS.push({id:'halat',slug:'halat-kayis-surtunmesi-euler-capstan',name:'Halat ve kayış sürtünmesi',course:13,
+title:'Halat ve Kayış Sürtünmesi: Euler–Eytelwein (Capstan) Bağıntısı',
+desc:'Silindir veya kasnak üzerinden geçen halat/düz kayışta kaymanın başlamak üzere olduğu durumda büyük ve küçük taraf kuvvetleri, sarılma açısı ve kasnağa gelen moment.',
+intro:'Bilinen kuvveti ve bunun büyük (çeken) taraf mı küçük (tutan) taraf mı olduğunu seç. Sarılma açısı derece olarak girilir; tam tur 360°’dir. Kasnak yarıçapı verilirse sürtünme momenti de hesaplanır.',
+icon:'<circle cx="26" cy="22" r="12" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M14 22v24M38 22v24" stroke="var(--hot)" stroke-width="3"/>',
+groups:[['Halat',[F('T','Bilinen kuvvet','N',800),F('yer','Bilinen kuvvet hangi tarafta?','','Büyük taraf (T₂)',['Büyük taraf (T₂)','Küçük taraf (T₁)']),F('mu','Sürtünme katsayısı, μ','',0.3),F('be','Sarılma açısı, β','°',180),F('r','Kasnak yarıçapı, r','mm',100)]]],
+calc(v){const b=v.be*Math.PI/180,k=Math.exp(v.mu*b);if(!(v.T>0&&v.mu>=0&&b>0))return {err:'T, μ ve β pozitif olmalı.'};const big=v.yer.startsWith('Büyük'),T2=big?v.T:v.T*k,T1=big?v.T/k:v.T,Mm=(T2-T1)*v.r/1000;
+return {main:[big?'Küçük taraftaki en küçük kuvvet, T₁':'Büyük taraftaki en büyük kuvvet, T₂',big?T1:T2,'N',3],kpis:[['Oran T₂/T₁ = e^(μβ)',k,'',4],['Sürtünme momenti (T₂ − T₁)·r',Mm,'N·m',3],['Sarılma açısı',b,'rad',4],['Kasnağa gelen bileşke (kuvvetler paralelse)',T1+T2,'N',3]],
+steps:[`β = ${sig(v.be)}° = ${fmt(b,4)} rad ; e^(μβ) = e^(${sig(v.mu)}·${fmt(b,4)}) = ${fmt(k,4)}`,big?`T₁ = T₂/e^(μβ) = ${sig(v.T)}/${fmt(k,4)} = ${fmt(T1,3)} N (daha küçük kuvvette halat kayar)`:`T₂ = T₁·e^(μβ) = ${sig(v.T)}·${fmt(k,4)} = ${fmt(T2,3)} N (daha büyük kuvvette halat kayar)`,`Kasnağı dengede tutmak için gereken moment: M = (T₂ − T₁)·r = ${fmt(Mm,3)} N·m`,`Not: e^(μβ) sarılma açısıyla üstel arttığından halatı direğe bir tur daha sarmak tutma kuvvetini e^(2πμ) kat azaltır.`]}},
+theory:''});
+NEDEN.halat=[['Kasnağı','İki kol arasındaki kuvvet farkı kasnağı döndürmeye çalışır.'],['Not','Sarım sayısı küçük bir elle büyük yükü tutmayı sağlar; gemi halatında ve kaldırma vincinde kullanılır.']];
+EX.halat=[];EX.halat[1]={"t":"Direğe sarılan halatla yük tutma","v":{"T":6000,"yer":"Büyük taraf (T₂)","mu":0.25,"be":540,"r":150}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

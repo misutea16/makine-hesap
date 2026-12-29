@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,56 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../makine-elemanlari-konu-ozeti-sozel-test/">Makine Elemanları Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/degisken-gerilme-adlandirma-surekli-mukavemet-ve-guvenlik-yorulma/">← Değişken gerilme: adlandırma, sürekli mukavemet ve güvenlik</a><a class="btn" href="../../ornekler/darbeli-torklu-pompa-mili-milyor/">Darbeli torklu pompa mili →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-milyor-1",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-milyor-1",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const SURF={'Parlatılmış':{rz:1},'İnce taşlanmış':{rz:1.6},'Taşlanmış':{rz:4},'İnce tornalanmış / frezelenmiş':{rz:6.3},'Tornalanmış':{rz:16},'Kaba tornalanmış':{rz:40},'Soğuk çekilmiş':{a:4.51,b:-.265},'Sıcak haddelenmiş (kabuklu)':{a:57.7,b:-.718},'Dövülmüş (kabuklu)':{a:272,b:-.995},'Rz değerini gir':{rz:null}};
+function surfB1(yuz,Rm,Rz){const S=SURF[yuz];if(S.a)return Math.min(1,S.a*Rm**S.b);const z=S.rz==null?Rz:S.rz;return Math.min(1,1-.22*Math.log10(Math.max(z,1))*(Math.log10(Rm/20)-1))}
+const RELI={'%50':1,'%90':.897,'%95':.868,'%99':.814,'%99,9':.753,'%99,99':.702};
+function fatB2(d,yuk){if(yuk==='Eksenel')return 1;if(d<=2.79)return 1;return Math.min(1,d<=51?1.24*d**-.107:1.51*d**-.157)}
+function fatSqrtA(Rm,yuk){const S=Rm/6.894757;return (yuk==='Burulma'?.190-2.51e-3*S+1.35e-5*S*S-2.67e-8*S**3:.246-3.08e-3*S+1.51e-5*S*S-2.67e-8*S**3)*Math.sqrt(25.4)}
+function milyorCore(v,d){const b1=surfB1(v.yuz,v.Rm,v.Rz),ke=RELI[v.gv],sD0=v.Rm<=1400?.5*v.Rm:700,b2=fatB2(d,'Eğilme'),Se=b1*b2*ke*sD0;
+const qb=1/(1+fatSqrtA(v.Rm,'Eğilme')/Math.sqrt(v.r)),qt=1/(1+fatSqrtA(v.Rm,'Burulma')/Math.sqrt(v.r)),Kf=1+qb*(v.Ktb-1),Kfs=1+qt*(v.Ktt-1);
+const A=Math.sqrt(4*(Kf*v.Ma)**2+3*(Kfs*v.Ta)**2),B=Math.sqrt(4*(Kf*v.Mm)**2+3*(Kfs*v.Tm)**2);return {b1,ke,sD0,b2,Se,qb,qt,Kf,Kfs,A,B}}
+function milyorN(v,d){const c=milyorCore(v,d),dm=d/1000;return 1/(16/(Math.PI*dm**3)*(c.A/(c.Se*1e6)+c.B/(v.Rm*1e6)))}
+function milyorReq(v){let d=30;for(let i=0;i<60;i++){const c=milyorCore(v,d),dn=Math.cbrt(16*v.n/Math.PI*(c.A/(c.Se*1e6)+c.B/(v.Rm*1e6)))*1000;if(Math.abs(dn-d)<1e-10)break;d=dn}return d}
+const nf=(x,d=2)=>fmt(x,d);
+TOOLS.push({id:'milyor',slug:'mil-yorulma-capi-hesabi',name:'Mil (yorulma)',course:4,
+title:'Yorulmaya Göre Mil Çapı Hesabı (Değişken Eğilme ve Burulma)',
+desc:'Dönen millerde değişken eğilme ve burulma altında von Mises–Goodman ile gerekli mil çapı, standart çap, güvenlik ve akma kontrolü.',
+intro:'Mildeki eğilme ve burulma momentlerinin genlik ve ortalama değerlerini, malzemeyi, yüzeyi ve kademe geometrisini gir. Gerekli çap, seçilen standart çap ve bu çaptaki yorulma ve akma güvenliği hesaplanır.',
+icon:'<rect x="4" y="22" width="44" height="8" rx="2" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><path d="M14 12v28M34 14v24" stroke="var(--co)" stroke-width="3"/><path d="M40 8a8 8 0 1 1 0 8" fill="none" stroke="var(--hot)" stroke-width="2"/>',
+groups:[['Yükler (kritik kesitte)',[F('Ma','Eğilme momenti genliği, Ma','N·m',150),F('Mm','Ortalama eğilme momenti, Mm','N·m',0),F('Ta','Burulma momenti genliği, Ta','N·m',0),F('Tm','Ortalama burulma momenti, Tm','N·m',200)]],
+['Malzeme ve yüzey',[F('Rm','Çekme dayanımı, Rm','MPa',700),F('Re','Akma dayanımı, Re','MPa',490),F('yuz','Yüzey durumu','','Tornalanmış',Object.keys(SURF)),F('Rz','Yüzey pürüzlülüğü, Rz','µm',10),F('gv','Güvenilirlik','','%90',Object.keys(RELI))]],
+['Kademe (çentik)',[F('Ktb','Kt eğilme','',1.7),F('Ktt','Kt burulma','',1.5),F('r','Kademe yarıçapı, r','mm',1.5)]],
+['Tasarım',[F('n','İstenen güvenlik katsayısı, n','',2)]]],
+show(v,k){if(k==='Rz')return v.yuz==='Rz değerini gir';return true},
+pos:['Rm','Re','r','n','Rz'],
+calc(v){if(v.Re>v.Rm)return {err:'Akma dayanımı çekme dayanımından büyük olamaz.'};if(v.Ktb<1||v.Ktt<1)return {err:'Kt değerleri en az 1 olmalı.'};if(v.Ma<0||v.Mm<0||v.Ta<0||v.Tm<0)return {err:'Moment değerlerini pozitif gir (genlik ve ortalamanın büyüklüğü).'};if(v.Ma+v.Mm+v.Ta+v.Tm===0)return {err:'En az bir moment sıfırdan büyük olmalı.'};
+const dr=milyorReq(v),ds=SHAFTS.find(x=>x>=dr),D=ds||dr,c=milyorCore(v,D),dm=D/1000,k32=32/(Math.PI*dm**3)/1e6,k16=16/(Math.PI*dm**3)/1e6,sa=c.Kf*v.Ma*k32,sm=c.Kf*v.Mm*k32,ta=c.Kfs*v.Ta*k16,tm=c.Kfs*v.Tm*k16,sae=Math.hypot(sa,Math.sqrt(3)*ta),sme=Math.hypot(sm,Math.sqrt(3)*tm),nf=milyorN(v,D),smax=Math.hypot(sa+sm,Math.sqrt(3)*(ta+tm)),ny=v.Re/smax,cr=milyorCore(v,dr);
+const steps=[`Malzeme sürekli mukavemeti: σD′ = 0,5·Rm = ${fmt(c.sD0,1)} MPa`,
+`Yüzey ve güvenilirlik faktörleri: b₁ = ${fmt(c.b1,3)} ; k_e = ${fmt(c.ke,3)}`,
+`Çentik hassasiyeti (r = ${sig(v.r)} mm): q_eğ = ${fmt(c.qb,3)} ; q_bur = ${fmt(c.qt,3)}`,
+`Çentik etki faktörleri: βk = 1 + q_eğ·(Kt − 1) = 1 + ${fmt(c.qb,3)}·(${sig(v.Ktb)} − 1) = ${fmt(c.Kf,3)} ; βk,τ = 1 + q_bur·(Kt,τ − 1) = 1 + ${fmt(c.qt,3)}·(${sig(v.Ktt)} − 1) = ${fmt(c.Kfs,3)}`,
+`Eşdeğer momentler: A = √[4(βk·Ma)² + 3(βk,τ·Ta)²] = ${fmt(c.A,1)} N·m ; B = √[4(βk·Mm)² + 3(βk,τ·Tm)²] = ${fmt(c.B,1)} N·m`,
+`Gerekli çap (von Mises–Goodman): d = [16n/π·(A/σD + B/Rm)]^(1/3) → b₂ çapa bağlı olduğu için yinelemeli çözüldü: b₂ = ${fmt(cr.b2,3)}, σD = ${fmt(cr.Se,1)} MPa → d = ${fmt(dr,2)} mm`,
+ds?`Standart çap: d = ${ds} mm → b₂ = ${fmt(c.b2,3)}, σD = b₁·b₂·k_e·σD′ = ${fmt(c.Se,1)} MPa`:'Standart çap listesi yetmiyor (150 mm üstü).',
+`Gerilmeler (d = ${fmt(D,1)} mm): σa = βk·32Ma/(πd³) = ${fmt(sa,1)} MPa ; σm = ${fmt(sm,1)} MPa ; τa = βk,τ·16Ta/(πd³) = ${fmt(ta,1)} MPa ; τm = ${fmt(tm,1)} MPa`,
+`Eşdeğer gerilmeler: σa′ = √(σa² + 3τa²) = ${fmt(sae,1)} MPa ; σm′ = √(σm² + 3τm²) = ${fmt(sme,1)} MPa`,
+`Yorulma güvenliği (Goodman): 1/n = σa′/σD + σm′/Rm = ${fmt(sae,1)}/${fmt(c.Se,1)} + ${fmt(sme,1)}/${fmt(v.Rm,0)} → n = ${fmt(nf,2)}`,
+`Akma kontrolü: σmax′ = √[(σa + σm)² + 3(τa + τm)²] = ${fmt(smax,1)} MPa → n_ak = Re/σmax′ = ${fmt(ny,2)}`];
+return {main:['Gerekli mil çapı',dr,'mm',2],tag:ds?`Standart çap: ${ds} mm`:'',kpis:[['Seçilen standart çap',D,'mm',0],['Yorulma güvenliği (standart çapta)',nf,'',2],['Akma güvenliği',ny,'',2],['Parçanın sürekli mukavemeti, σD',c.Se,'MPa',1],['Çentik etki faktörü (eğilme), βk',c.Kf,'',3],['Çentik etki faktörü (burulma), βk,τ',c.Kfs,'',3],['Eşdeğer genlik, σa′',sae,'MPa',1],['Eşdeğer ortalama, σm′',sme,'MPa',1]],warn:ny<1?'Akma güvenliği 1’in altında: ilk yüklemede akma olur, çapı büyüt.':ny<nf?'Akma güvenliği yorulma güvenliğinden düşük: akma belirleyici.':'',steps,
+cap:'Haigh diyagramı (eşdeğer gerilmelerle): Goodman doğrusu ve standart çaptaki çalışma noktası. Kesikli çizgi akma sınırı.',
+draw(W,H){const m={l:58,r:20,t:24,b:40},x0=m.l,x1=W-m.r,y0=H-m.b,y1=m.t,xh=v.Rm*1.05,yh=Math.max(v.Re,c.Se,sae)*1.1,X=z=>ax(z,0,xh,x0,x1),Y=z=>ax(z,0,yh,y0,y1);let o='';
+for(const t of nice(0,xh,6))o+=`<line x1="${X(t)}" x2="${X(t)}" y1="${y1}" y2="${y0}" stroke="var(--line)"/>`+lbl(X(t),y0+18,fmt(t,0),'middle');
+for(const t of nice(0,yh,5))o+=`<line x1="${x0}" x2="${x1}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/>`+lbl(x0-6,Y(t)+4,fmt(t,0),'end');
+o+=`<path d="M${X(0)},${Y(c.Se)}L${X(v.Rm)},${Y(0)}L${X(0)},${Y(0)}Z" fill="var(--zone)"/><line x1="${X(0)}" y1="${Y(c.Se)}" x2="${X(v.Rm)}" y2="${Y(0)}" stroke="var(--co)" stroke-width="3"/>`+lbl(X(v.Rm*.75)+6,Y(c.Se*.25)-8,'Goodman','start','var(--co)');
+o+=`<line x1="${X(0)}" y1="${Y(c.Se/v.n)}" x2="${X(v.Rm/v.n)}" y2="${Y(0)}" stroke="var(--co)" stroke-width="1.5" stroke-dasharray="3 3"/>`+lbl(X(v.Rm/v.n*.5)+4,Y(c.Se/v.n*.5)-6,`n = ${sig(v.n)} sınırı`,'start','var(--co)');
+o+=`<line x1="${X(0)}" y1="${Y(v.Re)}" x2="${X(v.Re)}" y2="${Y(0)}" stroke="var(--mut)" stroke-width="2" stroke-dasharray="7 4"/>`+lbl(X(v.Re*.15)+6,Y(v.Re*.85)-4,'Akma','start');
+o+=dot(X(sme),Y(sae))+lbl(X(sme)+12,Y(sae)-10,`(${fmt(sme,0)}; ${fmt(sae,0)})`,'start','var(--ink)')+lbl(x0+6,Y(c.Se)-6,`σD = ${fmt(c.Se,0)}`,'start','var(--co)');
+return o+lbl((x0+x1)/2,H-4,'eşdeğer ortalama gerilme σm′ [MPa]','middle')+lbl(x0+6,y1-8,'σa′ [MPa]','start')}}},
+theory:''});
+EX.milyor=[];EX.milyor[0]={"t":"Redüktör ara mili: sabit moment ve sabit tork","v":{"Ma":180,"Mm":0,"Ta":0,"Tm":260,"Rm":700,"Re":490,"yuz":"Tornalanmış","gv":"%90","Ktb":1.8,"Ktt":1.5,"r":1.5,"n":2}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,23 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../akiskanlar-mekanigi-konu-ozeti-sozel-test/">Akışkanlar Mekaniği Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/venturimetre-ile-su-debisi-olcumu-venturi/">← Venturimetre ile su debisi ölçümü</a><a class="btn" href="../../ornekler/bilyenin-yag-icinde-cokelme-hizi-surukleme/">Bilyenin yağ içinde çökelme hızı →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-venturi-2",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-venturi-2",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const nz=(x,d=6)=>{if(!isFinite(x))return '—';if(Math.abs(x)<1e-12)return '0';const s=sig(x,d);return /[e×]/.test(s)||!s.includes(',')?s:s.replace(/0+$/,'').replace(/,$/,'')};
+TOOLS.push({id:'venturi',slug:'venturi-orifis-debi-olcumu',name:'Venturi ve orifis debimetre',course:0,
+title:'Basınç Farkıyla Debi Ölçümü: Venturi, Lüle ve Orifis (Bernoulli + Süreklilik)',
+desc:'Boru ve boğaz çapı, boşalma katsayısı ve ölçülen basınç farkından debi ve hızlar; manometre okumasından basınç farkı ve kalıcı basınç kaybı tahmini.',
+intro:'Ölçer tipini, boru ve boğaz/delik çapını gir. Basınç farkı doğrudan ya da diferansiyel manometre okumasıyla verilebilir.',
+icon:'<path d="M4 14h12l10 8 10-8h12M4 38h12l10-8 10 8h12" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M10 26h32" stroke="var(--hot)" stroke-width="2"/>',
+groups:[['Ölçer',[F('tp','Tip','','Venturi (C_d ≈ 0,98)',['Venturi (C_d ≈ 0,98)','Lüle (C_d ≈ 0,96)','Orifis (C_d ≈ 0,61)','Elle C_d']),F('Cd','Boşalma katsayısı, C_d','',0.98),F('D','Boru çapı, D','mm',100),F('d','Boğaz/delik çapı, d','mm',50)]],['Ölçüm',[F('gs','Basınç farkı girişi','','Manometre okuması',['Doğrudan Δp','Manometre okuması']),F('dp','Basınç farkı, Δp','kPa',12),F('h','Manometre okuması','mm',95),F('rm','Manometre sıvısı yoğunluğu','kg/m³',13600),F('rho','Akışkan yoğunluğu','kg/m³',998)]]],
+show(v,k){if(k==='Cd')return v.tp.startsWith('Elle');if(k==='dp')return v.gs.startsWith('Doğ');if(k==='h'||k==='rm')return !v.gs.startsWith('Doğ');return true},
+calc(v){const Cd=v.tp.startsWith('Venturi')?0.98:v.tp.startsWith('Lüle')?0.96:v.tp.startsWith('Orifis')?0.61:v.Cd,b=v.d/v.D;if(!(b>0&&b<1))return {err:'Boğaz çapı boru çapından küçük olmalı.'};const dp=v.gs.startsWith('Doğ')?v.dp*1000:(v.rm-v.rho)*9.81*v.h/1000,A2=Math.PI*(v.d/1000)**2/4,Q=Cd*A2*Math.sqrt(2*dp/(v.rho*(1-b**4))),V1=Q/(Math.PI*(v.D/1000)**2/4),V2=Q/A2,loss=v.tp.startsWith('Orifis')?(1-b**1.9)*dp:v.tp.startsWith('Lüle')?(1-b**1.9)*dp*0.75:0.12*dp,Re=V1*v.D/1000*v.rho/1.0e-3;
+return {main:['Debi, Q',Q*3600,'m³/h',3],kpis:[['Debi',Q*1000,'L/s',3],['Kütlesel debi',Q*v.rho,'kg/s',3],['Boru hızı, V₁',V1,'m/s',3],['Boğaz hızı, V₂',V2,'m/s',3],['Basınç farkı',dp/1000,'kPa',3],['β = d/D',b,'',3],['Tahmini kalıcı basınç kaybı',loss/1000,'kPa',2]],
+steps:[v.gs.startsWith('Doğ')?`Δp = ${sig(v.dp)} kPa`:`Δp = (ρ_m − ρ)·g·h = (${sig(v.rm)} − ${sig(v.rho)})·9,81·${sig(v.h/1000)} = ${fmt(dp,1)} Pa`,`Bernoulli + süreklilik: V₂ = √[2Δp/(ρ(1 − β⁴))], β = ${fmt(b,3)}`,`Q = C_d·A₂·√[2Δp/(ρ(1 − β⁴))] = ${sig(Cd)}·${nz(A2,5)}·√[2·${fmt(dp,1)}/(${sig(v.rho)}·${fmt(1-b**4,4)})] = ${nz(Q,5)} m³/s`,`Kalıcı kayıp: orifiste basınç farkının büyük kısmı geri kazanılmaz; venturide genişleyen konik bölüm sayesinde kayıp ~%10–15’tir`]}},
+theory:''});
+NEDEN.venturi=[['Bernoulli','Dar kesitte hız artar, basınç düşer; süreklilikle birlikte debi yalnız Δp’den bulunur.'],['Kalıcı kayıp','Ölçüm için oluşan basınç farkının ne kadarının geri kazanıldığı cihazın biçimine bağlıdır.']];
+EX.venturi=[];EX.venturi[1]={"t":"Orifis levhasıyla su debisinin ölçülmesi","v":{"tp":"Orifis (C_d ≈ 0,61)","D":150,"d":90,"gs":"Doğrudan Δp","dp":18,"rho":998}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

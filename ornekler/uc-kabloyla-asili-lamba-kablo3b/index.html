@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,32 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../statik-konu-ozeti-sozel-test/">Statik Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/uc-kabloyla-asili-kasa-kablo3b/">← Üç kabloyla asılı kasa</a><a class="btn" href="../../ornekler/egik-duzlemde-kayan-blokun-yaya-carpmasi-isenerji/">Eğik düzlemde kayan blokun yaya çarpması →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-kablo3b-2",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-kablo3b-2",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const nP=s=>+String(s).trim().replace(',','.');
+const parseList=s=>String(s).trim().split(/[;\s]+/).filter(Boolean).map(nP);
+const nz=(x,d=6)=>{if(!isFinite(x))return '—';if(Math.abs(x)<1e-12)return '0';const s=sig(x,d);return /[e×]/.test(s)||!s.includes(',')?s:s.replace(/0+$/,'').replace(/,$/,'')};
+const gauss=(A0,b0)=>{const n=A0.length,A=A0.map((r,i)=>[...r,b0[i]]);let det=1;for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(A[r][c])>Math.abs(A[p][c]))p=r;if(Math.abs(A[p][c])<1e-12)return {det:0};if(p!==c){[A[p],A[c]]=[A[c],A[p]];det=-det}det*=A[c][c];for(let r=c+1;r<n;r++){const f=A[r][c]/A[c][c];for(let k=c;k<=n;k++)A[r][k]-=f*A[c][k]}}const x=Array(n).fill(0);for(let r=n-1;r>=0;r--){let s=A[r][n];for(let k=r+1;k<n;k++)s-=A[r][k]*x[k];x[r]=s/A[r][r]}return {x,det}};
+const detM=A=>{const n=A.length;if(!n)return 1;const r=gauss(A,Array(n).fill(0));return r.det};
+const V3=s=>{const a=parseList(s);return a.length===2?[a[0],a[1],0]:a.length===3?a:null};
+const vadd=(a,b)=>a.map((x,i)=>x+b[i]);
+const vsub=(a,b)=>a.map((x,i)=>x-b[i]);
+const vsc=(a,k)=>a.map(x=>x*k);
+const vlen=a=>Math.hypot(...a);
+TOOLS.push({id:'kablo3b',slug:'uc-kablo-ile-tasinan-yuk-uzay-denge',name:'Uzayda kablo dengesi',course:13,
+title:'Uzayda Parçacık Dengesi: Üç Kabloyla Asılı Yükte Kablo Kuvvetleri',
+desc:'Bir noktada birleşen üç kablo ile taşınan yükte, kabloların bağlandığı noktaların koordinatlarından birim vektörler ve ΣF = 0 denge denklemlerinin çözümüyle kablo kuvvetleri.',
+intro:'Kabloların birleştiği A noktasının ve üç bağlantı noktasının koordinatlarını (x y z, metre) gir. Yük A noktasında −z (aşağı) yönündedir; istersen ek kuvvet bileşenleri de ekle.',
+icon:'<path d="M6 6L26 34L46 10M26 34L30 4" stroke="var(--co)" stroke-width="2.5" fill="none"/><rect x="20" y="34" width="12" height="12" fill="var(--hot)"/>',
+groups:[['Geometri',[F('A','Birleşme noktası A','','0 0 -6',null),F('B','1. kablo ucu B','','-3 -2 0',null),F('C','2. kablo ucu C','','4 -2 0',null),F('D','3. kablo ucu D','','0 3 0',null)]],['Yük',[F('W','Ağırlık, W (aşağı)','kN',12),F('Fe','Ek kuvvet (Fx Fy Fz)','kN','0 0 0',null)]]],txt:['A','B','C','D','Fe'],
+calc(v){const P=['A','B','C','D'].map(k=>V3(v[k]));if(P.some(p=>!p))return {err:'Koordinatları 3 bileşenli gir.'};const [A,...E]=P,u=E.map(p=>{const d=vsub(p,A),l=vlen(d);return l>0?vsc(d,1/l):null});if(u.some(x=>!x))return {err:'Kablo ucu A ile çakışıyor.'};const Fe=V3(v.Fe)||[0,0,0],L=vadd(Fe,[0,0,-v.W]);
+const M=[0,1,2].map(i=>u.map(w=>w[i])),D=detM(M);if(Math.abs(D)<1e-10)return {err:'Kablolar aynı düzlemde; uzay dengesi tek çözümlü değil.'};const T=gauss(M.map(r=>r.slice()),L.map(x=>-x)).x;
+return {main:['En büyük kablo kuvveti',Math.max(...T),'kN',3],kpis:T.map((t,i)=>[`T_A${'BCD'[i]}`,t,'kN',3]),warn:T.some(t=>t<-1e-9)?'Negatif kablo kuvveti çıktı: kablo basmaya çalışamaz, bu geometride denge kablolarla sağlanamaz.':'',
+steps:[...E.map((p,i)=>`Birim vektör u_A${'BCD'[i]} = (${'BCD'[i]} − A)/|${'BCD'[i]} − A| = (${u[i].map(x=>nz(x,4)).join(', ')}) ; |AB| = ${nz(vlen(vsub(p,A)),4)} m`),`Denge: T_AB·u_AB + T_AC·u_AC + T_AD·u_AD + F = 0, F = (${L.map(x=>nz(x)).join(', ')}) kN`,`ΣFx = 0, ΣFy = 0, ΣFz = 0 → 3 bilinmeyenli doğrusal sistem (det = ${nz(D,4)})`,`Çözüm: ${T.map((t,i)=>`T_A${'BCD'[i]} = ${nz(t,4)} kN`).join(' ; ')}`]}},
+theory:''});
+NEDEN.kablo3b=[['Denge','Her kablonun birim vektörü bulunur ve A düğümünde üç yönde denge yazılır.'],['Çözüm','Üç denklem üç kablo kuvvetini verir; eksi çıkan kablo gevşektir, çünkü kablo basma taşımaz.']];
+EX.kablo3b=[];EX.kablo3b[1]={"t":"Üç kabloyla asılı lamba","v":{"A":"0 0 -5","B":"-2 -3 0","C":"3 -2 0","D":"0 4 0","W":12,"Fe":"0 0 0"}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

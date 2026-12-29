@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,24 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <nav class="pn"><a class="btn" href="../../ornekler/parcanin-resim-kagidina-yerlestirilmesi-olcek/">← Parçanın resim kâğıdına yerleştirilmesi</a><a class="btn" href="../../ornekler/tornalanmis-yuzeyin-puruzlulugu-ve-ilerleme-secimi-puruz/">Tornalanmış yüzeyin pürüzlülüğü ve ilerleme seçimi →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-olcek-2",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-olcek-2",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const PAPER=[['A4',297,210],['A3',420,297],['A2',594,420],['A1',841,594],['A0',1189,841]];
+const SCALES=[[1,1],[1,2],[1,5],[1,10],[1,20],[1,50],[1,100],[2,1],[5,1],[10,1]];
+TOOLS.push({id:'olcek',slug:'teknik-resim-olcek-kagit-boyutu',name:'Ölçek ve kâğıt boyutu',course:14,
+title:'Teknik Resim: Ölçek Seçimi ve Kâğıt Boyutu (ISO 5455, ISO 5457)',
+desc:'Parçanın gerçek boyutlarından görünüş sayısına göre uygun standart ölçek ve A serisi kâğıt; gerçek ve resim ölçüsü dönüşümü.',
+intro:'Parçanın en büyük boyutlarını ve çizilecek görünüş düzenini gir. Çerçeve ve antet payı düşülerek her standart ölçekte sığan en küçük kâğıt bulunur.',
+icon:'<rect x="6" y="8" width="40" height="32" fill="none" stroke="var(--co)" stroke-width="3"/><rect x="30" y="30" width="16" height="10" fill="var(--hot)" opacity=".6"/>',
+groups:[['Parça',[F('L','Uzunluk','mm',380),F('B','Genişlik','mm',120),F('Hh','Yükseklik','mm',90),F('gv','Görünüş düzeni','','Ön + üst + yan (3 görünüş)',['Tek görünüş','Ön + üst (2 görünüş)','Ön + üst + yan (3 görünüş)'])]],['Dönüşüm',[F('sc','Ölçek','','1:2',SCALES.map(s=>s.join(':'))),F('Lg','Gerçek ölçü (resim ölçüsüne çevrilecek)','mm',250)]]],
+calc(v){const gv=v.gv[0]==='T'?1:v.gv[0]==='Ö'&&v.gv.includes('yan')?3:2;const w=gv===1?v.L:gv===2?v.L:v.L+v.B,h=gv===1?v.Hh:v.Hh+v.B,gap=gv===1?0:30*(gv-1);const fit=SCALES.map(([a,b])=>{const k=a/b,W_=w*k+gap+40,H_=h*k+gap*(gv>1?1:0)/(gv-1||1)+40+55;const p=PAPER.find(([n,pw,ph])=>W_<=pw-30&&H_<=ph-20);return [`${a}:${b}`,k,W_,H_,p?p[0]:'sığmıyor']});const best=fit.filter(f=>f[4]!=='sığmıyor').sort((a,b)=>PAPER.findIndex(p=>p[0]===a[4])-PAPER.findIndex(p=>p[0]===b[4])||b[1]-a[1])[0];const [a,b]=v.sc.split(':').map(Number),k=a/b;
+return {main:['Önerilen',best?`${best[0]} ölçek, ${best[4]} kâğıt`:'Daha küçük ölçek gerekli',''],kpis:[[`Resim ölçüsü (${v.sc})`,v.Lg*k,'mm',2],['Gerçek ölçü',v.Lg,'mm',2],['Görünüşlerin kapladığı alan (1:1)',`${fmt(w,0)} × ${fmt(h,0)}`,'mm']],
+steps:[`Görünüşlerin toplam yerleşim alanı (1:1): ${fmt(w,0)} × ${fmt(h,0)} mm, görünüşler arası ~30 mm boşluk`,`Kâğıt: 10 mm çerçeve (sol kenarda 20 mm cilt payı) ve ~55 mm antet yüksekliği düşülür`,`Resimde ölçü her zaman GERÇEK değeriyle yazılır; ölçek yalnızca çizim boyutunu değiştirir`,`Dönüşüm: resim ölçüsü = gerçek ölçü × ölçek = ${sig(v.Lg)}·${sig(k)} = ${fmt(v.Lg*k,2)} mm`],
+table:{head:['Ölçek','Yerleşim (genişlik × yükseklik) [mm]','En küçük kâğıt'],rows:fit.map(f=>[f[0],`${fmt(f[2],0)} × ${fmt(f[3],0)}`,f[4]])}}},
+theory:''});
+NEDEN.olcek=[['Kâğıt','Çerçeve, cilt payı ve yazı alanı düşülünce görünüşlere kalan alan bulunur.'],['Dönüşüm','Ölçek yalnız çizimin boyunu değiştirir; ölçü yazısı her zaman gerçek değerdir.']];
+EX.olcek=[];EX.olcek[1]={"t":"Dişli kutusu gövdesi için ölçek seçimi","v":{"L":620,"B":280,"Hh":240,"gv":"Ön + üst + yan (3 görünüş)","sc":"1:5","Lg":450}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

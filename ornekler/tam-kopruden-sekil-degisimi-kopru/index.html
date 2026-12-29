@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,23 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../olcme-teknigi-konu-ozeti-sozel-test/">Ölçme Tekniği Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/konsol-kiriste-yarim-kopru-ile-gerinim-olcumu-kopru/">← Konsol kirişte yarım köprü ile gerinim ölçümü</a><a class="btn" href="../../ornekler/poisson-yarim-koprusunde-cikis-gerilimi-kopru/">Poisson yarım köprüsünde çıkış gerilimi →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-kopru-2",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-kopru-2",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const nz=(x,d=6)=>{if(!isFinite(x))return '—';if(Math.abs(x)<1e-12)return '0';const s=sig(x,d);return /[e×]/.test(s)||!s.includes(',')?s:s.replace(/0+$/,'').replace(/,$/,'')};
+TOOLS.push({id:'kopru',slug:'wheatstone-koprusu-gerinim-olcer',name:'Gerinim ölçer köprüsü',course:20,
+title:'Wheatstone Köprüsü ile Gerinim Ölçümü: Çeyrek, Yarım ve Tam Köprü',
+desc:'Gerinim ölçer faktörü, uyarma gerilimi ve köprü tipine göre şekil değişiminden çıkış gerilimi veya ölçülen gerilimden şekil değişimi ve gerilme.',
+intro:'Köprü düzenini ve hesap yönünü seç. Yarım köprüde ikinci ölçer zıt işaretli (eğilme) veya Poisson düzeninde, tam köprüde dört aktif kol (eğilme) kabul edilir.',
+icon:'<path d="M26 6L46 26 26 46 6 26z" fill="none" stroke="var(--co)" stroke-width="2.5"/><path d="M6 26h40" stroke="var(--hot)" stroke-width="2" stroke-dasharray="3 3"/>',
+groups:[['Köprü',[F('tp','Köprü düzeni','','Çeyrek köprü (1 aktif)',['Çeyrek köprü (1 aktif)','Yarım köprü (eğilme, ±ε)','Yarım köprü (Poisson, ε ve −νε)','Tam köprü (eğilme, 4 aktif)']),F('GF','Ölçer faktörü, k','',2.1),F('Vx','Uyarma gerilimi','V',5),F('nu','Poisson oranı, ν','',0.3)]],['Ölçüm',[F('yon','Hesap','','Gerilimden şekil değişimi',['Şekil değişiminden gerilim','Gerilimden şekil değişimi']),F('eps','Şekil değişimi','µm/m',500),F('Vo','Ölçülen çıkış gerilimi','mV',2.6),F('E','Elastisite modülü','GPa',210)]]],
+show(v,k){if(k==='nu')return v.tp.includes('Poisson');if(k==='eps')return v.yon.startsWith('Şekil');if(k==='Vo')return v.yon.startsWith('Ger');return true},
+calc(v){const N=v.tp.startsWith('Çeyrek')?1:v.tp.startsWith('Tam')?4:v.tp.includes('Poisson')?1+v.nu:2;let e,Vo;if(v.yon.startsWith('Şekil')){e=v.eps*1e-6;Vo=v.Vx*v.GF*e*N/4/(1+(v.tp.startsWith('Çeyrek')?v.GF*e/2:0))}else{Vo=v.Vo/1000;const r=4*Vo/(v.Vx*v.GF*N);e=v.tp.startsWith('Çeyrek')?r/(1-r*v.GF/2*0):r}const sig_=v.E*1000*e;
+return {main:v.yon.startsWith('Şekil')?['Çıkış gerilimi, V_o',Vo*1000,'mV',4]:['Şekil değişimi, ε',e*1e6,'µm/m',2],kpis:[['Köprü katsayısı (aktif kol eşdeğeri)',N,'',3],['Gerilme, σ = E·ε',sig_,'MPa',2],['Duyarlılık',v.Vx*v.GF*N/4*1e-6*1000,'mV/(µm/m)',5],['Direnç değişimi (120 Ω ölçer)',120*v.GF*e,'Ω',4]],
+steps:[`Gerinim ölçer: ΔR/R = k·ε`,`Köprü çıkışı (küçük değişimler): V_o/V_ex ≈ (k/4)·(ε₁ − ε₂ + ε₃ − ε₄) = (k/4)·${nz(N,3)}·ε`,v.yon.startsWith('Şekil')?`V_o = ${nz(v.Vx)}·${nz(v.GF)}·${nz(N,3)}·${nz(e,4)}/4 = ${nz(Vo*1000,5)} mV`:`ε = 4V_o/(V_ex·k·${nz(N,3)}) = 4·${nz(Vo,5)}/(${nz(v.Vx)}·${nz(v.GF)}·${nz(N,3)}) = ${nz(e*1e6,5)} µm/m`,`Gerilme (tek eksenli): σ = E·ε = ${nz(v.E)}·10³·${nz(e,4)} = ${fmt(sig_,2)} MPa`]}},
+theory:''});
+NEDEN.kopru=[['Gerinim ölçer','Ölçerin direnci, bağlı olduğu yüzeyin geriniminin k katı kadar değişir.'],['Köprü çıkışı','Komşu kollar birbirini çıkarır, karşı kollar toplar; ölçerler buna göre yerleştirilir.'],['Gerilme','Tek eksenli gerilmede Hooke yasası yeter; iki eksenli durumda Poisson oranı da gerekir.']];
+EX.kopru=[];EX.kopru[1]={"t":"Tam köprüden şekil değişimi","v":{"tp":"Tam köprü (eğilme, 4 aktif)","GF":2.05,"Vx":10,"nu":0.3,"yon":"Gerilimden şekil değişimi","eps":500,"Vo":4.5,"E":200}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

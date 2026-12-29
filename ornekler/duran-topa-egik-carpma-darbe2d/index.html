@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,22 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../dinamik-konu-ozeti-sozel-test/">Dinamik Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/iki-bilyenin-egik-merkezi-carpismasi-darbe2d/">← İki bilyenin eğik merkezi çarpışması</a><a class="btn" href="../../ornekler/karsilikli-gelen-iki-diskin-carpismasi-darbe2d/">Karşılıklı gelen iki diskin çarpışması →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-darbe2d-2",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-darbe2d-2",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const nz=(x,d=6)=>{if(!isFinite(x))return '—';if(Math.abs(x)<1e-12)return '0';const s=sig(x,d);return /[e×]/.test(s)||!s.includes(',')?s:s.replace(/0+$/,'').replace(/,$/,'')};
+TOOLS.push({id:'darbe2d',slug:'egik-merkezi-darbe-carpisma',name:'Eğik merkezi darbe',course:18,
+title:'Eğik Merkezi Darbe: İki Küresel Cismin Düzlemde Çarpışması',
+desc:'Çarpışma doğrultusu (n) ve teğet doğrultu (t) bileşenleriyle eğik merkezi darbede çarpışma sonrası hız büyüklükleri, yönleri ve enerji kaybı.',
+intro:'Her cismin hız büyüklüğünü ve yönünü, çarpışma doğrultusuna (merkezleri birleştiren doğru, +n) göre derece cinsinden gir. Yüzeyler sürtünmesiz kabul edilir.',
+icon:'<circle cx="18" cy="20" r="10" fill="var(--co)"/><circle cx="36" cy="32" r="9" fill="var(--hot)"/><path d="M4 6l10 10M50 46l-10-10" stroke="var(--ink)" stroke-width="2"/>',
+groups:[['1. cisim',[F('m1','Kütle, m₁','kg',1),F('v1','Hız, v₁','m/s',9),F('a1','Yön (n ekseninden)','°',30)]],['2. cisim',[F('m2','Kütle, m₂','kg',2),F('v2','Hız, v₂','m/s',12),F('a2','Yön (n ekseninden)','°',220)]],['Darbe',[F('e','Sekme katsayısı, e','',0.9)]]],
+calc(v){const r=Math.PI/180,n1=v.v1*Math.cos(v.a1*r),t1=v.v1*Math.sin(v.a1*r),n2=v.v2*Math.cos(v.a2*r),t2=v.v2*Math.sin(v.a2*r);if(n1-n2<=0)return {err:'Cisimler n doğrultusunda birbirine yaklaşmıyor (v₁ₙ > v₂ₙ olmalı).'};const M=v.m1+v.m2,u1=(v.m1*n1+v.m2*n2-v.m2*v.e*(n1-n2))/M,u2=u1+v.e*(n1-n2),V1=Math.hypot(u1,t1),V2=Math.hypot(u2,t2),K0=.5*v.m1*v.v1**2+.5*v.m2*v.v2**2,K1=.5*v.m1*V1**2+.5*v.m2*V2**2;
+return {main:['Çarpışma sonrası hızlar',`v₁′ = ${fmt(V1,3)} ; v₂′ = ${fmt(V2,3)}`,'m/s'],kpis:[['v₁′ yönü (n’den)',Math.atan2(t1,u1)/r,'°',2],['v₂′ yönü (n’den)',Math.atan2(t2,u2)/r,'°',2],['Enerji kaybı',K0-K1,'J',3],['Kayıp oranı',(K0-K1)/K0*100,'%',2]],
+steps:[`Bileşenler: v₁ₙ = ${nz(n1,5)}, v₁ₜ = ${nz(t1,5)} ; v₂ₙ = ${nz(n2,5)}, v₂ₜ = ${nz(t2,5)} m/s`,`t doğrultusu: sürtünme yok → her cismin teğet hızı değişmez`,`n doğrultusu momentum: m₁v₁ₙ + m₂v₂ₙ = m₁v₁ₙ′ + m₂v₂ₙ′ ; sekme: v₂ₙ′ − v₁ₙ′ = e(v₁ₙ − v₂ₙ)`,`Çözüm: v₁ₙ′ = ${nz(u1,5)}, v₂ₙ′ = ${nz(u2,5)} m/s`,`Büyüklük: v₁′ = √(v₁ₙ′² + v₁ₜ²) = ${nz(V1,5)} ; v₂′ = ${nz(V2,5)} m/s`]}},
+theory:''});
+NEDEN.darbe2d=[['Bileşenler','Hızlar çarpma doğrultusuna (n) ve ona dik doğrultuya (t) ayrılır.'],['t doğrultusu','Bu yönde kuvvet yoktur.'],['n doğrultusu','Momentum ve sekme bağıntısı yalnız çarpma doğrultusunda yazılır.'],['Çözüm','İki denklem iki bilinmeyen normal hızı verir.'],['Büyüklük','Normal ve teğet bileşenler yeniden birleştirilir.']];
+EX.darbe2d=[];EX.darbe2d[1]={"t":"Duran topa eğik çarpma","v":{"m1":0.17,"v1":3,"a1":40,"m2":0.17,"v2":0,"a2":0,"e":0.95}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

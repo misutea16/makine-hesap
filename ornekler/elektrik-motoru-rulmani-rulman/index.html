@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,33 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../makine-elemanlari-konu-ozeti-sozel-test/">Makine Elemanları Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/basincli-kap-kapagi-civatalarinin-on-gerilmesi-civata/">← Basınçlı kap kapağı cıvatalarının ön gerilmesi</a><a class="btn" href="../../ornekler/konveyor-tamburu-guvenilirlik-ve-rulman-secimi-rulman/">Konveyör tamburu: güvenilirlik ve rulman seçimi →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-rulman-1",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-rulman-1",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const axisSvg=(W,H,xl,xh,yl,yh,xt,yt,opt={})=>{const noX=opt.noX;const m={l:58,r:20,t:24,b:40},x0=m.l,x1=W-m.r,y0=H-m.b,y1=m.t,lx=opt.lx,ly=opt.ly,X=z=>ax(z,xl,xh,x0,x1,lx),Y=z=>ax(z,yl,yh,y0,y1,ly);let o='';
+if(lx){for(const e of decades(xl,xh))o+=`<line x1="${X(10**e)}" x2="${X(10**e)}" y1="${y1}" y2="${y0}" stroke="var(--line)"/>`+lbl(X(10**e),y0+18,'10'+sup(e),'middle')}else for(const t of nice(xl,xh,6))o+=`<line x1="${X(t)}" x2="${X(t)}" y1="${y1}" y2="${y0}" stroke="var(--line)"/>`+(noX?'':lbl(X(t),y0+18,fmt(t,t%1?1:0),'middle'));
+if(ly){for(const e of decades(yl,yh))o+=`<line x1="${x0}" x2="${x1}" y1="${Y(10**e)}" y2="${Y(10**e)}" stroke="var(--line)"/>`+lbl(x0-6,Y(10**e)+4,'10'+sup(e),'end')}else for(const t of nice(yl,yh,5))o+=`<line x1="${x0}" x2="${x1}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/>`+lbl(x0-6,Y(t)+4,fmt(t,t%1?1:0),'end');
+o+=lbl((x0+x1)/2,H-4,xt,'middle')+lbl(x0+6,y1-8,yt,'start');return {o,X,Y,x0,x1,y0,y1}};
+const RULA1={'%90':1,'%95':.64,'%96':.55,'%97':.47,'%98':.37,'%99':.25};
+const yt=(T,x,y,s,a='middle')=>T(x,y,s,a);
+TOOLS.push({id:'rulman',slug:'rulman-omru-l10-hesabi',name:'Rulman ömrü',course:4,
+title:'Rulman Ömrü Hesabı (L10) ve Rulman Seçimi',
+desc:'Bilyalı ve makaralı rulmanlarda eşdeğer yük, L10 nominal ömür (milyon devir ve saat), güvenilirlik düzeltmesi ve hedef ömür için gereken dinamik yük sayısı.',
+intro:'Rulman tipini, katalogdaki dinamik yük sayısı C’yi, radyal ve eksenel yükleri ve devir sayısını gir. Nominal ömür, istenen güvenilirlikteki ömür ve hedef ömür için gereken C değeri hesaplanır.',
+icon:'<circle cx="26" cy="26" r="20" fill="none" stroke="var(--co)" stroke-width="3"/><circle cx="26" cy="26" r="9" fill="none" stroke="var(--co)" stroke-width="3"/><circle cx="26" cy="11" r="4" fill="var(--hot)"/><circle cx="41" cy="26" r="4" fill="var(--hot)"/><circle cx="26" cy="41" r="4" fill="var(--hot)"/><circle cx="11" cy="26" r="4" fill="var(--hot)"/>',
+groups:[['Rulman',[F('tip','Rulman tipi','','Bilyalı (p = 3)',['Bilyalı (p = 3)','Makaralı (p = 10/3)']),F('C','Dinamik yük sayısı, C','kN',61.8)]],['Yükler',[F('Fr','Radyal yük, Fr','kN',4),F('Fa','Eksenel yük, Fa','kN',0),F('X','Radyal yük faktörü, X','',1),F('Y','Eksenel yük faktörü, Y','',0),F('fd','İşletme (darbe) faktörü, f_d','',1.2)]],['Çalışma',[F('n','Devir sayısı, n','dev/dk',1450),F('gv','Güvenilirlik','','%90',Object.keys(RULA1)),F('Lh','Hedef ömür, L_h','saat',20000)]]],
+pos:['C','n','X','fd','Lh'],
+calc(v){const p=v.tip.startsWith('Bilyalı')?3:10/3,P=v.fd*(v.X*v.Fr+v.Y*v.Fa);if(P<=0)return {err:'Eşdeğer yük sıfırdan büyük olmalı.'};const L10=(v.C/P)**p,L10h=L10*1e6/(60*v.n),a1=RULA1[v.gv],Lna=a1*L10h,Creq=P*(v.Lh*60*v.n/1e6/a1)**(1/p);
+return {main:[`Ömür (${v.gv} güvenilirlik)`,Lna,'saat',0],tag:Lna>=v.Lh?`Hedef ömür sağlanıyor (${fmt(Lna/v.Lh,2)} kat)`:`Hedef ömür sağlanmıyor: C ≥ ${fmt(Creq,1)} kN olan rulman seç`,
+kpis:[['Eşdeğer dinamik yük, P',P,'kN',3],['Nominal ömür, L10',L10,'milyon devir',2],['Nominal ömür, L10h',L10h,'saat',0],['Güvenilirlik faktörü, a₁',a1,'',2],['Gereken dinamik yük sayısı',Creq,'kN',2],['Yük oranı, C/P',v.C/P,'',2]],warn:'',
+steps:[`Eşdeğer yük: P = f_d·(X·Fr + Y·Fa) = ${sig(v.fd)}·(${sig(v.X)}·${sig(v.Fr)} + ${sig(v.Y)}·${sig(v.Fa)}) = ${fmt(P,3)} kN`,`Nominal ömür: L10 = (C/P)^p = (${sig(v.C)}/${fmt(P,3)})^${p===3?'3':'10/3'} = ${fmt(L10,2)} milyon devir`,`Saat olarak: L10h = L10·10⁶/(60·n) = ${fmt(L10,2)}·10⁶/(60·${sig(v.n)}) = ${fmt(L10h,0)} saat`,`Güvenilirlik düzeltmesi (${v.gv}): L = a₁·L10h = ${fmt(a1,2)}·${fmt(L10h,0)} = ${fmt(Lna,0)} saat`,`Hedef ${fmt(v.Lh,0)} saat için: C_gerekli = P·[L_h·60·n/(10⁶·a₁)]^(1/p) = ${fmt(Creq,2)} kN`],
+cap:'Ömür–yük eğrisi (log–log): yük iki katına çıkınca bilyalı rulmanın ömrü 8’de 1’ine iner. Turuncu nokta çalışma noktası, kesikli çizgi hedef ömür.',
+draw(W,H){const Ps=[P/4,P*4],Lof=q=>a1*(v.C/q)**p*1e6/(60*v.n),yl=10**Math.floor(Math.log10(Math.min(Lof(10**Math.ceil(Math.log10(Ps[1]))),v.Lh))),yh=10**Math.ceil(Math.log10(Math.max(Lof(Ps[0]),v.Lh)*2)),xl=10**Math.floor(Math.log10(Ps[0])),xh=10**Math.ceil(Math.log10(Ps[1])),g=axisSvg(W,H,xl,xh,yl,yh,'eşdeğer yük P [kN]','ömür [saat]',{lx:1,ly:1}),{X,Y}=g;let o=g.o;const pts=[];for(let q=xl;q<=xh*1.0001;q*=1.05)pts.push([X(q),Y(Math.min(Math.max(Lof(q),yl),yh))]);
+o+=`<path d="${pathOf(pts)}" fill="none" stroke="var(--co)" stroke-width="3"/><line x1="${g.x0}" x2="${g.x1}" y1="${Y(v.Lh)}" y2="${Y(v.Lh)}" stroke="var(--hot)" stroke-dasharray="6 4"/>`+lbl(g.x1-4,Y(v.Lh)-6,`hedef ${fmt(v.Lh,0)} h`,'end','var(--hot)');
+return o+dot(X(P),Y(Lna))+lbl(X(P)+12,Y(Lna)-10,`P = ${fmt(P,2)} kN, L = ${fmt(Lna,0)} h`,'start','var(--ink)')}}},
+theory:''});
+NEDEN.rulman=[['Güvenilirlik düzeltmesi','L₁₀, rulmanların %90’ının ulaştığı ömürdür. Daha yüksek güvenilirlik istenirse ömür a₁ katsayısıyla kısaltılır.']];
+EX.rulman=[];EX.rulman[0]={"t":"Elektrik motoru rulmanı","v":{"tip":"Bilyalı (p = 3)","C":61.8,"Fr":4,"Fa":0,"X":1,"Y":0,"fd":1.2,"n":1450,"gv":"%90","Lh":20000}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

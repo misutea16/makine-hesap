@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,25 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../dinamik-konu-ozeti-sozel-test/">Dinamik Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/egik-duzlemde-yuvarlanan-dolu-kure-yuvarlanma/">← Eğik düzlemde yuvarlanan dolu küre</a><a class="btn" href="../../ornekler/iki-bilyenin-egik-merkezi-carpismasi-darbe2d/">İki bilyenin eğik merkezi çarpışması →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-yuvarlanma-3",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-yuvarlanma-3",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const nz=(x,d=6)=>{if(!isFinite(x))return '—';if(Math.abs(x)<1e-12)return '0';const s=sig(x,d);return /[e×]/.test(s)||!s.includes(',')?s:s.replace(/0+$/,'').replace(/,$/,'')};
+const ROLL=[['Dolu silindir / disk',0.5],['İnce cidarlı halka / boru',1],['Dolu küre',0.4],['İnce cidarlı küre',2/3],['Kalın boru (r_i/r_o = 0,5)',0.625],['Elle gir (k²/r²)',NaN]];
+TOOLS.push({id:'yuvarlanma',slug:'egik-duzlemde-yuvarlanma-rijit-cisim',name:'Eğik düzlemde yuvarlanma',course:18,
+title:'Rijit Cisim: Eğik Düzlemde Kaymadan Yuvarlanma, İvme ve Gerekli Sürtünme',
+desc:'Disk, halka, küre gibi cisimlerin eğik düzlemde yuvarlanma ivmesi, düzlem sonundaki hız, süre, açısal hız ve kaymama için gereken en küçük sürtünme katsayısı.',
+intro:'Cismin şeklini, kütlesini, yarıçapını, düzlem açısını, yol uzunluğunu ve statik sürtünme katsayısını gir. Sürtünme yetersizse cismin kayarak yuvarlandığı durum çözülür.',
+icon:'<path d="M4 44h44L4 14z" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="20" cy="22" r="8" fill="none" stroke="var(--co)" stroke-width="3"/><path d="M20 22l5-5" stroke="var(--hot)" stroke-width="2"/>',
+groups:[['Cisim',[F('sk','Şekil','',ROLL[0][0],ROLL.map(r=>r[0])),F('kk','k²/r² (atalet oranı)','',0.5),F('m','Kütle, m','kg',5),F('r','Yarıçap, r','m',0.15)]],['Düzlem',[F('th','Açı, θ','°',30),F('L','Yol uzunluğu, L','m',3),F('mu','Statik sürtünme, μ_s','',0.25),F('mk','Kinetik sürtünme, μ_k','',0.2)]]],
+show(v,k){return k==='kk'?v.sk.startsWith('Elle'):true},
+calc(v){const g=9.81,t=v.th*Math.PI/180,kr=v.sk.startsWith('Elle')?v.kk:ROLL.find(r=>r[0]===v.sk)[1];const a0=g*Math.sin(t)/(1+kr),Freq=v.m*a0*kr,N=v.m*g*Math.cos(t),mreq=Math.tan(t)*kr/(1+kr),slip=mreq>v.mu;let a,al,F_,txt;if(!slip){a=a0;al=a/v.r;F_=Freq;txt='Kaymadan yuvarlanır'}else{F_=v.mk*N;a=g*(Math.sin(t)-v.mk*Math.cos(t));al=F_*v.r/(v.m*kr*v.r*v.r);txt='Kayarak yuvarlanır (sürtünme yetersiz)'}const T=Math.sqrt(2*v.L/a),vv=a*T,w=al*T,Ek=.5*v.m*vv*vv,Er=.5*v.m*kr*v.r*v.r*w*w;
+return {main:['Kütle merkezi ivmesi, a',a,'m/s²',4],tag:txt,kpis:[['Düzlem sonunda hız',vv,'m/s',4],['Süre',T,'s',4],['Açısal hız (son)',w,'rad/s',3],['Sürtünme kuvveti',F_,'N',3],['Kaymama için gereken μ',mreq,'',4],['Dönme enerjisi payı',Er/(Ek+Er)*100,'%',2]],
+steps:[`Atalet momenti: I = k²·m·r², k²/r² = ${nz(kr,4)}`,`Hareket denklemleri: m·a = m·g·sin θ − F ; I·α = F·r ; kaymama: a = α·r`,`a = g·sin θ/(1 + k²/r²) = 9,81·sin ${nz(v.th)}°/(1 + ${nz(kr,4)}) = ${nz(a0,5)} m/s²`,`Gereken sürtünme: F = m·a·k²/r² = ${nz(Freq,4)} N ; N = m·g·cos θ = ${nz(N,4)} N → μ_gerekli = tan θ·(k²/r²)/(1 + k²/r²) = ${nz(mreq,4)}`,slip?`μ_s = ${nz(v.mu)} < ${nz(mreq,4)} → kayma olur: a = g(sin θ − μ_k cos θ) = ${nz(a,5)} m/s², α = μ_k·N·r/I = ${nz(al,5)} rad/s²`:`μ_s = ${nz(v.mu)} ≥ ${nz(mreq,4)} → kaymadan yuvarlanır`,`Hız: v = a·t, L = a·t²/2 → t = ${nz(T,5)} s, v = ${nz(vv,5)} m/s`],
+table:{head:['Şekil','k²/r²','İvme a/g (θ = 30°)'],rows:ROLL.slice(0,5).map(r=>[r[0],nz(r[1],4),nz(.5/(1+r[1]),4)])}}},
+theory:''});
+NEDEN.yuvarlanma=[['Atalet momenti','k²/r² oranı şekle bağlıdır: dolu silindirde 0,5, kürede 0,4, çemberde 1.'],['Hareket denklemleri','Öteleme, dönme ve kaymama koşulu birlikte yazılır.'],['Gereken sürtünme','Cismi döndüren sürtünmedir; zemin bunu sağlayamazsa cisim kayar.'],['Hız','Sabit ivmeli hareket bağıntıları kullanılır.']];
+EX.yuvarlanma=[];EX.yuvarlanma[2]={"t":"Rampadan inen boru","v":{"sk":"İnce cidarlı halka / boru","m":8,"r":0.2,"th":15,"L":5,"mu":0.2,"mk":0.15}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

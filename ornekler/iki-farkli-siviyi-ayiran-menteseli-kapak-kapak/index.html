@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,32 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../akiskanlar-mekanigi-konu-ozeti-sozel-test/">Akışkanlar Mekaniği Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/kendi-ekseni-etrafinda-donen-acik-silindirik-kap-rijit-cisim-donmesi-kapak/">← Kendi ekseni etrafında dönen açık silindirik kap (rijit cisim dönmesi)</a><a class="btn" href="../../ornekler/dusey-dirsegi-sabitleyen-kuvvet-dirsek/">Düşey dirseği sabitleyen kuvvet →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-kapak-6",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-kapak-6",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const nn=x=>Number(Number(x).toPrecision(6)).toLocaleString('tr-TR');
+function gateFM(rho,h,H,b){const g=9.81,m=Math.min(h,H);if(m<=0)return {F:0,M:0};return {F:rho*g*b*(h*m-m*m/2),M:rho*g*b*(h*m*m/2-m**3/3)}}
+TOOLS.push({id:'kapak',slug:'hidrostatik-kapak-kuvveti',name:'Hidrostatik kapak',course:0,
+title:'Hidrostatik Kuvvet: Düşey Dikdörtgen Kapak',
+desc:'Düşey dikdörtgen kapağa etkiyen hidrostatik kuvvet, basınç merkezi, alt menteşeye göre moment; iki tarafında sıvı bulunan kapakta açılma seviyesi.',
+intro:'Kapağın boyutlarını ve her iki taraftaki sıvıların yoğunluk ve derinliklerini gir. Bileşke kuvvetler, basınç merkezleri ve alt menteşeye göre momentler hesaplanır; istenirse kapağın açılmaya başladığı sıvı seviyesi bulunur.',
+icon:'<rect x="22" y="10" width="8" height="34" fill="var(--co)"/><path d="M4 18h18v26H4z" fill="var(--l1)"/><path d="M30 26h18v18H30z" fill="var(--l2)"/><circle cx="26" cy="44" r="3" fill="var(--hot)"/>',
+groups:[['Kapak',[F('H','Kapak yüksekliği, H','m',4),F('b','Kapak genişliği, b','m',2)]],['Sol taraf',[F('r1','Yoğunluk, ρ₁','kg/m³',1000),F('h1','Sıvı derinliği (tabandan), h₁','m',3.5)]],['Sağ taraf',[F('r2','Yoğunluk, ρ₂','kg/m³',700),F('h2','Sıvı derinliği (tabandan), h₂','m',4)]],['İstenen',[F('mod','Hesap','','Kuvvet ve moment',['Kuvvet ve moment','Açılma derinliğini bul (sol sıvı)'])]]],
+show(v,k){if(k==='h1')return v.mod==='Kuvvet ve moment';return true},
+pos:['H','b','r1','r2'],
+calc(v){let h1=v.h1;if(v.mod!=='Kuvvet ve moment'){const M2=gateFM(v.r2,v.h2,v.H,v.b).M;let lo=0,hi=Math.max(v.H,v.h2)*20;if(gateFM(v.r1,hi,v.H,v.b).M<M2)return {err:'Bu koşulda sol sıvı kapağı hiçbir derinlikte açamıyor.'};for(let i=0;i<200;i++){const md=(lo+hi)/2;gateFM(v.r1,md,v.H,v.b).M<M2?lo=md:hi=md}h1=(lo+hi)/2}
+const A=gateFM(v.r1,h1,v.H,v.b),B=gateFM(v.r2,v.h2,v.H,v.b),z1=A.F?A.M/A.F:0,z2=B.F?B.M/B.F:0,net=A.M-B.M;
+return {main:[v.mod==='Kuvvet ve moment'?'Net moment (alt menteşe, sol → sağ)':'Kapağın açıldığı sol derinlik, h₁',v.mod==='Kuvvet ve moment'?net/1000:h1,v.mod==='Kuvvet ve moment'?'kN·m':'m',3],tag:v.mod==='Kuvvet ve moment'?(net>0?'Sol sıvının momenti büyük':'Sağ sıvının momenti büyük'):'Sol ve sağ momentler eşit',
+kpis:[['Sol kuvvet, F₁',A.F/1000,'kN',2],['F₁ etki noktası (tabandan)',z1,'m',3],['Sol moment, M₁',A.M/1000,'kN·m',3],['Sağ kuvvet, F₂',B.F/1000,'kN',2],['F₂ etki noktası (tabandan)',z2,'m',3],['Sağ moment, M₂',B.M/1000,'kN·m',3],['Sol derinlik, h₁',h1,'m',3]],warn:'',
+steps:[`Sol kuvvet: F₁ = ρ₁·g·h_c·A ; ıslak yükseklik ${fmt(Math.min(h1,v.H),3)} m → F₁ = ${fmt(A.F/1000,3)} kN`,`Sol kuvvetin tabandan yüksekliği: z₁ = M₁/F₁ = ${fmt(z1,3)} m${h1<=v.H?` (= h₁/3)`:''}`,`Sağ kuvvet: F₂ = ${fmt(B.F/1000,3)} kN ; z₂ = ${fmt(z2,3)} m${v.h2<=v.H?` (= h₂/3)`:''}`,`Menteşeye göre momentler: M₁ = F₁·z₁ = ${fmt(A.M/1000,3)} kN·m ; M₂ = F₂·z₂ = ${fmt(B.M/1000,3)} kN·m`,v.mod==='Kuvvet ve moment'?`Net moment: M₁ − M₂ = ${fmt(net/1000,3)} kN·m`:`Açılma koşulu M₁ = M₂ → h₁ = ${fmt(h1,3)} m${h1<=v.H&&v.h2<=v.H?` (kontrol: h₁ = h₂·(ρ₂/ρ₁)^(1/3) = ${fmt(v.h2*Math.cbrt(v.r2/v.r1),3)} m)`:''}`],
+cap:'Kapak ve basınç dağılımları: her iki taraftaki hidrostatik basınç derinlikle doğrusal artar; okların uzunluğu basınçla orantılıdır.',
+draw(W,H){const sc=(H-50)/Math.max(v.H,h1,v.h2)/1.05,cx=W/2,yb=H-26,Y=z=>yb-z*sc,mx=Math.max(v.r1*h1,v.r2*v.h2)||1,ps=(W*.32)/mx;let o=`<rect x="${cx-6}" y="${Y(v.H)}" width="12" height="${v.H*sc}" fill="var(--co)"/><circle cx="${cx}" cy="${yb}" r="6" fill="var(--hot)"/><line x1="20" x2="${W-20}" y1="${yb}" y2="${yb}" stroke="var(--ink)" stroke-width="2"/>`;
+o+=`<rect x="24" y="${Y(h1)}" width="${cx-30}" height="${h1*sc}" fill="var(--l1)" fill-opacity=".6"/><rect x="${cx+6}" y="${Y(v.h2)}" width="${W-30-cx}" height="${v.h2*sc}" fill="var(--l2)" fill-opacity=".6"/>`;
+const tri=(side,rho,h)=>{const m=Math.min(h,v.H),d=side<0?-1:1;let p=`M${cx+d*6},${Y(m)}`;p+=`L${cx+d*6+d*ps*rho*(h-m)},${Y(m)}L${cx+d*6+d*ps*rho*h},${yb}L${cx+d*6},${yb}Z`;return `<path d="${p}" fill="none" stroke="${side<0?'var(--co)':'var(--hot)'}" stroke-width="2"/>`};
+o+=tri(-1,v.r1,h1)+tri(1,v.r2,v.h2)+lbl(30,Y(h1)-6,`ρ₁ = ${nn(v.r1)} kg/m³, h₁ = ${fmt(h1,2)} m`,'start','var(--ink)')+lbl(W-30,Y(v.h2)-6,`ρ₂ = ${nn(v.r2)} kg/m³, h₂ = ${fmt(v.h2,2)} m`,'end','var(--ink)')+lbl(cx,Y(v.H)-8,`H = ${nn(v.H)} m`,'middle','var(--co)');return o}}},
+theory:''});
+NEDEN.kapak=[['Sol kuvvetin tabandan','Basınç derinlikle arttığı için bileşke kuvvet, yüzeyin ağırlık merkezinden aşağıda etkir.'],['Net moment','İki yandaki suyun menteşeye göre momentleri karşılaştırılır; işaret kapağın hangi yöne dönmek istediğini gösterir.']];
+EX.kapak=[];EX.kapak[5]={"t":"İki farklı sıvıyı ayıran menteşeli kapak","v":{"H":3,"b":1.5,"r1":1000,"h1":2.6,"r2":1260,"h2":1.8,"mod":"Kuvvet ve moment"}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

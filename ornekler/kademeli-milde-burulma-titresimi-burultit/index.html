@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,26 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../mekanik-titresimler-konu-ozeti-sozel-test/">Mekanik Titreşimler Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/iki-diskli-kademeli-milin-burulma-titresimi-burultit/">← İki diskli kademeli milin burulma titreşimi</a><a class="btn" href="../../ornekler/iki-tedarikcinin-malzeme-dayaniminin-karsilastirilmasi-ikiorneklem/">İki tedarikçinin malzeme dayanımının karşılaştırılması →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-burultit-2",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-burultit-2",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const nP=s=>+String(s).trim().replace(',','.');
+const parseList=s=>String(s).trim().split(/[;\s]+/).filter(Boolean).map(nP);
+const nz=(x,d=6)=>{if(!isFinite(x))return '—';if(Math.abs(x)<1e-12)return '0';const s=sig(x,d);return /[e×]/.test(s)||!s.includes(',')?s:s.replace(/0+$/,'').replace(/,$/,'')};
+TOOLS.push({id:'burultit',slug:'burulma-titresimi-iki-diskli-mil-dogal-frekans',name:'Burulma titreşimi',course:27,
+title:'Burulma Titreşimi: İki Diskli Mil Sisteminin Doğal Frekansı ve Düğüm Noktası',
+desc:'Kademeli olabilen bir mil üzerindeki iki disk (rotor) için milin burulma rijitliği, tek disk ve iki disk sistemlerinin doğal frekansı, kritik devir ve düğüm noktasının konumu.',
+intro:'Disklerin kütle eylemsizlik momentlerini (veya kütle ve çaplarını), mil kademelerinin çap ve boylarını gir. Kademeli mil, eşdeğer çaplı tek bir mile indirgenir. Kayma modülü çelik için 80 GPa’dır.',
+icon:'<path d="M4 26h44" stroke="var(--ink)" stroke-width="3"/><rect x="6" y="10" width="8" height="32" fill="var(--co)"/><rect x="38" y="6" width="8" height="40" fill="var(--hot)"/>',
+groups:[['Diskler',[F('gir','Disk girişi','','Kütle ve çap',['Kütle ve çap','Eylemsizlik momenti']),F('m1','1. disk kütlesi','kg',50),F('D1','1. disk çapı','mm',400),F('m2','2. disk kütlesi','kg',120),F('D2','2. disk çapı','mm',600),F('J1','J₁','kg·m²',1),F('J2','J₂','kg·m²',5.4)]],['Mil',[F('d','Kademe çapları','','60 80',null),F('l','Kademe boyları','mm','400 600',null),F('G','Kayma modülü, G','GPa',80)]]],txt:['d','l'],
+show(v,k){if(['m1','D1','m2','D2'].includes(k))return v.gir==='Kütle ve çap';if(['J1','J2'].includes(k))return v.gir!=='Kütle ve çap';return true},
+calc(v){const ds=parseList(v.d),ls=parseList(v.l);if(!ds.length||ds.length!==ls.length||[...ds,...ls].some(x=>!(x>0)))return {err:'Kademe çapları ve boyları aynı sayıda pozitif değer olmalı.'};const J1=v.gir==='Kütle ve çap'?v.m1*(v.D1/1000)**2/8:v.J1,J2=v.gir==='Kütle ve çap'?v.m2*(v.D2/1000)**2/8:v.J2,G=v.G*1e9;if(!(J1>0&&J2>0))return {err:'Eylemsizlik momentleri pozitif olmalı.'};
+const de=ds[0],Le=ls.reduce((s,l,i)=>s+l*(de/ds[i])**4,0),Ip=Math.PI*(de/1000)**4/32,kt=G*Ip/(Le/1000),w=Math.sqrt(kt*(J1+J2)/(J1*J2)),f=w/(2*Math.PI),l1=Le*J2/(J1+J2),w1=Math.sqrt(kt/J1),w2=Math.sqrt(kt/J2);
+return {main:['Doğal frekans (iki disk), f_n',f,'Hz',3],kpis:[['Açısal doğal frekans, ω_n',w,'rad/s',3],['Kritik devir',f*60,'d/dk',1],['Milin burulma rijitliği, k_t',kt,'N·m/rad',-1],['J₁ / J₂',`${nz(J1,4)} / ${nz(J2,4)}`,'kg·m²'],['Eşdeğer mil boyu (d = '+nz(de)+' mm)',Le,'mm',1],['Düğümün 1. diske uzaklığı (eşdeğer milde)',l1,'mm',1],['Sadece 1. disk sabit diskte ω',w1,'rad/s',3],['Sadece 2. disk sabit diskte ω',w2,'rad/s',3]],
+steps:[v.gir==='Kütle ve çap'?`Dolu disk: J = mD²/8 → J₁ = ${nz(J1,5)} kg·m², J₂ = ${nz(J2,5)} kg·m²`:`J₁ = ${nz(J1,5)}, J₂ = ${nz(J2,5)} kg·m²`,`Kademeli mil d = ${nz(de)} mm çaplı eşdeğer mile indirgenir: L_eş = Σ lᵢ(d/dᵢ)⁴ = ${fmt(Le,1)} mm`,`k_t = G·I_p/L_eş = ${sig(v.G)}·10⁹·π·${nz(de/1000)}⁴/32/${fmt(Le/1000,4)} = ${sig(kt,4)} N·m/rad`,`İki disk serbest-serbest: ω_n = √[k_t(J₁ + J₂)/(J₁J₂)] = ${fmt(w,3)} rad/s → f = ${fmt(f,3)} Hz, kritik devir ${fmt(f*60,1)} d/dk`,`Düğüm noktası (titreşmeyen kesit) diskler zıt fazda döner; 1. diskten uzaklığı l₁ = L·J₂/(J₁ + J₂) = ${fmt(l1,1)} mm (eşdeğer milde). Büyük atalet düğüme yakındır.`]}},
+theory:''});
+NEDEN.burultit=[['Dolu disk','Kütlesel atalet momenti dönmeye karşı direnci verir.'],['İki disk','Diskler zıt yönde salınır; aradaki bir kesit (düğüm) hiç dönmez.']];
+EX.burultit=[];EX.burultit[1]={"t":"Kademeli milde burulma titreşimi","v":{"gir":"Eylemsizlik momenti","J1":0.8,"J2":3.2,"d":"50 70","l":"350 500","G":80}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

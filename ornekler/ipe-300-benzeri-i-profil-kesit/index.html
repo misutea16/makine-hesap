@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,39 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../mukavemet-konu-ozeti-sozel-test/">Mukavemet Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/kutu-profil-kesit/">← Kutu profil</a><a class="btn" href="../../ornekler/celik-boru-kesiti-kesit/">Çelik boru kesiti →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-kesit-3",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-kesit-3",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const SHAPES={'Dikdörtgen':['b','h'],'Kutu profil':['b','h','t'],'Daire':['d'],'Boru':['d','t'],'I profil':['b','h','tf','tw'],'T profil':['b','h','tf','tw'],'U profil':['b','h','tf','tw']};
+function rects(sh,v){const {b,h,t,tf,tw}=v;switch(sh){case 'Dikdörtgen':return [[0,h/2,b,h,1]];case 'Kutu profil':return [[0,h/2,b,h,1],[0,h/2,b-2*t,h-2*t,-1]];case 'I profil':return [[0,tf/2,b,tf,1],[0,h/2,tw,h-2*tf,1],[0,h-tf/2,b,tf,1]];case 'T profil':return [[0,(h-tf)/2,tw,h-tf,1],[0,h-tf/2,b,tf,1]];case 'U profil':return [[-b/2+tw/2,h/2,tw,h,1],[tw/2,tf/2,b-tw,tf,1],[tw/2,h-tf/2,b-tw,tf,1]]}return []}
+function section(sh,v){if(sh==='Daire'||sh==='Boru'){const D=v.d,d=sh==='Boru'?D-2*v.t:0,A=Math.PI*(D*D-d*d)/4,I=Math.PI*(D**4-d**4)/64;return {A,yb:D/2,xb:0,Ix:I,Iy:I,H:D,Wd:D,xl:-D/2,xr:D/2,J:2*I}}
+const R=rects(sh,v);let A=0,Sy=0,Sx=0;for(const [x,y,w,hh,s] of R){A+=s*w*hh;Sy+=s*w*hh*y;Sx+=s*w*hh*x}const yb=Sy/A,xb=Sx/A;let Ix=0,Iy=0;for(const [x,y,w,hh,s] of R){Ix+=s*(w*hh**3/12+w*hh*(y-yb)**2);Iy+=s*(hh*w**3/12+w*hh*(x-xb)**2)}const H=v.h,xl=Math.min(...R.map(r=>r[0]-r[2]/2)),xr=Math.max(...R.map(r=>r[0]+r[2]/2));return {A,yb,xb,Ix,Iy,H,Wd:xr-xl,xl,xr,R}}
+TOOLS.push({id:'kesit',slug:'kesit-atalet-momenti-hesabi',name:'Kesit özellikleri',course:3,
+title:'Kesit Özellikleri: Atalet Momenti ve Mukavemet Momenti',
+desc:'Alan, ağırlık merkezi, atalet ve mukavemet momenti; I, T, U, kutu, boru.',
+intro:'Kesit şeklini ve ölçülerini gir; alan, ağırlık merkezi, atalet momentleri, mukavemet momentleri ve atalet yarıçapları hesaplanır. Sonucu tek tıkla kiriş aracına aktarabilirsin.',
+icon:'<path d="M10 8h32v7H30v22h12v7H10v-7h12V15H10Z" fill="var(--l1)" stroke="var(--co)" stroke-width="2.5"/>',
+groups:[['Kesit',[F('sh','Şekil','','I profil',Object.keys(SHAPES)),F('b','Genişlik, b','mm',100),F('h','Yükseklik, h','mm',200),F('t','Et kalınlığı, t','mm',6),F('d','Dış çap, d','mm',60),F('tf','Başlık kalınlığı, t_f','mm',8.5),F('tw','Gövde kalınlığı, t_w','mm',5.6)]]],
+show(v,k){return ['sh'].includes(k)||SHAPES[v.sh].includes(k)},
+pos:['b','h','t','d','tf','tw'],
+calc(v){const sh=v.sh;if(sh==='Kutu profil'&&2*v.t>=Math.min(v.b,v.h))return {err:'Et kalınlığı, genişlik ve yüksekliğin yarısından küçük olmalı.'};if(sh==='Boru'&&2*v.t>=v.d)return {err:'Et kalınlığı çapın yarısından küçük olmalı.'};if(['I profil','T profil','U profil'].includes(sh)&&(v.tf*2>=v.h||v.tw>=v.b))return {err:'Başlık ve gövde kalınlıklarını kontrol et.'};
+const S=section(sh,v),ytop=S.H-S.yb,Wx=S.Ix/Math.max(S.yb,ytop),Wy=S.Iy/Math.max(S.xb-S.xl,S.xr-S.xb);
+const kp=[['Alan, A',S.A/100,'cm²',2],['Ağırlık merkezi, ȳ (alttan)',S.yb,'mm',2],['Iy (zayıf eksen)',S.Iy/1e4,'cm⁴',2],['Mukavemet momenti, Wx',Wx/1e3,'cm³',2],['Mukavemet momenti, Wy',Wy/1e3,'cm³',2],['Atalet yarıçapı, iₓ',Math.sqrt(S.Ix/S.A),'mm',2],['Atalet yarıçapı, i_y',Math.sqrt(S.Iy/S.A),'mm',2],['Birim ağırlık (çelik)',S.A*1e-6*7850,'kg/m',2]];
+if(S.J)kp.push(['Polar atalet momenti, J',S.J/1e4,'cm⁴',2]);
+const steps=S.R?[`Kesit ${S.R.length} dikdörtgene ayrıldı${S.R.some(r=>r[4]<0)?' (boşluk negatif alan)':''}: ${S.R.map(r=>`${r[4]<0?'−':''}${sig(r[2],3)}×${sig(r[3],3)}`).join(', ')} mm`,`Toplam alan: A = ΣAᵢ = ${fmt(S.A,1)} mm²`,`Ağırlık merkezi: ȳ = ΣAᵢ·yᵢ / A = ${fmt(S.yb,2)} mm`,`Atalet momenti (Steiner): Iₓ = Σ(bᵢhᵢ³/12 + Aᵢ·dᵢ²) = ${fmt(S.Ix,0)} mm⁴ = ${fmt(S.Ix/1e4,2)} cm⁴`,`Mukavemet momenti: Wₓ = Iₓ / y_max = ${fmt(S.Ix,0)} / ${fmt(Math.max(S.yb,ytop),2)} = ${fmt(Wx/1e3,2)} cm³`]:[`Atalet momenti: I = π(D⁴ − d⁴)/64 = ${fmt(S.Ix,0)} mm⁴ = ${fmt(S.Ix/1e4,2)} cm⁴`,`Mukavemet ve kutupsal atalet momenti: W = I/(D/2) = ${fmt(Wx/1e3,3)} cm³ ; J = 2I = ${fmt(S.J/1e4,2)} cm⁴`];
+return {main:['Atalet momenti, Iₓ',S.Ix/1e4,'cm⁴',2],kpis:kp,warn:'',steps,extraBtn:['Kiriş aracına aktar',()=>{Object.assign(state.kiris,{I:+(S.Ix/1e4).toFixed(3),W:+(Wx/1e3).toFixed(3)});store.kiris=state.kiris;save();go('kiris')}],
+cap:'Kesit ölçekli çizim. Kesikli çizgiler ağırlık merkezinden geçen eksenler.',
+draw(W,H){const pad=46,sc=Math.min((W-2*pad)/S.Wd,(H-2*pad)/S.H),cx=W/2-(S.xl+S.xr)/2*sc,by=H/2+S.H/2*sc,X=x=>cx+x*sc,Y=y=>by-y*sc;let s='';
+if(S.R){const solid=S.R.filter(r=>r[4]>0),hole=S.R.filter(r=>r[4]<0);s+=`<mask id="mk"><rect width="${W}" height="${H}" fill="#000"/>${solid.map(([x,y,w,h])=>`<rect x="${X(x-w/2)}" y="${Y(y+h/2)}" width="${w*sc}" height="${h*sc}" fill="#fff"/>`).join('')}${hole.map(([x,y,w,h])=>`<rect x="${X(x-w/2)}" y="${Y(y+h/2)}" width="${w*sc}" height="${h*sc}" fill="#000"/>`).join('')}</mask><rect width="${W}" height="${H}" fill="var(--l1)" mask="url(#mk)"/>`;
+const ol=solid.map(([x,y,w,h])=>`<rect x="${X(x-w/2)}" y="${Y(y+h/2)}" width="${w*sc}" height="${h*sc}" fill="none" stroke="var(--co)" stroke-width="1.5" stroke-opacity=".5"/>`).join('');s+=ol+hole.map(([x,y,w,h])=>`<rect x="${X(x-w/2)}" y="${Y(y+h/2)}" width="${w*sc}" height="${h*sc}" fill="var(--bg)" stroke="var(--co)" stroke-width="1.5"/>`).join('')}
+else{const r=v.d/2*sc,ri=sh==='Boru'?(v.d/2-v.t)*sc:0;s+=`<circle cx="${X(0)}" cy="${Y(S.yb)}" r="${r}" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/>`+(ri>0?`<circle cx="${X(0)}" cy="${Y(S.yb)}" r="${ri}" fill="var(--bg)" stroke="var(--co)" stroke-width="2"/>`:'')}
+s+=`<line x1="${X(S.xl)-24}" x2="${X(S.xr)+24}" y1="${Y(S.yb)}" y2="${Y(S.yb)}" stroke="var(--acc)" stroke-width="1.5" stroke-dasharray="7 4"/><line x1="${X(S.xb)}" x2="${X(S.xb)}" y1="${Y(S.H)-24}" y2="${Y(0)+24}" stroke="var(--acc)" stroke-width="1.5" stroke-dasharray="7 4"/>`+dot(X(S.xb),Y(S.yb));
+s+=lbl(X(S.xr)+28,Y(S.yb)+4,'x','start','var(--acc)')+lbl(X(S.xb)+6,Y(S.H)-26,'y','start','var(--acc)');
+s+=`<line x1="${X(S.xl)}" x2="${X(S.xr)}" y1="${Y(0)+16}" y2="${Y(0)+16}" stroke="var(--mut)"/>`+lbl((X(S.xl)+X(S.xr))/2,Y(0)+32,`${sig(S.Wd,4)} mm`,'middle');
+s+=`<line x1="${X(S.xl)-16}" x2="${X(S.xl)-16}" y1="${Y(0)}" y2="${Y(S.H)}" stroke="var(--mut)"/>`+`<text x="${X(S.xl)-22}" y="${(Y(0)+Y(S.H))/2}" text-anchor="middle" transform="rotate(-90 ${X(S.xl)-22} ${(Y(0)+Y(S.H))/2})">${sig(S.H,4)} mm</text>`;
+return s}};},
+theory:''});
+EX.kesit=[];EX.kesit[2]={"t":"IPE 300 benzeri I profil","v":{"sh":"I profil","b":150,"h":300,"tf":10.7,"tw":7.1}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

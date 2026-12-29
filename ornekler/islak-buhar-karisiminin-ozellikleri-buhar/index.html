@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,47 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../termodinamik-konu-ozeti-sozel-test/">Termodinamik Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/kisilma-vanasi-sonrasi-buhar/">← Kısılma vanası sonrası</a><a class="btn" href="../../ornekler/kizgin-buhar-mi-islak-buhar-mi-buhar/">Kızgın buhar mı, ıslak buhar mı? →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-buhar-7",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-buhar-7",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+function bisectT23(P){return bisect(t=>p23(t)-P,623.15,863.15)}
+function bisect(f,a,b){let fa=f(a);for(let i=0;i<200;i++){const m=(a+b)/2,fm=f(m);if(fa*fm<=0)b=m;else{a=m;fa=fm}}return (a+b)/2}
+TOOLS.push({id:'buhar',slug:'buhar-tablosu-hesaplama',name:'Buhar tablosu',course:2,
+title:'Su ve Buhar Özellikleri Hesabı',
+desc:'Doymuş, kızgın buhar ve sıkıştırılmış sıvı; P-h ve P-s ile kuruluk derecesi.',
+intro:'Sıcaklık, basınç, entalpi veya entropiden suyun tüm özelliklerini bul. Kızgın buhar ve sıkıştırılmış sıvı IAPWS-IF97 denklemleriyle tablosuz hesaplanır.',
+icon:'<path d="M8 44C10 20 18 8 26 8s16 12 18 36" fill="var(--l1)" stroke="var(--co)" stroke-width="2.5"/><circle cx="32" cy="30" r="4" fill="var(--acc)"/>',
+groups:[['Durum',[F('by','Bilinenler','','Basınç + entalpi',['Sıcaklık (doymuş)','Basınç (doymuş)','Basınç + sıcaklık','Basınç + entalpi','Basınç + entropi']),F('P','Basınç, P','kPa',10),F('T','Sıcaklık, T','°C',152.5),F('x','Kuruluk derecesi, x','',.9),F('h','Entalpi, h','kJ/kg',2300),F('s','Entropi, s','kJ/kgK',6.8)]]],
+show(v,k){const b=v.by;if(k==='P')return b!=='Sıcaklık (doymuş)';if(k==='T')return b==='Sıcaklık (doymuş)'||b==='Basınç + sıcaklık';if(k==='x')return b.includes('doymuş');if(k==='h')return b==='Basınç + entalpi';if(k==='s')return b==='Basınç + entropi';return true},
+pos:['P'],
+calc(v){const b=v.by;let T,P,st,ph,xq=null,ext=[];
+if(b==='Sıcaklık (doymuş)'){if(!(v.T>=.01&&v.T<=350))return {err:'Doymuş hesap için sıcaklık 0,01 – 350 °C aralığında olmalı.'};T=v.T+273.15;P=psat(T)}
+else{P=v.P/1000;if(!(P>=.000612&&P<=100))return {err:'Basınç 0,612 kPa – 100 MPa aralığında olmalı.'}}
+const satOK=P<=16.529;
+if(b.includes('doymuş')){if(!satOK)return {err:'Doymuş hesap 16,5 MPa üzerinde desteklenmiyor (kritik nokta yakını).'};T=T||tsat(P);const L=reg1(T,P),G=reg2(T,P),q=Math.min(Math.max(v.x,0),1);xq=q;st={T,P,v:L.v+q*(G.v-L.v),h:L.h+q*(G.h-L.h),s:L.s+q*(G.s-L.s),u:L.u+q*(G.u-L.u)};ph=q===0?'Doymuş sıvı':q===1?'Doymuş buhar':'Islak buhar (doymuş karışım)';ext=[L,G]}
+else if(b==='Basınç + sıcaklık'){T=v.T+273.15;const r=region(T,P);if(!r||r===3)return {err:r===3?'Bu nokta kritik bölgeye (IF97 bölge 3) düşüyor; desteklenmiyor.':'Aralık dışı: 0 – 800 °C, 100 MPa’a kadar.'};const p=props(T,P);st={T,P,...p};const Ts=P<22.064?tsat(P):NaN;ph=r===1?'Sıkıştırılmış sıvı':'Kızgın buhar';if(r===2&&P<=16.529&&T>Ts)ext=[reg1(Ts,P),reg2(Ts,P)];if(r===1&&P<=16.529)ext=[reg1(Ts,P),reg2(Ts,P)]}
+else{if(!satOK)return {err:'Bu mod 16,5 MPa’a kadar destekleniyor.'};const key=b==='Basınç + entalpi'?'h':'s',val=v[key],Ts=tsat(P),L=reg1(Ts,P),G=reg2(Ts,P);ext=[L,G];
+if(val<L[key]){if(val<reg1(273.16,P)[key])return {err:'Değer, 0 °C sıvının değerinden küçük.'};T=bisect(t=>reg1(t,P)[key]-val,273.16,Ts);st={T,P,...reg1(T,P)};ph='Sıkıştırılmış sıvı'}
+else if(val<=G[key]){const q=(val-L[key])/(G[key]-L[key]);xq=q;T=Ts;st={T,P,v:L.v+q*(G.v-L.v),h:L.h+q*(G.h-L.h),s:L.s+q*(G.s-L.s),u:L.u+q*(G.u-L.u)};ph='Islak buhar (doymuş karışım)'}
+else{const tmax=P<=p23(863.15)?1073.15:Math.min(1073.15,bisectT23(P));if(val>reg2(tmax,P)[key])return {err:'Değer 800 °C’deki kızgın buhar değerini aşıyor.'};T=bisect(t=>reg2(t,P)[key]-val,Ts+1e-6,tmax);st={T,P,...reg2(T,P)};ph='Kızgın buhar'}}
+const Tc=st.T-273.15,Pk=st.P*1000;
+const kp=[['Sıcaklık',Tc,'°C',2],['Basınç',Pk,'kPa',2],['Özgül hacim, v',st.v,'m³/kg',-1],['İç enerji, u',st.u,'kJ/kg',2],['Entropi, s',st.s,'kJ/kgK',4]];
+if(xq!==null)kp.push(['Kuruluk derecesi, x',xq,'',4]);if(ext.length)kp.push(['hf / hg (bu basınçta)',ext[0].h,'kJ/kg',1,`hg = ${fmt(ext[1].h,1)}`],['Doyma sıcaklığı',(P<22.064?tsat(st.P):NaN)-273.15,'°C',2]);
+const steps=[`Verilen: ${b} → P = ${fmt(Pk,2)} kPa${b==='Sıcaklık (doymuş)'?` (T = ${fmt(Tc,2)} °C için doyma basıncı)`:''}`];
+if(ext.length&&P<=16.529)steps.push(`Bu basınçta doyma: T_doyma = ${fmt(tsat(st.P)-273.15,2)} °C, hf = ${fmt(ext[0].h,2)}, hg = ${fmt(ext[1].h,2)} kJ/kg ; sf = ${fmt(ext[0].s,4)}, sg = ${fmt(ext[1].s,4)} kJ/kgK`);
+if(xq!==null&&b.startsWith('Basınç +'))steps.push(`x = (${b.endsWith('entalpi')?'h − hf)/(hg − hf':'s − sf)/(sg − sf'}) = ${fmt(xq,4)}`);
+if(xq!==null)steps.push(`h = hf + x·hfg = ${fmt(ext[0].h,2)} + ${fmt(xq,4)}·${fmt(ext[1].h-ext[0].h,2)} = ${fmt(st.h,2)} kJ/kg`);
+if(ph==='Kızgın buhar'||ph==='Sıkıştırılmış sıvı')steps.push(`${ph}: özellikler IAPWS-IF97 bölge ${ph==='Kızgın buhar'?2:1} denkleminden doğrudan hesaplandı (tablo interpolasyonu yok).`);
+return {main:['Entalpi, h',st.h,'kJ/kg',2],tag:ph,kpis:kp,warn:'',steps,cap:'T–v diyagramı (v logaritmik): doyma eğrisi ve bu durum. Kubbe içi ıslak buhar bölgesi.',
+draw(W,H){const m={l:46,r:16,t:30,b:38},x0=m.l,x1=W-m.r,y0=H-m.b,y1=m.t,V=[5e-4,300],Tr=[0,Math.max(400,Tc+40)],X=x=>ax(Math.min(Math.max(x,V[0]),V[1]),V[0],V[1],x0,x1,1),Y=t=>ax(t,Tr[0],Tr[1],y0,y1);let s='';
+for(const e of decades(V[0],V[1]))s+=`<line x1="${X(10**e)}" x2="${X(10**e)}" y1="${y1}" y2="${y0}" stroke="var(--line)"/>`+lbl(X(10**e),y0+18,'10'+sup(e),'middle');
+for(const t of nice(Tr[0],Tr[1],6))s+=`<line x1="${x0}" x2="${x1}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/>`+lbl(x0-6,Y(t)+4,String(t),'end');
+const D=STEAM.T;s+=`<path d="${pathOf(D.map(r=>[X(r[2]),Y(r[0])]))}L${X(.003106)},${Y(373.95)}L${pathOf(D.slice().reverse().map(r=>[X(r[3]),Y(r[0])])).slice(1)}Z" fill="var(--zone)" stroke="var(--co)" stroke-width="2.5"/>`;
+if(P<22.064){const iso=[];const Ts=tsat(st.P),pts=[];for(let t=274;t<Ts;t+=(Ts-274)/30)pts.push([X(reg1(t,st.P).v),Y(t-273.15)]);pts.push([X(reg1(Ts,st.P).v),Y(Ts-273.15)],[X(reg2(Ts,st.P).v),Y(Ts-273.15)]);for(let t=Ts;t<=Math.min(1073,Tr[1]+273.15);t+=12){if(region(t,st.P)!==2)break;pts.push([X(reg2(t,st.P).v),Y(t-273.15)])}s+=`<path d="${pathOf(pts)}" fill="none" stroke="var(--mut)" stroke-dasharray="5 4" stroke-width="1.5"/>`+lbl(pts[pts.length-1][0]-4,pts[pts.length-1][1]-6,`${fmt(Pk,0)} kPa`,'end')}
+const px=X(st.v),py=Y(Tc),rt=px>W*.65;s+=dot(px,py)+lbl(px+(rt?-12:12),py-12,`${fmt(Tc,1)} °C, ${ph.split(' (')[0].toLowerCase()}`,rt?'end':'start','var(--ink)');
+return s+lbl((x0+x1)/2,H-4,'özgül hacim v [m³/kg]','middle')+lbl(x0-6,y1-14,'°C','end')}};},
+theory:''});
+EX.buhar=[];EX.buhar[6]={"t":"Islak buhar karışımının özellikleri","v":{"by":"Basınç + entalpi","P":200,"h":2200}};
+}</script><script defer src="../../buhar.js?v=5a35e278a4"></script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

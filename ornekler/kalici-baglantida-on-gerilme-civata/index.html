@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,34 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../makine-elemanlari-konu-ozeti-sozel-test/">Makine Elemanları Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/silindir-kapagi-civatalari-civata/">← Silindir kapağı cıvataları</a><a class="btn" href="../../ornekler/basincli-kap-kapagi-civatalarinin-on-gerilmesi-civata/">Basınçlı kap kapağı cıvatalarının ön gerilmesi →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-civata-2",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-civata-2",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const axisSvg=(W,H,xl,xh,yl,yh,xt,yt,opt={})=>{const noX=opt.noX;const m={l:58,r:20,t:24,b:40},x0=m.l,x1=W-m.r,y0=H-m.b,y1=m.t,lx=opt.lx,ly=opt.ly,X=z=>ax(z,xl,xh,x0,x1,lx),Y=z=>ax(z,yl,yh,y0,y1,ly);let o='';
+if(lx){for(const e of decades(xl,xh))o+=`<line x1="${X(10**e)}" x2="${X(10**e)}" y1="${y1}" y2="${y0}" stroke="var(--line)"/>`+lbl(X(10**e),y0+18,'10'+sup(e),'middle')}else for(const t of nice(xl,xh,6))o+=`<line x1="${X(t)}" x2="${X(t)}" y1="${y1}" y2="${y0}" stroke="var(--line)"/>`+(noX?'':lbl(X(t),y0+18,fmt(t,t%1?1:0),'middle'));
+if(ly){for(const e of decades(yl,yh))o+=`<line x1="${x0}" x2="${x1}" y1="${Y(10**e)}" y2="${Y(10**e)}" stroke="var(--line)"/>`+lbl(x0-6,Y(10**e)+4,'10'+sup(e),'end')}else for(const t of nice(yl,yh,5))o+=`<line x1="${x0}" x2="${x1}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/>`+lbl(x0-6,Y(t)+4,fmt(t,t%1?1:0),'end');
+o+=lbl((x0+x1)/2,H-4,xt,'middle')+lbl(x0+6,y1-8,yt,'start');return {o,X,Y,x0,x1,y0,y1}};
+const yt=(T,x,y,s,a='middle')=>T(x,y,s,a);
+TOOLS.push({id:'civata',slug:'civata-on-gerilme-sikma-momenti',name:'Cıvata ön gerilme',course:4,
+title:'Cıvata Ön Gerilme, Sıkma Momenti ve Bağlantı Güvenliği',
+desc:'Ön gerilmeli cıvata bağlantısında ön gerilme kuvveti, sıkma momenti, dış yükün cıvata ve parçalar arasında paylaşımı, ayrılma ve akma güvenliği; gerilme (kuvvet–uzama) diyagramı.',
+intro:'Cıvata boyutunu, mukavemet sınıfını ve dış eksenel yükü gir. Ön gerilme kuvveti ve sıkma momenti bulunur; dış yükün ne kadarının cıvataya geldiği, bağlantının ayrılmaya ve cıvatanın akmaya karşı güvenliği hesaplanır.',
+icon:'<rect x="20" y="4" width="12" height="44" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/><rect x="12" y="4" width="28" height="8" fill="var(--co)"/><rect x="6" y="18" width="40" height="22" fill="none" stroke="var(--mut)" stroke-width="2"/>',
+groups:[['Cıvata',[F('m','Cıvata','','M12',BOLTS.map(b=>b[0])),F('cls','Mukavemet sınıfı','','8.8',Object.keys(CLS)),F('bt','Bağlantı türü','','Sökülebilir (Fi = 0,75·Fp)',['Sökülebilir (Fi = 0,75·Fp)','Kalıcı (Fi = 0,90·Fp)']),F('K','Sıkma momenti katsayısı, K','',.2)]],['Yük',[F('P','Cıvata başına dış eksenel yük, P','kN',12),F('C','Bağlantı rijitlik oranı, C','',.25)]]],
+pos:['K'],
+calc(v){const B=BOLTS.find(b=>b[0]===v.m),d=B[1],As=B[2],Sp=CLS[v.cls][d>16?1:0],Fp=As*Sp,nu=v.bt.startsWith('Kalıcı')?.9:.75,Fi=nu*Fp,T=v.K*Fi*d/1000,P=v.P*1000;if(v.C<=0||v.C>=1)return {err:'C 0 ile 1 arasında olmalı.'};if(v.P<0)return {err:'Dış yük negatif olamaz.'};
+const Fb=v.C*P+Fi,Fm=(1-v.C)*P-Fi,nL=P>0?(Fp-Fi)/(v.C*P):Infinity,n0=P>0?Fi/(P*(1-v.C)):Infinity,sb=Fb/As,P0=Fi/(1-v.C);
+return {main:['Sıkma momenti, T',T,'N·m',1],tag:n0>1&&nL>1?'Bağlantı ayrılmıyor, cıvata akmıyor':n0<=1?'Bağlantı ayrılıyor: ön gerilmeyi artır':'Cıvata akma sınırını aşıyor',
+kpis:[['Ön gerilme kuvveti, Fi',Fi/1000,'kN',2],['Sınama yükü, Fp = As·Sp',Fp/1000,'kN',2],['Gerilme alanı, As',As,'mm²',1],['Cıvata kuvveti, Fb = C·P + Fi',Fb/1000,'kN',2],['Parçalardaki kuvvet, Fm',Fm/1000,'kN',2],['Cıvata gerilmesi, σb',sb,'MPa',0],['Yük güvenliği, n_L',nL,'',2],['Ayrılma güvenliği, n₀',n0,'',2],['Ayrılma yükü, P₀',P0/1000,'kN',2]],warn:'',
+steps:[`Cıvata: ${v.m} → d = ${d} mm, As = ${fmt(As,1)} mm² ; sınıf ${v.cls} → Sp = ${Sp} MPa`,`Sınama yükü: Fp = As·Sp = ${fmt(As,1)}·${Sp} = ${fmt(Fp/1000,2)} kN`,`Ön gerilme: Fi = ${fmt(nu,2)}·Fp = ${fmt(Fi/1000,2)} kN`,`Sıkma momenti: T = K·Fi·d = ${sig(v.K)}·${fmt(Fi,0)}·${sig(d/1000)} = ${fmt(T,1)} N·m`,`Dış yük paylaşımı: Fb = C·P + Fi = ${sig(v.C)}·${fmt(P,0)} + ${fmt(Fi,0)} = ${fmt(Fb/1000,2)} kN ; Fm = (1 − C)·P − Fi = ${fmt(Fm/1000,2)} kN`,`Yük güvenliği: n_L = (Fp − Fi)/(C·P) = ${fmt(nL,2)}`,`Ayrılma güvenliği: n₀ = Fi/[P·(1 − C)] = ${fmt(n0,2)} → ayrılma yükü P₀ = Fi/(1 − C) = ${fmt(P0/1000,2)} kN`],
+cap:'Gerilme (kuvvet–uzama) diyagramı: cıvata uzarken parçalar kısalır; ikisi Fi ön gerilmesinde buluşur. Dış yük P cıvata kuvvetini C·P kadar artırır, parçaların sıkışmasını (1 − C)·P kadar azaltır.',
+draw(W,H){const kb=1,km=kb*(1-v.C)/v.C,db=Fi/kb,dm=Fi/km,dP=P/(kb+km),Fmax=Math.max(Fb,Fi,Fp)*1.12/1000,xh=db+dm,g=axisSvg(W,H,0,xh,0,Fmax,'uzama / kısalma (ölçeksiz)','F [kN]',{noX:1}),{X,Y}=g;let o=g.o;
+o+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(db+dP)}" y2="${Y((Fi+kb*dP)/1000)}" stroke="var(--co)" stroke-width="3"/><line x1="${X(db+dm)}" y1="${Y(0)}" x2="${X(db-dm*0)}" y2="${Y(Fi/1000)}" stroke="var(--hot)" stroke-width="3"/>`+lbl(X(db*.4)-6,Y(Fi*.4/1000)-6,'cıvata','end','var(--co)')+lbl(X(db+dm*.6)+6,Y(Fi*.4/1000),'parçalar','start','var(--hot)');
+o+=`<line x1="${X(0)}" y1="${Y(Fp/1000)}" x2="${X(xh)}" y2="${Y(Fp/1000)}" stroke="var(--mut)" stroke-dasharray="6 4"/>`+lbl(X(xh)-4,Y(Fp/1000)-6,`Fp = ${fmt(Fp/1000,1)} kN`,'end');
+if(P>0){o+=`<line x1="${X(db+dP)}" y1="${Y((Fi+kb*dP)/1000)}" x2="${X(db+dP)}" y2="${Y(Math.max(0,Fi-km*dP)/1000)}" stroke="var(--ink)" stroke-width="2.5"/>`+lbl(X(db+dP)+8,Y((Fi+kb*dP/2-km*dP/2)/1000),`P = ${fmt(P/1000,1)} kN`,'start','var(--ink)')+dot(X(db+dP),Y(Fb/1000))+lbl(X(db+dP)-10,Y(Fb/1000)-10,`Fb = ${fmt(Fb/1000,1)}`,'end','var(--ink)')}
+return o+`<circle cx="${X(db)}" cy="${Y(Fi/1000)}" r="5" fill="var(--co)"/>`+lbl(X(db)-10,Y(Fi/1000)+16,`Fi = ${fmt(Fi/1000,1)}`,'end','var(--co)')}}},
+theory:''});
+EX.civata=[];EX.civata[1]={"t":"Kalıcı bağlantıda ön gerilme","v":{"m":"M16","cls":"10.9","bt":"Kalıcı (Fi = 0,90·Fp)","K":0.18,"P":40,"C":0.3}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

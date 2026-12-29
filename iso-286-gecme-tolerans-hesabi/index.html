@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -403,6 +403,57 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <h3 id="b-sik-yapilan-hatalar">Sık yapılan hatalar</h3>
 <ul><li>Toleransı gereğinden dar vermek. IT7'den IT6'ya geçmek çoğu zaman ek bir taşlama işlemi, yani belirgin maliyet demektir.</li><li>Büyük harf ile küçük harfi karıştırmak: H7 delik, h7 mildir.</li><li>Rulmanın kendi toleransını unutmak. Rulman iç bileziği H7 değildir; mile k6 verildiğinde geçme tablodakinden daha sıkı olur.</li></ul><h2 id="b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</h2><ul class="exlinks"><li><a href="../ornekler/kasnak-gobegi-ile-mil-arasindaki-gecme-tolerans/">Kasnak göbeği ile mil arasındaki geçme</a></li><li><a href="../ornekler/disli-burc-ve-kaplin-icin-ayni-anma-olcusunde-uc-farkli-gecme-tolerans/">Dişli, burç ve kaplin için aynı anma ölçüsünde üç farklı geçme</a></li><li><a href="../ornekler/burc-yuvasinda-h7-p6-siki-gecmesi-tolerans/">Burç yuvasında H7/p6 sıkı geçmesi</a></li></ul><p><a href="../ornekler/">Tüm örnek sorular →</a></p><h2 id="b-ilgili-hesap-araclari">İlgili hesap araçları</h2><ul class="exlinks"><li><a href="../kama-hesabi-ezilme-kontrolu/">Kama Hesabı: Ezilme ve Kesme Kontrolü (DIN 6885)</a></li><li><a href="../rulman-omru-l10-hesabi/">Rulman Ömrü Hesabı (L10) ve Rulman Seçimi</a></li><li><a href="../yuzey-puruzlulugu-ra-n-sinifi/">Yüzey Pürüzlülüğü: Ra, Rz ve N Sınıfı Dönüşümü, İmalat Yöntemi Seçimi</a></li><li><a href="../demir-celik-agirlik-hesaplama/">Demir, Çelik ve Alüminyum Ağırlık Hesaplama (mil, boru, lama, sac, profil)</a></li><li><a href="../celik-muadilleri-tablosu/">Çelik Muadilleri Tablosu: EN, DIN (St37, Ck45), AISI ve Malzeme No</a></li><li><a href="../boru-olculeri-dn-inch-schedule/">Boru Ölçüleri Tablosu: DN, İnç, Schedule ve İç Çap</a></li><li><a href="../pompa-fan-benzerlik-yasalari/">Pompa ve Fan Benzerlik Yasaları: Devir ve Çark Çapı Değişimi</a></li><li><a href="../civata-sikma-torku-tablosu/">Cıvata Sıkma Torku Tablosu (8.8, 10.9, 12.9): VDI 2230</a></li><li><a href="../tork-guc-devir-hesaplama/">Tork, Güç ve Devir Hesaplama: kW, Beygir, N·m ve Redüktör Çıkışı</a></li><li><a href="../hidrolik-silindir-hesaplama/">Hidrolik Silindir Hesaplama: Kuvvet, Hız, Debi ve Pompa Motor Gücü</a></li></ul></article><nav class="btoc" aria-label="Bu sayfadaki başlıklar"><b>Bu sayfada</b><ul><li class="t2"><a href="#b-tolerans-ve-gecme-nedir">Tolerans ve geçme nedir?</a></li><li class="t3"><a href="#b-sik-kullanilan-gecmeler-delik-esas">Sık kullanılan geçmeler (delik esas)</a></li><li class="t3"><a href="#b-50-icin-gecmeleri-yan-yana-koyalim">Ø50 için geçmeleri yan yana koyalım</a></li><li class="t3"><a href="#b-hangi-kalite-hangi-tezgahtan-cikar">Hangi kalite hangi tezgâhtan çıkar?</a></li><li class="t3"><a href="#b-isitarak-takma-hesabi">Isıtarak takma hesabı</a></li><li class="t3"><a href="#b-sik-yapilan-hatalar">Sık yapılan hatalar</a></li><li class="t2"><a href="#b-bu-konuda-cozumlu-ornekler">Bu konuda çözümlü örnekler</a></li><li class="t2"><a href="#b-ilgili-hesap-araclari">İlgili hesap araçları</a></li></ul></nav></section>
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../">Hesap araçları</a> · <a href="../konu-ozetleri/">Konu özetleri</a> · <a href="../ornekler/">Örnek sorular</a> · <a href="../sinavlar/">Sınavlar</a> · <a href="../tablolar/">Tablolar</a></nav><a href="../hakkinda/">Hakkında</a> · <a href="../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../",START="tolerans",ADSLOT='';</script><script defer src="../temel.js?v=fb112c2acc"></script><script defer src="../kisa.js?v=47185ab442"></script><script defer src="../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../",START="tolerans",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+const ISO_R=[3,6,10,18,30,50,80,120,180,250,315,400,500];
+const ISO_IT={5:[4,5,6,8,9,11,13,15,18,20,23,25,27],6:[6,8,9,11,13,16,19,22,25,29,32,36,40],7:[10,12,15,18,21,25,30,35,40,46,52,57,63],8:[14,18,22,27,33,39,46,54,63,72,81,89,97],9:[25,30,36,43,52,62,74,87,100,115,130,140,155],10:[40,48,58,70,84,100,120,140,160,185,210,230,250],11:[60,75,90,110,130,160,190,220,250,290,320,360,400]};
+const ISO_SH={d:[-20,-30,-40,-50,-65,-80,-100,-120,-145,-170,-190,-210,-230],e:[-14,-20,-25,-32,-40,-50,-60,-72,-85,-100,-110,-125,-135],f:[-6,-10,-13,-16,-20,-25,-30,-36,-43,-50,-56,-62,-68],g:[-2,-4,-5,-6,-7,-9,-10,-12,-14,-15,-17,-18,-20],h:[0,0,0,0,0,0,0,0,0,0,0,0,0],k:[0,1,1,1,2,2,2,3,3,4,4,4,5],m:[2,4,6,7,8,9,11,13,15,17,20,21,23],n:[4,8,10,12,15,17,20,23,27,31,34,37,40],p:[6,12,15,18,22,26,32,37,43,50,56,62,68]};
+const ISO_RS={R:[50,65,80,100,120,140,160,180,200,225,250,280,315,355,400,450,500],r:[41,43,51,54,63,65,68,77,80,84,94,98,108,114,126,132],s:[53,59,71,79,92,100,108,122,130,140,158,170,190,208,232,252],r0:[10,15,19,23,28,34],s0:[14,19,23,28,35,43]};
+function isoIdx(D){for(let i=0;i<ISO_R.length;i++)if(D<=ISO_R[i])return i;return -1}
+function isoRS(l,D){const i=isoIdx(D);if(i<6)return ISO_RS[l+'0'][i];for(let j=1;j<ISO_RS.R.length;j++)if(D<=ISO_RS.R[j])return ISO_RS[l][j-1];return NaN}
+function isoIT(D,g){const i=isoIdx(D);return i<0?NaN:ISO_IT[g][i]}
+function isoShaft(D,cls){const l=cls.replace(/\d+/,''),g=+cls.replace(/\D+/,''),IT=isoIT(D,g),i=isoIdx(D);
+if(l==='js')return {es:IT/2,ei:-IT/2,IT,fd:'±IT/2'};
+if('defgh'.includes(l)){const es=ISO_SH[l][i];return {es,ei:es-IT,IT,fd:`es = ${es}`}}
+let ei=(l==='r'||l==='s')?isoRS(l,D):ISO_SH[l][i];if(l==='k'&&(g<4||g>7))ei=0;return {es:ei+IT,ei,IT,fd:`ei = ${ei}`}}
+function isoHole(D,cls){const L=cls.replace(/\d+/,''),l=L.toLowerCase(),g=+cls.replace(/\D+/,''),IT=isoIT(D,g),i=isoIdx(D);
+if(L==='JS')return {ES:IT/2,EI:-IT/2,IT,fd:'±IT/2',dl:0};
+if('DEFGH'.includes(L)){const EI=-ISO_SH[l][i];return {EI,ES:EI+IT,IT,fd:`EI = −es = ${EI}`,dl:0}}
+const dl=(D<=3||g<3)?0:IT-isoIT(D,g-1);let ei=(l==='r'||l==='s')?isoRS(l,D):ISO_SH[l][i];if(L==='K'&&D<=3)ei=0;const ES=-ei+dl;return {ES,EI:ES-IT,IT,fd:`ES = −ei + Δ = −${ei} + ${dl} = ${ES}`,dl}}
+const ISO_HOLES=['D10','E9','F7','F8','G6','G7','H6','H7','H8','H9','H11','JS7','K6','K7','M6','M7','N6','N7','P6','P7','R7','S7'];
+const ISO_SHAFTS=['d9','e8','f6','f7','g5','g6','h5','h6','h7','h8','h9','h11','js6','k5','k6','m5','m6','n6','p6','r6','s6'];
+TOOLS.push({id:'tolerans',slug:'iso-286-gecme-tolerans-hesabi',name:'Geçme toleransı',course:6,
+title:'Geçme Toleransı Hesabı (ISO 286): H7/g6, H7/k6, H7/p6',
+desc:'Anma ölçü ve tolerans sınıfından delik ve mil sınırları, boşluk/sıkılık ve geçme türü.',
+intro:'Anma ölçüyü ve delik/mil tolerans sınıfını seç. Sınır ölçüler, en büyük ve en küçük boşluk (veya sıkılık) ile geçme türü ISO 286 tablolarına göre hesaplanır.',
+icon:'<rect x="8" y="12" width="14" height="24" fill="none" stroke="var(--co)" stroke-width="3"/><rect x="26" y="16" width="14" height="16" fill="var(--co)"/>',
+groups:[['Geçme',[F('D','Anma ölçü, D','mm',50),F('hc','Delik toleransı','','H7',ISO_HOLES),F('sc','Mil toleransı','','g6',ISO_SHAFTS)]]],
+calc(v){const D=v.D;if(!(D>0&&D<=500))return {main:['Anma ölçü',NaN,'mm',0],warn:'Bu araç 0–500 mm anma ölçüleri için ISO 286 tablolarını kullanır.',steps:[]};
+const h=isoHole(D,v.hc),s=isoShaft(D,v.sc),Cmax=h.ES-s.ei,Cmin=h.EI-s.es,i=isoIdx(D),rg=`${i?ISO_R[i-1]:0}–${ISO_R[i]} mm`;
+const kind=Cmin>=0?'Boşluklu geçme':Cmax<=0?'Sıkı (presli) geçme':'Ara (belirsiz) geçme';const mm=u=>D+u/1000;
+const steps=[`Anma ölçü aralığı: D = ${sig(D)} mm → ${rg} aralığı`,
+`Delik temel toleransı: IT${v.hc.replace(/\D+/,'')} = ${h.IT} µm`,
+`Delik sapmaları: ${h.fd} µm → ES = ${h.ES>0?'+':''}${h.ES} µm, EI = ${h.EI>0?'+':''}${h.EI} µm`,
+`Mil temel toleransı: IT${v.sc.replace(/\D+/,'')} = ${s.IT} µm`,
+`Mil sapmaları: ${s.fd} µm → es = ${s.es>0?'+':''}${s.es} µm, ei = ${s.ei>0?'+':''}${s.ei} µm`,
+`Sınır ölçüler: Delik ${fmt(mm(h.EI),3)} … ${fmt(mm(h.ES),3)} mm ; Mil ${fmt(mm(s.ei),3)} … ${fmt(mm(s.es),3)} mm`,
+`En büyük boşluk: B_max = ES − ei = ${h.ES} − (${s.ei}) = ${Cmax} µm`,
+`En küçük boşluk: B_min = EI − es = ${h.EI} − (${s.es}) = ${Cmin} µm`,
+`Geçme türü: ${kind}${Cmin<0?` (en büyük sıkılık ${-Cmin} µm)`:''}`];
+return {main:Cmin>=0?['Geçme türü: '+kind,Cmax,'µm (en büyük boşluk)',0]:Cmax<=0?['Geçme türü: '+kind,-Cmin,'µm (en büyük sıkılık)',0]:['Geçme türü: '+kind,Cmax,`µm boşluk … ${-Cmin} µm sıkılık`,0],
+kpis:[['Delik üst ölçü',mm(h.ES),'mm',3],['Delik alt ölçü',mm(h.EI),'mm',3],['Mil üst ölçü',mm(s.es),'mm',3],['Mil alt ölçü',mm(s.ei),'mm',3],['En büyük boşluk, B_max',Cmax,'µm',0],['En küçük boşluk, B_min',Cmin,'µm',0],['Geçme toleransı, T_g',h.IT+s.IT,'µm',0]],
+steps,raw:{h,s,Cmax,Cmin},cap:'Tolerans bölgeleri: sıfır çizgisi anma ölçüyü gösterir. Delik bölgesi milin üstündeyse boşluklu, altındaysa sıkı geçme olur.',
+table:{head:['Parça','Sınıf','Üst sapma [µm]','Alt sapma [µm]','Tolerans [µm]','Üst ölçü [mm]','Alt ölçü [mm]'],rows:[['Delik',sig(D)+' '+v.hc,(h.ES>0?'+':'')+h.ES,(h.EI>0?'+':'')+h.EI,h.IT,fmt(mm(h.ES),3),fmt(mm(h.EI),3)],['Mil',sig(D)+' '+v.sc,(s.es>0?'+':'')+s.es,(s.ei>0?'+':'')+s.ei,s.IT,fmt(mm(s.es),3),fmt(mm(s.ei),3)]]},
+draw(W,H){const m={l:70,r:20,t:30,b:40},x0=m.l,x1=W-m.r,y0=H-m.b,y1=m.t;const vals=[h.ES,h.EI,s.es,s.ei,0],lo=Math.min(...vals),hi=Math.max(...vals),pad=(hi-lo)*.2+2,Y=u=>ax(u,lo-pad,hi+pad,y0,y1);let o='';
+for(const t of nice(lo-pad,hi+pad,6))o+=`<line x1="${x0}" x2="${x1}" y1="${Y(t)}" y2="${Y(t)}" stroke="var(--line)"/>`+lbl(x0-6,Y(t)+4,String(t),'end');
+o+=`<line x1="${x0}" x2="${x1}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink)" stroke-width="2"/>`+lbl(x1,Y(0)-6,'sıfır çizgisi (D = '+sig(D)+' mm)','end');
+const bw=(x1-x0)*.22,hx=x0+(x1-x0)*.2,sx=x0+(x1-x0)*.58;
+o+=`<rect x="${hx}" y="${Y(h.ES)}" width="${bw}" height="${Math.max(2,Y(h.EI)-Y(h.ES))}" fill="var(--l1)" stroke="var(--co)" stroke-width="2"/>`+lbl(hx+bw/2,Y(h.ES)-8,'Delik '+v.hc,'middle','var(--co)');
+o+=`<rect x="${sx}" y="${Y(s.es)}" width="${bw}" height="${Math.max(2,Y(s.ei)-Y(s.es))}" fill="var(--l2)" stroke="var(--hot)" stroke-width="2"/>`+lbl(sx+bw/2,Y(s.es)-8,'Mil '+v.sc,'middle','var(--hot)');
+return o+lbl(x0-6,y1-12,'µm','end')}}},
+theory:''});
+NEDEN.tolerans=[['Anma ölçü aralığı','Tolerans tabloları tek tek ölçülere göre değil, ölçü aralıklarına göre verilir.'],['Delik temel toleransı','IT kalitesi tolerans bölgesinin genişliğini verir; sayı büyüdükçe tolerans kabalaşır.'],['Delik sapmaları','Harf, tolerans bölgesinin sıfır çizgisine göre yerini belirler; H deliğinde alt sapma sıfırdır.'],['Mil temel toleransı','Mil genellikle delikten bir kalite daha hassas işlenir; dış yüzeyi taşlamak daha kolaydır.'],['Mil sapmaları','a–g harfleri mili anma ölçüsünün altında, k–z harfleri üstünde tutar.'],['Sınır ölçüler','Sapmalar anma ölçüsüne eklenir; ölçülen parça bu iki değerin arasındaysa uygundur.'],['En büyük boşluk','En büyük delik ile en küçük mil karşılaşırsa oluşur.'],['En küçük boşluk','En küçük delik ile en büyük mil karşılaşırsa oluşur; eksi çıkarsa sıkılık vardır.'],['Geçme türü','İki uç değer de artıysa boşluklu, ikisi de eksiyse sıkı, biri artı biri eksiyse ara geçmedir.']];
+}</script><script defer src="../ortak.js?v=c35c28a2fb"></script><script defer src="../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

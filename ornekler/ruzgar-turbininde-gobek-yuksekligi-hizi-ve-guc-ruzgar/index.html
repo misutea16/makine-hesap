@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,21 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../yenilenebilir-enerji-konu-ozeti-sozel-test/">Yenilenebilir Enerji Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/ruzgar-turbini-gucu-ve-yillik-uretim-ruzgar/">← Rüzgâr türbini gücü ve yıllık üretim</a><a class="btn" href="../../ornekler/duzlemsel-gunes-kolektorunun-verimi-kolektor/">Düzlemsel güneş kolektörünün verimi →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-ruzgar-2",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-ruzgar-2",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+TOOLS.push({id:'ruzgar',slug:'ruzgar-turbini-guc-hesabi-betz',name:'Rüzgâr türbini gücü',course:30,
+title:'Rüzgâr Türbini: Rüzgâr Gücü, Betz Sınırı, Göbek Yüksekliğine Hız Taşıma ve Yıllık Üretim',
+desc:'Ölçüm yüksekliğindeki rüzgâr hızını göbek yüksekliğine taşıyarak rotor süpürme alanından geçen rüzgâr gücü, Betz sınırı, güç katsayısıyla türbin gücü ve kapasite faktörüne göre yıllık enerji.',
+intro:'Rotor çapını, ölçülen rüzgâr hızını ve ölçüm yüksekliğini, göbek yüksekliğini ve arazi pürüzlülük üssünü gir.',
+icon:'<path d="M26 26V48" stroke="var(--ink)" stroke-width="3"/><path d="M26 26L24 4l4 0zM26 26l20 10-2 3zM26 26L6 36l-2-3z" fill="var(--co)"/><circle cx="26" cy="26" r="3" fill="var(--ink)"/>',
+groups:[['Türbin',[F('D','Rotor çapı','m',90),F('hh','Göbek yüksekliği','m',80),F('Cp','Güç katsayısı, C_p','',0.42),F('Pr','Anma gücü','kW',2500)]],['Rüzgâr',[F('v1','Ölçülen ortalama hız','m/s',6.5),F('h1','Ölçüm yüksekliği','m',10),F('al','Pürüzlülük üssü, α','',0.14),F('T','Hava sıcaklığı','°C',15),F('cf','Kapasite faktörü','%',35)]]],
+calc(v){const vh=v.v1*(v.hh/v.h1)**v.al,rho=101325/(287*(v.T+273.15)),A=Math.PI*v.D**2/4,Pw=.5*rho*A*vh**3,Pb=Pw*16/27,Pt=Math.min(Pw*v.Cp,v.Pr*1000),E=v.Pr*8760*v.cf/100;
+return {main:['Türbin gücü (bu hızda)',Pt/1000,'kW',1],kpis:[['Göbek yüksekliğinde hız',vh,'m/s',2],['Hava yoğunluğu',rho,'kg/m³',3],['Süpürme alanı',A,'m²',0],['Rüzgârdaki güç',Pw/1000,'kW',1],['Betz sınırı (%59,3)',Pb/1000,'kW',1],['Güç yoğunluğu',Pw/A,'W/m²',0],['Yıllık üretim (kapasite faktörüyle)',E/1000,'MWh/yıl',0],['Uç hız oranı 7 için devir',7*vh/(v.D/2)*60/(2*Math.PI),'d/dk',1]],
+steps:[`Hız profili (üstel yasa): v₂ = v₁(h₂/h₁)^α = ${sig(v.v1)}·(${sig(v.hh)}/${sig(v.h1)})^${sig(v.al)} = ${fmt(vh,2)} m/s`,`ρ = P/(RT) = ${fmt(rho,3)} kg/m³ ; A = πD²/4 = ${fmt(A,0)} m²`,`Rüzgâr gücü: P = ½ρAv³ = ${fmt(Pw/1000,1)} kW`,`Betz sınırı: C_p,max = 16/27 = 0,593 → ${fmt(Pb/1000,1)} kW`,`Türbin: P = C_p·½ρAv³ = ${fmt(Pw*v.Cp/1000,1)} kW${Pw*v.Cp>v.Pr*1000?' → anma gücüyle sınırlanır':''}`,`Yıllık enerji: P_anma·8760 h·KF = ${fmt(E/1000,0)} MWh`]}},
+theory:''});
+NEDEN.ruzgar=[['Hız profili','Yere yakın hava sürtünmeyle yavaşlar; hız yükseklikle artar.'],['Rüzgâr gücü','Süpürülen alandan geçen havanın kinetik enerjisi; hızın küpüyle büyür.'],['Betz sınırı','Hava türbinin arkasında durmak zorunda kalmasın diye enerjinin en çok %59,3’ü alınabilir.'],['Türbin','Kanat ve aktarma kayıpları C_p içindedir.'],['Yıllık enerji','Rüzgâr hep aynı esmez; kapasite faktörü yıl boyunca ortalama yüklenmeyi verir.']];
+EX.ruzgar=[];EX.ruzgar[1]={"t":"Rüzgâr türbininde göbek yüksekliği hızı ve güç","v":{"D":120,"hh":100,"Cp":0.44,"Pr":4200,"v1":5.8,"h1":10,"al":0.16,"T":8,"cf":32}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>

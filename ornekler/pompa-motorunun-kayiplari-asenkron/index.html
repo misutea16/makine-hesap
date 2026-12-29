@@ -201,7 +201,7 @@ table.rt{font-size:13px;font-variant-numeric:tabular-nums}table.rt th,table.rt t
 .tfig{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:4px;margin:8px 0}.tfig svg{width:100%;height:auto;display:block}.tfig svg text{font:13px Inter,sans-serif;fill:var(--mut);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .tacc{border:1px solid var(--line);border-radius:10px;margin:6px 0;overflow:hidden}.tacc summary{cursor:pointer;padding:9px 14px;font-weight:600;background:var(--zone)}.tacc .scroll{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.chips span{border:1px solid var(--line);border-radius:8px;padding:4px 10px;font-variant-numeric:tabular-nums}
-.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc h3{font-size:14px;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px 22px;border:1px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--zone);margin:10px 0 18px}.toc b{display:block;font:600 14px/1.25 'Space Grotesk',sans-serif;margin:6px 0 4px;color:var(--co)}.toc ul{margin:0;padding-left:18px}.toc li{padding:2px 0;font-size:14.5px}
 .tgrp{font-size:22px;margin:30px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--co)}
 .tsec{margin:18px 0 26px;scroll-margin-top:12px}.tsec h2{font-size:19px;margin:0 0 4px}.tused{font-size:14px;color:var(--mut)}
 table.rt th,table.rt td{border:0;border-bottom:1px solid var(--line)}table.rt thead th{border-bottom:2px solid var(--ink)}
@@ -398,6 +398,21 @@ html[style*="color-scheme: dark"] .tema .tl{display:none}html[style*="color-sche
 <p class="szgeri">Konuyu tekrar etmek istersen: <a href="../../elektrik-elektronik-konu-ozeti-sozel-test/">Elektrik-Elektronik Konu Özeti ve Sözel Test</a></p><nav class="pn"><a class="btn" href="../../ornekler/iki-kutuplu-motorda-kayma-ve-moment-asenkron/">← İki kutuplu motorda kayma ve moment</a><a class="btn" href="../../ornekler/dort-zamanli-motor-test-sonuclarinin-degerlendirilmesi-motorperf/">Dört zamanlı motor test sonuçlarının değerlendirilmesi →</a></nav></div></main>
 
 <footer class="foot"><div><span>Eğitim amaçlıdır; tasarım kararlarında sonuçları bağımsız doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</span><span><nav class="fnav" aria-label="Site bölümleri"><a href="../../">Hesap araçları</a> · <a href="../../konu-ozetleri/">Konu özetleri</a> · <a href="../../ornekler/">Örnek sorular</a> · <a href="../../sinavlar/">Sınavlar</a> · <a href="../../tablolar/">Tablolar</a></nav><a href="../../hakkinda/">Hakkında</a> · <a href="../../gizlilik/">Gizlilik politikası</a> · <a href="#" data-cerez>Çerez tercihleri</a> · <a href="#" data-fb="Öneri">Geri bildirim</a><span id="ykl" hidden> · <a href="#" id="yklbtn">Uygulamayı yükle</a></span></span></div></footer>
-<script>const SITE=true,BASE="../../",START="ornek-asenkron-3",ADSLOT='';</script><script defer src="../../temel.js?v=fb112c2acc"></script><script defer src="../../icerik.js?v=2bece62eac"></script><script defer src="../../cekirdek.js?v=e18eb72d1c"></script>
+<script>const SITE=true,BASE="../../",START="ornek-asenkron-3",ADSLOT='';
+function MHS(){
+const F=(k,l,u,d,o)=>({k,l,u,d,o});
+TOOLS.push({id:'asenkron',slug:'asenkron-motor-kayma-tork-akim',name:'Asenkron motor',course:23,
+title:'Üç Fazlı Asenkron Motor: Senkron Hız, Kayma, Tork, Akım ve Kayıplar',
+desc:'Kutup sayısı, frekans ve plaka değerlerinden senkron hız, kayma, mil momenti, şebekeden çekilen güç ve akım, hava aralığı gücü ve rotor bakır kaybı.',
+intro:'Motor plakasındaki değerleri gir: çıkış gücü, devir, verim, güç faktörü, gerilim ve kutup sayısı.',
+icon:'<circle cx="26" cy="26" r="18" fill="none" stroke="var(--co)" stroke-width="3"/><circle cx="26" cy="26" r="8" fill="var(--co)" opacity=".4"/><path d="M44 26h6" stroke="var(--ink)" stroke-width="4"/>',
+groups:[['Plaka',[F('P','Çıkış (mil) gücü','kW',15),F('n','Anma devri','d/dk',1460),F('eta','Verim','%',91),F('pf','Güç faktörü, cos φ','',0.86)]],['Şebeke',[F('V','Hat gerilimi','V',400),F('f','Frekans','Hz',50),F('p','Kutup sayısı, 2p','',4)]]],
+calc(v){const ns=120*v.f/v.p,s=(ns-v.n)/ns;if(!(s>0&&s<1))return {err:'Anma devri senkron devirden küçük olmalı (kutup sayısını kontrol et).'};const T=v.P*1000/(2*Math.PI*v.n/60),Pin=v.P/(v.eta/100),I=Pin*1000/(Math.sqrt(3)*v.V*v.pf),Pag=v.P/(1-s),Pcu2=s*Pag;
+return {main:['Mil momenti, T',T,'N·m',2],kpis:[['Senkron devir, n_s',ns,'d/dk',0],['Kayma, s',s*100,'%',2],['Şebekeden çekilen güç',Pin,'kW',2],['Hat akımı',I,'A',2],['Toplam kayıp',Pin-v.P,'kW',2],['Hava aralığı gücü (yaklaşık)',Pag,'kW',2],['Rotor bakır kaybı (yaklaşık)',Pcu2,'kW',3]],
+steps:[`Senkron devir: n_s = 120f/(2p) = 120·${sig(v.f)}/${sig(v.p)} = ${fmt(ns,0)} d/dk`,`Kayma: s = (n_s − n)/n_s = (${fmt(ns,0)} − ${sig(v.n)})/${fmt(ns,0)} = ${fmt(s*100,2)} %`,`Moment: T = P/ω = ${sig(v.P*1000)}/(2π·${sig(v.n)}/60) = ${fmt(T,2)} N·m`,`Giriş gücü: P₁ = P₂/η = ${fmt(Pin,2)} kW ; akım I = P₁/(√3·V·cos φ) = ${fmt(I,2)} A`,`Hava aralığı gücü (sürtünme ihmal): P_hg = P_mek/(1 − s) = ${fmt(Pag,2)} kW ; rotor bakır kaybı s·P_hg = ${fmt(Pcu2,3)} kW`]}},
+theory:''});
+NEDEN.asenkron=[['Senkron devir','Döner manyetik alanın hızıdır; frekans ve kutup sayısı belirler.'],['Kayma','Rotor alandan biraz yavaş döner; fark olmazsa rotorda akım ve moment oluşmaz.'],['Moment','Mil gücü gerçek açısal hıza bölünür.'],['Giriş gücü','Şebekeden çekilen güç, etiketteki mil gücünden verim kadar büyüktür.'],['Hava aralığı','Rotora geçen gücün s kadarı rotorda ısıya dönüşür.']];
+EX.asenkron=[];EX.asenkron[2]={"t":"Pompa motorunun kayıpları","v":{"P":30,"n":1475,"eta":93,"pf":0.87,"V":400,"f":50,"p":4}};
+}</script><script defer src="../../ortak.js?v=c35c28a2fb"></script><script defer src="../../cekirdek.js?v=4027c1d8d3"></script>
 </body>
 </html>
