@@ -1,6 +1,7 @@
 """Yazı tiplerini siteden sunmak için küçültülmüş woff2 dosyaları üretir.
 
-Kaynak: @fontsource-variable/inter, @fontsource-variable/space-grotesk ve inter-ui (npm, OFL lisanslı).
+Kaynak: @fontsource-variable/inter, inter-ui ve @expo-google-fonts/barlow (npm, OFL lisanslı).
+Barlow yalnız başlık ve sonuç sayılarında kullanılır; tek kalınlık (600), Latin ve Türkçe harfler tek dosyada.
 Her aralık dosyası (latin, latin-ext, greek) sitede kullanılan karakterlere göre küçültülür;
 Temel Latin, Latin-1 ve temel Yunan alfabesi her zaman tam tutulur.
 fontsource dosyalarında alt/üst simge rakamları (₂ ⁴), oklar, √ ≈ ≤ ∂ ∞ ve birleşen üst işaretler (θ̇ k̂) yoktur; bunlar Inter'in tam
@@ -64,7 +65,7 @@ def baglanti(f):
 
 css = []; verilen = set()
 JOBS = [('Inter', 'inter', ['latin', 'latin-ext', 'greek', 'math'], '100 900'),
-        ('Space Grotesk', 'space-grotesk', ['latin', 'latin-ext'], '300 700')]
+        ('Barlow', 'barlow', ['600'], '600')]
 for fam, pkg, parts, wr in JOBS:
     for part in parts:
         if pkg == 'inter':
@@ -73,15 +74,18 @@ for fam, pkg, parts, wr in JOBS:
             else: keep = (set(TTFont(os.path.join(NM, '@fontsource-variable', pkg, 'files', f'{pkg}-{part}-wght-normal.woff2')).getBestCmap()) & want) | (GENIS[part] & TAMK)
             verilen |= keep
         else:
-            src = os.path.join(NM, '@fontsource-variable', pkg, 'files', f'{pkg}-{part}-wght-normal.woff2')
-            keep = (set(TTFont(src).getBestCmap()) & want) - BIRLESEN  # Q̇, x̄ gibi yazımlar Inter'den gelsin: bu yazı tipinde bağlantı noktaları eksik
+            src = os.path.join(NM, '@expo-google-fonts', 'barlow', '600SemiBold', 'Barlow_600SemiBold.ttf')
+            keep = (set(TTFont(src).getBestCmap()) & (used | set(range(0x20, 0x7F)) | {ord(c) for c in 'çğıöşüâîûÇĞİÖŞÜÂÎÛ·²³⁴⁵⁶°µ×−–’“”…√≤≥≈∞Δπμ½'})) - BIRLESEN  # Q̇, x̄ gibi yazımlar Inter'den gelsin: bu yazı tipinde bağlantı noktaları eksik
         if not keep: continue
         out = os.path.join(HERE, f'{pkg}-{part}.woff2')
-        opts = subset.Options(); opts.flavor = 'woff2'; opts.layout_features = ['kern', 'mark', 'mkmk', 'ccmp', 'locl', 'liga', 'calt', 'tnum'] if pkg == 'inter' else ['*']; opts.name_IDs = ['*']; opts.notdef_outline = True
+        opts = subset.Options(); opts.flavor = 'woff2'; opts.layout_features = ['kern', 'mark', 'mkmk', 'ccmp', 'locl', 'liga', 'calt', 'tnum'] if pkg == 'inter' else ['kern', 'ccmp', 'locl', 'liga', 'tnum', 'mark']; opts.name_IDs = ['*']; opts.notdef_outline = True
         f = TTFont(src); s = subset.Subsetter(opts); s.populate(unicodes=keep); s.subset(f)
         if part == 'greek': baglanti(f)
         f.flavor = 'woff2'; f.save(out)
         css.append(f"@font-face{{font-family:'{fam}';font-style:normal;font-display:swap;font-weight:{wr};src:url(/fonts/{pkg}-{part}.woff2) format('woff2');unicode-range:{ranges(keep)}}}")
         print(f'{pkg}-{part}: {len(keep)} karakter, {os.path.getsize(src)//1024} KB -> {os.path.getsize(out)//1024} KB')
+# Yazı tipi inene kadar kullanılan yedekler: Arial, asıl yazının genişlik ve yüksekliğine getirilir; böylece yazı değişince satırlar kaymaz
+css += ["@font-face{font-family:'Inter yedek';src:local('Arial');size-adjust:107.12%;ascent-override:90.44%;descent-override:22.52%;line-gap-override:0%}",
+        "@font-face{font-family:'Barlow yedek';src:local('Arial Bold'),local('Arial-BoldMT');size-adjust:90%;ascent-override:111%;descent-override:22.2%;line-gap-override:0%}"]
 open(os.path.join(HERE, 'fonts.css'), 'w').write('\n'.join(css) + '\n')
 os.remove(TAM)

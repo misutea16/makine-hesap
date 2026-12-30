@@ -13,7 +13,7 @@ const eg=(f,a,b,X,Y,n=60)=>{let d='';for(let i=0;i<=n;i++){const x=a+(b-a)*i/n;d
 const eks=(T,x,y,w,h,xl,yl)=>A(x,y,x+w,y,ink,1.5)+A(x,y,x,y-h,ink,1.5)+T(x+w-2,y+17,xl,'end')+T(x+8,y-h+9,yl,'start');
 const zik=(x1,y,x2,n=6,h=7)=>{let d=`M${x1} ${y}`;const s=(x2-x1)/(2*n);for(let i=0;i<n;i++)d+=`l${n1(s/2)} ${-h}l${n1(s)} ${2*h}l${n1(s/2)} ${-h}`;return d};
 const can=(T,X,Y,m,s,c=co,f='none')=>P(eg(x=>Math.exp(-((x-m)**2)/(2*s*s)),m-3.4*s,m+3.4*s,X,Y),c,2.5,f);
-const dongu=(T,kut)=>{let x=120,o=A(30,60,76,60,ink)+C(88,60,11,bg,ink)+T(70,50,'+')+T(98,86,'−')+T(34,50,'R(s)','start')+A(99,60,x,60,ink);kut.forEach(([w,t],i)=>{o+=R(x,38,w,44)+T(x+w/2,65,t);x+=w;const s=i===kut.length-1?70:26;o+=A(x,60,x+s,60,ink);x+=s});return o+T(x-4,50,'C(s)','end')+P(`M${x-36} 60V118H88V73`,ink,2)+yHd(88,71,-Math.PI/2,ink)};
+const dongu=(T,kut)=>{let x=120,o=A(30,60,76,60,ink)+C(88,60,11,bg,ink)+T(70,50,'+')+T(98,86,'−')+T(26,50,'R(s)','start')+A(99,60,x,60,ink);kut.forEach(([w,t],i)=>{o+=R(x,38,w,44)+T(x+w/2,65,t);x+=w;const s=i===kut.length-1?70:26;o+=A(x,60,x+s,60,ink);x+=s});return o+T(x-4,50,'C(s)','end')+P(`M${x-36} 60V118H88V73`,ink,2)+yHd(88,71,-Math.PI/2,ink)};
 const dizey=(T,A_,x_,b_)=>{const M=(rows,x)=>{const n=rows[0].length,w=n*38+8,t=v=>String(v).replace('-','−');return [P(`M${x+9} 14H${x}V102H${x+9}M${x+w-9} 14H${x+w}V102H${x+w-9}`,ink,2)+rows.map((r,i)=>r.map((v,j)=>T(x+23+38*j,38+26*i,t(v))).join('')).join(''),x+w]};const [a,p]=M(A_,120),[b,q]=M(x_,p+30),[c]=M(b_,q+44);return a+T(p+15,63,'·')+b+T(q+22,63,'=')+c};
 /* Araca bağlı şemalar: exFig'de karşılığı olmayan araçların bütün örneklerinde kullanılır (v: örneğin girdileri). */
 Object.assign(SEKILA,{
