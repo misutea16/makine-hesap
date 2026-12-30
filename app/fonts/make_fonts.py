@@ -35,11 +35,12 @@ def ranges(cps):
     out.append((s, p))
     return ','.join(f'U+{a:04X}' if a == b else f'U+{a:04X}-{b:04X}' for a, b in out)
 
-# Inter'in tam sürümü; yalnız kalınlık ekseni bırakılır (fontsource dosyalarıyla aynı kesit)
+# Inter'in tam sürümü; yalnız kalınlık ekseni bırakılır (fontsource dosyalarıyla aynı kesit), o da sitede kullanılan 400–700 aralığına indirilir
 TAM = os.path.join(HERE, '_inter_tam.ttf')
-_f = TTFont(os.path.join(NM, 'inter-ui', 'variable', 'InterVariable.woff2')); _f = instancer.instantiateVariableFont(_f, {'opsz': 14}); _f.flavor = None; _f.save(TAM)
+_f = TTFont(os.path.join(NM, 'inter-ui', 'variable', 'InterVariable.woff2')); _f = instancer.instantiateVariableFont(_f, {'opsz': 14, 'wght': (400, 700)}); _f.flavor = None; _f.save(TAM)
 TAMK = set(TTFont(TAM).getBestCmap()); BIRLESEN = {0x302, 0x304, 0x307, 0x308}
-GENIS = {'latin': BIRLESEN, 'latin-ext': BIRLESEN | {0x232}, 'greek': BIRLESEN}
+TURKCE = {ord(c) for c in 'ĞğİıŞş'}  # her sayfada geçer: ayrı dosya beklenmesin diye latin dosyasına girer
+GENIS = {'latin': BIRLESEN | TURKCE, 'latin-ext': BIRLESEN | {0x232}, 'greek': BIRLESEN}
 
 def baglanti(f):
     """Inter'de θ, φ, σ gibi harflerin üst işaret bağlantı noktası yok; nokta harfin sağına kayıyor. Harfin ortasına, tepesine göre nokta eklenir."""
@@ -64,7 +65,7 @@ def baglanti(f):
             z = sorted(zip(G, R), key=lambda x: sira[x[0]]); t.BaseCoverage.glyphs = [x[0] for x in z]; t.BaseArray.BaseRecord = [x[1] for x in z]; t.BaseArray.BaseCount = len(z)
 
 css = []; verilen = set()
-JOBS = [('Inter', 'inter', ['latin', 'latin-ext', 'greek', 'math'], '100 900'),
+JOBS = [('Inter', 'inter', ['latin', 'latin-ext', 'greek', 'math'], '400 700'),
         ('Barlow', 'barlow', ['600'], '600')]
 for fam, pkg, parts, wr in JOBS:
     for part in parts:
@@ -72,6 +73,8 @@ for fam, pkg, parts, wr in JOBS:
             src = TAM
             if part == 'math': keep = {c for c in TAMK & used if c > 0x2000 and c != 0x200B} - verilen
             else: keep = (set(TTFont(os.path.join(NM, '@fontsource-variable', pkg, 'files', f'{pkg}-{part}-wght-normal.woff2')).getBestCmap()) & want) | (GENIS[part] & TAMK)
+            # boşluk yalnız latin'de kalır: başka bir aralıkta da olsa tarayıcı o dosyayı her sayfada indirir
+            if part in ('latin-ext', 'greek'): keep -= {0x20, 0xA0} | TURKCE
             verilen |= keep
         else:
             src = os.path.join(NM, '@expo-google-fonts', 'barlow', '600SemiBold', 'Barlow_600SemiBold.ttf')

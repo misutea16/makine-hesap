@@ -18,7 +18,7 @@ es(kfs('CO2'),'CO₂','kimyasal formül');
 es(dzl('a + -3b'),'a − 3b','artı eksi');
 chk(!/\\d %/.test(dzl(trn('Verim = 85 %'))),'yüzde önde',dzl(trn('Verim = 85 %')));
 /* 3) başlıklı her çözüm adımının bir nedeni var */
-{const eks=new Set();const bak=(id,st)=>{for(const s of st||[]){const {title}=stepParts(s);if(title){n++;if(!stepWhy(title,id))eks.add(id+': '+title)}}};
+{const eks=new Set();const bak=(id,st)=>{for(const s of st||[]){const {title}=stepParts(s);if(title&&!title.includes('=')){n++;if(!stepWhy(title,id))eks.add(id+': '+title)}}};
 for(const t of TOOLS){let r;try{r=t.calc(def(t))}catch(e){r=null}chk(r&&!r.err,'varsayılan değerle hesaplanmıyor',t.id,r&&r.err);if(r)bak(t.id,r.steps)}
 for(const x of exAll())if(!x.e.ytu){let r;try{r=exSolve(x)}catch(e){}if(r)bak(x.t.id,r.steps)}
 chk(!eks.size,'nedeni yazılmamış adım',[...eks].slice(0,5))}

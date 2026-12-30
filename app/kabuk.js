@@ -5,23 +5,24 @@ const $=s=>document.querySelector(s),$$=(s,k)=>[...(k||document).querySelectorAl
 /*@ARA*/
 /*@DEMO*/
 const oku=k=>{try{return localStorage.getItem(k)}catch(e){return null}},yaz=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-const dar=()=>innerWidth<=760;
+const dar=()=>innerWidth<=760,darM=()=>innerWidth<=960;
 
 /* ---- menü ---- */
 {const yol=location.pathname.replace(/index\.html$/,'');let ilk=1;
 $$('#tabs a').forEach(a=>{if(a.dataset.fb||!(a.pathname===yol||(/\/ornekler\/$/.test(a.pathname)&&yol.startsWith(a.pathname))))return;a.setAttribute('aria-current','page');const d=a.closest('details');if(d&&ilk){ilk=0;d.querySelector('summary').setAttribute('aria-current','page')}});
 const mb=$('#mnu'),ds=$$('#tabs details');
-if(mb)mb.addEventListener('click',()=>{const t=mb.closest('.top'),o=t.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Menüyü kapat':'Menü');mb.innerHTML=o?'<i aria-hidden="true">✕</i><b>Kapat</b>':'<i aria-hidden="true">☰</i><b>Menü</b>';const cd=o&&$('#tabs .dd>summary[aria-current]');if(cd)cd.parentElement.open=true});
+if(mb)mb.addEventListener('click',()=>{const t=mb.closest('.top'),o=t.classList.toggle('open');mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Menüyü kapat':'Menü');mb.lastChild.textContent=o?'Kapat':'Menü';const cd=o&&$('#tabs .dd>summary[aria-current]');if(cd)cd.parentElement.open=true});
 /* telefonda ders adları da açılır kapanır */
-$$('#tabs .ddh').forEach(h=>{const g=h.parentElement;if(g.querySelector('a[aria-current]'))g.classList.add('op');const tg=e=>{if(!dar())return;e.preventDefault();e.stopPropagation();h.setAttribute('aria-expanded',g.classList.toggle('op'))};if(dar()){h.setAttribute('role','button');h.tabIndex=0;h.setAttribute('aria-expanded',g.classList.contains('op'))}h.addEventListener('click',tg);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')tg(e)})});
-ds.forEach(d=>d.addEventListener('toggle',()=>{if(!d.open)return;ds.forEach(o=>{if(o!==d)o.open=false});const m=d.querySelector('.ddm'),r=d.getBoundingClientRect();m.style.left='';if(dar())return;const w=m.offsetWidth;if(r.left+w>innerWidth-8)m.style.left=Math.max(8,innerWidth-8-w)-r.left+'px'}));
+$$('#tabs .ddh').forEach(h=>{const g=h.parentElement;if(g.querySelector('a[aria-current]'))g.classList.add('op');const tg=e=>{if(!darM())return;e.preventDefault();e.stopPropagation();h.setAttribute('aria-expanded',g.classList.toggle('op'))};if(darM()){h.setAttribute('role','button');h.tabIndex=0;h.setAttribute('aria-expanded',g.classList.contains('op'))}h.addEventListener('click',tg);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')tg(e)})});
+ds.forEach(d=>d.addEventListener('toggle',()=>{if(!d.open)return;ds.forEach(o=>{if(o!==d)o.open=false});const m=d.querySelector('.ddm'),r=d.getBoundingClientRect();m.style.left='';if(darM())return;const w=m.offsetWidth;if(r.left+w>innerWidth-8)m.style.left=Math.max(8,innerWidth-8-w)-r.left+'px'}));
 const kapat=()=>ds.forEach(d=>{d.open=false});
 document.addEventListener('click',e=>{if(!e.target.closest('#tabs details,#mnu'))kapat()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&ds.some(d=>d.open)){const s=ds.find(d=>d.open).querySelector('summary');kapat();if($('#tabs').contains(document.activeElement))s.focus()}})}
 
 /* ---- telefonda ders başlıkları: dokununca içerik açılır ---- */
 const AK='.ders,.cgrp,.sztoc';
 const akAc=(g,o)=>{g.classList.toggle('ac',o);const b=g.querySelector('[data-ak] button');if(b)b.setAttribute('aria-expanded',o)};
-{const kur=()=>{if(dar())$$('[data-ak]').forEach(h=>{if(h.querySelector('button'))return;const g=h.closest(AK),b=document.createElement('button');b.type='button';b.setAttribute('aria-expanded',g.classList.contains('ac'));while(h.firstChild)b.appendChild(h.firstChild);h.appendChild(b)})};kur();addEventListener('resize',kur);
+/* başlık yalnız dar ekranda düğmedir; telefon yan çevrilince düz başlığa döner */
+{const kur=()=>{const d=dar();$$('[data-ak]').forEach(h=>{const v=h.querySelector('button');if(d&&!v){const b=document.createElement('button');b.type='button';b.setAttribute('aria-expanded',h.closest(AK).classList.contains('ac'));while(h.firstChild)b.appendChild(h.firstChild);h.appendChild(b)}else if(!d&&v){while(v.firstChild)h.insertBefore(v.firstChild,v);v.remove()}})};kur();addEventListener('resize',kur);
 document.addEventListener('click',e=>{const h=e.target.closest('[data-ak]');if(h&&dar()){const g=h.closest(AK);akAc(g,!g.classList.contains('ac'))}else if(e.target.closest('.sztoc a')&&dar())akAc($('.sztoc'),false)});
 /* …/#d3 bağlantısı: ders açık gelsin */
 const hd=()=>{const g=/^#d\d+$/.test(location.hash)&&$(location.hash);if(g&&g.matches(AK)&&dar()){akAc(g,true);g.scrollIntoView()}};hd();addEventListener('hashchange',hd)}

@@ -1,6 +1,6 @@
 """Makine Hesap derleyici.
 python build_site.py  -> dist/site/ (çok sayfalı statik site)
-Önce bir kez: npm i   (acorn, jsdom; bkz. package.json)
+Önce bir kez: npm i   (acorn, jsdom, terser; bkz. package.json)
 """
 import json, os, re, shutil, subprocess, datetime, html
 from sayfa_tarih import imza
@@ -75,18 +75,18 @@ def page(title, desc, body_main, *, base, start=None, yol='', canonical=None, th
         '<script>window.MH_ADS=function(){if(window._mhads)return;window._mhads=1;var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";'
         f's.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={CFG["adsense"]}";document.head.appendChild(s)}};'
         'try{if(localStorage.getItem("mh_cerez")==="1")MH_ADS()}catch(e){}</script>' if ads else ''))
-    head.append(f'<style>{FONTCSS}{css}</style>')
+    head.append('<style>@@STIL@@</style>')
     toc=''
     if theory: theory,toc=icindekiler(theory)
     th = f'<section class="mainx{" ikili" if toc else ""}" aria-label="Konu anlatımı"><article class="theory" id="theory">{theory}</article>{toc}</section>' if theory else ''
-    return f'''<!DOCTYPE html>
+    s=f'''<!DOCTYPE html>
 <html lang="tr">
 <head>
 {''.join(head)}{GC}
 </head>
 <body{f' class="{cls}"' if cls else ''}>
 <a class="atla" href="#app">İçeriğe geç</a>
-<header class="top"><div class="brandrow"><a class="brand" href="{base}" aria-label="Makine Hesap, ana sayfa">{LOGO}Makine Hesap</a><a class="araac" href="{base}?ara" data-ara aria-label="Sitede ara">{BUYUTEC}<b>Araç, konu ya da soru ara</b><kbd aria-hidden="true">/</kbd></a><a class="fbl" href="#" data-fb="Öneri">Geri bildirim</a><button class="tema" id="tema" type="button" aria-label="Açık/koyu tema" title="Açık/koyu tema"><span class="tl" aria-hidden="true">☾</span><span class="td" aria-hidden="true">☀</span></button><button class="mnu" id="mnu" type="button" aria-expanded="false" aria-controls="tabs" aria-label="Menü"><i aria-hidden="true">☰</i><b>Menü</b></button></div><nav class="tabs" id="tabs" aria-label="Araçlar">{navhtml(base,yol)}</nav></header>
+<header class="top"><div class="brandrow"><a class="brand" href="{base}" aria-label="Makine Hesap, ana sayfa">{LOGO}Makine Hesap</a><a class="araac" href="{base}?ara" data-ara aria-label="Sitede ara">{BUYUTEC}<b>Araç, konu ya da soru ara</b><kbd aria-hidden="true">/</kbd></a><a class="fbl" href="#" data-fb="Öneri">Geri bildirim</a><button class="tema" id="tema" type="button" aria-label="Açık/koyu tema" title="Açık/koyu tema"><svg class="tl" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><svg class="td" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3L7 7M17 17l1.7 1.7M5.3 18.7L7 17M17 7l1.7-1.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button><button class="mnu" id="mnu" type="button" aria-expanded="false" aria-controls="tabs" aria-label="Menü"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path class="ma" d="M4 6.5h16M4 12h16M4 17.5h16"/><path class="mk" d="M6 6l12 12M18 6L6 18"/></svg><b>Menü</b></button></div><nav class="tabs" id="tabs" aria-label="Araçlar">{navhtml(base,yol)}</nav></header>
 {body_main}
 {th}
 <footer class="foot"><div><div><b>Makine Hesap</b><p>Eğitim amaçlıdır. Tasarım kararı vereceksen sonucu bağımsız olarak doğrula. Su ve buhar özellikleri IAPWS-IF97 ile hesaplanır.</p></div><nav class="fnav" aria-label="Site bölümleri"><b>Bölümler</b><ul><li><a href="{base}">Hesap araçları</a></li><li><a href="{base}konu-ozetleri/">Konu özetleri</a></li><li><a href="{base}ornekler/">Örnek sorular</a></li><li><a href="{base}sinavlar/">Sınavlar</a></li><li><a href="{base}tablolar/">Tablolar</a></li></ul></nav><div><b>Site</b><ul><li><a href="{base}hakkinda/">Hakkında</a></li><li><a href="{base}gizlilik/">Gizlilik politikası</a></li><li><a href="#" data-cerez>Çerez tercihleri</a></li><li><a href="#" data-fb="Öneri">Geri bildirim</a></li><li id="ykl" hidden><a href="#" id="yklbtn">Uygulamayı yükle</a></li></ul></div></div></footer>
@@ -94,6 +94,10 @@ def page(title, desc, body_main, *, base, start=None, yol='', canonical=None, th
 </body>
 </html>
 '''
+    # yalnız bu sayfada kullanılan stiller satır içine girer; araç ve soru sayfalarında betiklerin üreteceği sınıflar da sayılır
+    v=kelimeler(s)|STIL_KABUK
+    if kod: v|=STIL_HESAP
+    return s.replace('@@STIL@@',FONTCSS+ayikla(STIL,v))
 
 import hashlib
 # Site paketleri: ortak.js + cekirdek.js her araç ve örnek sayfasında aynıdır; sayfanın kendi hesabı HTML'nin içinde gelir (bol.js).
@@ -125,11 +129,18 @@ PARTS={
  'ortak.js':f"const IF97={if97.strip()},TBLJS='tablo.js?v={_oz(BOL['tablo'])}';\n{BOL['ortak']}",
  'kabuk.js':f"const ARAJS='arama.js?v={_oz(ARAMA)}';\n{_mhfb}"+KABUK.replace('/*@ARA*/',LIBARA).replace('/*@DEMO*/',rd('demo.js')),
  'cekirdek.js':core+'\n'}
+_kc=subprocess.run(['node',os.path.join(ROOT,'kucult.js')],input=json.dumps({n:PARTS[n] for n in ('ortak.js','kabuk.js','cekirdek.js')}),capture_output=True,text=True)
+if _kc.returncode: raise SystemExit('kucult.js: '+_kc.stderr[-1500:])
+if _kc.stderr: print('UYARI:',_kc.stderr.strip(),'- betikler küçültülmeden kullanılıyor')
+from css_ayikla import hazirla,ayikla,kelimeler,uretilen
+STIL=hazirla(css); STIL_KABUK=uretilen(PARTS['kabuk.js'])|{'js','dark','open','yb'}; STIL_HESAP=kelimeler(PARTS['ortak.js'],PARTS['cekirdek.js'],PARTS['tablo.js'])
+PARTS.update(json.loads(_kc.stdout))
 JSV={n:_oz(c) for n,c in PARTS.items()}
 out=os.path.join(ROOT,'dist'); shutil.rmtree(out,ignore_errors=True); os.makedirs(out)
 # 2) statik site
 S=os.path.join(out,'site'); os.makedirs(S)
 open(os.path.join(out,'tam.js'),'w').write(f"const STEAM={steam},IF97={if97},R134={r134};\n{_mhfb}{lib}\n{_bg['araclar']}\n{_bg['tablolar']}\n{_ic}")  # yalnız testler için: bölünmemiş kaynak (sayfa kodu bununla karşılaştırılır)
+open(os.path.join(out,'tam.css'),'w').write(FONTCSS+css)  # yalnız testler için: ayıklanmamış stil
 for n,c in PARTS.items(): open(os.path.join(S,n),'w').write(c)
 # Anlatım şekillerinin görüş alanı: çevredeki boşluk atılır, telefonda yazılar büyütülür (gorus.json'u yardimci/gorus.py ölçer)
 _GOR=json.load(open(os.path.join(ROOT,'gorus.json'))) if os.path.exists(os.path.join(ROOT,'gorus.json')) else {}
@@ -192,12 +203,12 @@ about=f'''<main id="app"><article class="page"><h1>Hakkında</h1><p>Makine Hesap
 <h2>Bir aracı nasıl kullanırsın?</h2><ol><li>Kutulara sorundaki değerleri yaz. Ondalık ayırıcı olarak virgül de nokta da olur.</li><li>Sonuç kutusunun altındaki çözümü kendi çözümünle satır satır karşılaştır. Her adımın altında o adımın neden yapıldığı yazar.</li><li>Çözümün altındaki “Bağlantıyı kopyala” düğmesi girdiğin değerleri de taşır; arkadaşına gönderdiğinde aynı hesap açılır. “Yazdır / PDF” ile çözümü saklayabilirsin.</li></ol>
 <h2>Sonuçlar nasıl denetleniyor?</h2><p>Site her güncellemeden önce otomatik testlerden geçer. Araçların sonuçları bağımsız yazılmış referans çözümlerle karşılaştırılır, konu anlatımındaki örnek sayılar araçlarla yeniden hesaplanır ve bütün sayfalar tarayıcıda açılıp hata aranır. Bir kontrol geçmezse yeni sürüm yayına alınmaz.</p><p>Bağıntılar ders kitaplarındaki standart bağıntılardır. Su ve buhar özellikleri IAPWS-IF97 formülasyonundan hesaplanır. Ölçü ve sınır değerlerinde geçme toleransları için ISO 286, kamalar için DIN 6885, flanşlar için EN 1092-1 esas alınmıştır; başka bir standart kullanıldığında adı ilgili sayfada yazar.</p>
 <h2>Sınırları</h2><p>Araçlar eğitim amaçlıdır ve her bağıntının geçerli olduğu bir aralık vardır; aralığın dışına çıktığında sayfa seni uyarır. Üretilecek ya da insan güvenliğini ilgilendiren bir parçanın kararını yalnız bu siteye dayandırma: yürürlükteki standardı kullan ve hesabı yetkili bir mühendise doğrulat.</p>
-<h2>Ücret ve gizlilik</h2><p>Bütün araçlar ücretsizdir ve üyelik istemez. Girdiğin değerler ve testlerdeki yanlışların yalnız kendi tarayıcında saklanır. Ayrıntılar <a href="../gizlilik/">gizlilik politikası</a> sayfasında.</p>
+<h2>Ücret ve gizlilik</h2><p>Bütün araçlar ücretsizdir ve üyelik istemez. Girdiğin değerler, son açtığın araçlar ve testlerdeki yanlışların yalnız kendi tarayıcında saklanır. Ayrıntılar <a href="../gizlilik/">gizlilik politikası</a> sayfasında.</p>
 <h2>Hata bulursan</h2><p>Yanlış görünen bir sonuç, eksik bir birim ya da anlaşılmayan bir adım gördüğünde çözümün altındaki “Hata bildir” düğmesinden yaz. Hangi sayfada, hangi değerlerle karşılaştığını eklersen daha çabuk düzelir. İletişim: {CONTACT}</p>
 <h2>Hazırlayan</h2><p>{html.escape(CFG['author'])}</p></article></main>'''
 w('hakkinda/index.html',page('Hakkında | Makine Hesap','Makine Hesap nedir, sitede hangi hesap araçları, örnek sorular ve konu özetleri var, sonuçlar nasıl denetleniyor ve hata nasıl bildirilir?',about,base='../',canonical=DOMAIN+'/hakkinda/'))
 PRIVACY_DATE='30.12.2026'  # yalnız politika metni değişince elle güncelle
-privacy=f'''<main id="app"><article class="page"><h1>Gizlilik politikası</h1><p>Son güncelleme: {PRIVACY_DATE}</p><h2>Girdiğin değerler</h2><p>Hesap araçlarına girdiğin değerler ve sözel testlerde yanlış yaptığın soruların listesi yalnızca kendi tarayıcında (localStorage) saklanır ve sunucumuza gönderilmez. Tarayıcı verilerini temizleyerek bunları silebilirsin.</p><h2>Çerezler ve reklamlar</h2><p>Bu site, Google AdSense dahil üçüncü taraf reklam hizmetleri kullanabilir. Google gibi üçüncü taraf sağlayıcılar, bu siteye ve diğer sitelere yaptığın ziyaretlere dayalı reklam sunmak için çerez kullanabilir. Google’ın reklam çerezlerini kullanması, Google ve iş ortaklarının bu siteye ve/veya internetteki diğer sitelere yaptığın ziyaretlere göre sana reklam göstermesine olanak tanır.</p><p>Reklam çerezleri yalnızca sitedeki çerez bandından onay verirsen yüklenir. Onay vermezsen reklam betiği hiç yüklenmez; hesap araçları her durumda aynı şekilde çalışır. Tercihini sayfanın altındaki “Çerez tercihleri” bağlantısından istediğin zaman değiştirebilirsin.</p><p>Kişiselleştirilmiş reklamları <a href="https://www.google.com/settings/ads">Google Reklam Ayarları</a> sayfasından devre dışı bırakabilirsin. Üçüncü taraf sağlayıcıların kişiselleştirilmiş reklam çerezlerini <a href="https://www.aboutads.info/choices/">aboutads.info</a> adresinden de devre dışı bırakabilirsin.</p><h2>Ziyaret istatistikleri</h2><p>Siteyi geliştirmek için GoatCounter (goatcounter.com) ile anonim ziyaret istatistikleri toplanabilir: hangi sayfanın kaç kez görüntülendiği, tarayıcı türü, ekran boyutu ve kabaca ülke bilgisi. GoatCounter çerez kullanmaz, IP adresini saklamaz ve seni kişisel olarak tanımlayacak bilgi toplamaz.</p><h2>Barındırma</h2><p>Site GitHub Pages üzerinde barındırılır. Bir sayfayı açtığında GitHub, güvenlik amacıyla IP adresini kaydeder; bu kayıtlara biz erişemeyiz. Ayrıntılar için <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub gizlilik bildirimi</a>.</p><h2>Geri bildirim formu</h2><p>Geri bildirim formuyla gönderdiğin mesaj, isteğe bağlı e-posta adresin, bulunduğun sayfanın adresi ve o sayfadaki hesap girdileri, FormSubmit (formsubmit.co) hizmeti aracılığıyla site yöneticisine e-posta olarak iletilir. Bu bilgiler yalnızca siteyi geliştirmek ve sana cevap vermek için kullanılır, üçüncü kişilerle paylaşılmaz.</p><h2>KVKK</h2><p>6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamındaki hakların için bizimle iletişime geçebilirsin: {CONTACT}</p></article></main>'''
+privacy=f'''<main id="app"><article class="page"><h1>Gizlilik politikası</h1><p>Son güncelleme: {PRIVACY_DATE}</p><h2>Girdiğin değerler</h2><p>Hesap araçlarına girdiğin değerler, son açtığın araçların listesi ve sözel testlerde yanlış yaptığın sorular yalnızca kendi tarayıcında (localStorage) saklanır ve sunucumuza gönderilmez. Tarayıcı verilerini temizleyerek bunları silebilirsin.</p><h2>Çerezler ve reklamlar</h2><p>Bu site, Google AdSense dahil üçüncü taraf reklam hizmetleri kullanabilir. Google gibi üçüncü taraf sağlayıcılar, bu siteye ve diğer sitelere yaptığın ziyaretlere dayalı reklam sunmak için çerez kullanabilir. Google’ın reklam çerezlerini kullanması, Google ve iş ortaklarının bu siteye ve/veya internetteki diğer sitelere yaptığın ziyaretlere göre sana reklam göstermesine olanak tanır.</p><p>Reklam çerezleri yalnızca sitedeki çerez bandından onay verirsen yüklenir. Onay vermezsen reklam betiği hiç yüklenmez; hesap araçları her durumda aynı şekilde çalışır. Tercihini sayfanın altındaki “Çerez tercihleri” bağlantısından istediğin zaman değiştirebilirsin.</p><p>Kişiselleştirilmiş reklamları <a href="https://www.google.com/settings/ads">Google Reklam Ayarları</a> sayfasından devre dışı bırakabilirsin. Üçüncü taraf sağlayıcıların kişiselleştirilmiş reklam çerezlerini <a href="https://www.aboutads.info/choices/">aboutads.info</a> adresinden de devre dışı bırakabilirsin.</p><h2>Ziyaret istatistikleri</h2><p>Siteyi geliştirmek için GoatCounter (goatcounter.com) ile anonim ziyaret istatistikleri toplanabilir: hangi sayfanın kaç kez görüntülendiği, tarayıcı türü, ekran boyutu ve kabaca ülke bilgisi. GoatCounter çerez kullanmaz, IP adresini saklamaz ve seni kişisel olarak tanımlayacak bilgi toplamaz.</p><h2>Barındırma</h2><p>Site GitHub Pages üzerinde barındırılır. Bir sayfayı açtığında GitHub, güvenlik amacıyla IP adresini kaydeder; bu kayıtlara biz erişemeyiz. Ayrıntılar için <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub gizlilik bildirimi</a>.</p><h2>Geri bildirim formu</h2><p>Geri bildirim formuyla gönderdiğin mesaj, isteğe bağlı e-posta adresin, bulunduğun sayfanın adresi ve o sayfadaki hesap girdileri, FormSubmit (formsubmit.co) hizmeti aracılığıyla site yöneticisine e-posta olarak iletilir. Bu bilgiler yalnızca siteyi geliştirmek ve sana cevap vermek için kullanılır, üçüncü kişilerle paylaşılmaz.</p><h2>KVKK</h2><p>6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamındaki hakların için bizimle iletişime geçebilirsin: {CONTACT}</p></article></main>'''
 w('gizlilik/index.html',page('Gizlilik Politikası | Makine Hesap','Makine Hesap gizlilik politikası.',privacy,base='../',canonical=DOMAIN+'/gizlilik/'))
 w('404.html',page('Sayfa bulunamadı | Makine Hesap','Sayfa bulunamadı.',f'<main id="app"><article class="page"><h1>Sayfa bulunamadı</h1><p>Aradığın sayfa taşınmış ya da hiç olmamış olabilir.</p><ul><li><a href="{DOMAIN}/">Tüm hesap araçlarına dön</a></li><li><a href="{DOMAIN}/konu-ozetleri/">Konu özetleri ve sözel testler</a></li><li><a href="{DOMAIN}/ornekler/">Çözümlü örnek sorular</a></li><li><a href="{DOMAIN}/sinavlar/">Sınav soruları</a></li></ul></article></main>',base=DOMAIN+'/',ads=False))  # hata sayfasında reklam olmaz (Google yayıncı politikası)
 assert 'adsbygoogle' not in open(os.path.join(S,'404.html'),encoding='utf8').read(), '404 sayfasında reklam kodu var'
@@ -230,7 +241,7 @@ w('konu-ozetleri/index.html',page('Makine Mühendisliği Konu Özetleri, Formül
   f'<main id="app"><div class="ttl"><h1>Konu özetleri, formüller ve testler</h1><p>{len(EXD["sz"])} dersin kısa özeti. Her sayfada konu anlatımı, temel formüller, çoktan seçmeli test ve örnek cevaplı açık uçlu sorular var. Sözel sorulara çalışırken ya da sınavdan önce hızlı tekrar için kullan.</p></div>{_body}</main>',
   base='../',yol='konu-ozetleri/',canonical=DOMAIN+'/konu-ozetleri/',
   extra_head=crumbs(('Makine Hesap',DOMAIN+'/'),('Konu özetleri',DOMAIN+'/konu-ozetleri/'))))
-# Ön-render: ana sayfa ve araç sayfaları tarayıcıdaki kodla jsdom'da çizilir (npm i: acorn, jsdom)
+# Ön-render: araç sayfaları tarayıcıdaki kodla jsdom'da çizilir (npm i: acorn, jsdom)
 _pr=subprocess.run(['node',os.path.join(ROOT,'prerender.js'),S,json.dumps([[t['id'],t['slug']] for t in META])],capture_output=True,text=True)
 if _pr.returncode!=0: raise SystemExit('ön-render başarısız: '+_pr.stdout[-2000:]+_pr.stderr[-2000:])
 print('ön-render', _pr.stdout.strip())

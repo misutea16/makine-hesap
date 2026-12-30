@@ -1,7 +1,7 @@
 /* ---------- Tablolar ve diyagramlar ---------- */
 const tN=(x,d)=>x==null||!isFinite(x)?'—':fmt(x,d);
 const tTab=(head,rows,cls='')=>`<div class="scroll"><table class="dtab rt ${cls}${head.length<=3?' narrow':''}"><thead><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>i?`<td${/^[≈\d−\-–,.\s×—()]/.test(String(c))||String(c)===''?'':' class="tx"'}>${c}</td>`:`<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-const tSvg=(W,H,body,label)=>`<div class="tfig"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">${body}</svg></div>`;
+const tSvg=(W,H,body,label)=>`<div class="tfig"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">${body}</svg></div><p class="kyd">Diyagramı yana kaydırarak incele.</p>`;
 const SATH=['v<sub>f</sub><br>m³/kg','v<sub>g</sub><br>m³/kg','u<sub>f</sub><br>kJ/kg','u<sub>g</sub><br>kJ/kg','h<sub>f</sub><br>kJ/kg','h<sub>fg</sub><br>kJ/kg','h<sub>g</sub><br>kJ/kg','s<sub>f</sub><br>kJ/kg·K','s<sub>fg</sub><br>kJ/kg·K','s<sub>g</sub><br>kJ/kg·K'];
 const satRow=r=>[sig(r[2],4),sig(r[3],4),tN(r[4],2),tN(r[5],1),tN(r[6],2),tN(r[7],1),tN(r[8],1),tN(r[9],4),tN(r[10]-r[9],4),tN(r[10],4)];
 

@@ -1,11 +1,13 @@
 {
   "name": "makine-hesap-derleyici",
   "private": true,
-  "description": "build_site.py için gereken araçlar: acorn (konu anlatımını paketten çıkarır), jsdom (ön-render), yazı tipi kaynakları (fonts/make_fonts.py)",
+  "description": "build_site.py için gereken araçlar: acorn (konu anlatımını paketten çıkarır), jsdom (ön-render), terser (ortak betikleri küçültür), yazı tipi kaynakları (fonts/make_fonts.py)",
   "devDependencies": {
-    "@fontsource-variable/inter": "^5.2.0",
-    "@fontsource-variable/space-grotesk": "^5.2.0",
+    "@expo-google-fonts/barlow": "^0.4.0",
+    "@fontsource-variable/inter": "^6.0.0",
     "acorn": "^8.12.0",
-    "jsdom": "^25.0.0"
+    "inter-ui": "^4.1.0",
+    "jsdom": "^25.0.0",
+    "terser": "^5.0.0"
   }
 }
