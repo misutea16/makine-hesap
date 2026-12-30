@@ -11,7 +11,7 @@ const trn=s=>String(s).replace(/(^|[^\p{L}\d.,])(\d+)\.(\d+)(?![.,]?\d)/gu,(m,p,
 /* Yazım: "2,67 %" → "%2,67", "+ -3" → "− 3", sayı önündeki kısa çizgi → eksi işareti. */
 const dzl=s=>/[%-]/.test(s)?s.replace(/(\d[\d.,]*)\s%(?![\d\p{L}])/gu,'%$1').replace(/%[-−](?=\d)/g,'−%').replace(/\+ [-−](?=\d)/g,'− ').replace(/(^|[\s(\[=;:·×\/|,≈→<>])-(?=%?\d)/g,'$1−'):s;
 /* Sonuç kutusunda yüzde işareti Türkçe yazımdaki gibi sayının önünde durur. */
-const yzd=(t,u,c='')=>u==='%'&&/\d/.test(t)?t.replace(/^([-−]?)/,(m,e)=>(e?'−':'')+'<small class="on">%</small>'):t+(u?`<small>${esc(u)}</small>`:'');
+const yzd=(t,u,c='')=>u==='%'&&/\d/.test(t)?t.replace(/^([-−]?)/,(m,e)=>(e?'−':'')+'<small class="on">%</small>'):t+(u?`<small${u==='°'?' class="dr"':''}>${esc(u)}</small>`:'');
 const trHTML=h=>h.replace(/>([^<>]+)</g,(m,t)=>/\d\.\d/.test(t)?'>'+dzl(trn(t))+'<':'>'+dzl(t)+'<');
 /* Beş ve daha çok basamaklı ayraçsız tam sayılara binlik nokta koyar (30000 N → 30.000 N); standart numaraları (ISO 14040) korunur. */
 const binlik=s=>s.replace(/(^|[^\p{L}\d.,\/#])(\d{5,})(?![.,]?\d)/gu,(m,p,a,i)=>/(?:ISO|DIN|EN|TS|IEC|AISI|SAE|ASTM)\s?$/.test(s.slice(0,i)+p)?m:p+a.replace(/\B(?=(\d{3})+$)/g,'.'));

@@ -25,7 +25,7 @@ function scriptsOf(html) {
   return out;
 }
 
-const stats = { pages: 0, errors: [] };
+const stats = { pages: 0, sekil: 0, errors: [] };
 for (const [, slug] of JSON.parse(process.argv[3] || '[]')) {
   const f = path.join(S, slug, 'index.html'), html = fs.readFileSync(f, 'utf8'), errs = [];
   const vc = new VirtualConsole();
@@ -35,11 +35,17 @@ for (const [, slug] of JSON.parse(process.argv[3] || '[]')) {
   try {
     const d = dom.window.document;
     for (const c of [STUBS, ...scriptsOf(html)]) { const s = d.createElement('script'); s.textContent = c; d.body.appendChild(s); }
-    const app = d.querySelector('#app').innerHTML, bos = '<main id="app"></main>';
+    // çizimi olmayan araçta konunun şekli anlatımdan alınıp sonucun altına konur
+    let sayfa = html, sekil = '';
+    if (!d.querySelector('#fig') && !d.querySelector('#res .figcap')) {
+      const m = html.slice(html.indexOf('<article class="theory"')).match(/<figure class="thfig">[\s\S]*?<\/figure>/);
+      if (m) { sayfa = html.replace(m[0], ''); sekil = m[0]; stats.sekil++; }
+    }
+    const app = d.querySelector('#app').innerHTML.replace('<div id="sek"></div>', () => `<div id="sek">${sekil}</div>`), bos = '<main id="app"></main>';
     if (errs.length) stats.errors.push([slug, errs.slice(0, 3)]);
     else if (!/id="frm"/.test(app) || !/id="hero"/.test(app)) stats.errors.push([slug, ['form/sonuç üretilemedi']]);
     else if (html.split(bos).length !== 2) stats.errors.push([slug, ['boş #app bulunamadı']]);
-    else { fs.writeFileSync(f, html.replace(bos, () => `<main id="app">${app}</main>`)); stats.pages++; }
+    else { fs.writeFileSync(f, sayfa.replace(bos, () => `<main id="app">${app}</main>`)); stats.pages++; }
   } catch (e) { stats.errors.push([slug, [String(e)]]); }
   dom.window.close();
 }
